@@ -2,13 +2,15 @@
 """Build SHIFT: validate every lesson, compile content/course.json, make note-sheet PDFs, write sw.js.
     python3 tools/build.py            # everything
     python3 tools/build.py --no-pdf   # skip note sheets (faster while editing)
-Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, unknown ids)."""
-import json, sqlite3, sys, hashlib, html, pathlib, re
+Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, sheet formulas that don't give
+their answer, unknown ids). Sheet steps are checked by tools/sheetcheck.mjs, which needs Node.js (Deno also works)."""
+import json, sqlite3, sys, hashlib, html, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = ROOT / 'content'
 errors = []
 def err(msg): errors.append(msg)
+sheet_steps = []   # checked together at the end by check_sheets()
 
 base = json.loads((C / 'src' / 'course_base.json').read_text())
 db = sqlite3.connect(C / 'db' / 'pitstop.db')
@@ -40,6 +42,12 @@ def check_step(s, where):
         if not str(s.get('solution', '')).startswith('='): err(f'{where}: sheet solution must start with =')
         if not isinstance(s.get('grid'), list) or not all(isinstance(r, list) for r in s.get('grid', [])): err(f'{where}: sheet grid must be a list of rows')
         if 'mustUse' in s and not all(isinstance(x, str) for x in s['mustUse']): err(f'{where}: sheet mustUse must be function names')
+        a = s.get('answer')
+        if 'answer' in s and (a is None or not isinstance(a, (int, float, str, bool))): err(f'{where}: sheet answer must be a number, text, true/false or an error code such as #N/A')
+        if 'looseText' in s and (not isinstance(s['looseText'], bool) or not isinstance(a, str)): err(f'{where}: sheet looseText must be true or false, on a step with a text answer')
+        if 'tolerance' in s and (isinstance(s['tolerance'], bool) or not isinstance(s['tolerance'], (int, float)) or s['tolerance'] < 0): err(f'{where}: sheet tolerance must be a number of 0 or more')
+        if isinstance(s.get('grid'), list) and not all(v is None or isinstance(v, (int, float, str, bool)) for r in s['grid'] if isinstance(r, list) for v in r): err(f'{where}: sheet grid cells must be numbers, text, true/false or null')
+        if not [e for e in errors if e.startswith(f'{where}: ')]: sheet_steps.append({'where': where, 'step': s})
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -94,6 +102,27 @@ for s in base['sections']:
         if (s['id'], g['n']) in tests: g['test'] = tests[(s['id'], g['n'])]
 for s in base['sections']:
     if not s.get('resume') and not s.get('note'): err(f'section {s["id"]} needs a resume line or a note saying why it has none')
+
+def check_sheets(items):
+    """Work out every sheet solution on its own grid with js/formula.js, the engine the player uses, and grade it as a learner's answer."""
+    if not items: return
+    node, deno, script = shutil.which('node'), shutil.which('deno'), ROOT / 'tools' / 'sheetcheck.mjs'
+    if node: cmd = [node, str(script)]
+    elif deno: cmd = [deno, 'run', '--quiet', '--no-config', '--no-lock', '--no-prompt', str(script)]
+    else:
+        err(f'{len(items)} sheet step(s) not checked: tools/sheetcheck.mjs runs each solution with Node.js, and node is not installed. '
+            'Install Node.js from nodejs.org (or Deno), then run the build again.'); return
+    try:
+        p = subprocess.run(cmd, input=json.dumps(items), capture_output=True, text=True, timeout=120, cwd=ROOT)
+        found = json.loads(p.stdout) if p.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired, ValueError) as e:
+        p, found = None, None; why = str(e)
+    if found is None:
+        why = (p.stderr or p.stdout).strip()[-600:] if p else why
+        err(f'sheet steps not checked: {pathlib.Path(cmd[0]).name} could not run tools/sheetcheck.mjs: {why}'); return
+    for e in found: err(e)
+    print(f'sheet steps: {len(items)} solutions worked out with {pathlib.Path(cmd[0]).name}')
+check_sheets(sheet_steps)
 
 if errors:
     print('BUILD FAILED'); [print(' -', e) for e in errors]; sys.exit(1)

@@ -2,7 +2,7 @@
 //   check() -> null (not answered yet) | { correct: bool, note?: string }
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
-import { evaluate, inspect, show, isErr, colName, cellAt } from './formula.js';
+import { calc, gradeSheet, show, isErr, colName, cellAt } from './formula.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -152,23 +152,25 @@ export const Activities = {
   },
 
   sheet(step) {  // a small spreadsheet: type a formula into the target cell, see the value or the Excel error, grade the value
-    const el = h('div', { class: 'q sql sheet' }, md(step.prompt));
+    const el = h('div', { class: 'q sql sheet-step' }, md(step.prompt));   // not .sheet: that class is the bottom sheet
     const tgt = cellAt(step.target), grid = step.grid || [];
     const rows = Math.max(grid.length, tgt.r + 1), cols = Math.max(...grid.map(r => r.length), tgt.c + 1);
     let head = '<th scope="col"><span class="sr-only">Row</span></th>'; for (let c = 0; c < cols; c++) head += `<th scope="col">${colName(c)}</th>`;
-    let body = '';
+    let body = ''; const loops = new Set();
     for (let r = 0; r < rows; r++) {
       body += `<tr><th scope="row">${r + 1}</th>`;
       for (let c = 0; c < cols; c++) {
         const raw = grid[r] ? grid[r][c] : undefined; const isT = r === tgt.r && c === tgt.c;
-        let v = raw === undefined || raw === null ? '' : raw;
-        if (typeof v === 'string' && v.startsWith('=')) { try { v = show(evaluate(v, grid)); } catch { v = '#VALUE!'; } }
+        let v = raw === undefined || raw === null ? '' : raw, isNum = typeof raw === 'number';
+        if (typeof v === 'string' && v.startsWith('=')) { try { const res = calc(v, grid, { r, c }); res.loops.forEach(x => loops.add(x)); isNum = typeof res.value === 'number'; v = show(res.value); } catch { v = '#VALUE!'; } }
         else v = show(v);
-        body += `<td class="${isT ? 'target' : typeof raw === 'number' ? 'n' : ''}"${isT ? ' data-target=""' : ''}>${isT ? '' : esc(v)}</td>`;
+        body += `<td class="${isT ? 'target' : isNum ? 'n' : ''}"${isT ? ' data-target=""' : ''}>${isT ? '' : esc(v)}</td>`;   // numbers sit on the right, as in Excel
       }
       body += '</tr>';
     }
     const sheetEl = h('div', { class: 'tbl sheet-grid' }, `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+    // tools/build.py refuses grids like this; if one gets through, say what Excel would warn about
+    const loopNote = loops.size ? h('p', { class: 'err sheet-loop' }, esc(`Circular reference: ${[...loops].join(', ')} ${loops.size === 1 ? 'uses its own value' : 'depend on each other in a loop'}, so Excel shows 0 there.`)) : null;
     const cellOut = sheetEl.querySelector('[data-target]');
     const ta = h('input', { type: 'text', class: 'code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'go', 'aria-label': `Formula for cell ${step.target}`, placeholder: '=' });
     ta.value = step.starter || '';
@@ -184,29 +186,22 @@ export const Activities = {
       if (!f) { out.innerHTML = `<p class="err">Type a formula for ${esc(step.target)} first, starting with =.</p>`; status.textContent = 'Not run'; return; }
       if (!f.startsWith('=')) { out.innerHTML = '<p class="err">Start the formula with an equals sign, for example =SUM(B2:B5). Without it, the cell holds plain text.</p>'; status.textContent = 'Not run'; return; }
       try {
-        const v = evaluate(f, grid), info = inspect(f); last = { v, ...info };
+        const g = gradeSheet(step, f), v = g.value; last = g;
         cellOut.textContent = show(v);
-        if (isErr(v)) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(v.code)}: ${esc(ERR_HELP[v.code] || 'Excel can’t calculate this formula.')}</p>`; status.textContent = 'Error, see below'; }
+        if (g.self) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(g.message)}</p>`; status.textContent = 'Circular reference'; }
+        else if (isErr(v)) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(v.code)}: ${esc(ERR_HELP[v.code] || 'Excel can’t calculate this formula. Check each cell and function it uses.')}</p>`; status.textContent = 'Error, see below'; }
+        else if (typeof v === 'string') { out.innerHTML = `<p class="muted">${esc(step.target)} shows the text <span class="sheet-text">“${esc(v)}”</span></p>`; status.textContent = show(v); }
         else { out.innerHTML = `<p class="muted">${esc(step.target)} shows ${esc(show(v))}</p>`; status.textContent = show(v); }
       } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
     };
     run.onclick = exec;
     ta.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); exec(); } });
     const con = h('div', { class: 'console' }); con.append(fbar, bar);
-    el.append(sheetEl, con, out);
+    el.append(...[sheetEl, loopNote, con, out].filter(Boolean));
     return {
-      el, focus: ta, check: () => {
+      el, focus: ta, check: () => {   // grading lives in formula.js, so tools/build.py checks each solution with the same rules
         exec(); if (!last) return null;
-        const want = step.answer, v = last.v, tol = step.tolerance ?? 1e-9;
-        const same = typeof want === 'number' ? typeof v === 'number' && Math.abs(v - want) <= Math.max(tol, 1e-9 * Math.abs(want))
-          : typeof want === 'boolean' ? v === want
-          : typeof want === 'string' && want.startsWith('#') ? isErr(v) && v.code === want.toUpperCase()
-          : !isErr(v) && typeof v !== 'boolean' && show(v).trim().toLowerCase() === String(want).trim().toLowerCase();
-        const missing = (step.mustUse || []).filter(fn => !last.fns.has(String(fn).toUpperCase()));
-        let refsNeeded = false; try { refsNeeded = inspect(step.solution).refs; } catch { }
-        if (same && missing.length) return { correct: false, note: `The value is right, but this step asks you to use ${missing.join(' and ')}. One formula that works:\n${step.solution}` };
-        if (same && refsNeeded && !last.refs) return { correct: false, note: `The value is right, but the formula types the numbers in. Point it at the cells instead, so it updates when they change. One formula that works:\n${step.solution}` };
-        return { correct: same, note: same ? '' : `Your formula gives ${show(v)} and the expected value is ${show(want)}. One formula that works:\n${step.solution}` };
+        return { correct: last.correct, note: last.note };
       }
     };
   },
@@ -274,7 +269,8 @@ const ERR_HELP = {
   '#VALUE!': 'a text value is used where a number is needed, or an argument is the wrong kind. Check each cell the formula uses.',
   '#REF!': 'the formula points outside the range it was given. Check the column or row number.',
   '#NAME?': 'Excel doesn’t recognise a name in the formula. Check the function name, and put text inside quote marks.',
-  '#NUM!': 'the numbers can’t give a result, such as a rate that never converges. Check the inputs.'
+  '#NUM!': 'the numbers can’t give a result, such as a rate that never converges. Check the inputs.',
+  '#NULL!': 'two ranges are separated by a space, which asks for the cells they share, and they share none. Put a comma between separate ranges, as in =SUM(A2:A5,C2:C5), or a colon inside one range, as in A2:C5.'
 };
 function fmt(s) { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 function table(r) {
