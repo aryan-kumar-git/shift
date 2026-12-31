@@ -173,7 +173,12 @@
    "gears": [
     {
      "n": 1,
-     "title": "Python basics for analysts"
+     "title": "Python basics for analysts",
+     "lessons": [
+      "python-1",
+      "python-2",
+      "python-3"
+     ]
     },
     {
      "n": 2,
@@ -1376,7 +1381,10 @@
   "sql-9",
   "sql-10",
   "sql-11",
-  "sql-12"
+  "sql-12",
+  "python-1",
+  "python-2",
+  "python-3"
  ],
  "bonus": [
   "bay-1"

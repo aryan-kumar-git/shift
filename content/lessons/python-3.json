@@ -1,0 +1,252 @@
+{
+ "id": "python-3",
+ "section": "python",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Functions, None and reading errors",
+ "resume": "write functions that return values, test conditions and read a traceback from the bottom line up",
+ "cues": [
+  "What does a function that only prints give back?",
+  "Is the string `'0'` true or false in an `if`?",
+  "Which line of a traceback do you read first?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun writes a GST helper. What does the last line print?\n\n```python\ndef gst(amount):\n    print(amount * 0.18)\n\ntax = gst(1000)\nprint(tax)\n```",
+   "options": [
+    "180.0",
+    "None",
+    "0",
+    "An error"
+   ],
+   "answer": 1,
+   "explain": "The function prints `180.0` but gives nothing back, and a function without `return` returns `None`. So `tax` is `None`: not `0`, and not an error, because storing `None` is allowed."
+  },
+  {
+   "type": "read",
+   "md": "### `return` hands a value back\n```python\ndef bill(labour, parts):\n    return labour + parts\n\ntotal = bill(670, 690)\nprint(total)\nprint(bill(1120, 3310) * 1.18)\n```\n```\n1360\n5227.4\n```\n`print()` only shows a value on screen. `return` hands it back, so you can store it, add GST to it or total it. Functions in a report should return; print once, at the end.\n\n`None` is the value Python uses for \"nothing here\": the docs call it **\"the sole instance of the NoneType type\"**."
+  },
+  {
+   "type": "read",
+   "md": "### `if`, `elif` and truthiness\n```python\ndef band(amount):\n    if amount >= 5000:\n        return 'high'\n    elif amount >= 1000:\n        return 'medium'\n    elif amount > 0:\n        return 'low'\n    return 'free'\n\nprint([band(b) for b in [1360, 0, 4430, 830, 5480]])\n```\n```\n['medium', 'free', 'medium', 'low', 'high']\n```\nPython checks the conditions top to bottom and takes the **first** true one, so put the strictest test first.\n\nAn `if` also works on values that are not True or False. Zero, empty strings, empty lists and `None` count as False. The string `'0'` counts as True. Test for a missing value with `x is None`:\n```python\nhours = None\nprint(hours is None, hours == 0)\n```\n```\nTrue False\n```\n`if not hours` would also treat a real 0 as missing."
+  },
+  {
+   "type": "buckets",
+   "prompt": "In an `if`, does each value count as true or false?",
+   "buckets": [
+    "True",
+    "False"
+   ],
+   "items": [
+    {
+     "text": "`None`",
+     "bucket": "False"
+    },
+    {
+     "text": "`''` (an empty string)",
+     "bucket": "False"
+    },
+    {
+     "text": "`'0'` (the text zero)",
+     "bucket": "True"
+    },
+    {
+     "text": "`[]` (an empty list)",
+     "bucket": "False"
+    },
+    {
+     "text": "`0.0`",
+     "bucket": "False"
+    },
+    {
+     "text": "`' '` (a single space)",
+     "bucket": "True"
+    },
+    {
+     "text": "`['']` (a list holding one empty string)",
+     "bucket": "True"
+    }
+   ],
+   "explain": "Zero, empty and `None` are false. Any non-empty text is true, even `'0'` or a space, and a list with anything in it is true."
+  },
+  {
+   "type": "read",
+   "md": "### Reading a traceback\nWhen code fails, Python prints a **traceback**. Read it from the **bottom**: the last line names the error and what went wrong. The lines above show where, with the failing line last.\n```python\ntarget = {'periodic': 230, 'repair': 80, 'accident': 30}\n\ndef gap(job_type, done):\n    return target[job_type] - done\n\nprint(gap('repair', 86))\nprint(gap('warranty', 23))\n```\nRun as `report.py` on Python 3.15 (the folder path is cut to `...`):\n```\n-6\nTraceback (most recent call last):\n  File \".../report.py\", line 7, in <module>\n    print(gap('warranty', 23))\n          ~~~^^^^^^^^^^^^^^^^\n  File \".../report.py\", line 4, in gap\n    return target[job_type] - done\n           ~~~~~~^^^^^^^^^^\nKeyError: 'warranty'\n```\n1. **Bottom line:** `KeyError: 'warranty'`. A dict has no key `'warranty'`.\n2. **Frame just above:** line 4, inside `gap`, at `target[job_type]`.\n3. **First frame:** line 7 called `gap('warranty', 23)`.\n\nThe first print worked: repair beat its target by 6. The fix is `target.get(job_type, 0)`, or a warranty target."
+  },
+  {
+   "type": "read",
+   "md": "### Four errors you will meet every week\n| Error | Last line, as printed | Usual fix |\n|---|---|---|\n| NameError | `NameError: name 'totl' is not defined. Did you mean: 'total'?` | Fix the spelling, or run the cell that defines it |\n| TypeError | `TypeError: can only concatenate str (not \"int\") to str` | Use an f-string |\n| KeyError | `KeyError: 'warranty'` | `.get(key, 0)`, or check the key |\n| IndexError | `IndexError: list index out of range` | Check `len()`; the last item is `[-1]` |\n\nThese last lines came from running `print(totl)` after `total = 798610`, `'Revenue: ₹' + revenue`, `target['warranty']` and `bills[8]` on the 8-bill list."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which error does each line raise?",
+   "buckets": [
+    "NameError",
+    "TypeError",
+    "KeyError",
+    "IndexError"
+   ],
+   "items": [
+    {
+     "text": "`print(totl)` when the variable is called `total`",
+     "bucket": "NameError"
+    },
+    {
+     "text": "`'Revenue: ₹' + revenue` with `revenue = 798610`",
+     "bucket": "TypeError"
+    },
+    {
+     "text": "`target['warranty']` on a dict with no warranty key",
+     "bucket": "KeyError"
+    },
+    {
+     "text": "`bills[8]` on a list of 8 bills",
+     "bucket": "IndexError"
+    },
+    {
+     "text": "`len(5)`",
+     "bucket": "TypeError"
+    }
+   ],
+   "explain": "An unknown name, the wrong type for the operation, a missing dict key, a position past the end. `len(5)` prints `TypeError: object of type 'int' has no len()`."
+  },
+  {
+   "type": "number",
+   "prompt": "`bills` holds **8** bills. What is the **largest** position you can use, as in `bills[?]`, without an IndexError?",
+   "answer": 7,
+   "unit": "position",
+   "tolerance": 0,
+   "hint": "Positions start at 0.",
+   "explain": "**7**. Eight items sit at positions 0 to 7, so `bills[8]` is one past the end. `bills[-1]` gets the last item whatever the length."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Spot the bug:\n\n```python\nrevenue = 798610\nprint('Revenue: ₹' + revenue)\n```\nWhich line fixes it **and** prints `Revenue: ₹798,610`?",
+   "options": [
+    "`print(f'Revenue: ₹{revenue:,}')`",
+    "`print('Revenue: ₹' + str(revenue))`",
+    "`print('Revenue: ₹' - revenue)`",
+    "`print('Revenue: ₹' * revenue)`"
+   ],
+   "answer": 0,
+   "explain": "`+` cannot join text and a number. `str(revenue)` fixes the error but prints `Revenue: ₹798610` with no comma; the f-string fixes both. `-` between text and a number is another TypeError, and `*` repeats the text 7,98,610 times."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Zomato business analyst candidates report being asked to find and fix the bugs in a SQL query. Here is the same skill in Python. Explain this bug in one sentence and fix it:\n\n```python\ndef avg_bill(bills):\n    total = sum(bills)\n    print(total / len(bills))\n\nresult = avg_bill([1360, 990, 1290, 1000])\nprint(f'₹{result:,.0f}')\n```\nIt prints `1160.0`, then ends with `TypeError: unsupported format string passed to NoneType.__format__`.",
+   "answer": "One good answer:\n\n> **Bug:** `avg_bill` prints the average instead of returning it, so `result` is `None` and the f-string cannot format `None` as a number.\n\n```python\ndef avg_bill(bills):\n    return sum(bills) / len(bills)\n\nresult = avg_bill([1360, 990, 1290, 1000])\nprint(f'₹{result:,.0f}')\n```\n```\n₹1,160\n```\nCheck yours: you read the bottom line first (`NoneType`), traced `None` back to the missing `return`, and fixed the function rather than the print."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-3-c1",
+   "type": "mcq",
+   "prompt": "A function with no `return` gives back…",
+   "options": [
+    "None",
+    "0",
+    "An empty string",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "Printing is not returning."
+  },
+  {
+   "id": "python-3-c2",
+   "type": "mcq",
+   "prompt": "In an `if`, the string `'0'` counts as…",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "Any non-empty string is true."
+  },
+  {
+   "id": "python-3-c3",
+   "type": "mcq",
+   "prompt": "Which line of a traceback do you read first?",
+   "options": [
+    "The last line: the error and its message",
+    "The first line",
+    "The middle frame",
+    "None: just rerun the cell"
+   ],
+   "answer": 0,
+   "explain": "Then work up to find where it happened."
+  },
+  {
+   "id": "python-3-c4",
+   "type": "mcq",
+   "prompt": "`target['warranty']`, with no such key, raises…",
+   "options": [
+    "KeyError",
+    "IndexError",
+    "NameError",
+    "TypeError"
+   ],
+   "answer": 0,
+   "explain": "Use `.get()` when a key may be missing."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's report function prints the average bill but stores nothing, and a later line fails with a traceback. This lesson covers def and return, why a function that only prints gives back None, truthiness and if/elif, and how to read a traceback from the bottom line up: NameError, TypeError, KeyError and IndexError.",
+  "mistakes": "- **Printing instead of returning.** The caller gets `None`.\n- **`if not hours` for missing values.** Zero hours is a real value; test `is None`.\n- **Reading a traceback from the top.** Start at the last line.\n- **Joining text and a number with `+`.** Use an f-string.\n- **The loosest test first in if/elif.** Put the strictest test first.",
+  "terms": [
+   [
+    "Function",
+    "A named block of code: `def name(args):`."
+   ],
+   [
+    "return",
+    "Hands a value back to the caller; without it the function gives None."
+   ],
+   [
+    "None",
+    "Python's \"no value here\" object."
+   ],
+   [
+    "Truthiness",
+    "How a value counts in an if: zero, empty and None are false."
+   ],
+   [
+    "Traceback",
+    "The error report Python prints; read the last line first."
+   ],
+   [
+    "KeyError",
+    "Raised when a dict has no such key."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Built-in Constants (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/constants.html",
+    "use": "None represents the absence of a value and is the sole instance of NoneType."
+   },
+   {
+    "title": "Built-in Types (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/stdtypes.html",
+    "use": "Truth value testing: which values count as false."
+   },
+   {
+    "title": "The Python Tutorial, 5. Data Structures (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "use": "d[key] raises KeyError for a missing key; get() returns None or a default."
+   },
+   {
+    "title": "The Python Tutorial, 7. Input and Output (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "use": "f-strings, used to fix the text-plus-number TypeError."
+   }
+  ]
+ }
+}
