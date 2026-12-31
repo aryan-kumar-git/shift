@@ -1,7 +1,11 @@
 // Interactive step types. Each returns { el, check?, selfPaced? }.
-//   check() -> null (not answered yet) | { correct: bool, note?: string }
+//   check() -> null (not answered yet) | { notYet: string } (not graded; the text says what to fix) | { correct: bool, note?: string }
+//   check() may also throw plain(message) when the answer can't be marked yet; views.js shows that message on the Check bar without counting a try.
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
+import * as Py from './pyrun.js';
+import { calc, gradeSheet, show, isErr, colName, cellAt } from './formula.js';
+import { runMeasure, cell, same as sameValue } from './dax.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -19,6 +23,7 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M6.5 6.5l11 11"/><path pathLength="1" d="M17.5 6.5l-11 11"/></svg>';
 const seedOf = s => [...String(s)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 100000, 17);
 let dbReady = false;
+const plain = message => Object.assign(new Error(message), { plain: true });   // a message for the Check bar
 const num = s => { const v = parseFloat(String(s).replace(/[,₹%\s]/g, '').replace('−', '-')); return Number.isFinite(v) ? v : null; };
 
 export const Activities = {
@@ -150,6 +155,169 @@ export const Activities = {
     };
   },
 
+  python(step) {   // Python runs in a Pyodide worker; "check" is Python run after the learner's code, in the same namespace
+    const el = h('div', { class: 'q sql py' }, md(step.prompt));
+    const ta = h('textarea', { class: 'code', rows: 8, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Python code' });
+    ta.value = step.starter || '';
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run code');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const pre = text => text ? `<pre class="py-out">${esc(text)}</pre>` : '';
+    const err = text => `<p class="err">${esc(text)}</p>`;
+    let waiting = 0, asking = null;   // runs waiting or running (Python takes one at a time), and the download question on screen
+    const ask = need => asking ||= new Promise(res => {   // one plain question before any download
+      const size = Py.mb(need.bytes), pk = Py.list(need.names);
+      const text = need.core ? `Python runs on this device. ${pk ? `This code also uses ${pk}, so the first run downloads` : 'The first run downloads'} ${size} once. After that it works offline.`
+        : `This code uses ${pk}, which is not on this device yet. It downloads ${size} once. After that it works offline.`;
+      out.innerHTML = `<div class="py-ask"><p>${esc(text)}</p><button type="button" class="key primary py-get">Download ${esc(Py.list(need.core ? ['Python', ...need.names] : need.names))} (${size})</button></div>`;
+      status.textContent = 'Not run'; shown();
+      out.querySelector('.py-get').onclick = () => { asking = null; res(); };
+    });
+    const progress = (got, total, what) => {
+      out.innerHTML = `<p class="muted py-progress">${got < total ? `Downloading ${esc(what)}: ${Py.mb(got)} of ${Py.mb(total)}` : `Starting ${esc(what)}…`}</p>`;
+    };
+    const exec = async withCheck => {   // { passed } | { failed: note } | { error: message }
+      const code = ta.value, check = withCheck ? step.check : '';
+      waiting++; run.disabled = true; status.textContent = '';
+      try {
+        const need = await Py.need(code, check);
+        if (need) await ask(need);
+        out.innerHTML = `<p class="muted">${Py.started() ? 'Running…' : 'Starting Python…'}</p>`; status.textContent = 'Running';
+        const r = await Py.run(code, check, progress);
+        if (r.timeout) { status.textContent = 'Stopped'; out.innerHTML = err(r.error); return { error: r.error }; }
+        if (!r.ok) { status.textContent = 'Error, see below'; out.innerHTML = pre(r.out) + err(r.error); return { error: r.error }; }
+        if (!r.passed) { status.textContent = 'Check failed'; out.innerHTML = pre(r.out) + err(r.failed); return { failed: r.failed }; }
+        status.textContent = 'Ran'; out.innerHTML = pre(r.out) || '<p class="muted">The code ran and printed nothing.</p>';
+        return { passed: true };
+      } catch (e) {                      // Python could not start: the message says why and what to do
+        status.textContent = 'Not run'; out.innerHTML = err(e.message);
+        return { error: e.message };
+      } finally { if (--waiting === 0) run.disabled = false; shown(); }
+    };
+    run.onclick = () => exec(false);
+    if (step.schema) el.append(h('details', { class: 'schema' }, `<summary>Tables you can use</summary>${md(step.schema)}`));
+    const con = h('div', { class: 'console' }); con.append(ta, bar);
+    el.append(con, out);
+    return {
+      el, focus: ta, check: async () => {
+        if (!ta.value.trim()) return null;
+        const r = await exec(true);
+        if (r.passed) return { correct: true, note: '' };
+        if (r.failed) return { correct: false, note: r.failed };
+        // like the SQL step, code that stops with an error is not graded and costs no try
+        return { notYet: 'The code did not finish, so it was not checked. Fix the problem shown above, then check again.' };
+      }
+    };
+  },
+
+  sheet(step) {  // a small spreadsheet: type a formula into the target cell, see the value or the Excel error, grade the value
+    const el = h('div', { class: 'q sql sheet-step' }, md(step.prompt));   // not .sheet: that class is the bottom sheet
+    const tgt = cellAt(step.target), grid = step.grid || [];
+    const rows = Math.max(grid.length, tgt.r + 1), cols = Math.max(...grid.map(r => r.length), tgt.c + 1);
+    let head = '<th scope="col"><span class="sr-only">Row</span></th>'; for (let c = 0; c < cols; c++) head += `<th scope="col">${colName(c)}</th>`;
+    let body = ''; const loops = new Set();
+    for (let r = 0; r < rows; r++) {
+      body += `<tr><th scope="row">${r + 1}</th>`;
+      for (let c = 0; c < cols; c++) {
+        const raw = grid[r] ? grid[r][c] : undefined; const isT = r === tgt.r && c === tgt.c;
+        let v = raw === undefined || raw === null ? '' : raw, isNum = typeof raw === 'number';
+        if (typeof v === 'string' && v.startsWith('=')) { try { const res = calc(v, grid, { r, c }); res.loops.forEach(x => loops.add(x)); isNum = typeof res.value === 'number'; v = show(res.value); } catch { v = '#VALUE!'; } }
+        else v = show(v);
+        body += `<td class="${isT ? 'target' : isNum ? 'n' : ''}"${isT ? ' data-target=""' : ''}>${isT ? '' : esc(v)}</td>`;   // numbers sit on the right, as in Excel
+      }
+      body += '</tr>';
+    }
+    const sheetEl = h('div', { class: 'tbl sheet-grid' }, `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+    // tools/build.py refuses grids like this; if one gets through, say what Excel would warn about
+    const loopNote = loops.size ? h('p', { class: 'err sheet-loop' }, esc(`Circular reference: ${[...loops].join(', ')} ${loops.size === 1 ? 'uses its own value' : 'depend on each other in a loop'}, so Excel shows 0 there.`)) : null;
+    const cellOut = sheetEl.querySelector('[data-target]');
+    const ta = h('input', { type: 'text', class: 'code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'go', 'aria-label': `Formula for cell ${step.target}`, placeholder: '=' });
+    ta.value = step.starter || '';
+    const name = h('span', { class: 'cell-name', 'aria-hidden': 'true' }, esc(step.target));
+    const fbar = h('div', { class: 'formula-bar' }); fbar.append(name, ta);
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run formula');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    let last = null;
+    const shown = () => {   // the target cell inside a wide grid, then the message: never left behind the bottom bar
+      const cr = cellOut.getBoundingClientRect(), br = sheetEl.getBoundingClientRect();
+      if (cr.left < br.left || cr.right > br.right) sheetEl.scrollLeft += cr.left - br.left - (br.width - cr.width) / 2;
+      out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const exec = () => { work(); shown(); };
+    const work = () => {
+      const f = ta.value.trim(); last = null; cellOut.textContent = ''; cellOut.classList.remove('bad');
+      if (!f) { out.innerHTML = `<p class="err">Type a formula for ${esc(step.target)} first, starting with =.</p>`; status.textContent = 'Not run'; return; }
+      if (!f.startsWith('=')) { out.innerHTML = '<p class="err">Start the formula with an equals sign, for example =SUM(B2:B5). Without it, the cell holds plain text.</p>'; status.textContent = 'Not run'; return; }
+      try {
+        const g = gradeSheet(step, f), v = g.value; last = g;
+        cellOut.textContent = show(v);
+        if (g.self) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(g.message)}</p>`; status.textContent = 'Circular reference'; }
+        else if (isErr(v)) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(v.code)}: ${esc(ERR_HELP[v.code] || 'Excel can’t calculate this formula. Check each cell and function it uses.')}</p>`; status.textContent = 'Error, see below'; }
+        else if (typeof v === 'string') { out.innerHTML = `<p class="muted">${esc(step.target)} shows the text <span class="sheet-text">“${esc(v)}”</span></p>`; status.textContent = show(v); }
+        else { out.innerHTML = `<p class="muted">${esc(step.target)} shows ${esc(show(v))}</p>`; status.textContent = show(v); }
+      } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
+    };
+    run.onclick = exec;
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); exec(); } });
+    const con = h('div', { class: 'console' }); con.append(fbar, bar);
+    el.append(...[sheetEl, loopNote, con, out].filter(Boolean));
+    return {
+      el, focus: ta, check: () => {   // grading lives in formula.js, so tools/build.py checks each solution with the same rules
+        exec(); if (!ta.value.trim()) return null;
+        if (!last) return { notYet: 'This formula can’t be worked out yet. Fix it using the message under it, then check again.' };   // not graded, so no try used
+        return { correct: last.correct, note: last.note };
+      }
+    };
+  },
+
+  measure(step, ctx) {   // DAX-style measure, evaluated by js/dax.js over the practice database, graded against the solution's table
+    const el = h('div', { class: 'q sql measure' }, md(step.prompt));
+    const ta = h('textarea', { class: 'code', rows: 6, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', 'aria-label': 'DAX measure' });
+    ta.value = step.starter || '';
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run measure');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    let last = null, why = '';   // why the last run gave no table: 'empty', 'error' or 'db'
+    const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const exec = async () => {
+      let db; run.disabled = true;
+      if (!dbReady) out.innerHTML = '<p class="muted">Loading the practice database…</p>';
+      try { db = await ctx.db(); dbReady = true; }
+      catch { run.disabled = false; last = null; why = 'db'; status.textContent = 'Not run'; out.innerHTML = '<p class="err">The practice database didn’t load. Check your connection, then run the measure again.</p>'; shown(); return; }
+      try { last = runMeasure(db, ta.value, step.groupBy || []); why = ''; out.innerHTML = measureTable(last); status.textContent = last.rows.length === 1 ? '1 row' : `${last.rows.length.toLocaleString('en-IN')} rows`; }
+      catch (e) { last = null; why = ta.value.trim() ? 'error' : 'empty'; out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
+      run.disabled = false; shown();
+    };
+    run.onclick = exec;
+    if (step.schema) el.append(h('details', { class: 'schema' }, `<summary>Tables you can use</summary>${md(step.schema)}`));
+    const con = h('div', { class: 'console' }); con.append(ta, bar);
+    el.append(con, out);
+    return {
+      el, focus: ta, check: async () => {
+        await exec();
+        if (!last) {
+          if (why === 'empty') return null;
+          throw plain(why === 'db' ? 'The practice database didn’t load, so your measure can’t be checked yet. Check your connection, then press Check again.'
+            : 'Your measure has an error, shown above. Fix it, then press Check again.');
+        }
+        let ref;   // tools/build.py runs every solution, so this only fails if the course itself is broken
+        try { ref = runMeasure(await ctx.db(), step.solution, step.groupBy || []); }
+        catch (e) { throw plain(`This question can’t be marked, because its model answer doesn’t run: ${String(e.message).replace(/\.?$/, '.')} This is a fault in the course, not in your measure. Leave the lesson with the cross at the top.`); }
+        // rows pair up by their labels (in order when step.ordered), then each value is compared as a number, not as rounded text
+        const rowsOf = r => [...r.rows.map(row => ({ k: row.slice(0, -1).map(v => String(v ?? '').trim().toLowerCase()).join('|'), v: row[row.length - 1] })), { k: '\u0000total', v: r.total }];
+        const byLabel = (x, y) => x.k < y.k ? -1 : x.k > y.k ? 1 : 0;
+        const a = rowsOf(last), b = rowsOf(ref); if (!step.ordered) { a.sort(byLabel); b.sort(byLabel); }
+        const same = a.length === b.length && a.every((x, i) => x.k === b[i].k && sameValue(x.v, b[i].v));
+        return { correct: same, note: same ? '' : `The numbers don’t match the expected table. One measure that works:\n${step.solution}` };
+      }
+    };
+  },
+
   reveal(step, ctx) {  // predict first (generation effect), then compare and grade yourself
     const el = h('div', { class: 'q' }, md(step.prompt));
     const ta = h('textarea', { rows: 4, placeholder: 'Write your answer before you reveal', 'aria-label': 'Your answer' });
@@ -207,9 +375,27 @@ export const Activities = {
   }
 };
 
+const ERR_HELP = {
+  '#DIV/0!': 'the formula divides by zero or by an empty cell. Check the cell you divide by.',
+  '#N/A': 'the value you looked up isn’t in the lookup range. Check the spelling, or use exact match.',
+  '#VALUE!': 'a text value is used where a number is needed, or an argument is the wrong kind. Check each cell the formula uses.',
+  '#REF!': 'the formula points outside the range it was given. Check the column or row number.',
+  '#NAME?': 'Excel doesn’t recognise a name in the formula. Check the function name, and put text inside quote marks.',
+  '#NUM!': 'the numbers can’t give a result, such as a rate that never converges. Check the inputs.',
+  '#NULL!': 'two ranges are separated by a space, which asks for the cells they share, and they share none. Put a comma between separate ranges, as in =SUM(A2:A5,C2:C5), or a colon inside one range, as in A2:C5.'
+};
 function fmt(s) { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 function table(r) {
   if (!r.columns.length) return '<p class="muted">The query ran but returned no rows.</p>';
   const rows = r.values.slice(0, 50);
   return `<div class="tbl"><table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(v => `<td>${v === null ? '<span class="muted">NULL</span>' : esc(typeof v === 'number' ? Math.round(v * 100) / 100 : v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${r.values.length > 50 ? `<p class="muted">Showing 50 of ${r.values.length} rows</p>` : ''}`;
+}
+
+function measureTable(r) {
+  // rates and shares below 1 keep 4 significant figures (0.01495), so two close rates never look the same; larger numbers keep 2 decimals
+  const fmt = v => v === null ? '' : typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-IN', v !== 0 && Math.abs(v) < 1 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 2 }) : cell(v);
+  const g = r.columns.length - 1;
+  const body = r.rows.map(row => `<tr>${row.map((v, i) => `<td${i >= g ? ' class="n"' : ''}>${esc(i < g ? (v ?? '') : fmt(v))}</td>`).join('')}</tr>`).join('');
+  const total = `<tr class="total">${g ? `<th scope="row"${g > 1 ? ` colspan="${g}"` : ''}>Total</th>` : ''}<td class="n">${esc(fmt(r.total))}</td></tr>`;
+  return `<div class="tbl"><table><thead><tr>${r.columns.map((c, i) => `<th${i >= g ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}${total}</tbody></table></div>${!r.rows.length && g ? '<p class="muted">Every row is blank, so the visual shows only the total.</p>' : ''}`;
 }

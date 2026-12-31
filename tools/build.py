@@ -2,13 +2,45 @@
 """Build SHIFT: validate every lesson, compile content/course.json, make note-sheet PDFs, write sw.js.
     python3 tools/build.py            # everything
     python3 tools/build.py --no-pdf   # skip note sheets (faster while editing)
-Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, unknown ids)."""
-import json, sqlite3, sys, hashlib, html, pathlib, re
+Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, sheet formulas that don't give
+their answer, a measure that errors or gives only blanks, unknown ids). Sheet steps run through tools/sheetcheck.mjs and measure
+solutions through tools/check_measures.mjs, both in Node.js (on PATH, or the copy inside Playwright for Python)."""
+import json, sqlite3, sys, hashlib, html, os, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = ROOT / 'content'
 errors = []
 def err(msg): errors.append(msg)
+sheet_steps = []   # checked together at the end by check_sheets()
+measures = []  # measure steps, run together once every lesson has been read
+
+def node_binary():
+    """Node.js from PATH, or the copy that ships inside Playwright for Python."""
+    found = shutil.which('node')
+    if found: return found
+    try:
+        import playwright
+        bundled = pathlib.Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
+        return str(bundled) if bundled.is_file() else None
+    except ImportError:
+        return None
+
+def check_measures(items):
+    """Run every measure solution with js/dax.js (tools/check_measures.mjs), so a typo fails the build."""
+    node = node_binary()
+    if not node:
+        return err('measure steps need Node.js to check their solutions: install Node.js, or Playwright for Python (it includes Node), then build again')
+    try:
+        r = subprocess.run([node, str(ROOT / 'tools' / 'check_measures.mjs')], input=json.dumps(items), capture_output=True, text=True, encoding='utf-8', timeout=300)
+    except subprocess.TimeoutExpired:
+        return err('measure check did not finish within 5 minutes')
+    try:
+        results = json.loads(r.stdout)
+    except ValueError:
+        return err(f'measure check could not run: {(r.stderr or r.stdout).strip()[-600:]}')
+    for x in results:
+        if x.get('error'): err(f'{x["where"]}: measure solution fails: {x["error"]}')
+        elif x.get('blank'): err(f'{x["where"]}: measure solution gives only blanks (no rows and no total)')
 
 base = json.loads((C / 'src' / 'course_base.json').read_text())
 db = sqlite3.connect(C / 'db' / 'pitstop.db')
@@ -33,6 +65,36 @@ def check_step(s, where):
             if s.get('starter', '').strip() == s['solution'].strip(): pass  # a pre-typed first query is intended
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
+    elif t == 'python':   # fields only: the build never runs Pyodide
+        for k in ('prompt', 'check'):
+            if not isinstance(s.get(k), str) or not s[k].strip(): err(f'{where}: python step needs a non-empty "{k}"')
+        for k in ('starter', 'explain'):
+            if k in s and not isinstance(s[k], str): err(f'{where}: python "{k}" must be text')
+    elif t == 'sheet':
+        for k in ('prompt', 'grid', 'target', 'solution', 'answer'):
+            if k not in s: err(f'{where}: sheet step needs {k}')
+        if not re.fullmatch(r'[A-Z]{1,3}[0-9]+', str(s.get('target', ''))): err(f'{where}: sheet target must be a cell such as D2')
+        if not str(s.get('solution', '')).startswith('='): err(f'{where}: sheet solution must start with =')
+        if not isinstance(s.get('grid'), list) or not all(isinstance(r, list) for r in s.get('grid', [])): err(f'{where}: sheet grid must be a list of rows')
+        if 'mustUse' in s and not all(isinstance(x, str) for x in s['mustUse']): err(f'{where}: sheet mustUse must be function names')
+        a = s.get('answer')
+        if 'answer' in s and (a is None or not isinstance(a, (int, float, str, bool))): err(f'{where}: sheet answer must be a number, text, true/false or an error code such as #N/A')
+        if 'looseText' in s and (not isinstance(s['looseText'], bool) or not isinstance(a, str)): err(f'{where}: sheet looseText must be true or false, on a step with a text answer')
+        if 'tolerance' in s and (isinstance(s['tolerance'], bool) or not isinstance(s['tolerance'], (int, float)) or s['tolerance'] < 0): err(f'{where}: sheet tolerance must be a number of 0 or more')
+        if isinstance(s.get('grid'), list) and not all(v is None or isinstance(v, (int, float, str, bool)) for r in s['grid'] if isinstance(r, list) for v in r): err(f'{where}: sheet grid cells must be numbers, text, true/false or null')
+        if not [e for e in errors if e.startswith(f'{where}: ')]: sheet_steps.append({'where': where, 'step': s})
+    elif t == 'measure':
+        before = len(errors)
+        for k in ('prompt', 'groupBy', 'solution'):
+            if not s.get(k): err(f'{where}: measure step needs {k}')
+        if not re.match(r"^\s*(\[[^\]]+\]|[A-Za-z_][A-Za-z0-9_ ]*?)\s*:?=(?!=)", s.get('solution', '')): err(f'{where}: measure solution must start with "Name ="')
+        gb = s.get('groupBy') or []
+        if not isinstance(gb, list) or not 1 <= len(gb) <= 2: err(f'{where}: measure groupBy must list one or two table[column]')
+        for g in gb if isinstance(gb, list) else []:
+            m = re.match(r"^'?([^'\[]+)'?\[([^\]]+)\]$", str(g).strip())
+            cols = [r[1].lower() for r in db.execute(f'PRAGMA table_info("{m[1]}")')] if m else []
+            if not m or m[2].lower() not in cols: err(f'{where}: measure groupBy {g} is not a table[column] in pitstop.db')
+        if len(errors) == before: measures.append({'where': where, 'solution': s['solution'], 'groupBy': gb})   # well formed, so run it
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -53,7 +115,7 @@ for f in sorted((C / 'lessons').glob('*.json')):
     for q in L['cards']:
         if q['id'] in card_ids: err(f'duplicate card id {q["id"]}')
         card_ids.add(q['id']); check_step(q, f'{L["id"]} card {q["id"]}')
-        if q['type'] not in ('mcq', 'number', 'sql', 'reveal'): err(f'{q["id"]}: review cards must be quick types')
+        if q['type'] not in ('mcq', 'number', 'sql', 'sheet', 'reveal'): err(f'{q["id"]}: review cards must be quick types')
     lessons.append(L)
 ids = {l['id'] for l in lessons}
 for lid in base['path'] + base['bonus']:
@@ -79,7 +141,7 @@ for f in sorted((C / 'src' / 'tests').glob('*.json')):
     for i, q in enumerate(T['items']):
         check_step(q, f'{f.name} item {i + 1}')
         if q.get('lesson') not in gear['lessons']: err(f'{f.name} item {i + 1}: lesson must be one of {gear["lessons"]}')
-        if q['type'] not in ('mcq', 'number', 'sql', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
+        if q['type'] not in ('mcq', 'number', 'sql', 'sheet', 'measure', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
     tests[key] = T['items']
 for s in base['sections']:
     for g in s['gears']:
@@ -87,6 +149,33 @@ for s in base['sections']:
         if (s['id'], g['n']) in tests: g['test'] = tests[(s['id'], g['n'])]
 for s in base['sections']:
     if not s.get('resume') and not s.get('note'): err(f'section {s["id"]} needs a resume line or a note saying why it has none')
+if measures: check_measures(measures)
+
+# Python step: js/pyrun.js lists every Pyodide file with its size for the download question and the progress line
+listed = {f: int(n) for f, n in re.findall(r"\['([\w.+-]+)', (\d+)\]", (ROOT / 'js' / 'pyrun.js').read_text())}
+shipped = {f.name: f.stat().st_size for f in (ROOT / 'vendor' / 'pyodide').iterdir() if f.is_file() and not f.name.startswith('.')}
+if listed != shipped: err(f'js/pyrun.js file sizes do not match vendor/pyodide/: {sorted(set(listed.items()) ^ set(shipped.items()))}')
+
+def check_sheets(items):
+    """Work out every sheet solution on its own grid with js/formula.js, the engine the player uses, and grade it as a learner's answer."""
+    if not items: return
+    node, deno, script = node_binary(), shutil.which('deno'), ROOT / 'tools' / 'sheetcheck.mjs'
+    if node: cmd = [node, str(script)]
+    elif deno: cmd = [deno, 'run', '--quiet', '--no-config', '--no-lock', '--no-prompt', str(script)]
+    else:
+        err(f'{len(items)} sheet step(s) not checked: tools/sheetcheck.mjs runs each solution with Node.js, and node is not installed. '
+            'Install Node.js from nodejs.org (or Deno), then run the build again.'); return
+    try:
+        p = subprocess.run(cmd, input=json.dumps(items), capture_output=True, text=True, timeout=120, cwd=ROOT)
+        found = json.loads(p.stdout) if p.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired, ValueError) as e:
+        p, found = None, None; why = str(e)
+    if found is None:
+        why = (p.stderr or p.stdout).strip()[-600:] if p else why
+        err(f'sheet steps not checked: {pathlib.Path(cmd[0]).name} could not run tools/sheetcheck.mjs: {why}'); return
+    for e in found: err(e)
+    print(f'sheet steps: {len(items)} solutions worked out with {pathlib.Path(cmd[0]).name}')
+check_sheets(sheet_steps)
 
 if errors:
     print('BUILD FAILED'); [print(' -', e) for e in errors]; sys.exit(1)
@@ -144,7 +233,7 @@ if '--no-pdf' not in sys.argv:
 assets = ['./', 'index.html', 'manifest.webmanifest']
 for d in ('css', 'js', 'vendor', 'fonts', 'icons', 'art', 'content', 'notes'):
     for f in sorted((ROOT / d).rglob('*')):
-        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts:
+        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts and 'pyodide' not in f.parts:  # Python is cached at runtime, on first use
             assets.append(str(f.relative_to(ROOT)))
 h = hashlib.sha256()
 for a in assets[1:]:
