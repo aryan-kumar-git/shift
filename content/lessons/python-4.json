@@ -1,0 +1,208 @@
+{
+ "id": "python-4",
+ "section": "python",
+ "gear": 2,
+ "minutes": 13,
+ "title": "DataFrames: load and look",
+ "resume": "load a table into a DataFrame and check its shape, column types and summary before any analysis",
+ "cues": [
+  "What do the two numbers in `jobs.shape` mean?",
+  "What dtype does pandas 3 give a text column, and what did older tutorials show?",
+  "What is the difference between `jobs['hours']` and `jobs[['hours']]`?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks: *\"How many service jobs did all twelve branches log in 2026?\"* Arjun loads the `service_jobs` table into pandas as `jobs` and runs `print(jobs.shape)`. It prints `(4170, 8)`. What does that tell Kavya?",
+   "options": [
+    "4,170 columns and 8 rows",
+    "4,170 rupees of jobs over 8 months",
+    "4,170 jobs (rows), each with 8 columns",
+    "8 branches with 4,170 jobs each"
+   ],
+   "answer": 2,
+   "explain": "`shape` is (rows, columns). One row per job, so 4,170 jobs: the same number `SELECT COUNT(*) FROM service_jobs` gives in SQL."
+  },
+  {
+   "type": "read",
+   "md": "### Loading a table\nA **DataFrame** is pandas' table: named columns, and a label for every row. Two ways in:\n- `pd.read_sql(query, con)` runs SQL against a database connection and returns a DataFrame.\n- `pd.read_csv('file.csv')` reads a file. For the header, the pandas docs say the default is \"'infer' (default): equivalent to header=0 when no names are passed\", so the first line becomes the column names.\n\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs.shape)\nprint(jobs[['job_id', 'job_date', 'dealer_id', 'job_type', 'hours']].head())\n```\nOutput:\n```\n(4170, 8)\n   job_id    job_date  dealer_id  job_type  hours\n0       1  2026-01-01          1  periodic    1.8\n1       2  2026-01-01          2  periodic    1.5\n2       3  2026-01-01          3  periodic    1.7\n3       4  2026-01-01          3  periodic    1.0\n4       5  2026-01-01          4    repair    2.1\n```\n\n`head()` does what the docs say: \"Return the first n rows\", five unless you pass a number. The 0 to 4 on the left are the **row labels** (the index)."
+  },
+  {
+   "type": "read",
+   "md": "### Column types: `dtypes`\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs.dtypes)\n```\nOutput:\n```\njob_id          int64\njob_date          str\ndealer_id       int64\nmodel_id        int64\njob_type          str\nlabour_inr      int64\nparts_inr       int64\nhours         float64\ndtype: object\n```\n\n- `int64`: whole numbers. `float64`: numbers with decimals, such as hours of 1.8.\n- `str`: text. pandas 3.0 notes: \"Starting with pandas 3.0, a dedicated string data type is enabled by default\".\n- The last line, `dtype: object`, describes this list of types itself, not a column.\n\n> Older tutorials show `object` for a text column; in pandas 3 it shows `str`. If a tutorial mentions `SettingWithCopyWarning`, `applymap`, or `dtype: object` for a text column, it was written for pandas 2 or earlier.\n\nNote that `job_date` is `str` too: `read_sql` leaves SQLite dates as text. Converting dates comes in lesson 7."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which dtype does pandas 3 give each `service_jobs` column when loaded with `read_sql`?",
+   "buckets": [
+    "int64",
+    "float64",
+    "str"
+   ],
+   "items": [
+    {
+     "text": "job_id",
+     "bucket": "int64"
+    },
+    {
+     "text": "labour_inr",
+     "bucket": "int64"
+    },
+    {
+     "text": "hours",
+     "bucket": "float64"
+    },
+    {
+     "text": "job_type",
+     "bucket": "str"
+    },
+    {
+     "text": "job_date",
+     "bucket": "str"
+    }
+   ],
+   "explain": "Whole rupees are int64, hours have decimals so float64, and both text and not-yet-converted dates are str."
+  },
+  {
+   "type": "read",
+   "md": "### A CSV with Indian dates\nPit Stop's spreadsheets write dates as DD/MM/YYYY. Tell `read_csv` the format; the docs describe `date_format` as \"The strftime to parse time, e.g. \"%d/%m/%Y\"\". Here a two-line file is typed into the snippet with `io.StringIO` so it runs anywhere; with a real file you pass its path.\n```python\nimport io\nimport pandas as pd\ntext = 'job_id,job_date,job_type,bill\\n1,05/01/2026,periodic,1110\\n2,13/01/2026,repair,4235\\n'\ndf = pd.read_csv(io.StringIO(text), parse_dates=['job_date'], date_format='%d/%m/%Y')\nprint(df)\nprint(df.dtypes)\n```\nOutput:\n```\n   job_id   job_date  job_type  bill\n0       1 2026-01-05  periodic  1110\n1       2 2026-01-13    repair  4235\njob_id               int64\njob_date    datetime64[us]\njob_type               str\nbill                 int64\ndtype: object\n```\n\n13/01/2026 became 13 January. Parsed dates show as `datetime64[us]`."
+  },
+  {
+   "type": "read",
+   "md": "### A summary in one line: `describe()`\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs[['labour_inr', 'parts_inr', 'hours']].describe())\n```\nOutput:\n```\n        labour_inr    parts_inr        hours\ncount  4170.000000  4170.000000  4143.000000\nmean    899.196643  1337.256595     2.159715\nstd     643.537650  1570.525929     1.325631\nmin       0.000000     0.000000     1.000000\n25%     580.000000   390.000000     1.400000\n50%     760.000000   660.000000     1.700000\n75%     990.000000  1537.500000     2.500000\nmax    4050.000000  5990.000000     9.000000\n```\n\n- `describe()` summarises only the number columns unless you pass `include='all'`.\n- Its 50% row is the median: the docs say \"the 50 percentile is the same as the median\". The median job has ₹760 of labour.\n- **count** is the number of values that are not blank. Compare it across columns."
+  },
+  {
+   "type": "number",
+   "prompt": "In that output, `labour_inr` has a count of **4170** and `hours` has **4143**. How many jobs have no hours recorded?",
+   "answer": 27,
+   "unit": "jobs",
+   "tolerance": 0,
+   "hint": "4170 − 4143.",
+   "explain": "**27 jobs** have a blank `hours`: the same NULLs you met in SQL, where `COUNT(hours)` skipped them. `jobs.isna().sum()` lists the blanks per column and also shows 27 for hours."
+  },
+  {
+   "type": "read",
+   "md": "### One column or several\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\none = jobs['job_type']\ntwo = jobs[['job_type', 'hours']]\nprint(type(one).__name__, one.shape)\nprint(type(two).__name__, two.shape)\n```\nOutput:\n```\nSeries (4170,)\nDataFrame (4170, 2)\n```\n\n- One name in single brackets gives a **Series**: one column, with the row labels.\n- A **list** of names inside the brackets gives a **DataFrame**, even for a list of one: `jobs[['hours']]`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun wants two columns and writes:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs['job_type', 'hours'])\n```\nWhat happens?",
+   "options": [
+    "It prints a DataFrame with the two columns",
+    "It prints job_type only",
+    "A KeyError: pandas looks for one column named ('job_type', 'hours'); the fix is jobs[['job_type', 'hours']]",
+    "It prints hours only"
+   ],
+   "answer": 2,
+   "explain": "The last line of the error is `KeyError: ('job_type', 'hours')`. Without the inner brackets, the two names become a single key. Put them in a list."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya sends you a second table, `leads`. Before any analysis, which four checks do you run, and what does each tell you?",
+   "answer": "One good answer:\n\n1. `leads.head()`: what a row looks like.\n2. `leads.shape`: how many rows and columns. For `leads` it is (7884, 6).\n3. `leads.dtypes`: whether numbers loaded as numbers and text as `str`.\n4. `leads.describe()`: ranges, medians, and counts that reveal blanks.\n\nCheck yours: rows, types and blanks, all before the first sum."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-4-c1",
+   "type": "mcq",
+   "prompt": "`jobs.shape` returns…",
+   "options": [
+    "(rows, columns)",
+    "(columns, rows)",
+    "The column names",
+    "The first five rows"
+   ],
+   "answer": 0,
+   "explain": "(4170, 8) for service_jobs."
+  },
+  {
+   "id": "python-4-c2",
+   "type": "mcq",
+   "prompt": "In pandas 3, `dtypes` shows a text column as…",
+   "options": [
+    "str",
+    "object",
+    "text",
+    "char"
+   ],
+   "answer": 0,
+   "explain": "Older tutorials show object."
+  },
+  {
+   "id": "python-4-c3",
+   "type": "mcq",
+   "prompt": "By default, `describe()` summarises…",
+   "options": [
+    "Only the number columns",
+    "Every column",
+    "Only the text columns",
+    "Only the first five rows"
+   ],
+   "answer": 0,
+   "explain": "Pass include='all' for the rest."
+  },
+  {
+   "id": "python-4-c4",
+   "type": "number",
+   "prompt": "`jobs` is (4170, 8). What is the second number in `jobs[['job_type', 'hours']].shape`?",
+   "answer": 2,
+   "unit": "columns",
+   "tolerance": 0,
+   "explain": "A list of two names gives a two-column DataFrame."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants answers from the service jobs table, and Arjun loads it into pandas. This lesson covers loading a table with read_sql or read_csv, the first checks (head, shape, dtypes and describe), why pandas 3 shows text columns as str where older tutorials show object, and the difference between picking one column and a list of columns.",
+  "mistakes": "- **Skipping the first look.** Run head, shape and dtypes before any sum.\n- **Trusting `object` from old tutorials.** pandas 3 text columns show `str`.\n- **Reading describe as every column.** It covers number columns unless `include='all'`.\n- **Ignoring the count row.** A lower count means blanks.\n- **One pair of brackets for two columns.** Use a list: `jobs[['a', 'b']]`.",
+  "terms": [
+   [
+    "DataFrame",
+    "pandas' table: named columns and a label for every row."
+   ],
+   [
+    "Series",
+    "One column of a DataFrame, with its row labels."
+   ],
+   [
+    "dtype",
+    "The type of a column's values, such as int64, float64 or str."
+   ],
+   [
+    "shape",
+    "The (rows, columns) size of a DataFrame."
+   ],
+   [
+    "describe()",
+    "Count, mean, spread and quartiles of the number columns."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "pandas.read_csv (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+    "use": "header defaults to the first row; date_format for DD/MM/YYYY dates."
+   },
+   {
+    "title": "pandas.DataFrame.head (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html",
+    "use": "head(n=5) returns the first n rows."
+   },
+   {
+    "title": "pandas.DataFrame.describe (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html",
+    "use": "Number columns only by default; the 50 percentile is the median."
+   },
+   {
+    "title": "What's new in 3.0.0 (January 21, 2026)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "use": "The str dtype is on by default from pandas 3.0."
+   }
+  ]
+ }
+}

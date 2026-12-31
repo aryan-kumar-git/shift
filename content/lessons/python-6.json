@@ -1,0 +1,205 @@
+{
+ "id": "python-6",
+ "section": "python",
+ "gear": 2,
+ "minutes": 14,
+ "title": "groupby and value_counts",
+ "resume": "summarise a table per group with groupby and named aggregation, count with size or count, and sort the result for a report",
+ "cues": [
+  "What is the difference between `size` and `count` in a groupby?",
+  "Why can group totals add up to less than the grand total?",
+  "How do you turn group keys back into a column?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks for Dwarka's **average bill per job type**. `dw` holds Dwarka's jobs with a `bill` column (labour plus parts). Which line answers her?",
+   "options": [
+    "`dw['bill'].mean()`",
+    "`dw.groupby('job_type')['bill'].mean()`",
+    "`dw.groupby('bill')['job_type'].mean()`",
+    "`dw['job_type'].value_counts()`"
+   ],
+   "answer": 1,
+   "explain": "Group by the thing you want one row for (job type), pick the column to summarise (bill), then the summary (mean). The first option gives one average for everything; the third groups by bill and tries to average text; the last counts jobs."
+  },
+  {
+   "type": "read",
+   "md": "### Split, apply, combine\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\ndw['bill'] = dw['labour_inr'] + dw['parts_inr']\nprint(dw.groupby('job_type')['bill'].mean().round())\n```\nOutput:\n```\njob_type\naccident    5424.0\nperiodic    1193.0\nrepair      4322.0\nwarranty       0.0\nName: bill, dtype: float64\n```\n\n`groupby` splits the rows by job type, takes the mean bill in each group, and combines the results. These are the same means the SQL `SELECT job_type, AVG(labour_inr + parts_inr) FROM service_jobs WHERE dealer_id = 2 GROUP BY job_type` gives, and the Dwarka table in the statistics section: periodic ₹1,193, repair ₹4,322, accident ₹5,424, warranty ₹0. The groups come out sorted A to Z, because `sort=True` is the default."
+  },
+  {
+   "type": "read",
+   "md": "### Several numbers per group: named aggregation\nThe pandas guide: \"The keywords are the output column names\" and \"The values are tuples whose first element is the column to select and the second element is the aggregation to apply to that column.\"\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nsummary = jobs.groupby('job_type').agg(\n    jobs=('job_id', 'size'),\n    with_hours=('hours', 'count'),\n    avg_hours=('hours', 'mean'),\n)\nprint(summary.round(2))\n```\nOutput:\n```\n          jobs  with_hours  avg_hours\njob_type                             \naccident   284         284       5.96\nperiodic  2526        2506       1.50\nrepair    1047        1042       2.76\nwarranty   313         311       2.03\n```\n\n- `size` counts **rows**, blanks included. `count` counts **values that are not blank**.\n- Periodic: 2,526 jobs but 2,506 with hours, the same pair `COUNT(*)` and `COUNT(hours)` gave you in SQL.\n- `mean` skips the blanks, like SQL's `AVG`."
+  },
+  {
+   "type": "number",
+   "prompt": "From that output: how many **repair** jobs have no hours recorded?",
+   "answer": 5,
+   "unit": "jobs",
+   "tolerance": 0,
+   "hint": "Subtract with_hours from jobs.",
+   "explain": "**5 jobs**: 1,047 − 1,042. If you reported `count` as \"number of jobs\", you would be 5 short for repair and 20 short for periodic."
+  },
+  {
+   "type": "read",
+   "md": "### Blank keys drop out\nThe pandas guide: \"If there are any NA values in the grouping key, by default these will be excluded. In other words, any \"NA group\" will be dropped. You can include NA groups by specifying dropna=False.\"\n```python\nimport pandas as pd\ndf = pd.DataFrame({'job_type': ['periodic', 'repair', None, 'periodic'],\n                   'bill': [1200, 4300, 900, 1100]})\nprint(df['bill'].sum())\nprint(df.groupby('job_type')['bill'].sum())\nprint(df.groupby('job_type', dropna=False)['bill'].sum())\n```\nOutput:\n```\n7500\njob_type\nperiodic    2300\nrepair      4300\nName: bill, dtype: int64\njob_type\nperiodic    2300\nrepair      4300\nNaN          900\nName: bill, dtype: int64\n```\n\nThe grand total is 7,500 but the groups add to 6,600: the row with no job type vanished. `value_counts()` also leaves out blanks unless you pass `dropna=False`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya's report shows bill totals per city that add up to less than the grand total. What is the most likely cause in pandas?",
+   "options": [
+    "groupby rounds every total down",
+    "sum() skips the largest group",
+    "Sorting the index loses rows",
+    "Rows with a blank city were dropped from the groups; pass dropna=False to keep them"
+   ],
+   "answer": 3,
+   "explain": "groupby drops rows whose key is blank by default, as the 7,500 versus 6,600 example showed. groupby does not round totals, sum() adds every value in each group, and sorting reorders rows without removing any. Check with `df['city'].isna().sum()`, then decide whether to keep them as their own group."
+  },
+  {
+   "type": "read",
+   "md": "### Counting, sorting and tidying\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\nprint(dw['job_type'].value_counts())\nprint(dw['job_type'].value_counts(normalize=True).round(3))\n```\nOutput:\n```\njob_type\nperiodic    226\nrepair       86\naccident     29\nwarranty     23\nName: count, dtype: int64\njob_type\nperiodic    0.621\nrepair      0.236\naccident    0.080\nwarranty    0.063\nName: proportion, dtype: float64\n```\n\n`value_counts()` sorts largest first and names its result `count`, or `proportion` with `normalize=True`: 62.1% of Dwarka's jobs were periodic.\n\nFor a table of groups, sort it and bring the key back as a column:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nper_dealer = jobs.groupby('dealer_id').agg(jobs=('job_id', 'size'))\nper_dealer = per_dealer.sort_values('jobs', ascending=False)\nprint(per_dealer.reset_index().head(3))\n```\nOutput:\n```\n   dealer_id  jobs\n0          9   506\n1         12   495\n2          7   484\n```\n\n- Assign sorted results back: `df = df.sort_values('amount', ascending=False)`. Older tutorials tell you to write `inplace=True`; in pandas 3.1 that keyword is deprecated and \"will be removed in pandas 4.0\".\n- `reset_index()` turns the group key from row labels into an ordinary column. `groupby(..., as_index=False)` does the same in one go."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for Meera's \"top two job types by Dwarka mean bill\" in order.",
+   "items": [
+    "Load jobs with pd.read_sql, with bill = labour_inr + parts_inr in the SELECT",
+    "Keep Dwarka's rows with a mask on dealer_id",
+    "Group by job_type and aggregate the mean bill",
+    "Sort by the mean bill, largest first",
+    "Take the top two with head(2)"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun wants average hours per dealer and writes:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs.groupby('dealer_id').mean())\n```\nWhat happens?",
+   "options": [
+    "pandas skips the text columns and averages the rest",
+    "It returns one mean for the whole table",
+    "A TypeError: the text columns (job_date, job_type) cannot be averaged, so pick the column first",
+    "It averages dealer_id"
+   ],
+   "answer": 2,
+   "explain": "The last line of the error: `TypeError: dtype 'str' does not support operation 'mean'`. Older tutorials show text columns being skipped quietly; since pandas 2.0 the groupby methods \"now default to numeric_only=False\". Select what you want first:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nprint(jobs.groupby('dealer_id')['hours'].mean().round(2).head(3))\n```\nOutput:\n```\ndealer_id\n1    2.06\n2    2.09\n3    2.23\nName: hours, dtype: float64\n```"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Build Meera's table: Dwarka job types with the number of jobs and the mean bill (rounded to rupees), highest mean first.",
+   "answer": "One good answer:\n\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\ndw['bill'] = dw['labour_inr'] + dw['parts_inr']\nreport = (dw.groupby('job_type', as_index=False)\n            .agg(jobs=('job_id', 'size'), mean_bill=('bill', 'mean'))\n            .sort_values('mean_bill', ascending=False))\nreport['mean_bill'] = report['mean_bill'].round()\nprint(report)\n```\nOutput:\n```\n   job_type  jobs  mean_bill\n0  accident    29     5424.0\n2    repair    86     4322.0\n1  periodic   226     1193.0\n3  warranty    23        0.0\n```\n\nThe labels 0, 2, 1, 3 are the labels the rows had before sorting; `.iloc[0]` is still the top row. Check yours: `size` for jobs, the mean of bill, and the sort assigned back."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-6-c1",
+   "type": "mcq",
+   "prompt": "In a groupby, `size` counts…",
+   "options": [
+    "Every row in the group, blanks included",
+    "Only values that are not blank",
+    "Distinct values",
+    "The number of groups"
+   ],
+   "answer": 0,
+   "explain": "`count` skips blanks."
+  },
+  {
+   "id": "python-6-c2",
+   "type": "mcq",
+   "prompt": "By default, rows with a blank group key are…",
+   "options": [
+    "Left out of the result",
+    "Put in a group called NaN",
+    "Counted as zero",
+    "Reported as an error"
+   ],
+   "answer": 0,
+   "explain": "Pass dropna=False to keep them."
+  },
+  {
+   "id": "python-6-c3",
+   "type": "mcq",
+   "prompt": "To keep a sorted result in pandas 3.1, write…",
+   "options": [
+    "df = df.sort_values('bill')",
+    "df.sort_values('bill', inplace=True)",
+    "df.sort('bill')",
+    "df.order_by('bill')"
+   ],
+   "answer": 0,
+   "explain": "inplace= is deprecated in 3.1."
+  },
+  {
+   "id": "python-6-c4",
+   "type": "number",
+   "prompt": "Periodic jobs: `size` is 2,526 and `count` of hours is 2,506. How many periodic jobs have blank hours?",
+   "answer": 20,
+   "unit": "jobs",
+   "tolerance": 0,
+   "explain": "2,526 − 2,506 = 20."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants Dwarka's average bill per job type, and Kavya wants job counts per dealer. This lesson covers groupby with named aggregation, size versus count when hours are blank, why rows with a blank key drop out of group totals, and value_counts, sort_values and reset_index, checked against the SQL answers you already have.",
+  "mistakes": "- **Using count for rows.** `count` skips blanks; `size` counts every row.\n- **Totals that don't add up.** Blank keys drop out unless `dropna=False`.\n- **Averaging the whole table.** Select the number columns before `.mean()`.\n- **Writing `inplace=True`.** Assign the result: `df = df.sort_values(...)`.\n- **Group keys stuck in the index.** Use `reset_index()` or `as_index=False`.",
+  "terms": [
+   [
+    "groupby",
+    "Splits rows into groups by a key, then summarises each group."
+   ],
+   [
+    "Named aggregation",
+    "agg(new_name=('column', 'function')) for several summaries at once."
+   ],
+   [
+    "size",
+    "Rows per group, blanks included."
+   ],
+   [
+    "count",
+    "Values that are not blank, per group."
+   ],
+   [
+    "value_counts",
+    "How often each value appears, largest first."
+   ],
+   [
+    "reset_index",
+    "Turns row labels, such as group keys, back into a column."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "pandas.DataFrame.groupby (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+    "use": "Signature with sort=True and dropna=True; observed now defaults to True."
+   },
+   {
+    "title": "Group by: split-apply-combine (pandas 3.1.2 user guide)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+    "use": "Named aggregation; NA keys excluded unless dropna=False; as_index=False."
+   },
+   {
+    "title": "pandas.Series.value_counts (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html",
+    "use": "value_counts drops NaN by default; result named count or proportion."
+   },
+   {
+    "title": "pandas.DataFrame.sort_values (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html",
+    "use": "inplace is deprecated since 3.1.0 and will be removed in pandas 4.0."
+   },
+   {
+    "title": "What's new in 2.0.0",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html",
+    "use": "groupby methods default to numeric_only=False since pandas 2.0."
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "section": "python",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "python-4",
+   "type": "mcq",
+   "prompt": "What does `jobs[['job_type', 'hours']]` return?",
+   "options": [
+    "A DataFrame with two columns",
+    "A Series",
+    "A KeyError",
+    "The first two rows"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-4",
+   "type": "buckets",
+   "prompt": "Which dtype does pandas 3 show for each column loaded from the course database?",
+   "buckets": [
+    "int64",
+    "str"
+   ],
+   "items": [
+    {
+     "text": "labour_inr in service_jobs",
+     "bucket": "int64"
+    },
+    {
+     "text": "job_type in service_jobs",
+     "bucket": "str"
+    },
+    {
+     "text": "source in leads",
+     "bucket": "str"
+    },
+    {
+     "text": "dealer_id in leads",
+     "bucket": "int64"
+    }
+   ]
+  },
+  {
+   "lesson": "python-5",
+   "type": "mcq",
+   "prompt": "Which filter keeps Dwarka jobs (dealer_id 2) over 3 hours?",
+   "options": [
+    "jobs[(jobs['dealer_id'] == 2) & (jobs['hours'] > 3)]",
+    "jobs[jobs['dealer_id'] == 2 and jobs['hours'] > 3]",
+    "jobs[jobs['dealer_id'] == 2 & jobs['hours'] > 3]",
+    "jobs.loc[2, 3]"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-5",
+   "type": "number",
+   "prompt": "How many rows does `df.iloc[0:3]` return from a table of 100 rows?",
+   "answer": 3,
+   "unit": "rows",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-5",
+   "type": "mcq",
+   "prompt": "After `top = dw.sort_values('hours', ascending=False)`, which gives the longest job's hours in pandas 3?",
+   "options": [
+    "top['hours'].iloc[0]",
+    "top['hours'][0]",
+    "top['hours'].loc[0]",
+    "top['hours'].first"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-6",
+   "type": "number",
+   "prompt": "`service_jobs` has 4,170 rows and 27 blank hours. What do the values of `jobs.groupby('job_type').agg(n=('hours', 'count'))['n']` add up to?",
+   "answer": 4143,
+   "unit": "jobs",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-6",
+   "type": "order",
+   "prompt": "Put the steps for \"dealers ranked by number of jobs\" in order.",
+   "items": [
+    "Load service_jobs with pd.read_sql",
+    "Group by dealer_id and count rows with size",
+    "Sort by that count, largest first",
+    "Take the top three with head(3)"
+   ]
+  },
+  {
+   "lesson": "python-6",
+   "type": "mcq",
+   "prompt": "Per-city totals add up to less than the grand total. What is the most likely cause?",
+   "options": [
+    "Rows with a blank city were dropped from the groups",
+    "sum() rounds down",
+    "The groups were sorted",
+    "value_counts was used"
+   ],
+   "answer": 0,
+   "shuffle": true
+  }
+ ]
+}

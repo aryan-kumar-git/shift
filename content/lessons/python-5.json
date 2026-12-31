@@ -1,0 +1,205 @@
+{
+ "id": "python-5",
+ "section": "python",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Filtering rows",
+ "resume": "filter rows with boolean masks, combine conditions with & | ~, and pick rows by label with .loc or by position with .iloc",
+ "cues": [
+  "Why must each condition be in brackets when you combine them with `&`?",
+  "Why does `and` fail between two pandas conditions?",
+  "After sorting, why is `ser[0]` not the top row in pandas 3?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya wants Dwarka's (dealer_id 2) **repair** jobs only. Which line does it?",
+   "options": [
+    "`jobs[jobs['dealer_id'] == 2 & jobs['job_type'] == 'repair']`",
+    "`jobs[(jobs['dealer_id'] == 2) & (jobs['job_type'] == 'repair')]`",
+    "`jobs[jobs['dealer_id'] == 2 and jobs['job_type'] == 'repair']`",
+    "`jobs.loc[2, 'repair']`"
+   ],
+   "answer": 1,
+   "explain": "`&` combines two True/False columns row by row, and each comparison needs its own brackets. The version without brackets and the version with `and` both stop with an error; `.loc[2, 'repair']` looks for a row labelled 2 and a column called repair."
+  },
+  {
+   "type": "read",
+   "md": "### A mask is a column of True and False\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\nmask = jobs['dealer_id'] == 2\nprint(mask.head())\nprint(mask.sum())\ndw = jobs[mask]\nprint(dw.shape)\n```\nOutput:\n```\n0    False\n1     True\n2    False\n3    False\n4    False\nName: dealer_id, dtype: bool\n364\n(364, 8)\n```\n\nA comparison on a column gives a **boolean mask**: True where the row matches. `jobs[mask]` keeps the True rows. `mask.sum()` counts them, because True counts as 1: 364 Dwarka jobs, the same as `WHERE dealer_id = 2` in SQL."
+  },
+  {
+   "type": "read",
+   "md": "### Combining conditions\nThe pandas guide: \"The operators are: | for or, & for and, and ~ for not. These must be grouped by using parentheses, since by default Python will evaluate an expression such as df['A'] > 2 & df['B'] < 3 as df['A'] > (2 & df['B']) < 3\".\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\nprint(len(dw[(dw['job_type'] == 'repair') & (dw['hours'] > 3)]))\nprint(len(dw[(dw['job_type'] == 'repair') | (dw['job_type'] == 'accident')]))\nprint(len(dw[dw['job_type'].isin(['repair', 'accident'])]))\n```\nOutput:\n```\n22\n115\n115\n```\n\n22 Dwarka repair jobs took over 3 hours. Repair or accident gives 115 either way: `isin` \"returns a boolean vector that is true wherever the Series elements exist in the passed list\", which is shorter than a chain of `|`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun writes the filter with Python's `and`:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\njobs[jobs['dealer_id'] == 2 and jobs['job_type'] == 'repair']\n```\nWhat happens?",
+   "options": [
+    "It returns Dwarka's repair jobs",
+    "It returns every row",
+    "It returns an empty table",
+    "A ValueError: `and` needs one True or False for the whole Series, and pandas will not guess which"
+   ],
+   "answer": 3,
+   "explain": "The last line of the error: `ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().`. Python's `and` and `or` work on single values; for masks use `&` and `|`. Leaving out the brackets fails too: `TypeError: Cannot perform 'rand_' with a dtyped [float64] array and scalar of type [bool]`, from `jobs[jobs['dealer_id'] == 2 & jobs['hours'] > 5]`, because Python works out `2 & jobs['hours']` first."
+  },
+  {
+   "type": "number",
+   "prompt": "Dwarka had **364** jobs in 2026: **226** periodic, **86** repair, **29** accident and **23** warranty. `dw` holds them. How many rows does this return?\n```python\ndw[~(dw['job_type'] == 'periodic')]\n```",
+   "answer": 138,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "`~` flips every True to False and back.",
+   "explain": "**138 rows**: 364 − 226, every job that is not periodic. Here `dw['job_type'] != 'periodic'` also gives 138."
+  },
+  {
+   "type": "read",
+   "md": "### `.loc` by label, `.iloc` by position\nThe pandas guide: \".loc is primarily label based\"; \".iloc is primarily integer position based (from 0 to length-1 of the axis)\".\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\nprint(dw.loc[:, ['job_id', 'job_type', 'hours']].head(3))\nprint(dw.iloc[0, 0], dw.loc[1, 'job_id'])\nprint(len(jobs.loc[0:3]), len(jobs.iloc[0:3]))\n```\nOutput:\n```\n    job_id  job_type  hours\n1        2  periodic    1.5\n17      18  periodic    1.4\n30      31  periodic    1.1\n2 2\n4 3\n```\n\n- A filtered table keeps its old labels: the first Dwarka row is labelled 1. `dw.iloc[0, 0]` (first row, first column) and `dw.loc[1, 'job_id']` both give job 2.\n- `.loc[rows, columns]` takes a mask and a list together: `dw.loc[dw['hours'] > 3, ['job_id', 'hours']]`.\n- `jobs.loc[0:3]` returns 4 rows: labels 0 to 3, both ends included. `jobs.iloc[0:3]` returns 3 rows."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Would you use `.loc` or `.iloc` to get each of these?",
+   "buckets": [
+    "By label (.loc)",
+    "By position (.iloc)"
+   ],
+   "items": [
+    {
+     "text": "The row whose index label is 17",
+     "bucket": "By label (.loc)"
+    },
+    {
+     "text": "The first row of the filtered table, whatever its label",
+     "bucket": "By position (.iloc)"
+    },
+    {
+     "text": "Rows where hours > 3, with the job_id and hours columns",
+     "bucket": "By label (.loc)"
+    },
+    {
+     "text": "The first three rows and the first two columns",
+     "bucket": "By position (.iloc)"
+    },
+    {
+     "text": "Rows labelled 0 to 3, both ends included",
+     "bucket": "By label (.loc)"
+    }
+   ],
+   "explain": "Labels and column names (and masks) go to `.loc`; counting from 0 goes to `.iloc`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun sorts Dwarka's jobs by hours, longest first, and wants the top value:\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\ntop = dw.sort_values('hours', ascending=False)\nprint(top[['job_id', 'job_type', 'hours']].head(3))\nprint(top['hours'].iloc[0])\nprint(top['hours'][0])\n```\nWhat does the last line do in pandas 3?",
+   "options": [
+    "Prints 8.7, the longest job",
+    "Prints 1.5, the first Dwarka job by date",
+    "Stops with KeyError: 0, because 0 is read as a row label, and no Dwarka job has the label 0",
+    "Prints the first row of the original table"
+   ],
+   "answer": 2,
+   "explain": "The run prints:\n```\n      job_id  job_type  hours\n683      684  accident    8.7\n2373    2374  accident    8.4\n4159    4160  accident    8.0\n8.7\nKeyError: 0\n```\npandas 3.0 changed a Series to \"always treat integer keys as labels, never as positional\". Older tutorials use `ser[0]` for the first value; in pandas 3 that looks up the label 0. After you sort, use `.iloc[0]`, which gave 8.7."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya: *\"Show me Dwarka's jobs over 3 hours that were not accidents: job_id, job_type and hours.\"* Write it with `.loc`, starting from `dw`.",
+   "answer": "One good answer:\n\n```python\nimport pandas as pd, sqlite3\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT * FROM service_jobs', con)\ndw = jobs[jobs['dealer_id'] == 2]\nmask = (dw['hours'] > 3) & ~(dw['job_type'] == 'accident')\nlong_jobs = dw.loc[mask, ['job_id', 'job_type', 'hours']]\nprint(long_jobs.shape)\nprint(long_jobs['job_type'].value_counts())\n```\nOutput:\n```\n(22, 3)\njob_type\nrepair    22\nName: count, dtype: int64\n```\n\nAll 22 are repair jobs, the same 22 as the earlier filter. Check yours: each condition in brackets, `&` and `~` rather than `and` and `not`, and the columns as a list."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-5-c1",
+   "type": "mcq",
+   "prompt": "Combine two conditions in a pandas filter with…",
+   "options": [
+    "(cond1) & (cond2)",
+    "cond1 and cond2",
+    "cond1 & cond2 with no brackets",
+    "cond1, cond2"
+   ],
+   "answer": 0,
+   "explain": "Brackets round each condition."
+  },
+  {
+   "id": "python-5-c2",
+   "type": "mcq",
+   "prompt": "`.iloc` selects rows by…",
+   "options": [
+    "Position, counting from 0",
+    "Label",
+    "Column name",
+    "Value"
+   ],
+   "answer": 0,
+   "explain": "`.loc` is by label."
+  },
+  {
+   "id": "python-5-c3",
+   "type": "mcq",
+   "prompt": "In pandas 3, `ser[0]` on a Series means…",
+   "options": [
+    "The value with the label 0",
+    "The first value by position",
+    "The smallest value",
+    "The column named 0"
+   ],
+   "answer": 0,
+   "explain": "Use .iloc[0] for the first value."
+  },
+  {
+   "id": "python-5-c4",
+   "type": "number",
+   "prompt": "A table has row labels 0, 1, 2 and so on. How many rows does `df.loc[0:3]` return?",
+   "answer": 4,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": ".loc includes both ends: labels 0, 1, 2 and 3."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants only Dwarka's repair jobs, not all 4,170. This lesson covers boolean masks, combining conditions with &, | and ~ with each condition in brackets, why Python's and fails on a Series, isin for a list of values, .loc by label and .iloc by position, and why ser[0] in pandas 3 means the label 0, not the first row.",
+  "mistakes": "- **Missing brackets.** Write `(a == 1) & (b > 3)`.\n- **Using `and` or `or`.** Use `&` and `|` on masks.\n- **Long chains of `|`.** Use `isin([...])`.\n- **`ser[0]` for the first row.** Use `.iloc[0]`.\n- **Expecting `.loc` slices to stop early.** `.loc` includes both ends.",
+  "terms": [
+   [
+    "Boolean mask",
+    "A True/False value per row, used to keep matching rows."
+   ],
+   [
+    "isin",
+    "True where a value is in a given list."
+   ],
+   [
+    ".loc",
+    "Selects by row label and column name, or by mask."
+   ],
+   [
+    ".iloc",
+    "Selects by position, counting from 0."
+   ],
+   [
+    "Index label",
+    "The name a row keeps, even after filtering or sorting."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Indexing and selecting data (pandas 3.1.2 user guide)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
+    "use": "&, | and ~ with parentheses; isin; .loc by label, .iloc by position; .loc slices include both ends."
+   },
+   {
+    "title": "What's new in 3.0.0 (January 21, 2026)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "use": "Series [] treats integer keys as labels, never positions (GH 50617)."
+   },
+   {
+    "title": "pandas.DataFrame.sort_values (pandas 3.1.2 documentation)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html",
+    "use": "sort_values, used to rank rows before taking the top one with .iloc[0]."
+   }
+  ]
+ }
+}
