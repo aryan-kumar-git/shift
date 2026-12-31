@@ -14,7 +14,7 @@
   {
    "type": "mcq",
    "kicker": "Try it before the lesson",
-   "prompt": "Pit Stop Dwarka is adding price answers to Saathi, the WhatsApp chatbot: *\"How much for a general service on my Activa?\"* Arjun says: *\"Rakesh owns the price list, so I'll just talk to him.\"* Who else most clearly belongs in the conversation?",
+   "prompt": "Pit Stop Dwarka is adding price answers to Saathi, the WhatsApp chatbot: *\"How much for a general service on my Glide?\"* Arjun says: *\"Rakesh owns the price list, so I'll just talk to him.\"* Who else most clearly belongs in the conversation?",
    "options": [
     "Nobody: the owner of the price list is enough",
     "Only Arjun, because he builds the feature",
@@ -69,7 +69,7 @@
      "bucket": "External"
     },
     {
-     "text": "A walk-in customer with an Activa",
+     "text": "A walk-in customer with a Glide",
      "bucket": "External"
     },
     {

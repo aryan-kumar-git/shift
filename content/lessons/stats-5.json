@@ -34,7 +34,7 @@
   },
   {
    "type": "read",
-   "md": "### When you can lean on it\n\"n ≥ 30\" is a classroom rule of thumb, not a law, and OpenStax gives no threshold. OpenIntro (*Introduction to Modern Statistics* 2e) sets two conditions:\n1. \"The sample observations must be independent.\"\n2. The sample size depends on the skew: \"slight skew is okay for sample sizes of 15, moderate skew for sample sizes of 30, and strong skew for sample sizes of 60.\"\n\nFor heavily skewed business numbers, Kohavi and colleagues (2014) use a stricter rule: \"355 × s² for each variant, where s is the skewness coefficient\", recommended \"when the |skewness| > 1\". Their revenue per user had skewness 17.9 and needed 114k users per variant.\n\nOn Dwarka's bills, 355 × 1.52² ≈ 820 bills, more than twice the 364 the branch did all year. Periodic bills alone have a skewness of 0.06, close to symmetric."
+   "md": "### When you can lean on it\n\"n ≥ 30\" is a classroom rule of thumb, not a law, and OpenStax gives no threshold. OpenIntro (*Introduction to Modern Statistics* 2e) sets two conditions:\n1. \"The sample observations must be independent.\"\n2. The sample size depends on the skew: \"slight skew is okay for sample sizes of 15, moderate skew for sample sizes of 30, and strong skew for sample sizes of 60.\"\n\nFor heavily skewed business numbers, Kohavi and colleagues (2014) use a stricter rule: \"355 × s² for each variant, where s is the skewness coefficient\", recommended \"when the |skewness| > 1\". Their revenue per user had skewness 17.9 and needed 114k users per variant.\n\nOn Dwarka's bills, 355 × 1.52² ≈ 820 bills, more than twice the 364 in the sample. Periodic bills alone have a skewness of 0.06, close to symmetric."
   },
   {
    "type": "buckets",

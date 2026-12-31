@@ -97,8 +97,8 @@
   },
   {
    "type": "reveal",
-   "prompt": "Write the answer Saathi gives to \"How much for a general service on my Activa?\" so that it meets Rakesh's, Kavya's and Meera's interests.",
-   "answer": "One good version:\n\n> \"A general service on an Activa is ₹1,200 from our price list. About one bike in three needs extra parts after inspection, which can take it up to about ₹1,800. We will call you for approval before adding anything.\"\n\nCheck yours: the exact list price (Rakesh), honest about inspection with a figure from the job cards (Kavya), and a promise that stops surprises at pick-up (Meera)."
+   "prompt": "Write the answer Saathi gives to \"How much for a general service on my Glide?\" so that it meets Rakesh's, Kavya's and Meera's interests.",
+   "answer": "One good version:\n\n> \"A general service on a Glide is ₹1,199 from our price list. About one bike in three needs extra parts after inspection, which can take it up to about ₹1,800. We will call you for approval before adding anything.\"\n\nCheck yours: the exact list price (Rakesh), honest about inspection with a figure from the job cards (Kavya), and a promise that stops surprises at pick-up (Meera)."
   }
  ],
  "cards": [

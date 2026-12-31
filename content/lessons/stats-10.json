@@ -79,7 +79,7 @@
    "unit": "jobs per group",
    "tolerance": 2,
    "hint": "16 × 236² / 50².",
-   "explain": "16 × 55,696 / 2,500 = 356.5, so **357 jobs per group**. Dwarka did 226 periodic jobs in all of 2026, so the 714 jobs a two-group test needs would take more than three years at one branch. Test across branches, or accept a larger minimum detectable effect."
+   "explain": "16 × 55,696 / 2,500 = 356.5, so **357 jobs per group**. The sample holds 226 periodic jobs, 1 in 20 of the real ones, so Dwarka does about 375 a month, and the 714 jobs a two-group test needs take about two months. Write that length down before you start."
   },
   {
    "type": "mcq",
