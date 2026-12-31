@@ -25,15 +25,36 @@ if (self.XMLHttpRequest) {
   XMLHttpRequest.prototype.open = function (method, url, ...rest) { if (!local(url)) throw new TypeError(ONLY_HERE); return open.call(this, method, url, ...rest); };
 }
 for (const k of ['WebSocket', 'EventSource', 'WebTransport', 'Worker']) try { delete self[k]; } catch { }
+for (const k of ['caches', 'FontFace', 'fonts']) try { Object.defineProperty(self, k, { value: undefined }); } catch { }   // both can fetch from other sites; Python never needs them
+// Still open: import() of another site's script. Only a Content-Security-Policy header on this file could block it, and GitHub Pages sends none.
 
 // Runs learner code and reports an error as plain fields: the type, the message, and the line in the learner's code.
 const HARNESS = `
-import os, sys, traceback
+import asyncio, os, sys, traceback
 from pyodide.code import eval_code_async
 
 def _stop(status=0):   # os._exit would end Python for good and leave the page waiting
     raise SystemExit(status)
 os._exit = _stop
+
+# Work that learner code schedules for later (asyncio tasks, call_later) belongs to its run. When the run ends, its callbacks
+# stop firing and its tasks are cancelled, so they can't print into the next run or keep Python busy between runs.
+_shift_gen = [0]
+def _shift_guard(loop):
+    for name, at in (('call_soon', 0), ('call_later', 1), ('call_at', 1)):
+        def wrapped(*args, _orig=getattr(loop, name), _at=at, **kw):
+            gen, cb = _shift_gen[0], args[_at]
+            def run(*a):
+                if _shift_gen[0] == gen:
+                    return cb(*a)
+            return _orig(*args[:_at], run, *args[_at + 1:], **kw)
+        setattr(loop, name, wrapped)
+_shift_guard(asyncio.get_event_loop())
+
+def _shift_end():
+    _shift_gen[0] += 1
+    for task in asyncio.all_tasks(asyncio.get_event_loop()):
+        task.cancel()
 
 async def _shift_exec(source, ns, filename):
     try:
@@ -55,7 +76,7 @@ async def _shift_exec(source, ns, filename):
         sys.stderr.flush()
 `;
 
-let py = null, dbBytes = null, shiftExec = null, findImports = null, wheels = {}, needs = {}, sink = [], inputAsked = false;
+let py = null, dbBytes = null, shiftExec = null, shiftEnd = null, findImports = null, wheels = {}, needs = {}, sink = [], inputAsked = false;
 const loaded = new Set(), imported = new Set();
 
 async function download(files, what) {   // fetch once with real byte counts, so the progress line is honest; Pyodide's own fetch then comes from the cache
@@ -98,7 +119,7 @@ async function boot(m) {
   p.setStdout({ write: b => { sink.push(outText.decode(b, { stream: true })); return b.length; } });
   p.setStderr({ write: b => { sink.push(errText.decode(b, { stream: true })); return b.length; } });
   p.runPython(HARNESS);
-  shiftExec = p.globals.get('_shift_exec');
+  shiftExec = p.globals.get('_shift_exec'); shiftEnd = p.globals.get('_shift_end');
   findImports = p.pyodide_py.code.find_imports;
   let db;
   try { db = await fetch(ROOT + 'content/db/pitstop.db'); }
@@ -139,19 +160,23 @@ async function attempt(src, ns, file) {
   } finally { r.destroy(); }
 }
 
+const OUT_MAX = 200000;                   // a page can't lay out millions of characters quickly (WebKit takes minutes), so long output is cut
+const shorten = t => t.length <= OUT_MAX ? t
+  : `${t.slice(0, OUT_MAX)}\n\nThe output stops here: it was ${t.length.toLocaleString('en-IN')} characters, and this shows the first ${OUT_MAX.toLocaleString('en-IN')}. Print less, for example df.head() instead of df.`;
+
 async function run(m) {
   await prepare(m.code, m.check);
   py.FS.writeFile('pitstop.db', dbBytes);            // a fresh copy each run, so one run's changes never leak into the next
   sink = []; inputAsked = false;
   const ns = py.globals.get('dict')(); ns.set('__name__', '__main__');
-  const done = extra => ({ out: sink.join('').replace(/\n+$/, ''), pkgs: [...loaded], ...extra });
+  const done = extra => ({ out: shorten(sink.join('').replace(/\n+$/, '')), pkgs: [...loaded], ...extra });
   self.postMessage({ type: 'started', id: m.id });   // the time limit starts here: downloads and package loading do not count
   try {
     let fault = await attempt(m.code, ns, CODE);
     if (fault) return done({ ok: false, fault });
     if (m.check) { fault = await attempt(m.check, ns, CHECK); if (fault) return done({ ok: true, passed: false, fault }); }
     return done({ ok: true, passed: true });
-  } finally { ns.destroy(); }
+  } finally { ns.destroy(); try { shiftEnd(); } catch { } }
 }
 
 const plain = (err, what) => {            // an unexpected failure, with the browser's own words kept short
@@ -163,6 +188,7 @@ const plain = (err, what) => {            // an unexpected failure, with the bro
 let chain = Promise.resolve();            // one job at a time, even if two messages arrive together
 self.onmessage = e => {
   const m = e.data;
+  if (m.type === 'run') self.postMessage({ type: 'ack', id: m.id });   // at once: no ack means something is keeping Python busy
   chain = chain.then(async () => {
     try {
       if (m.type === 'boot') { if (!py) await boot(m); self.postMessage({ id: m.id, ok: true }); }

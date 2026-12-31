@@ -13,6 +13,7 @@ const WHEELS = {   // tools/build.py checks these sizes against vendor/pyodide/
 // import name -> the packages it needs, dependencies included (from pyodide-lock.json). Any other import is not on this site.
 const NEEDS = { numpy: ['numpy'], pandas: ['numpy', 'six', 'python-dateutil', 'pytz', 'pandas'], dateutil: ['six', 'python-dateutil'], pytz: ['pytz'], six: ['six'] };
 export const TIME_LIMIT = 10000;
+const ACK_MS = 4000;              // the worker answers a run at once; silence this long means it is stuck on earlier code
 export const mb = n => (n / 1e6).toLocaleString('en-IN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' MB';
 export const list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 export const TIMEOUT = `The code ran for more than ${TIME_LIMIT / 1000} seconds, so Python was restarted. Look for a loop that never ends, then run it again.`;
@@ -28,11 +29,12 @@ function start() {
     const m = e.data;
     if (m.type === 'progress') { onProgress?.(m.got, m.total, m.what); return; }
     const j = jobs.get(m.id); if (!j) return;
+    if (m.type === 'ack') { clearTimeout(j.ack); return; }
     if (m.type === 'started') {    // the clock starts once packages are loaded, so a slow download or import never counts against the code
       if (j.ms) j.timer = setTimeout(() => { if (jobs.delete(m.id)) { stop(); j.res({ timeout: true }); } }, j.ms);
       return;
     }
-    jobs.delete(m.id); clearTimeout(j.timer); j.res(m);
+    jobs.delete(m.id); clearTimeout(j.timer); clearTimeout(j.ack); j.res(m);
   };
   worker.onerror = e => { e.preventDefault?.(); stop(`Python ${ready ? 'stopped unexpectedly' : 'did not start'}. Reload the page, then run it again.`); };
   booted = call({ type: 'boot', core: CORE, wheels: WHEELS, needs: NEEDS });
@@ -40,7 +42,11 @@ function start() {
 
 function call(msg, ms) {
   const id = ++seq;
-  return new Promise(res => { jobs.set(id, { res, ms }); worker.postMessage({ ...msg, id }); });
+  return new Promise(res => {
+    const j = { res, ms }; jobs.set(id, j);
+    if (msg.type === 'run') j.ack = setTimeout(() => { if (jobs.delete(id)) { clearTimeout(j.timer); stop(); res({ stuck: true }); } }, ACK_MS);
+    worker.postMessage({ ...msg, id });
+  });
 }
 
 /** Stop Python now (time limit or failure). The next run starts a fresh worker from the saved files. */
@@ -114,7 +120,12 @@ export function run(code, check, progress, ms = TIME_LIMIT) {
   const job = queue.then(async () => {
     onProgress = progress || null;
     await load();
-    const r = await call({ type: 'run', code, check: check || '' }, ms);
+    let r = await call({ type: 'run', code, check: check || '' }, ms);
+    if (r.stuck) {               // earlier code kept Python busy: start a fresh Python from the saved files and run this code there
+      await load();
+      r = await call({ type: 'run', code, check: check || '' }, ms);
+      if (r.stuck) return { ok: false, out: '', error: 'Python did not respond. Reload the page, then run the code again.' };
+    }
     for (const p of r.pkgs || []) have.add(WHEELS[p][0]);
     if (r.timeout) return { ok: false, timeout: true, out: '', error: TIMEOUT };
     if (r.fault && !r.ok) return { ok: false, out: r.out, error: explain(r.fault) };
