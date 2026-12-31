@@ -14,7 +14,7 @@
   {
    "type": "mcq",
    "kicker": "Try it before the lesson",
-   "prompt": "Meera Iyer, who runs customer experience at Pit Stop Motors, is planning **Saathi**, a WhatsApp assistant for Pit Stop Dwarka's service desk. A vendor tells her the model behind it \"understands your customers\".\n\nA customer types: *\"My Glide's front brake is making a…\"* What does the language model actually do with this?",
+   "prompt": "Meera Iyer, who runs customer experience at Pit Stop Motors, wants **Saathi**, Pit Stop Dwarka's WhatsApp booking menu, to answer customers' typed questions too. Today riders tap buttons to book, and anything they type waits for a service advisor. A vendor tells her the model behind it \"understands your customers\".\n\nA customer types: *\"My Glide's front brake is making a…\"* What does the language model actually do with this?",
    "options": [
     "Looks the problem up in Pit Stop's service records",
     "Predicts a likely next piece of text, adds it, and repeats",
@@ -62,7 +62,7 @@
   },
   {
    "type": "number",
-   "prompt": "Farah asks: *\"What does Saathi cost us a month?\"* Use these figures:\n\n- **40** chats a day, **30** days\n- Each chat: **3,000** input tokens and **500** output tokens\n- Example prices from one provider's price list on 30 Dec 2026: **$2** per million input tokens, **$10** per million output tokens\n\nWhat is the monthly model cost, in dollars?",
+   "prompt": "Farah asks: *\"What does Saathi cost us a month?\"* Use these figures:\n\n- **40** typed chats a day, **30** days\n- Each chat: **3,000** input tokens and **500** output tokens\n- Example prices from one provider's price list on 30 Dec 2026: **$2** per million input tokens, **$10** per million output tokens\n\nWhat is the monthly model cost, in dollars?",
    "answer": 13.2,
    "unit": "$ a month",
    "tolerance": 0.05,
@@ -126,7 +126,7 @@
   }
  ],
  "study": {
-  "intro": "Every AI business analyst gets asked some version of Rakesh's question: what is this thing actually doing? If you can answer it plainly, you can explain its limits, estimate its cost and spot where it needs real data. Saathi, the WhatsApp assistant Pit Stop Dwarka is planning, runs through the whole AI track, and this is where it starts.",
+  "intro": "Every AI business analyst gets asked some version of Rakesh's question: what is this thing actually doing? If you can answer it plainly, you can explain its limits, estimate its cost and spot where it needs real data. Saathi, Dwarka's WhatsApp booking menu that you will teach to answer questions, runs through the whole AI track, and this is where it starts.",
   "mistakes": "- **Treating fluent as true.** A confident, specific answer is what likely text looks like, right or wrong.\n- **1 token = 1 word.** In English it is closer to ¾ of a word; in Hindi it can be several tokens per word.\n- **Budgeting from English examples only.** Indic and mixed-language messages usually cost more.\n- **Forgetting the resent context.** Input tokens include the instructions and the whole conversation each turn, not just the latest message.\n- **Quoting prices as permanent.** Prices change; write down the date you checked.",
   "terms": [
    [

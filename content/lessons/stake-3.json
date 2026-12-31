@@ -14,7 +14,7 @@
   {
    "type": "mcq",
    "kicker": "Try it before the lesson",
-   "prompt": "Rakesh changed the general service price for the Activa. Arjun loaded it into Saathi. Kavya found out from a customer. Meera asks who approved it, and Rakesh and Kavya each say they thought the other had. What would have prevented this?",
+   "prompt": "Rakesh changed the general service price for the Glide. Arjun loaded it into Saathi. Kavya found out from a customer. Meera asks who approved it, and Rakesh and Kavya each say they thought the other had. What would have prevented this?",
    "options": [
     "A longer price list",
     "Agreeing in advance who does each task, who approves it, who is asked first and who is told afterwards",
@@ -72,7 +72,7 @@
   },
   {
    "type": "mcq",
-   "prompt": "For the row \"Approve the Activa price list\", both Rakesh and Kavya are marked A. What should you do?",
+   "prompt": "For the row \"Approve the Glide price list\", both Rakesh and Kavya are marked A. What should you do?",
    "options": [
     "Leave it: two approvers are safer",
     "Remove the row",
@@ -155,7 +155,7 @@
   }
  ],
  "study": {
-  "intro": "Rakesh and Kavya each thought the other had approved a new Activa price. This lesson covers the RACI matrix as BABOK defines it (responsible, accountable, consulted, informed), why one Accountable per task is a strong convention rather than a standard rule, and a RACI that sets who decides how Saathi quotes a price.",
+  "intro": "Rakesh and Kavya each thought the other had approved a new Glide price. This lesson covers the RACI matrix as BABOK defines it (responsible, accountable, consulted, informed), why one Accountable per task is a strong convention rather than a standard rule, and a RACI that sets who decides how Saathi quotes a price.",
   "mistakes": "- **Two A's on one task.** Each assumes the other approved.\n- **No A at all.** Approval falls between people.\n- **Mixing up C and I.** C is before; I is after.\n- **Calling one-A a BABOK rule.** It is a convention.\n- **Expecting RACI to settle the argument.** It names who decides.",
   "terms": [
    [

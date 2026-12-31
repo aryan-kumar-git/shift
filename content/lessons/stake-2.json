@@ -83,7 +83,7 @@
   },
   {
    "type": "number",
-   "prompt": "Rakesh has power (Saathi quotes his list) and legitimacy (keeping prices is his job). On launch day, Saathi quotes the wrong Activa price and customers start arguing at the desk. How many of the three salience attributes does Rakesh now hold?",
+   "prompt": "Rakesh has power (Saathi quotes his list) and legitimacy (keeping prices is his job). On launch day, Saathi quotes the wrong Glide price and customers start arguing at the desk. How many of the three salience attributes does Rakesh now hold?",
    "answer": 3,
    "unit": "attributes",
    "tolerance": 0,

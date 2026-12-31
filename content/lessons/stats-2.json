@@ -14,7 +14,7 @@
   {
    "type": "mcq",
    "kicker": "Try it before the lesson",
-   "prompt": "Meera wants a poster line: *\"A typical service at Pit Stop Dwarka costs about ₹___.\"* Across all 364 jobs in 2026, the mean bill is **₹2,194** and the median **₹1,320**. Which should she use?",
+   "prompt": "Meera wants a poster line: *\"A typical service at Pit Stop Dwarka costs about ₹___.\"* Across all 364 Dwarka jobs in the course's 2026 sample (1 in 20 of the real ones), the mean bill is **₹2,194** and the median **₹1,320**. Which should she use?",
    "options": [
     "The mean, because it uses every bill",
     "The median: only 103 of the 364 jobs cost more than the mean, so ₹2,194 is not typical",

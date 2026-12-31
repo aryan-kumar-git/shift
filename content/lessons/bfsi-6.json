@@ -26,7 +26,7 @@
   },
   {
    "type": "read",
-   "md": "### India's data protection law\nParliament enacted the **Digital Personal Data Protection (DPDP) Act** on 11 August 2023. The **DPDP Rules, 2025** were notified on 14 November 2025 and bring it in over **eighteen months**, in three phases:\n1. **14 November 2025:** Rules 1, 2 and 17–21.\n2. **14 November 2026:** the **consent manager** framework becomes operational. Consent managers help people manage their permissions and must be companies based in India.\n3. **14 May 2027:** the **core obligations** under the Act and Rules become enforceable: notice, consent, security, breach reporting and people's rights.\n\nSo as of December 2026 the core duties are not yet enforceable, but Saathi's loan flow will still be running when they are. Two numbers to know: organisations must answer people's requests **\"within ninety days\"**, and the highest penalty, **up to ₹250 crore**, is for failing to keep reasonable security safeguards. Check for any later change to these dates before you plan a release around them."
+   "md": "### India's data protection law\nParliament enacted the **Digital Personal Data Protection (DPDP) Act** on 11 August 2023. The **DPDP Rules, 2025** were notified in the Gazette dated 13 November 2025 (announced on 14 November) and bring it in over **eighteen months**, in three phases:\n1. **13 November 2025:** Rules 1, 2 and 17–21.\n2. **13 November 2026:** the **consent manager** framework becomes operational. Consent managers help people manage their permissions and must be companies based in India.\n3. **13 May 2027:** the **core obligations** under the Act and Rules become enforceable: notice, consent, security, breach reporting and people's rights.\n\nSo as of December 2026 the core duties are not yet enforceable, but Saathi's loan flow will still be running when they are. Two numbers to know: organisations must answer people's requests **\"within ninety days\"**, and the highest penalty, **up to ₹250 crore**, is for failing to keep reasonable security safeguards. Check for any later change to these dates before you plan a release around them."
   },
   {
    "type": "order",
@@ -40,12 +40,12 @@
   },
   {
    "type": "number",
-   "prompt": "The DPDP Rules were notified on **14 November 2025** and the core obligations apply from **14 May 2027**. How many months of phased compliance is that?",
+   "prompt": "The DPDP Rules were notified in the Gazette dated **13 November 2025** and the core obligations apply from **13 May 2027**. How many months of phased compliance is that?",
    "answer": 18,
    "unit": "months",
    "tolerance": 0,
    "hint": "Twelve months to November 2026, then six more.",
-   "explain": "**18 months**, as the PIB backgrounder says: \"an eighteen-month period for phased compliance\". Some law-firm summaries count from 13 November and say 13 May 2027."
+   "explain": "**18 months**, as the PIB backgrounder says: \"an eighteen-month period for phased compliance\". Some government summaries count from 14 November and give 14 May 2027; this course uses the Gazette date."
   },
   {
    "type": "read",
@@ -102,7 +102,7 @@
   {
    "type": "reveal",
    "prompt": "Write three requirements for Sahaj's repayment-reminder journey: one for data, one for call hours, one for complaints.",
-   "answer": "One good set:\n\n> **Data:** Saathi's loan messages say what personal data is shared with Sahaj and why, ready for the DPDP core duties from 14 May 2027.\n> **Call hours:** reminder and recovery calls are scheduled only between 8 a.m. and 7 p.m.; the dialler blocks calls outside that window.\n> **Complaints:** every reminder links to Sahaj's complaint route and names the RBI Integrated Ombudsman Scheme, 2026 as the escalation.\n\nCheck yours: each requirement is testable and traced to its rulebook."
+   "answer": "One good set:\n\n> **Data:** Saathi's loan messages say what personal data is shared with Sahaj and why, ready for the DPDP core duties from 13 May 2027.\n> **Call hours:** reminder and recovery calls are scheduled only between 8 a.m. and 7 p.m.; the dialler blocks calls outside that window.\n> **Complaints:** every reminder links to Sahaj's complaint route and names the RBI Integrated Ombudsman Scheme, 2026 as the escalation.\n\nCheck yours: each requirement is testable and traced to its rulebook."
   }
  ],
  "cards": [
@@ -126,20 +126,20 @@
    "answer": 18,
    "unit": "months",
    "tolerance": 0,
-   "explain": "14 November 2025 to 14 May 2027."
+   "explain": "13 November 2025 to 13 May 2027."
   },
   {
    "id": "bfsi-6-c3",
    "type": "mcq",
    "prompt": "The DPDP consent manager framework became operational on…",
    "options": [
-    "14 November 2026",
+    "13 November 2026",
     "11 August 2023",
-    "14 May 2027",
+    "13 May 2027",
     "1 July 2026"
    ],
    "answer": 0,
-   "explain": "Core duties follow on 14 May 2027."
+   "explain": "Core duties follow on 13 May 2027."
   },
   {
    "id": "bfsi-6-c4",
@@ -157,7 +157,7 @@
  ],
  "study": {
   "intro": "Saathi will carry riders' data into Sahaj's loan journey, and Sahaj will chase late EMIs. This lesson covers the DPDP Act and its phased Rules, RBI's rule that payment data is stored in India, the Fair Practices Code and recovery call hours, and the Integrated Ombudsman Scheme, 2026, all as of December 2026.",
-  "mistakes": "- **Treating DPDP as fully in force.** Core duties apply from 14 May 2027.\n- **Evening collection calls.** Stay within 8 a.m. to 7 p.m.\n- **Citing the 2018 data-storage circular.** It was repealed on 24 December 2026.\n- **Unchecked Ombudsman limits in help text.** Read the scheme text first.\n- **Applying bank rules to an NBFC unchecked.** Confirm Sahaj's own set.",
+  "mistakes": "- **Treating DPDP as fully in force.** Core duties apply from 13 May 2027.\n- **Evening collection calls.** Stay within 8 a.m. to 7 p.m.\n- **Citing the 2018 data-storage circular.** It was repealed on 24 December 2026.\n- **Unchecked Ombudsman limits in help text.** Read the scheme text first.\n- **Applying bank rules to an NBFC unchecked.** Confirm Sahaj's own set.",
   "terms": [
    [
     "DPDP Act",
@@ -189,13 +189,7 @@
     "title": "Backgrounder: DPDP Rules, 2025 Notified (17 Nov 2025)",
     "by": "Press Information Bureau",
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
-    "use": "Act enacted 11 Aug 2023; Rules notified 14 Nov 2025; eighteen months; consent managers India-based; ninety days; ₹250 crore; data fiduciary."
-   },
-   {
-    "title": "Annexure-I: Phased Implementation under Rule 1(2) of the DPDP Rules, 2025",
-    "by": "Department of Information Technology, Government of NCT of Delhi",
-    "url": "https://it.delhi.gov.in/sites/default/files/IT/generic_multiple_files/annexure-i.pdf",
-    "use": "Phase dates: 14 Nov 2025, 14 Nov 2026 (consent managers), 14 May 2027 (core obligations)."
+    "use": "Act enacted 11 Aug 2023; Rules announced as notified on 14 Nov 2025 (the Gazette is dated 13 Nov); eighteen months; consent managers India-based; ninety days; ₹250 crore; data fiduciary."
    },
    {
     "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026 (24 Dec 2026)",
@@ -220,6 +214,12 @@
     "by": "Reserve Bank of India",
     "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052",
     "use": "Integrated Ombudsman Scheme, 2026, in force from 1 July 2026."
+   },
+   {
+    "title": "Insight Brief on DPDP Rules (2025)",
+    "by": "Data Security Council of India",
+    "url": "https://www.dsci.in/files/content/knowledge-centre/2025/Insight-Brief-on-DPDP-Rules.pdf",
+    "use": "Phase dates counted from the Gazette date: consent managers 13 November 2026, most obligations 13 May 2027."
    }
   ]
  }

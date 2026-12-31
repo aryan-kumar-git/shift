@@ -93,7 +93,7 @@
   },
   {
    "type": "reveal",
-   "prompt": "Kavya wants the average 2026 bill at Dwarka, but someone has to pull paper job cards and there is time for only **40**. Dwarka had 364 jobs: 226 periodic, 86 repair, 29 accident and 23 warranty. Plan the sample.",
+   "prompt": "Kavya wants the average 2026 bill at Dwarka, checked against the paper job cards, and there is time to pull only **40**. The sample has 364 Dwarka jobs: 226 periodic, 86 repair, 29 accident and 23 warranty. Plan the sample.",
    "answer": "One good plan: a **stratified** sample by job type, picked at random within each type.\n\n| Job type | Jobs | Share of 40 |\n|---|---|---|\n| Periodic | 226 | 25 |\n| Repair | 86 | 9 |\n| Accident | 29 | 3 |\n| Warranty | 23 | 3 |\n\n(226 ÷ 364 × 40 = 24.8, and so on, rounded to add up to 40.) A simple random sample of 40 from all 364 cards is also fine. What to avoid: the cards nearest the counter, or one month only. Both are convenience samples."
   }
  ],

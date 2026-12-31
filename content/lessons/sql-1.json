@@ -13,7 +13,7 @@
  "steps": [
   {
    "type": "read",
-   "md": "### Meet Pit Stop Motors\nPit Stop Motors is a made-up group of 12 two-wheeler dealers. Its data sits in **tables**: rows and columns, like a spreadsheet tab.\n\n| dealer_id | name | city | zone | opened_year |\n|---|---|---|---|---|\n| 1 | Pit Stop Karol Bagh | Delhi | North | 2012 |\n| 2 | Pit Stop Dwarka | Delhi | North | 2018 |\n| 3 | Pit Stop Gurugram | Gurugram | North | 2015 |\n\nSQL is how you ask a database questions. Every query you write here runs on the real data, right on your device."
+   "md": "### Meet Pit Stop Motors\nPit Stop Motors is a made-up group of 12 two-wheeler dealers. Its data sits in **tables**: rows and columns, like a spreadsheet tab.\n\n| dealer_id | name | city | zone | opened_year |\n|---|---|---|---|---|\n| 1 | Pit Stop Karol Bagh | Delhi | North | 2012 |\n| 2 | Pit Stop Dwarka | Delhi | North | 2018 |\n| 3 | Pit Stop Gurugram | Gurugram | North | 2015 |\n\nSQL is how you ask a database questions. This database is a random sample of **1 in 20** of Pit Stop's 2026 records, small enough to run on your device, so real volumes are about 20 times the row counts. Every query you write here runs on it, right on your device."
   },
   {
    "type": "sql",

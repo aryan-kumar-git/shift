@@ -46,7 +46,7 @@
   },
   {
    "type": "read",
-   "md": "### Inputs\nUnder the North Star sit its **inputs**. Amplitude: **\"Inputs are a set of three to five influential, complementary factors that you believe most directly affect your North Star Metric and that your team can directly influence through your product.\"**\n\nSaathi in September 2026:\n\n| Input | September 2026 |\n|---|---|\n| Conversations started | 3,000 |\n| Share reaching a price answer | 60% (1,800) |\n| Price-answer-to-booking rate | about 22% (400 of 1,800) |\n| **North Star: completed bookings** | **400** |\n\nMultiply the inputs and you get the North Star: 3,000 × 60% × 22.2% ≈ 400. Each input points at a different fix."
+   "md": "### Inputs\nUnder the North Star sit its **inputs**. Amplitude: **\"Inputs are a set of three to five influential, complementary factors that you believe most directly affect your North Star Metric and that your team can directly influence through your product.\"**\n\nSaathi in September 2026:\n\n| Input | September 2026 |\n|---|---|\n| Conversations started | 3,000 |\n| Share reaching a price answer | 60% (1,800) |\n| Price-answer-to-booking rate | about 22% (400 of 1,800) |\n| **North Star: completed bookings** | **400** |\n\nMultiply the inputs and you get the North Star: 3,000 × 60% × 22.2% ≈ 400. Each input points at a different fix.\n\nIn 2026 Saathi is a **booking menu**: riders tap buttons to see a list price and book a slot. Typed questions, about 40 a day, still go to Kavya. Teaching Saathi to answer those is the AI track's project."
   },
   {
    "type": "buckets",
