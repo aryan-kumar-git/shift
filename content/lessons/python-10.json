@@ -1,0 +1,226 @@
+{
+ "id": "python-10",
+ "section": "python",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Charts with matplotlib",
+ "resume": "draw a line for change over time and sorted bars from zero for amounts, with fig, ax = plt.subplots() and a title that states the finding",
+ "cues": [
+  "What do fig and ax hold after fig, ax = plt.subplots()?",
+  "When do you use a line, and when bars?",
+  "Why must a bar chart start at zero?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya wants to show Meera how Pit Stop Dwarka's sales revenue moved through 2026, month by month. Which chart should she draw?",
+   "options": [
+    "A pie chart with one slice per month",
+    "A line chart with the months in calendar order",
+    "Bars sorted from the biggest month to the smallest",
+    "No chart: a table of twelve numbers says it all"
+   ],
+   "answer": 1,
+   "explain": "The question is about change over time, and the FT's Visual Vocabulary calls a line \"the standard way to show a changing time series\". Sorting the months by size would hide the order Meera cares about."
+  },
+  {
+   "type": "read",
+   "md": "### The data first\nA chart is only as good as the table behind it. Monthly sales revenue at Dwarka, the same figures you could get from SQL with `GROUP BY` on the month:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nsales = pd.read_sql('SELECT sale_date, price_paid FROM sales WHERE dealer_id = 2', con)\nsales['month'] = sales['sale_date'].str[:7]\nmonthly = sales.groupby('month')['price_paid'].sum()\nprint(monthly)\n```\n\n```\nmonth\n2026-01    1547000\n2026-02     920000\n2026-03    1071500\n2026-04     803000\n2026-05    1805000\n2026-06    1793000\n2026-07    1762500\n2026-08    1019000\n2026-09    1602000\n2026-10    2363000\n2026-11    1930000\n2026-12    1827000\nName: price_paid, dtype: int64\n```\n\nThe index (months in order) becomes the x axis, and the values become the line."
+  },
+  {
+   "type": "read",
+   "md": "### Figure and Axes\n`fig, ax = plt.subplots()` gives you two things: `fig`, the figure you save as an image, and `ax`, the chart you draw on and label. Matplotlib's quick start says: \"In general, we suggest using the OO style, particularly for complicated plots, and functions and scripts that are intended to be reused as part of a larger project.\" The OO style is this `fig, ax` way of working.\n\n```python\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nmonthly.plot(ax=ax)\nax.set_title('Dwarka sales peaked in October at ₹23.6 lakh')\nax.set_xlabel('Month')\nax.set_ylabel('Revenue (rupees)')\nfig.savefig('dwarka_monthly.png')\n```\n\nRun it in your notebook (this app cannot run Python). From the numbers above, you will see one line across twelve months: down to its lowest point in April (₹8.0 lakh), and up to its highest in October (₹23.6 lakh).\n\n> Labels come from `set_xlabel`, `set_ylabel` and `set_title`. Write the title as the finding, not as the name of the data."
+  },
+  {
+   "type": "read",
+   "md": "### df.plot is matplotlib underneath\nThe pandas user guide says: \"The plot method on Series and DataFrame is just a simple wrapper around plt.plot()\". So `monthly.plot()` draws a line chart, and `kind=` changes the type: \"'bar' or 'barh' for bar plots\", \"'hist' for histogram\", \"'scatter' for scatter plots\".\n\nPassing `ax=ax` tells pandas which chart to draw on, so your `ax.set_title(...)` lands on the same chart.\n\n> Screenshots in pandas 2 tutorials can look different: pandas 3.1 gave vertical bar plots over regular dates the same date tick labels as line plots, no longer rotated."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the lines in order to draw and save the monthly revenue chart.",
+   "items": [
+    "import matplotlib.pyplot as plt",
+    "fig, ax = plt.subplots()",
+    "monthly.plot(ax=ax)",
+    "ax.set_title('Dwarka sales peaked in October')",
+    "fig.savefig('dwarka_monthly.png')"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Line or bars? Sort each chart Kavya wants.",
+   "buckets": [
+    "Line",
+    "Bars"
+   ],
+   "items": [
+    {
+     "text": "Dwarka sales revenue for each month of 2026",
+     "bucket": "Line"
+    },
+    {
+     "text": "Total service bill by job type",
+     "bucket": "Bars"
+    },
+    {
+     "text": "Revenue of the 12 Pit Stop branches",
+     "bucket": "Bars"
+    },
+    {
+     "text": "Leads per week through the year",
+     "bucket": "Line"
+    },
+    {
+     "text": "Number of leads from each source",
+     "bucket": "Bars"
+    }
+   ],
+   "explain": "Time on the x axis: line. Comparing the size of separate things: bars, sorted so the ranking reads at a glance."
+  },
+  {
+   "type": "read",
+   "md": "### Bars start at zero\nThe FT's Visual Vocabulary says a column chart is \"The standard way to compare the size of things. Must always start at 0 on the axis\". Horizontal bars are \"Good when the data are not time series and labels have long category names\", and \"Standard bar charts display the ranks of values much more easily when sorted into order\".\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\njobs = pd.read_sql('SELECT job_type, labour_inr, parts_inr FROM service_jobs WHERE dealer_id = 2', con)\njobs['bill'] = jobs['labour_inr'] + jobs['parts_inr']\nby_type = jobs.groupby('job_type')['bill'].sum().sort_values()\nprint(by_type)\n```\n\n```\njob_type\nwarranty         0\naccident    157310\nperiodic    269590\nrepair      371710\nName: bill, dtype: int64\n```\n\n```python\nfig, ax = plt.subplots()\nby_type.plot(kind='barh', ax=ax)\nax.set_title('Repairs brought in the most service billing at Dwarka in 2026')\nax.set_xlabel('Total bill, 2026 (rupees)')\nfig.savefig('dwarka_job_types.png')\n```\n\nThe bar lengths are proportional to the bills only because they start at zero. Sorting first puts repair (₹3,71,710) and warranty (₹0) at opposite ends. Warranty gets no bar at all: in this data every Dwarka warranty job has 0 labour and 0 parts billed."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun draws bars for February (**9,20,000** rupees) and August (**10,19,000** rupees), but sets the axis to start at **9,00,000**. How many times taller does the August bar look than the February bar?",
+   "answer": 5.95,
+   "unit": "times",
+   "tolerance": 0.1,
+   "hint": "Each bar is drawn from 9,00,000: (10,19,000 − 9,00,000) ÷ (9,20,000 − 9,00,000).",
+   "explain": "About **6 times** taller (1,19,000 ÷ 20,000 = 5.95), when August was really only about 1.1 times February. Start the axis at zero and the bars tell the truth."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which title does the most work on the monthly line chart?",
+   "options": [
+    "Monthly revenue",
+    "Chart 1: sales",
+    "Dwarka sales peaked in October at ₹23.6 lakh, nearly three times April",
+    "Revenue (rupees) by month, 2026"
+   ],
+   "answer": 2,
+   "explain": "It states the finding, so Meera knows what to look at before she reads the axis. October (₹23,63,000) is 2.9 times April (₹8,03,000)."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the title and the x-axis label for the job-type bar chart, and one line on how you handle the empty warranty bar.",
+   "answer": "One good answer:\n\n> **Title:** \"Repairs brought in the most service billing at Dwarka in 2026: ₹3.7 lakh\"\n> **x-axis label:** \"Total bill, 2026 (rupees)\"\n> **Warranty:** keep it on the chart and add a note: \"Warranty jobs are billed at ₹0 to customers.\"\n\nCheck yours: a finding in the title, units on the axis, and no category dropped without saying why."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-10-c1",
+   "type": "mcq",
+   "prompt": "After `fig, ax = plt.subplots()`, what do you draw on and label?",
+   "options": [
+    "`ax`, the Axes",
+    "`plt.title`",
+    "The DataFrame",
+    "`fig.ax`"
+   ],
+   "answer": 0,
+   "explain": "Draw on `ax`; save `fig`."
+  },
+  {
+   "id": "python-10-c2",
+   "type": "mcq",
+   "prompt": "Monthly revenue for a whole year is best shown as…",
+   "options": [
+    "A line",
+    "A pie",
+    "Bars sorted by size",
+    "A scatter plot"
+   ],
+   "answer": 0,
+   "explain": "Change over time: a line."
+  },
+  {
+   "id": "python-10-c3",
+   "type": "mcq",
+   "prompt": "The value axis of a bar chart should start at…",
+   "options": [
+    "Zero",
+    "The smallest bar",
+    "The average",
+    "Wherever looks best"
+   ],
+   "answer": 0,
+   "explain": "FT Visual Vocabulary: \"Must always start at 0\"."
+  },
+  {
+   "id": "python-10-c4",
+   "type": "number",
+   "prompt": "Bars of 950 and 1,000 rupees on an axis that starts at 900. How many times taller does the second bar look?",
+   "answer": 2,
+   "unit": "times",
+   "tolerance": 0,
+   "explain": "100 ÷ 50 = **2**, for a real difference of about 5%."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants two charts for Meera: Dwarka's sales revenue month by month in 2026, and service billing by job type. This lesson covers Figure and Axes with fig, ax = plt.subplots(), df.plot as a wrapper around matplotlib, a line for change over time, sorted bars that start at zero, and titles that state the finding.",
+  "mistakes": "- **A pie for months.** Use a line for change over time.\n- **Bars that start above zero.** They exaggerate small gaps.\n- **Unsorted bars.** Sort them so the ranking reads at once.\n- **A title that names the data.** State the finding.\n- **Dropping a category quietly.** Keep it, or say why it is missing.",
+  "terms": [
+   [
+    "Figure",
+    "The whole image you save, made by `plt.subplots()`."
+   ],
+   [
+    "Axes",
+    "One chart inside the figure; you draw and label on `ax`."
+   ],
+   [
+    "`df.plot`",
+    "pandas' wrapper around matplotlib; `kind=` picks the chart."
+   ],
+   [
+    "Line chart",
+    "The standard way to show a changing time series."
+   ],
+   [
+    "Ordered bar chart",
+    "Bars sorted by value, starting at zero."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Quick start guide (Matplotlib 3.11.2 documentation)",
+    "by": "Matplotlib development team",
+    "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+    "use": "The OO style with fig, ax = plt.subplots(); set_xlabel, set_ylabel and set_title."
+   },
+   {
+    "title": "Chart visualization (pandas 3.1.2 user guide)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/user_guide/visualization.html",
+    "use": "The plot method is \"just a simple wrapper around plt.plot()\"; kind= options."
+   },
+   {
+    "title": "Visual Vocabulary (chart-doctor repository)",
+    "by": "Financial Times",
+    "url": "https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary",
+    "use": "Line for time series; columns \"Must always start at 0\"; ordered bars."
+   },
+   {
+    "title": "pandas.Series.plot (pandas 3.1.2 API reference)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.plot.html",
+    "use": "kind= options ('line' is the default, 'barh' is a horizontal bar plot); ax= is \"The axes to plot on.\""
+   },
+   {
+    "title": "matplotlib.figure.Figure.savefig (Matplotlib 3.11.2 documentation)",
+    "by": "Matplotlib development team",
+    "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html",
+    "use": "fig.savefig saves the figure to a file; the format is inferred from the file extension."
+   },
+   {
+    "title": "What's new in 3.1.0 (October 22, 2026)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.1.0.html",
+    "use": "Bar plot date tick labels changed in pandas 3.1."
+   }
+  ]
+ }
+}

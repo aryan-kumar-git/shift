@@ -1,0 +1,211 @@
+{
+ "id": "python-11",
+ "section": "python",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Pivot tables for a report",
+ "resume": "build a conversion-rate table by month and source with pivot_table, check it with margins and crosstab, and read the wide table with its counts",
+ "cues": [
+  "What do values, index, columns and aggfunc each control?",
+  "Why clean the source column before you pivot?",
+  "Why check the counts before trusting a rate in a wide table?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun pivots Dwarka's leads straight from the database. What is wrong with this table?\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT source, converted FROM leads WHERE dealer_id = 2', con)\nprint(leads.pivot_table(values='converted', index='source', aggfunc='mean').round(3))\n```\n\n```\n          converted\nsource             \nWhatsapp      0.000\nreferral      0.574\nwalk-in       0.356\nwebsite       0.110\nwhatsapp      0.288\n```",
+   "options": [
+    "Nothing: it shows five sources",
+    "WhatsApp is split across two spellings, so one row shows 0.0% and the real WhatsApp rate is hidden",
+    "A rate above 0.5 is impossible",
+    "It should add up the column instead of averaging it"
+   ],
+   "answer": 1,
+   "explain": "The same \"Whatsapp\"/\"whatsapp\" split you cleaned in SQL with `LOWER(TRIM(source))`. Clean first, then pivot."
+  },
+  {
+   "type": "read",
+   "md": "### Anatomy of a pivot table\n```python\nimport pandas as pd\nleads = pd.DataFrame({\n    'month':  ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb'],\n    'source': ['walk-in', 'website', 'walk-in', 'website', 'walk-in', 'website'],\n    'converted': [1, 0, 0, 1, 1, 0]})\ntable = leads.pivot_table(values='converted', index='month',\n                          columns='source', aggfunc='mean')\nprint(table)\n```\n\n```\nsource  walk-in  website\nmonth                   \nFeb         1.0      0.5\nJan         0.5      0.0\n```\n\n- **values**: the column inside the cells (`converted`, 1 or 0).\n- **index**: what runs down the side (`month`).\n- **columns**: what runs across the top (`source`).\n- **aggfunc**: how each cell is worked out. The mean of a 1/0 column is a conversion rate. In pandas 3.1, if you leave `aggfunc` out, it is `'mean'`.\n\n> Feb comes before Jan because the row labels are sorted, and text sorts A to Z. Use months like `2026-01` so they sort in calendar order.\n\nAnalyst job postings ask for Excel pivots and pandas side by side. This is the same idea, written so it reruns."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which pivot_table argument does each part of Meera's table come from?",
+   "buckets": [
+    "index",
+    "columns",
+    "values",
+    "aggfunc"
+   ],
+   "items": [
+    {
+     "text": "The months down the side",
+     "bucket": "index"
+    },
+    {
+     "text": "The lead sources across the top",
+     "bucket": "columns"
+    },
+    {
+     "text": "The converted flag, 1 or 0",
+     "bucket": "values"
+    },
+    {
+     "text": "'mean', so each cell is a conversion rate",
+     "bucket": "aggfunc"
+    }
+   ],
+   "explain": "Rows from index, columns from columns, cell contents from values, worked out by aggfunc."
+  },
+  {
+   "type": "read",
+   "md": "### Conversion by source, month by month\nClean the source first with `.str.strip().str.lower()`, as in the cleaning gear, then pivot:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT lead_date, source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nleads['month'] = leads['lead_date'].str[:7]\nrate = leads.pivot_table(values='converted', index='month', columns='source', aggfunc='mean')\nprint((rate * 100).round(1))\n```\n\n```\nsource   referral  walk-in  website  whatsapp\nmonth                                        \n2026-01      75.0     34.6      9.1      30.8\n2026-02       NaN     30.4      7.1      22.2\n2026-03      42.9     42.1     10.0      20.0\n2026-04      66.7     10.5      6.7      18.2\n2026-05      85.7     32.0     17.6      25.0\n2026-06      71.4     38.9      9.1      21.4\n2026-07      75.0     42.9     15.4      63.6\n2026-08     100.0     40.0      0.0       8.3\n2026-09       0.0     40.0     23.1      30.8\n2026-10      25.0     45.8      9.5      31.8\n2026-11      42.9     43.8     14.3      33.3\n2026-12      62.5     20.0      6.7      25.0\n```\n\nRead across a row to compare sources in one month; read down a column to follow one source through the year. Website is the lowest column in 11 of the 12 months; referral jumps around."
+  },
+  {
+   "type": "mcq",
+   "prompt": "August shows referral at **100.0** and September at **0.0**. What should Kavya tell Meera?",
+   "options": [
+    "Referrals were perfect in August and failed in September",
+    "Check the lead counts first: a rate from one or two leads swings wildly and means little",
+    "Delete the referral column",
+    "The table is wrong because rates can't be 0 or 100"
+   ],
+   "answer": 1,
+   "explain": "A wide table hides how many rows sit behind each cell. Count before you compare."
+  },
+  {
+   "type": "read",
+   "md": "### Counts behind the rates\nSwap `aggfunc` to `'count'` to see how many leads each cell rests on. `fill_value=0` writes 0 where a month had none of a source.\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT lead_date, source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nleads['month'] = leads['lead_date'].str[:7]\nn = leads.pivot_table(values='converted', index='month', columns='source',\n                      aggfunc='count', fill_value=0)\nprint(n.loc['2026-07':'2026-09'])\n```\n\n```\nsource   referral  walk-in  website  whatsapp\nmonth                                        \n2026-07         4       21       13        11\n2026-08         1       15       11        12\n2026-09         2       25       13        13\n```\n\nAugust's 100% referral rate is **one** lead. February's `NaN` for referral means no referral leads that month, not a 0% rate."
+  },
+  {
+   "type": "read",
+   "md": "### Totals with margins=True\nTwelve months is a lot to read. By quarter, with an `All` row and column:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT lead_date, source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nleads['quarter'] = pd.to_datetime(leads['lead_date']).dt.to_period('Q')\nrate = leads.pivot_table(values='converted', index='quarter', columns='source',\n                         aggfunc='mean', margins=True)\nprint((rate * 100).round(1))\n```\n\n```\nsource   referral  walk-in  website  whatsapp   All\nquarter                                            \n2026Q1       54.5     35.3      8.6      24.3  27.8\n2026Q2       75.0     27.4     11.6      21.2  27.8\n2026Q3       57.1     41.0     13.5      33.3  32.6\n2026Q4       43.5     38.2     10.5      30.0  29.2\nAll          57.4     35.6     11.0      27.7  29.3\n```\n\nThe `All` row matches the Dwarka table in the statistics section (walk-in 35.6%, website 11.0%, WhatsApp 27.7%, referral 57.4%, all 29.3%), and the figures a `GROUP BY LOWER(TRIM(source))` query gives for dealer 2 in SQL. Note the `All` cells come from all the rows, not from averaging the four quarters."
+  },
+  {
+   "type": "read",
+   "md": "### crosstab counts, and shares with normalize\n`pd.crosstab` counts how often each pair of values occurs:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nprint(pd.crosstab(leads['source'], leads['converted'], margins=True))\n```\n\n```\nconverted    0    1  All\nsource                  \nreferral    26   35   61\nwalk-in    172   95  267\nwebsite    153   19  172\nwhatsapp   120   46  166\nAll        471  195  666\n```\n\nWith `normalize='index'`, each row becomes shares that add up to 1, so the `1` column is the conversion rate:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nprint(pd.crosstab(leads['source'], leads['converted'], normalize='index').round(3))\n```\n\n```\nconverted      0      1\nsource                 \nreferral   0.426  0.574\nwalk-in    0.644  0.356\nwebsite    0.890  0.110\nwhatsapp   0.723  0.277\n```\n\nFor one column, `value_counts(normalize=True)` does the same job. Its result is named `proportion`:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT source FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nprint(leads['source'].value_counts(normalize=True).round(3))\n```\n\n```\nsource\nwalk-in     0.401\nwebsite     0.258\nwhatsapp    0.249\nreferral    0.092\nName: proportion, dtype: float64\n```"
+  },
+  {
+   "type": "number",
+   "prompt": "From the crosstab with `margins=True` above: what percentage of Dwarka's **converted** leads came from **walk-ins**? Give one decimal.",
+   "answer": 48.7,
+   "unit": "percent",
+   "tolerance": 0.1,
+   "hint": "Walk-in conversions ÷ all conversions: 95 ÷ 195.",
+   "explain": "**48.7%**. Walk-ins convert at only 35.6%, but there are so many of them that they bring in nearly half of all sales. `normalize='columns'` gives this share directly."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write two sentences for Meera from the quarterly table.",
+   "answer": "One good answer:\n\n> \"In 2026, 29.3% of Dwarka's 666 leads converted; referrals convert best (57.4%) but are only 61 leads, while website leads convert worst (11.0%) every quarter.\"\n> \"WhatsApp improved from about 21-24% in the first half to 30-33% in the second, counting both spellings of the source.\"\n\nCheck yours: the overall rate, the best and worst source with their size, and one change over time."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-11-c1",
+   "type": "mcq",
+   "prompt": "In `pivot_table`, which argument sets what runs down the side?",
+   "options": [
+    "`index`",
+    "`columns`",
+    "`values`",
+    "`aggfunc`"
+   ],
+   "answer": 0,
+   "explain": "`columns` runs across the top."
+  },
+  {
+   "id": "python-11-c2",
+   "type": "mcq",
+   "prompt": "With a 1/0 `converted` column, `aggfunc='mean'` gives…",
+   "options": [
+    "The conversion rate",
+    "The number of leads",
+    "The number of conversions",
+    "The median lead"
+   ],
+   "answer": 0,
+   "explain": "The mean of 1s and 0s is the share of 1s."
+  },
+  {
+   "id": "python-11-c3",
+   "type": "mcq",
+   "prompt": "`pd.crosstab(a, b, normalize='index')` makes…",
+   "options": [
+    "Each row add up to 1",
+    "Each column add up to 1",
+    "The whole table add up to 100",
+    "Counts only"
+   ],
+   "answer": 0,
+   "explain": "`'columns'` makes each column add up to 1."
+  },
+  {
+   "id": "python-11-c4",
+   "type": "number",
+   "prompt": "After cleaning the source, how many WhatsApp leads did Dwarka get in 2026?",
+   "answer": 166,
+   "unit": "leads",
+   "tolerance": 0,
+   "explain": "160 \"whatsapp\" + 6 \"Whatsapp\" = **166**."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants lead conversion by source for each month of 2026, in one table she can read across. This lesson covers pivot_table with values, index, columns and aggfunc, cleaning the WhatsApp spelling split first, margins that match the SQL answer, crosstab with normalize, and reading a wide table without trusting tiny counts.",
+  "mistakes": "- **Pivoting before cleaning.** Strip and lower the source first.\n- **Months as Jan, Feb.** They sort A to Z; use 2026-01.\n- **Trusting a 100% cell.** Check the count behind it.\n- **Reading NaN as 0%.** It means no rows that month.\n- **Averaging the quarters for a total.** Use margins=True.",
+  "terms": [
+   [
+    "`pivot_table`",
+    "Turns long rows into a table of index by columns, one aggregate per cell."
+   ],
+   [
+    "`aggfunc`",
+    "How each cell is worked out: mean, sum, count."
+   ],
+   [
+    "`margins=True`",
+    "Adds an All row and column computed from all rows."
+   ],
+   [
+    "`pd.crosstab`",
+    "Counts each pair of values; normalize turns counts into shares."
+   ],
+   [
+    "Wide table",
+    "One row per item, one column per category."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "pandas.pivot_table (pandas 3.1.2 API reference)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html",
+    "use": "Signature with values, index, columns, aggfunc='mean' default, fill_value, margins (All rows and columns) and sort=True."
+   },
+   {
+    "title": "pandas.crosstab (pandas 3.1.2 API reference)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html",
+    "use": "crosstab computes a frequency table by default; normalize='index' or 'columns' divides over each row or column; margins adds subtotals."
+   },
+   {
+    "title": "Working with text data (pandas 3.1.2 user guide)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/user_guide/text.html",
+    "use": "The .str methods and the str dtype in pandas 3."
+   },
+   {
+    "title": "pandas.DataFrame.groupby (pandas 3.1.2 API reference)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+    "use": "Group keys are sorted by default (sort=True); observed defaults to True in pandas 3."
+   },
+   {
+    "title": "pandas.Series.value_counts (pandas 3.1.2 API reference)",
+    "by": "pandas development team",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html",
+    "use": "value_counts(normalize=True) returns shares named proportion."
+   }
+  ]
+ }
+}
