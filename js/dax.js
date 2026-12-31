@@ -54,7 +54,7 @@ function lex(src) {
 // Operator precedence follows learn.microsoft.com/dax/dax-operator-reference:
 // ^, sign, * /, + -, &, comparisons (and IN), NOT, &&, ||.
 function parse(src) {
-  const T = lex(src); let p = 0;
+  let T = [], p = 0;
   const peek = () => T[p], next = () => T[p++];
   const is = (k, v) => T[p].k === k && (v === undefined || String(T[p].v).toUpperCase() === v);
   const want = (v, msg) => { if (!is('op', v)) fail(msg); p++; };
@@ -117,7 +117,7 @@ function parse(src) {
   const m = /^\s*(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_ ]*?))\s*:?=(?!=)/.exec(src);
   if (!m) fail('Start with a name for the measure and an equals sign, for example Revenue = SUM(sales[price_paid]).');
   const name = (m[1] || m[2]).trim();
-  const T2 = lex(src.slice(m[0].length)); T.length = 0; T.push(...T2); p = 0;
+  T = lex(src.slice(m[0].length));
   if (T[0].k === 'end') fail(`Write the formula after “${name} =”, for example SUM(sales[price_paid]).`);
   const body = expr();
   if (!is('end')) fail(`The formula should end ${near()}. Remove the extra text, or join it to the formula with an operator.`);
@@ -282,6 +282,7 @@ function makeEngine(db) {
         const k = node.n.toLowerCase();
         if (ctx.env.has(k)) return ctx.env.get(k);
         if (S[k]) fail(`The table ${node.n} can’t be a measure’s result. Wrap it in a function such as COUNTROWS(${node.n}).`);
+        if (node.n.includes('.')) { const [t, ...c] = node.n.split('.'); fail(`DAX writes columns as table[column]. Write ${t}[${c.join('.')}] instead of ${node.n}.`); }
         fail(`${node.n} is not a variable or a function. Check the spelling, or define it first with VAR ${node.n} = ….`);
       }
       case 'table': fail(`The table ${node.t} can’t be a measure’s result. Wrap it in a function such as COUNTROWS('${node.t}').`);
