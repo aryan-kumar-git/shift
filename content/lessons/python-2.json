@@ -1,0 +1,174 @@
+{
+ "id": "python-2",
+ "section": "python",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Lists, dicts and loops",
+ "resume": "store bills in lists and dicts, loop over them and total them per job type",
+ "cues": [
+  "What is `bills[-1]`?",
+  "Why does `backup = bills` not make a backup?",
+  "How do you total bills per job type with a dict?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun wants a backup of the bill list before he edits it. What does the last line print?\n\n```python\nbills = [1360, 990, 1290, 1000]\nbackup = bills\nbackup.append(0)\nprint(len(bills))\n```",
+   "options": [
+    "4",
+    "5",
+    "An error",
+    "0"
+   ],
+   "answer": 1,
+   "explain": "`backup = bills` does not copy the list. Both names point at the same list, so appending through `backup` changes `bills` too."
+  },
+  {
+   "type": "read",
+   "md": "### Lists and positions\nThese are the bills (labour plus parts, in rupees) of Pit Stop Dwarka's first 8 service jobs of 2026 in the course database:\n```python\nbills = [1360, 990, 1290, 1000, 0, 4430, 830, 1380]\nprint(bills[0], bills[-1])\nprint(bills[2:5])\nprint(bills[-3:])\nprint(len(bills))\n```\n```\n1360 1380\n[1290, 1000, 0]\n[4430, 830, 1380]\n8\n```\n- Positions start at **0**, and `-1` is the last item.\n- `bills[2:5]` takes positions 2, 3 and 4: the start is included, the stop is not.\n- The 0 is a warranty job, with nothing billed to the customer."
+  },
+  {
+   "type": "read",
+   "md": "### `=` shares, a slice copies\nThe Python tutorial: **\"Simple assignment in Python never copies data.\"** But **\"All slice operations return a new list containing the requested elements.\"**\n```python\nbills = [1360, 990, 1290]\nsame = bills\ncopy = bills[:]\nbills.append(1000)\nprint(same)\nprint(copy)\n```\n```\n[1360, 990, 1290, 1000]\n[1360, 990, 1290]\n```\n`same` is the same list under a second name. `copy` is a new list, taken before the append.\n\nMethods that change a list, such as `.sort()` and `.append()`, change it in place and return `None`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Spot the bug. Arjun wants the bills biggest first, and this prints `None`:\n\n```python\nbills = [1360, 990, 1290, 1000]\ntop = bills.sort()\nprint(top)\n```\nWhich line should replace the second one?",
+   "options": [
+    "`top = sorted(bills, reverse=True)`",
+    "`top = bills.sort(reverse=True)`",
+    "`top = bills[-1]`",
+    "`top = bills.append()`"
+   ],
+   "answer": 0,
+   "explain": "`.sort()` sorts the list in place and returns `None`, with or without `reverse=True`. `sorted()` returns a new list: `[1360, 1290, 1000, 990]`. `bills[-1]` is just the last bill, and `.append()` with nothing to add is a TypeError."
+  },
+  {
+   "type": "read",
+   "md": "### Dicts: look up by key\nA dict holds key: value pairs, and each key appears only once. Kavya's 2026 job targets:\n```python\ntarget = {'periodic': 230, 'repair': 80, 'accident': 30}\nprint(target['repair'])\nprint(target.get('warranty'))\nprint(target.get('warranty', 0))\nprint(list(target))\n```\n```\n80\nNone\n0\n['periodic', 'repair', 'accident']\n```\n- `target['warranty']` would raise a **KeyError**, because there is no such key. Lesson 3 reads that error.\n- `.get()` **\"returns None (or a specified default value) if the key is not in the dictionary\"**.\n- `list(target)` gives the keys in the order they were added."
+  },
+  {
+   "type": "read",
+   "md": "### Loop and count\nHere each job is a (job type, bill) pair. A `for` loop visits them one at a time, and `.get(job_type, 0)` starts each new key at 0:\n```python\njobs = [('periodic', 1360), ('periodic', 990), ('periodic', 1290),\n        ('periodic', 1000), ('warranty', 0), ('repair', 4430),\n        ('periodic', 830), ('periodic', 1380)]\ncounts = {}\nfor job_type, bill in jobs:\n    counts[job_type] = counts.get(job_type, 0) + 1\nprint(counts)\n```\n```\n{'periodic': 6, 'warranty': 1, 'repair': 1}\n```"
+  },
+  {
+   "type": "number",
+   "prompt": "Change the loop so it adds up bills instead of counting jobs:\n\n```python\ntotals = {}\nfor job_type, bill in jobs:\n    totals[job_type] = totals.get(job_type, 0) + bill\nprint(totals)\n```\nFor the same 8 jobs, what is `totals['periodic']`?",
+   "answer": 6850,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "Add the six periodic bills: 1360, 990, 1290, 1000, 830 and 1380.",
+   "explain": "**6,850 rupees**. The full output is `{'periodic': 6850, 'warranty': 0, 'repair': 4430}`."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of \"total the bills per job type\" in order.",
+   "items": [
+    "Start with an empty dict: `totals = {}`",
+    "Loop over the jobs: `for job_type, bill in jobs:`",
+    "Add the bill to that type's running total, starting from 0",
+    "Print or return the dict once the loop has finished"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### List comprehensions and `sorted(key=)`\nA list comprehension builds a list in one line: an expression, a `for`, and optionally an `if`. `round(b * 1.18)` adds 18% GST and rounds to whole rupees:\n```python\nbills = [1360, 990, 1290, 1000, 0, 4430, 830, 1380]\npaid = [b for b in bills if b > 0]\nprint(paid)\nprint([round(b * 1.18) for b in paid])\n```\n```\n[1360, 990, 1290, 1000, 4430, 830, 1380]\n[1605, 1168, 1522, 1180, 5227, 979, 1628]\n```\nFor the whole of 2026, Dwarka's totals per job type are the same as a SQL `GROUP BY job_type` gives. `sorted()` with `key=` orders them by value:\n```python\ntotals = {'accident': 157310, 'periodic': 269590, 'repair': 371710, 'warranty': 0}\nprint(sorted(totals))\nprint(sorted(totals, key=totals.get, reverse=True))\nprint(sum(totals.values()))\n```\n```\n['accident', 'periodic', 'repair', 'warranty']\n['repair', 'periodic', 'accident', 'warranty']\n798610\n```\nPlain `sorted(totals)` sorts the keys A to Z. `key=totals.get` sorts by each key's value, and `reverse=True` puts the biggest first. Repair, not periodic service, brought in the most money."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Using the 8-job `bills` list, write one line that prints the bills of ₹1,000 or more, biggest first.",
+   "answer": "One good answer:\n\n```python\nbills = [1360, 990, 1290, 1000, 0, 4430, 830, 1380]\nprint(sorted([b for b in bills if b >= 1000], reverse=True))\n```\n```\n[4430, 1380, 1360, 1290, 1000]\n```\nCheck yours: `>=` keeps the 1,000 bill, the comprehension filters, and `sorted(..., reverse=True)` returns a new list without touching `bills`."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-2-c1",
+   "type": "mcq",
+   "prompt": "`bills = [1360, 990, 1290]`. What is `bills[-1]`?",
+   "options": [
+    "1290",
+    "1360",
+    "990",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "`-1` is the last item."
+  },
+  {
+   "id": "python-2-c2",
+   "type": "mcq",
+   "prompt": "After `same = bills`, appending to `same`…",
+   "options": [
+    "Also changes `bills`",
+    "Leaves `bills` unchanged",
+    "Raises an error",
+    "Makes a sorted copy"
+   ],
+   "answer": 0,
+   "explain": "Assignment never copies; both names share one list."
+  },
+  {
+   "id": "python-2-c3",
+   "type": "mcq",
+   "prompt": "`target.get('warranty', 0)`, when the dict has no 'warranty' key, returns…",
+   "options": [
+    "0",
+    "None",
+    "A KeyError",
+    "The text 'warranty'"
+   ],
+   "answer": 0,
+   "explain": "The default you pass. Without it, `.get()` returns `None`."
+  },
+  {
+   "id": "python-2-c4",
+   "type": "number",
+   "prompt": "How many items does `bills[2:5]` return from a list of 8?",
+   "answer": 3,
+   "unit": "items",
+   "tolerance": 0,
+   "explain": "Positions 2, 3 and 4; the stop is not included."
+  }
+ ],
+ "study": {
+  "intro": "Arjun has the bills of Pit Stop Dwarka's first eight service jobs of 2026 and wants a total per job type. This lesson covers list positions and slices, why = shares a list instead of copying it, dicts with .get(), for loops that count and total, list comprehensions, and sorted() with key= to rank job types.",
+  "mistakes": "- **Counting from 1.** The first item is `bills[0]`.\n- **Using `=` as a backup.** Copy with a slice: `bills[:]`.\n- **Writing `top = bills.sort()`.** It gives `None`; use `sorted()`.\n- **`d[key]` for a key that may be missing.** Use `.get(key, 0)`.\n- **Forgetting the stop is left out.** `bills[2:5]` is three items.",
+  "terms": [
+   [
+    "List",
+    "An ordered collection, such as `[1360, 990, 1290]`."
+   ],
+   [
+    "Index",
+    "A position in a list, counted from 0; -1 is the last."
+   ],
+   [
+    "Slice",
+    "`bills[2:5]`: a new list from position 2 up to, not including, 5."
+   ],
+   [
+    "Dict",
+    "Key: value pairs with unique keys, such as job type to total."
+   ],
+   [
+    "List comprehension",
+    "`[b for b in bills if b > 0]`: a list built in one line."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Python Tutorial, 3. An Informal Introduction to Python (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "use": "Negative indexes, slices return a new list, simple assignment never copies data."
+   },
+   {
+    "title": "The Python Tutorial, 5. Data Structures (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "use": "sort() returns None; dicts, KeyError and get(); list comprehensions."
+   }
+  ]
+ }
+}

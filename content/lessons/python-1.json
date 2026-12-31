@@ -1,0 +1,236 @@
+{
+ "id": "python-1",
+ "section": "python",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Numbers, text and f-strings",
+ "resume": "work with numbers and text in Python and print rupee and percent figures with f-strings",
+ "cues": [
+  "What does `6 / 2` give, and why?",
+  "What does `round(2.5)` give?",
+  "How do you print `798610` as `₹798,610`?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya splits Pit Stop Dwarka's **364** service jobs of 2026 evenly across **4** mechanics and types this into a notebook cell. What does it print?\n\n```python\nprint(364 / 4)\n```",
+   "options": [
+    "91",
+    "91.0",
+    "An error, because 364 and 4 are whole numbers",
+    "91 remainder 0"
+   ],
+   "answer": 1,
+   "explain": "`/` always gives a float, even when the division comes out exact, so it prints `91.0`, not `91`. Dividing two whole numbers is not an error, and `/` never reports a remainder. `364 // 4` would give the whole number `91`."
+  },
+  {
+   "type": "read",
+   "md": "### Setting up\nUse **Python 3.13 or newer**. The plain Python examples were checked on **Python 3.15**, and the pandas examples on **pandas 3.1** (with Python 3.12). Write and run code in a **Jupyter notebook** (JupyterLab or Notebook): you run one cell at a time, and its output appears underneath.\n\n### Three basic types\n```python\njobs = 364\nrevenue = 798610\navg_bill = revenue / jobs\nprint(type(jobs), type(avg_bill), type('Dwarka'))\nprint(avg_bill)\n```\n```\n<class 'int'> <class 'float'> <class 'str'>\n2193.9835164835163\n```\n- **int**: a whole number, such as a job count.\n- **float**: a number with a decimal point, such as an average bill.\n- **str**: text, written in quotes.\n\n₹7,98,610 is Dwarka's total service revenue for 2026 in the course database: the same total a SQL `SUM` gives."
+  },
+  {
+   "type": "read",
+   "md": "### `/`, `//` and `%`\nThe Python tutorial says **\"Division (/) always returns a float.\"** `//` is floor division, and `%` gives the remainder. Kavya has **50** hours of work and **8**-hour shifts:\n```python\nhours = 50\nprint(hours / 8)\nprint(hours // 8)\nprint(hours % 8)\nprint(6 / 2)\nprint(-7 // 2)\n```\n```\n6.25\n6\n2\n3.0\n-4\n```\nSix full shifts, with 2 hours left over. `6 / 2` is `3.0`, not `3`. `-7 // 2` is `-4`, because `//` rounds down, towards minus infinity, not towards zero."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya orders oil filters in cartons of **12** for **364** jobs. `//` gives the full cartons and `%` the filters left over. What is the **second** number this prints?\n\n```python\nprint(364 // 12, 364 % 12)\n```",
+   "answer": 4,
+   "unit": "filters",
+   "tolerance": 0,
+   "hint": "`%` is what is left after taking out as many 12s as fit into 364.",
+   "explain": "**4**. The line prints `30 4`: 30 full cartons cover 360 jobs and 4 are left over, so she needs 31 cartons."
+  },
+  {
+   "type": "read",
+   "md": "### `round()` rounds halves to even\nThe docs describe `round(x[, n])` as **\"x rounded to n digits, rounding half to even.\"**\n```python\nprint(round(2193.9835, 2))\nprint(round(2193.9835))\nprint(round(2.5), round(3.5))\n```\n```\n2193.98\n2194\n2 4\n```\n`round(2.5)` is `2`, because Python rounds halves to the even number. That surprises anyone who learnt to round halves up. In a report, keep the full value and round only when you print it, with an f-string."
+  },
+  {
+   "type": "mcq",
+   "prompt": "What does this print?\n\n```python\nprint(round(0.5), round(1.5), round(2.5))\n```",
+   "options": [
+    "1 2 3",
+    "0 2 2",
+    "0 1 2",
+    "1 2 2"
+   ],
+   "answer": 1,
+   "explain": "Each half goes to its even neighbour: 0.5 to 0, 1.5 to 2, 2.5 to 2."
+  },
+  {
+   "type": "read",
+   "md": "### f-strings for reports\nAn f-string starts with `f` and puts any expression inside `{}`. After a colon you can add a format:\n```python\nrevenue = 798610\njobs = 364\nperiodic = 226\navg_bill = revenue / jobs\nprint(f'Revenue: ₹{revenue:,.0f}')\nprint(f'Average bill: ₹{avg_bill:,.0f}')\nprint(f'Periodic share: {periodic / jobs:.1%}')\nprint(f'{jobs=}')\nprint(f'Revenue: ₹{revenue / 1e5:.2f} lakh')\n```\n```\nRevenue: ₹798,610\nAverage bill: ₹2,194\nPeriodic share: 62.1%\njobs=364\nRevenue: ₹7.99 lakh\n```\n| Format | What it does |\n|---|---|\n| `:,.0f` | commas, no decimals |\n| `:.1%` | multiplies by 100, one decimal, adds % |\n| `=` | prints the expression, an equals sign, then its value: handy for checks |\n\nThe `,` option inserts a comma every 3 digits, so you get `798,610`, never the Indian `7,98,610`. Python has no built-in lakh or crore grouping: divide by `1e5` for lakh or `1e7` for crore, and say which in the text.\n\n> In a notebook, a bare number from pandas at the end of a cell, such as `pd.Series([1360, 990, 1290, 1000]).mean()`, shows as `np.float64(1160.0)`. That is the same number with its type label. `print()` shows `1160.0`."
+  },
+  {
+   "type": "buckets",
+   "prompt": "What type does each expression give? (`jobs = 364`.)",
+   "buckets": [
+    "int",
+    "float",
+    "str"
+   ],
+   "items": [
+    {
+     "text": "`17 // 3`",
+     "bucket": "int"
+    },
+    {
+     "text": "`6 / 2`",
+     "bucket": "float"
+    },
+    {
+     "text": "`'Pit Stop'`",
+     "bucket": "str"
+    },
+    {
+     "text": "`len('Dwarka')`",
+     "bucket": "int"
+    },
+    {
+     "text": "`round(2193.98)`",
+     "bucket": "int"
+    },
+    {
+     "text": "`f'{jobs:,}'`",
+     "bucket": "str"
+    },
+    {
+     "text": "`2 * 3.5`",
+     "bucket": "float"
+    }
+   ],
+   "explain": "`//` on two ints, `len()` and `round()` with no digits give int. `/`, and any sum with a float in it, give float. Quotes and f-strings give str, even when the text looks like a number: `f'{jobs:,}'` is the text `'364'`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera wants Dwarka's 2026 revenue of ₹7,98,610 written in lakh, the way she reads business figures. Arjun's `f'₹{revenue:,}'` prints `₹798,610`. What should he do?",
+   "options": [
+    "Nothing: `:,` already uses Indian grouping",
+    "Write it in lakh: `f'₹{revenue / 1e5:.2f} lakh'` prints ₹7.99 lakh",
+    "Use `:.1%` instead",
+    "Use `round(revenue, -5)`"
+   ],
+   "answer": 1,
+   "explain": "`:,` always groups in threes. Python has no built-in lakh grouping, so divide by 1e5 (lakh) or 1e7 (crore) and put the unit in the text. `:.1%` is for shares, and `round(revenue, -5)` gives `800000`: rounder, but still no lakh."
+  },
+  {
+   "type": "reveal",
+   "prompt": "With `revenue = 798610` and `jobs = 364`, write one line that prints exactly: `Average bill: ₹2,194 across 364 jobs`",
+   "answer": "One good answer:\n\n```python\nrevenue = 798610\njobs = 364\nprint(f'Average bill: ₹{revenue / jobs:,.0f} across {jobs} jobs')\n```\n```\nAverage bill: ₹2,194 across 364 jobs\n```\nCheck yours: the division sits inside the braces, `:,.0f` rounds only for display, and `revenue` itself is unchanged."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-1-c1",
+   "type": "mcq",
+   "prompt": "What does `6 / 2` give in Python?",
+   "options": [
+    "3.0",
+    "3",
+    "6/2",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "`/` always returns a float."
+  },
+  {
+   "id": "python-1-c2",
+   "type": "number",
+   "prompt": "What number does `print(round(2.5))` show?",
+   "answer": 2,
+   "unit": "as printed",
+   "tolerance": 0,
+   "explain": "Halves round to the even number."
+  },
+  {
+   "id": "python-1-c3",
+   "type": "mcq",
+   "prompt": "Which f-string prints `62.1%` for 226 out of 364?",
+   "options": [
+    "f'{226 / 364:.1%}'",
+    "f'{226 / 364:.1f}'",
+    "f'{226 / 364:,}'",
+    "f'{226 / 364}%'"
+   ],
+   "answer": 0,
+   "explain": "`:.1%` multiplies by 100 and adds the % sign."
+  },
+  {
+   "id": "python-1-c4",
+   "type": "mcq",
+   "prompt": "`f'{798610:,}'` gives…",
+   "options": [
+    "798,610",
+    "7,98,610",
+    "7.99 lakh",
+    "798610.00"
+   ],
+   "answer": 0,
+   "explain": "The comma option groups in threes, never lakh style."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants Dwarka's 2026 service figures in a short message for Meera: revenue, average bill and the periodic share. This lesson covers Python's three basic types, the / // and % operators, why round(2.5) gives 2, and f-strings that print rupees with commas, percentages with one decimal and lakh figures.",
+  "mistakes": "- **Expecting `6 / 2` to be `3`.** `/` always gives a float.\n- **Using `//` for averages.** It throws the decimals away.\n- **Trusting `round()` on halves.** `round(2.5)` is `2`.\n- **Expecting `:,` to give lakh grouping.** It groups in threes; divide by 1e5 and write lakh.\n- **Rounding the stored value.** Keep it whole and round in the f-string.",
+  "terms": [
+   [
+    "int, float, str",
+    "Whole numbers, numbers with a decimal point, and text."
+   ],
+   [
+    "Floor division (`//`)",
+    "Division that rounds down to a whole number."
+   ],
+   [
+    "Remainder (`%`)",
+    "What is left over after floor division."
+   ],
+   [
+    "f-string",
+    "A string starting with f that fills in `{expressions}`, such as f'₹{revenue:,.0f}'."
+   ],
+   [
+    "Format spec",
+    "The part after the colon in `{x:,.0f}` that sets commas, decimals or %."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Download Python: active Python releases (3.15 and 3.14, Dec 2026)",
+    "by": "Python Software Foundation",
+    "url": "https://www.python.org/downloads/",
+    "use": "Python 3.15 is the newest release (9 Oct 2026); 3.14 still gets bug fixes."
+   },
+   {
+    "title": "The Python Tutorial, 3. An Informal Introduction to Python (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "use": "\"Division (/) always returns a float\"; // and % with worked examples."
+   },
+   {
+    "title": "Built-in Types (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/stdtypes.html",
+    "use": "round() rounds half to even; // rounds towards minus infinity."
+   },
+   {
+    "title": "The Python Tutorial, 7. Input and Output (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "use": "f-strings and the = specifier."
+   },
+   {
+    "title": "string: Format Specification Mini-Language (3.15 docs)",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/string.html",
+    "use": "The , option inserts a comma every 3 digits."
+   },
+   {
+    "title": "NumPy 2.0.0 Release Notes",
+    "by": "NumPy Developers",
+    "url": "https://numpy.org/doc/stable/release/2.0.0-notes.html",
+    "use": "NumPy 2 scalars print as np.float64(3.0) rather than 3.0."
+   }
+  ]
+ }
+}

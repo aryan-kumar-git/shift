@@ -1,0 +1,105 @@
+{
+ "section": "python",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "python-1",
+   "type": "mcq",
+   "prompt": "What does `print(6 / 2)` show?",
+   "options": [
+    "3.0",
+    "3",
+    "6/2",
+    "An error"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-1",
+   "type": "number",
+   "prompt": "What does `print(50 % 8)` show?",
+   "answer": 2,
+   "unit": "hours left over",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-1",
+   "type": "mcq",
+   "prompt": "Which f-string prints a share such as 0.621 as `62.1%`?",
+   "options": [
+    "f'{share:.1%}'",
+    "f'{share:.1f}'",
+    "f'{share:,}'",
+    "f'{share}%'"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-2",
+   "type": "mcq",
+   "prompt": "`backup = bills`, then `backup.append(0)`. What happens to `bills`?",
+   "options": [
+    "It gains the 0 too: both names share one list",
+    "Nothing: backup is a copy",
+    "It is emptied",
+    "Python raises an error"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-2",
+   "type": "order",
+   "prompt": "Put the steps of \"total the bills per job type\" in order.",
+   "items": [
+    "Start with an empty dict",
+    "Loop over the (job type, bill) pairs",
+    "Add each bill to its type's running total with .get(type, 0)",
+    "Print the dict after the loop"
+   ]
+  },
+  {
+   "lesson": "python-2",
+   "type": "number",
+   "prompt": "How many items does `bills[1:4]` return?",
+   "answer": 3,
+   "unit": "items",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-3",
+   "type": "mcq",
+   "prompt": "A function prints its result but has no `return`. What does `x = f()` store in `x`?",
+   "options": [
+    "None",
+    "The printed value",
+    "0",
+    "The function itself"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-3",
+   "type": "buckets",
+   "prompt": "Which error does each line raise?",
+   "buckets": [
+    "TypeError",
+    "KeyError",
+    "IndexError"
+   ],
+   "items": [
+    {
+     "text": "'Bill: ' + 1360",
+     "bucket": "TypeError"
+    },
+    {
+     "text": "target['warranty'] with no such key",
+     "bucket": "KeyError"
+    },
+    {
+     "text": "bills[8] on an 8-item list",
+     "bucket": "IndexError"
+    }
+   ]
+  }
+ ]
+}
