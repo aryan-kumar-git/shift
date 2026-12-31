@@ -33,6 +33,16 @@ def check_step(s, where):
             if s.get('starter', '').strip() == s['solution'].strip(): pass  # a pre-typed first query is intended
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
+    elif t == 'measure':
+        for k in ('prompt', 'groupBy', 'solution'):
+            if not s.get(k): err(f'{where}: measure step needs {k}')
+        if not re.match(r"^\s*(\[[^\]]+\]|[A-Za-z_][A-Za-z0-9_ ]*?)\s*:?=(?!=)", s.get('solution', '')): err(f'{where}: measure solution must start with "Name ="')
+        gb = s.get('groupBy') or []
+        if not isinstance(gb, list) or not 1 <= len(gb) <= 2: err(f'{where}: measure groupBy must list one or two table[column]')
+        for g in gb if isinstance(gb, list) else []:
+            m = re.match(r"^'?([^'\[]+)'?\[([^\]]+)\]$", str(g).strip())
+            cols = [r[1].lower() for r in db.execute(f'PRAGMA table_info("{m[1]}")')] if m else []
+            if not m or m[2].lower() not in cols: err(f'{where}: measure groupBy {g} is not a table[column] in pitstop.db')
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -79,7 +89,7 @@ for f in sorted((C / 'src' / 'tests').glob('*.json')):
     for i, q in enumerate(T['items']):
         check_step(q, f'{f.name} item {i + 1}')
         if q.get('lesson') not in gear['lessons']: err(f'{f.name} item {i + 1}: lesson must be one of {gear["lessons"]}')
-        if q['type'] not in ('mcq', 'number', 'sql', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
+        if q['type'] not in ('mcq', 'number', 'sql', 'measure', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
     tests[key] = T['items']
 for s in base['sections']:
     for g in s['gears']:

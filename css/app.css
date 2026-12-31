@@ -369,6 +369,8 @@ input[type=range] { width: 100%; accent-color: var(--tcx, var(--blue)); height: 
 .result { font-size: 14px; margin-top: 12px; scroll-margin: 80px 0 200px; }
 .result:empty { display: none; }
 .result .tbl { margin: 0; max-height: 320px; overflow: auto; }
+.measure .tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
+.measure .tbl tr.total > * { font-weight: 600; box-shadow: inset 0 1px 0 var(--line); }
 .result .err { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--red) 9%, var(--panel)); font-family: var(--mono); font-size: 14px; white-space: pre-wrap; }
 
 .clock { font: 600 38px/1 var(--num); margin: 16px 0 12px; }

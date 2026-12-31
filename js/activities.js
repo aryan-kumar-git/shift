@@ -2,6 +2,7 @@
 //   check() -> null (not answered yet) | { correct: bool, note?: string }
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
+import { runMeasure, cell } from './dax.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -150,6 +151,41 @@ export const Activities = {
     };
   },
 
+  measure(step, ctx) {   // DAX-style measure, evaluated by js/dax.js over the practice database, graded against the solution's table
+    const el = h('div', { class: 'q sql measure' }, md(step.prompt));
+    const ta = h('textarea', { class: 'code', rows: 6, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', 'aria-label': 'DAX measure' });
+    ta.value = step.starter || '';
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run measure');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    let last = null;
+    const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const exec = async () => {
+      let db; run.disabled = true;
+      if (!dbReady) out.innerHTML = '<p class="muted">Loading the practice database…</p>';
+      try { db = await ctx.db(); dbReady = true; }
+      catch { run.disabled = false; last = null; status.textContent = 'Not run'; out.innerHTML = '<p class="err">The practice database didn’t load. Check your connection, then run the measure again.</p>'; shown(); return; }
+      try { last = runMeasure(db, ta.value, step.groupBy || []); out.innerHTML = measureTable(last); status.textContent = last.rows.length === 1 ? '1 row' : `${last.rows.length.toLocaleString('en-IN')} rows`; }
+      catch (e) { last = null; out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
+      run.disabled = false; shown();
+    };
+    run.onclick = exec;
+    if (step.schema) el.append(h('details', { class: 'schema' }, `<summary>Tables you can use</summary>${md(step.schema)}`));
+    const con = h('div', { class: 'console' }); con.append(ta, bar);
+    el.append(con, out);
+    return {
+      el, focus: ta, check: async () => {
+        await exec(); if (!last) return null;
+        const ref = runMeasure(await ctx.db(), step.solution, step.groupBy || []);
+        const norm = r => [...r.rows.map(row => row.map((v, i) => i < row.length - 1 ? String(v ?? '').trim().toLowerCase() : cell(v)).join('|')), `total|${cell(r.total)}`];
+        const a = norm(last), b = norm(ref);
+        const same = a.length === b.length && (step.ordered ? a.every((x, i) => x === b[i]) : [...a].sort().join('\n') === [...b].sort().join('\n'));
+        return { correct: same, note: same ? '' : `The numbers don’t match the expected table. One measure that works:\n${step.solution}` };
+      }
+    };
+  },
+
   reveal(step, ctx) {  // predict first (generation effect), then compare and grade yourself
     const el = h('div', { class: 'q' }, md(step.prompt));
     const ta = h('textarea', { rows: 4, placeholder: 'Write your answer before you reveal', 'aria-label': 'Your answer' });
@@ -212,4 +248,11 @@ function table(r) {
   if (!r.columns.length) return '<p class="muted">The query ran but returned no rows.</p>';
   const rows = r.values.slice(0, 50);
   return `<div class="tbl"><table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(v => `<td>${v === null ? '<span class="muted">NULL</span>' : esc(typeof v === 'number' ? Math.round(v * 100) / 100 : v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${r.values.length > 50 ? `<p class="muted">Showing 50 of ${r.values.length} rows</p>` : ''}`;
+}
+function measureTable(r) {
+  const fmt = v => v === null ? '' : typeof v === 'number' && Number.isFinite(v) ? (Math.round(v * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }) : cell(v);
+  const g = r.columns.length - 1;
+  const body = r.rows.map(row => `<tr>${row.map((v, i) => `<td${i >= g ? ' class="n"' : ''}>${esc(i < g ? (v ?? '') : fmt(v))}</td>`).join('')}</tr>`).join('');
+  const total = `<tr class="total">${g ? `<th scope="row"${g > 1 ? ` colspan="${g}"` : ''}>Total</th>` : ''}<td class="n">${esc(fmt(r.total))}</td></tr>`;
+  return `<div class="tbl"><table><thead><tr>${r.columns.map((c, i) => `<th${i >= g ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}${total}</tbody></table></div>${!r.rows.length && g ? '<p class="muted">Every row is blank, so the visual shows only the total.</p>' : ''}`;
 }
