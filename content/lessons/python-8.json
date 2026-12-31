@@ -1,0 +1,219 @@
+{
+ "id": "python-8",
+ "section": "python",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Text fixes and Copy-on-Write",
+ "resume": "clean text labels with .str methods, change values in one .loc step, and assign results back instead of using inplace=",
+ "cues": [
+  "Why do \"Whatsapp\" and \"whatsapp\" need fixing before value_counts?",
+  "Why does `df['a'][mask] = 0` change nothing in pandas 3?",
+  "What should you write instead of `inplace=True`?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks how many WhatsApp leads Pit Stop Dwarka got in 2026. Arjun runs:\n\n```python\nleads = pd.read_sql('SELECT lead_id, source, converted FROM leads WHERE dealer_id = 2', con)\nprint(leads['source'].value_counts())\n```\n```\nsource\nwalk-in     267\nwebsite     172\nwhatsapp    160\nreferral     61\nWhatsapp      6\nName: count, dtype: int64\n```\n\nWhat should he tell her?",
+   "options": [
+    "160",
+    "Six",
+    "166, once both spellings are counted as one source",
+    "It can't be known from this table"
+   ],
+   "answer": 2,
+   "explain": "To pandas, \"Whatsapp\" and \"whatsapp\" are different text. It is the same split you met in SQL."
+  },
+  {
+   "type": "read",
+   "md": "### Clean the labels, then count again\nThe `.str` methods work on every value in a text column at once. pandas' text guide notes they \"exclude missing/NA values automatically\". Chain them and **assign the result back**:\n\n```python\nleads = pd.read_sql('SELECT lead_id, source, converted FROM leads WHERE dealer_id = 2', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nprint(leads['source'].value_counts())\n```\n```\nsource\nwalk-in     267\nwebsite     172\nwhatsapp    166\nreferral     61\nName: count, dtype: int64\n```\n\n`.str.strip()` removes spaces at both ends and `.str.lower()` lower-cases, like `LOWER(TRIM(source))` in SQL. The total is still 666: cleaning merged labels, it lost no rows."
+  },
+  {
+   "type": "mcq",
+   "prompt": "What do the two `nunique()` lines print?\n\n```python\nimport pandas as pd\nsrc = pd.Series([' Whatsapp', 'whatsapp ', 'WhatsApp', 'walk-in'])\nprint(src.nunique())\nprint(src.str.strip().str.lower().nunique())\nprint(src.dtype)\n```",
+   "options": [
+    "4, then 4",
+    "4, then 2",
+    "2, then 2",
+    "4, then 1"
+   ],
+   "answer": 1,
+   "explain": "Four different strings before; after strip and lower, three of them become `whatsapp`, so two remain. The last line prints `str`: pandas 3's text dtype, where older tutorials show `object`."
+  },
+  {
+   "type": "number",
+   "prompt": "Now all branches:\n\n```python\nleads = pd.read_sql('SELECT source FROM leads', con)\nleads['source'] = leads['source'].str.strip().str.lower()\nprint(leads['source'].value_counts()['whatsapp'])\n```\n\nWhat does it print?",
+   "answer": 1911,
+   "unit": "leads",
+   "tolerance": 0,
+   "hint": "1,884 typed \"whatsapp\" plus 27 typed \"Whatsapp\".",
+   "explain": "**1,911 leads**, the same answer you got in SQL with `LOWER(TRIM(source))`."
+  },
+  {
+   "type": "read",
+   "md": "### Copy-on-Write: change values in one step\nIn pandas 3, **Copy-on-Write** is the only mode. Its release notes say any indexing result \"always behaves as if it were a copy\". So two-step \"chained\" assignment changes a copy and is thrown away:\n\n```python\nimport pandas as pd\njobs = pd.DataFrame({'job_type': ['periodic', 'repair', 'periodic'],\n                     'parts_inr': [300, -50, 250]})\njobs['parts_inr'][jobs['parts_inr'] < 0] = 0\nprint(jobs['parts_inr'].tolist())\n```\n```\nChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.\n[300, -50, 250]\n```\n\nThe -50 is still there; pandas only warns (first line of the warning shown). Write it as **one `.loc` step**: `jobs.loc[jobs['parts_inr'] < 0, 'parts_inr'] = 0` prints `[300, 0, 250]`.\n\n> Older tutorials tell you to fix `SettingWithCopyWarning` by adding `.copy()`. In pandas 3 that warning is gone: chained assignment never works, so use `.loc`."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does each line change the DataFrame `jobs` in pandas 3? `jobs` has the columns job_type, parts_inr and hours.",
+   "buckets": [
+    "Changes jobs",
+    "Leaves jobs unchanged"
+   ],
+   "items": [
+    {
+     "text": "`jobs.loc[jobs['parts_inr'] < 0, 'parts_inr'] = 0`",
+     "bucket": "Changes jobs"
+    },
+    {
+     "text": "`jobs['job_type'] = jobs['job_type'].str.lower()`",
+     "bucket": "Changes jobs"
+    },
+    {
+     "text": "`jobs = jobs.dropna(subset=['hours'])`",
+     "bucket": "Changes jobs"
+    },
+    {
+     "text": "`jobs['parts_inr'][jobs['parts_inr'] < 0] = 0`",
+     "bucket": "Leaves jobs unchanged"
+    },
+    {
+     "text": "`jobs['job_type'].fillna('unknown', inplace=True)`",
+     "bucket": "Leaves jobs unchanged"
+    },
+    {
+     "text": "`jobs.drop_duplicates()` on a line of its own",
+     "bucket": "Leaves jobs unchanged"
+    }
+   ],
+   "explain": "One `.loc` step or an assignment back changes `jobs`. Chained assignment and an inplace method on a selected column leave it as it was, and both warn with `ChainedAssignmentError`. A result you never assign also leaves it as it was."
+  },
+  {
+   "type": "read",
+   "md": "### Assign the result, and drop duplicates\npandas 3.1 deprecates `inplace=` on methods such as `dropna`, `drop_duplicates`, `sort_values`, `rename` and `reset_index`. Its notes say that with Copy-on-Write \"users don't need the inplace keyword to avoid a copy of the data\". Running `jobs.drop_duplicates(inplace=True)` now warns:\n```\nPandas4Warning: The inplace keyword in DataFrame.drop_duplicates is deprecated and will be removed in a future version (PDEP-8).\n```\n\nWrite `jobs = jobs.drop_duplicates()` instead.\n\n`duplicated()` marks a row True if it repeats an earlier one, so the first copy is not counted:\n\n```python\nimport pandas as pd\njobs = pd.DataFrame({'job_id': [101, 102, 102, 103, 103, 103],\n                     'parts_inr': [300, 450, 450, 250, 250, 250]})\nprint(jobs.duplicated().sum())\njobs = jobs.drop_duplicates()\nprint(len(jobs))\n```\n```\n3\n3\n```\n\nPass `subset=['job_id']` to compare one column instead of whole rows."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for cleaning the lead source column in order.",
+   "items": [
+    "Count the raw labels with value_counts()",
+    "Assign .str.strip().str.lower() back to the column",
+    "Count again and check the total is unchanged",
+    "Group by the cleaned source for the report"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun's code for Dwarka's leads still shows **6** rows of \"Whatsapp\" afterwards:\n\n```python\nleads['source'][leads['source'] == 'Whatsapp'] = 'whatsapp'\n```\n\nWrite him a two-line code review.",
+   "answer": "One good review:\n\n> \"This is chained assignment: in pandas 3 it changes a copy, so `leads` is untouched and you only get a `ChainedAssignmentError` warning.\n> Write `leads['source'] = leads['source'].str.strip().str.lower()`, which also catches stray spaces and other capitals, then check `value_counts()` again.\"\n\nCheck yours: why it changed nothing, and a one-step fix (an assignment back, or `.loc`)."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-8-c1",
+   "type": "mcq",
+   "prompt": "In pandas 3, `df['a'][df['a'] < 0] = 0`…",
+   "options": [
+    "Changes nothing and warns with ChainedAssignmentError",
+    "Works, with a SettingWithCopyWarning",
+    "Raises KeyError",
+    "Deletes the rows"
+   ],
+   "answer": 0,
+   "explain": "Use `df.loc[df['a'] < 0, 'a'] = 0`."
+  },
+  {
+   "id": "python-8-c2",
+   "type": "mcq",
+   "prompt": "The standard fix for \"Whatsapp\" and \"whatsapp\" counting separately:",
+   "options": [
+    "`df['source'] = df['source'].str.strip().str.lower()`",
+    "`df['source'].lower()`",
+    "`df.drop_duplicates()`",
+    "`df['source'].fillna('whatsapp')`"
+   ],
+   "answer": 0,
+   "explain": "Assign the cleaned column back."
+  },
+  {
+   "id": "python-8-c3",
+   "type": "number",
+   "prompt": "Six rows have job_id 101, 102, 102, 103, 103 and 103, and each repeat is an exact copy of the row. What does `jobs.duplicated().sum()` return?",
+   "answer": 3,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": "The first copy of each is not counted: one extra 102 and two extra 103s."
+  },
+  {
+   "id": "python-8-c4",
+   "type": "mcq",
+   "prompt": "In pandas 3.1, `inplace=True` on `drop_duplicates`…",
+   "options": [
+    "Is deprecated: assign the result instead",
+    "Saves memory",
+    "Is required",
+    "Is the only way to keep the result"
+   ],
+   "answer": 0,
+   "explain": "It warns with Pandas4Warning."
+  }
+ ],
+ "study": {
+  "intro": "Dwarka's lead sources say \"Whatsapp\" and \"whatsapp\", and Arjun's fix changed nothing. This lesson covers cleaning text with .str.strip().str.lower(), checking value_counts before and after, why chained assignment never works under Copy-on-Write in pandas 3, writing .loc instead, assigning results back now inplace= is deprecated, and duplicates.",
+  "mistakes": "- **Counting before cleaning.** Strip and lower-case labels first.\n- **Chained assignment.** It changes a copy; use one `.loc` step.\n- **Adding `.copy()` to silence a warning.** That was pandas 2 advice.\n- **`inplace=True`.** Deprecated in 3.1; assign the result back.\n- **Forgetting the first copy.** `duplicated()` counts only the repeats.",
+  "terms": [
+   [
+    "Copy-on-Write",
+    "pandas 3's rule that every indexing result behaves as a copy."
+   ],
+   [
+    "Chained assignment",
+    "Setting values through two indexing steps, such as `df['a'][mask] = 0`; it never works in pandas 3."
+   ],
+   [
+    "ChainedAssignmentError",
+    "The warning pandas 3 gives for chained assignment."
+   ],
+   [
+    "`str` dtype",
+    "pandas 3's default dtype for text columns."
+   ],
+   [
+    "`duplicated()`",
+    "True for each row that repeats an earlier one."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What's new in 3.0.0 (January 21, 2026)",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "use": "Copy-on-Write: indexing results behave as copies; chained assignment stops working."
+   },
+   {
+    "title": "Migration guides",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/user_guide/migration.html",
+    "use": "ChainedAssignmentError; use loc; inplace on a selected column no longer modifies the frame."
+   },
+   {
+    "title": "What's new in 3.1.0 (October 22, 2026)",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.1.0.html",
+    "use": "inplace keyword deprecated for dropna, drop_duplicates, sort_values and others."
+   },
+   {
+    "title": "Working with text data",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/user_guide/text.html",
+    "use": "Default str dtype; .str methods exclude missing values."
+   },
+   {
+    "title": "pandas.DataFrame.duplicated",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html",
+    "use": "duplicated(keep='first') marks repeats, not the first occurrence."
+   }
+  ]
+ }
+}

@@ -191,7 +191,12 @@
     },
     {
      "n": 3,
-     "title": "Cleaning and joining data"
+     "title": "Cleaning and joining data",
+     "lessons": [
+      "python-7",
+      "python-8",
+      "python-9"
+     ]
     },
     {
      "n": 4,
@@ -1392,7 +1397,10 @@
   "python-3",
   "python-4",
   "python-5",
-  "python-6"
+  "python-6",
+  "python-7",
+  "python-8",
+  "python-9"
  ],
  "bonus": [
   "bay-1"
