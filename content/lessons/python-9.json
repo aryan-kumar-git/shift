@@ -1,0 +1,238 @@
+{
+ "id": "python-9",
+ "section": "python",
+ "gear": 3,
+ "minutes": 14,
+ "title": "merge and concat",
+ "resume": "join tables with merge, keep every row with how='left', catch fan-out with validate= and row counts, and stack tables with concat",
+ "cues": [
+  "What join does `merge` do if you leave out `how=`?",
+  "What does `validate='many_to_one'` check?",
+  "What replaced `df.append` and `applymap`?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun adds branch names to the jobs table. His dealer export left out Kolkata and Lucknow:\n\n```python\njobs = pd.read_sql('SELECT job_id, dealer_id FROM service_jobs', con)\ndealers = pd.read_sql('SELECT dealer_id, name FROM dealers WHERE dealer_id <= 10', con)\nprint(len(jobs))\nprint(len(jobs.merge(dealers, on='dealer_id')))\n```\n```\n4170\n3359\n```\n\nWhy did 811 jobs disappear?",
+   "options": [
+    "`merge` defaults to an inner join, so jobs with no matching dealer are dropped",
+    "Those jobs had NULL hours",
+    "`merge` removes duplicate rows",
+    "The database is read-only"
+   ],
+   "answer": 0,
+   "explain": "Like `JOIN` in SQL, an inner merge keeps only rows with a match on both sides. Adding `how='left'` gives back all 4,170."
+  },
+  {
+   "type": "read",
+   "md": "### merge: inner unless you say otherwise\n`pandas.merge` is declared with `how='inner'`. Some tutorials say merge keeps every left row by default; it does not. (The left-join default belongs to `DataFrame.join`.) `how='left'` is \"similar to a SQL left outer join\", and `indicator=True` adds a `_merge` column saying where each row came from:\n\n```python\nimport pandas as pd\njobs = pd.DataFrame({'job_id': [1, 2, 3, 4], 'dealer_id': [2, 2, 5, 11]})\ndealers = pd.DataFrame({'dealer_id': [2, 5], 'name': ['Dwarka', 'Andheri']})\nboth = jobs.merge(dealers, on='dealer_id', how='left', indicator=True)\nprint(both)\nprint(both['_merge'].value_counts())\n```\n```\n   job_id  dealer_id     name     _merge\n0       1          2   Dwarka       both\n1       2          2   Dwarka       both\n2       3          5  Andheri       both\n3       4         11      NaN  left_only\n_merge\nboth          3\nleft_only     1\nright_only    0\nName: count, dtype: int64\n```\n\n`left_only` rows are jobs with no dealer: worth a look before you report."
+  },
+  {
+   "type": "read",
+   "md": "### Fan-out, and how validate= stops it\nIf a key repeats in the right table, every matching left row is copied once per repeat. pandas' merging guide warns that duplicate keys \"significantly increase the dimensions of the result\". `validate='many_to_one'` checks that keys are unique in the right table and stops if they are not:\n\n```python\nimport pandas as pd\njobs = pd.DataFrame({'job_id': [1, 2, 3], 'dealer_id': [2, 2, 5]})\ndealers = pd.DataFrame({'dealer_id': [2, 2, 5],\n                        'name': ['Dwarka', 'Dwarka Sector 12', 'Andheri']})\nboth = jobs.merge(dealers, on='dealer_id', how='left')\nprint(len(jobs), len(both))\njobs.merge(dealers, on='dealer_id', how='left', validate='many_to_one')\n```\n```\n3 5\npandas.errors.MergeError: Merge keys are not unique in right dataset; not a many-to-one merge\n```\n\nThe error message goes on to list the duplicate keys. Three jobs became five rows without `validate=`; with it, the merge stops. It is the same fan-out you saw with SQL joins."
+  },
+  {
+   "type": "number",
+   "prompt": "Someone added Dwarka's old name as a second row in a dealer lookup table:\n\n```python\njobs = pd.read_sql('SELECT job_id, dealer_id FROM service_jobs WHERE dealer_id = 2', con)\ndealers = pd.DataFrame({'dealer_id': [2, 2], 'name': ['Pit Stop Dwarka', 'Dwarka (old name)']})\nboth = jobs.merge(dealers, on='dealer_id', how='left')\nprint(len(jobs), len(both))\n```\n\nThe first number printed is `364`. What is the second?",
+   "answer": 728,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "Every job matches two dealer rows.",
+   "explain": "**728 rows**: each of the 364 jobs appears twice, so any total from `both` is doubled. Checking `len(both) == len(jobs)` catches it."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of a safe lookup join in order.",
+   "items": [
+    "Check the key is unique in the lookup table",
+    "Merge with how='left', validate='many_to_one' and indicator=True",
+    "Check the row count matches the left table",
+    "Look at the left_only rows",
+    "Group and report"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "January and February job tables are stacked. What does the first `print` show?\n\n```python\nimport pandas as pd\njan = pd.DataFrame({'job_id': [1, 2], 'bill': [1100, 2400]})\nfeb = pd.DataFrame({'job_id': [3, 4], 'bill': [950, 1300]})\nprint(pd.concat([jan, feb]).index.tolist())\nprint(pd.concat([jan, feb], ignore_index=True).index.tolist())\n```",
+   "options": [
+    "[0, 1, 2, 3]",
+    "[1, 2, 3, 4]",
+    "[0, 1, 0, 1]",
+    "An error, because the labels clash"
+   ],
+   "answer": 2,
+   "explain": "`concat` keeps each table's own row labels, so they repeat. With `ignore_index=True` the second line prints `[0, 1, 2, 3]`."
+  },
+  {
+   "type": "read",
+   "md": "### concat, and two removed methods\n- **Stack tables** with `pd.concat([jan, feb], ignore_index=True)`. Older tutorials use `jan.append(feb)`; pandas 2.0 removed it, and it now fails with `AttributeError: 'DataFrame' object has no attribute 'append'`.\n- **Run a function on every cell** with `DataFrame.map`. Older tutorials use `applymap`; pandas 3 removed it, with the same kind of AttributeError.\n\n```python\nimport pandas as pd\nnames = pd.DataFrame({'branch': [' Dwarka', 'Andheri '], 'city': ['Delhi ', ' Mumbai']})\nprint(names.map(str.strip))\n```\n```\n    branch    city\n0   Dwarka   Delhi\n1  Andheri  Mumbai\n```\n\nFor one text column, a column method such as `.str.strip()` is simpler. On a Series, `.map(a_dict)` looks each value up in a dictionary."
+  },
+  {
+   "type": "mcq",
+   "prompt": "What is `branch` for job 4?\n\n```python\nimport pandas as pd\njobs = pd.DataFrame({'job_id': [1, 2, 3, 4], 'dealer_id': [2, 2, 5, 11]})\nnames = {2: 'Dwarka', 5: 'Andheri'}\njobs['branch'] = jobs['dealer_id'].map(names)\nprint(jobs)\n```",
+   "options": [
+    "Dwarka",
+    "KeyError: 11",
+    "NaN",
+    "11"
+   ],
+   "answer": 2,
+   "explain": "Values missing from the dictionary become NaN, quietly. Like a left join, check for NaN after a `.map`."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does each line work in pandas 3?",
+   "buckets": [
+    "Works",
+    "Raises an error"
+   ],
+   "items": [
+    {
+     "text": "`pd.concat([jan, feb], ignore_index=True)`",
+     "bucket": "Works"
+    },
+    {
+     "text": "`names.map(str.strip)`",
+     "bucket": "Works"
+    },
+    {
+     "text": "`jobs.merge(dealers, on='dealer_id', how='left', indicator=True)`",
+     "bucket": "Works"
+    },
+    {
+     "text": "`jan.append(feb)`",
+     "bucket": "Raises an error"
+    },
+    {
+     "text": "`names.applymap(str.strip)`",
+     "bucket": "Raises an error"
+    },
+    {
+     "text": "`validate='many_to_one'` when a dealer_id repeats in dealers",
+     "bucket": "Raises an error"
+    }
+   ],
+   "explain": "`append` and `applymap` are gone (AttributeError). `validate=` raises MergeError on purpose, which is the point of it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks why Arjun's jobs-by-branch report totals 3,359 jobs when Kavya's says 4,170. Answer in two or three sentences.",
+   "answer": "One good answer:\n\n> \"Arjun's dealer list was missing Kolkata and Lucknow, and a plain `merge` keeps only jobs with a matching dealer, so 811 jobs dropped out. Kavya's 4,170 is right. We now merge with `how='left'` and `validate='many_to_one'` and check the row count stays at 4,170.\"\n\nCheck yours: which number is right, why rows were lost, and the check that stops it happening again."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-9-c1",
+   "type": "mcq",
+   "prompt": "With no `how=`, `pd.merge` does…",
+   "options": [
+    "An inner join",
+    "A left join",
+    "An outer join",
+    "A right join"
+   ],
+   "answer": 0,
+   "explain": "Unmatched rows are dropped. `DataFrame.join` is the one that defaults to left."
+  },
+  {
+   "id": "python-9-c2",
+   "type": "mcq",
+   "prompt": "`validate='many_to_one'` checks that…",
+   "options": [
+    "Merge keys are unique in the right table",
+    "Every left row has a match",
+    "No values are NaN",
+    "Both tables have the same length"
+   ],
+   "answer": 0,
+   "explain": "It raises MergeError if a key repeats on the right."
+  },
+  {
+   "id": "python-9-c3",
+   "type": "number",
+   "prompt": "364 Dwarka jobs merge (how='left') with a lookup table where Dwarka's dealer_id appears twice. How many rows come out?",
+   "answer": 728,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": "Each job matches twice: 364 × 2."
+  },
+  {
+   "id": "python-9-c4",
+   "type": "mcq",
+   "prompt": "`df.append` was removed. To stack two tables, use…",
+   "options": [
+    "`pd.concat([a, b], ignore_index=True)`",
+    "`a.merge(b)`",
+    "`a.applymap(b)`",
+    "`a.add(b)`"
+   ],
+   "answer": 0,
+   "explain": "Removed in pandas 2.0."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's jobs-by-branch report lost 811 jobs in a merge. This lesson covers pandas merge: why it defaults to an inner join, keeping every row with how='left', flagging unmatched rows with indicator=True, catching fan-out with validate= and a row-count check, and stacking tables with concat now that append and applymap are gone.",
+  "mistakes": "- **Leaving out `how=`.** You get an inner join that drops unmatched rows.\n- **No row-count check.** Compare `len(result)` with the left table.\n- **Duplicate keys in a lookup table.** Use `validate='many_to_one'`.\n- **`df.append`.** Removed; use `pd.concat`.\n- **`applymap`.** Removed in pandas 3; use `DataFrame.map` or a `.str` method.",
+  "terms": [
+   [
+    "Inner join",
+    "Keeps only rows with a matching key on both sides; merge's default."
+   ],
+   [
+    "Left join",
+    "`how='left'`: keeps every row of the left table."
+   ],
+   [
+    "Fan-out",
+    "Extra rows when a key repeats on the other side of a join."
+   ],
+   [
+    "`indicator=True`",
+    "Adds `_merge`: both, left_only or right_only."
+   ],
+   [
+    "`pd.concat`",
+    "Stacks tables; `ignore_index=True` renumbers the rows."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "pandas.merge",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+    "use": "how='inner' default; left join; validate; indicator and _merge values."
+   },
+   {
+    "title": "Merge, join, concatenate and compare",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+    "use": "Duplicate keys increase the size of the result; DataFrame.join defaults to left."
+   },
+   {
+    "title": "pandas.concat",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.concat.html",
+    "use": "concat and ignore_index."
+   },
+   {
+    "title": "What's new in 2.0.0",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html",
+    "use": "DataFrame.append removed; use concat."
+   },
+   {
+    "title": "What's new in 3.0.0 (January 21, 2026)",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "use": "DataFrame.applymap removed."
+   },
+   {
+    "title": "pandas.DataFrame.map",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.map.html",
+    "use": "DataFrame.map applies a function elementwise; applymap was renamed to map."
+   }
+  ]
+ }
+}

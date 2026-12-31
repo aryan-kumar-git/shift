@@ -1,0 +1,216 @@
+{
+ "id": "python-7",
+ "section": "python",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Missing values and types",
+ "resume": "find and handle missing values on purpose, and turn text columns into numbers and dates the pandas 3 way",
+ "cues": [
+  "Why does `hours == np.nan` never find a blank?",
+  "What happens to an average when you fill blanks with 0?",
+  "What does `errors='coerce'` do in `pd.to_numeric` and `pd.to_datetime`?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya's table of 2026 periodic service jobs has **20** jobs with no hours recorded. Before averaging, Arjun \"tidies\" the column:\n\n```python\njobs['hours'] = jobs['hours'].fillna(0)\n```\n\nWhat happens to the average hours per job?",
+   "options": [
+    "Nothing changes: blanks were skipped anyway",
+    "pandas raises an error",
+    "It falls, because 20 jobs now count as taking zero hours",
+    "It rises"
+   ],
+   "answer": 2,
+   "explain": "Left as blanks, those 20 jobs are skipped by the mean. Filled with 0, they join the count with no hours, so the average drops."
+  },
+  {
+   "type": "read",
+   "md": "### Missing values are NaN\nA blank number in pandas is `NaN` (\"not a number\"). Two rules catch most people:\n- **NaN never equals anything, not even NaN.** pandas' guide shows `np.nan == np.nan` giving `False`. So `== np.nan` can never find a blank. Use `isna()`.\n- **Reductions skip it.** pandas' guide: \"pandas reductions such as Series.std() and DataFrame.std() skip missing values by default\". The same goes for `mean()`.\n\n```python\nimport numpy as np\nimport pandas as pd\nhours = pd.Series([1.5, np.nan, 2.0])\nprint(hours == np.nan)\nprint(hours.isna().sum())\nprint(hours.mean())\n```\n```\n0    False\n1    False\n2    False\ndtype: bool\n1\n1.75\n```\n\nThe mean is (1.5 + 2.0) ÷ 2 = 1.75: the blank left both the total and the count. To count blanks in every column at once, write `df.isna().sum()`."
+  },
+  {
+   "type": "number",
+   "prompt": "The real data, from the course database:\n\n```python\njobs = pd.read_sql(\"SELECT hours FROM service_jobs WHERE job_type = 'periodic'\", con)\nprint(len(jobs), jobs['hours'].count(), jobs['hours'].isna().sum())\nprint(round(jobs['hours'].mean(), 2))\nprint(round(jobs['hours'].fillna(0).mean(), 2))\n```\n\nThe first two lines print `2526 2506 20` and `1.5`. What does the last line print?",
+   "answer": 1.48,
+   "unit": "hours",
+   "tolerance": 0.005,
+   "hint": "The same total hours, divided by all 2,526 jobs instead of the 2,506 with hours.",
+   "explain": "**1.48 hours.** The same two answers you got in SQL: `AVG(hours)` gave 1.5 and `AVG(COALESCE(hours, 0))` gave 1.48. `count()` counts filled-in values, like `COUNT(hours)`."
+  },
+  {
+   "type": "read",
+   "md": "### Drop, fill or leave: choose on purpose\n- **Leave blanks** when you average time per job. The mean skips them; say how many were missing.\n- **Drop rows** you can't use, and assign the result back: `jobs = jobs.dropna(subset=['hours'])`.\n- **Fill with 0** only when blank really means zero, such as \"no parts used\".\n- **Carry the last value forward** with `.ffill()`.\n\nOlder tutorials tell you to write `fillna(method='ffill')`. In pandas 3 that keyword has been removed:\n\n```python\nimport pandas as pd\ns = pd.Series([450.0, None, 620.0])\ns.fillna(method='ffill')\n```\n```\nTypeError: NDFrame.fillna() got an unexpected keyword argument 'method'\n```\n\nWrite `s.ffill()` instead."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A bill column came in as text. What does the last line print?\n\n```python\nimport pandas as pd\nbills = pd.Series(['1200', '850', 'NA?', '₹900'])\nnums = pd.to_numeric(bills, errors='coerce')\nprint(nums.isna().sum())\n```",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "It raises ValueError"
+   ],
+   "answer": 2,
+   "explain": "`errors='coerce'` turns anything it can't read as a number into NaN: here `'NA?'` and `'₹900'` (the rupee sign). Now you can count them and decide what to do, such as stripping the ₹ and trying again."
+  },
+  {
+   "type": "read",
+   "md": "### Text to numbers and dates\n`pd.to_numeric` and `pd.to_datetime` convert text. With `errors='coerce'`, values they can't read become `NaN` (or `NaT`, \"not a time\", for dates). Older tutorials tell you to pass `errors='ignore'`; pandas 3 removed it, and `pd.to_numeric(bills, errors='ignore')` now stops with `ValueError: invalid error value specified`.\n\n```python\njobs = pd.read_sql('SELECT job_id, job_date FROM service_jobs', con)\nprint(jobs['job_date'].dtype)\njobs['job_date'] = pd.to_datetime(jobs['job_date'])\nprint(jobs['job_date'].dtype)\nprint(jobs['job_date'].dt.month.value_counts().sort_index().head(3))\n```\n```\nstr\ndatetime64[us]\njob_date\n1    364\n2    318\n3    351\nName: count, dtype: int64\n```\n\n- Text arrives as `str` in pandas 3 (older tutorials show `object`).\n- Parsed dates are `datetime64[us]` (microseconds). Older tutorials show `datetime64[ns]`.\n- `.dt` gives the parts of a date: `.dt.month`, `.dt.year`, `.dt.month_name()`."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Job cards were typed in DD/MM/YYYY. What is the third value of `dates`?\n\n```python\nimport pandas as pd\nd = pd.Series(['14/03/2026', '02/11/2026', '31/02/2026'])\ndates = pd.to_datetime(d, format='%d/%m/%Y', errors='coerce')\nprint(dates)\n```",
+   "options": [
+    "2026-03-02",
+    "An error stops the code",
+    "2026-02-28",
+    "NaT"
+   ],
+   "answer": 3,
+   "explain": "There is no 31 February, so `errors='coerce'` makes it `NaT`. The output is `2026-03-14`, `2026-11-02`, `NaT`, then `dtype: datetime64[us]`. Passing `format=` makes 02/11 read as 2 November, not 11 February."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort each line by what it does in pandas 3. `hours` is a Series with some blanks.",
+   "buckets": [
+    "Works",
+    "Raises an error",
+    "Runs but gives a wrong answer"
+   ],
+   "items": [
+    {
+     "text": "`hours.isna().sum()` to count blanks",
+     "bucket": "Works"
+    },
+    {
+     "text": "`hours.ffill()` to carry values forward",
+     "bucket": "Works"
+    },
+    {
+     "text": "`hours.fillna(method='ffill')`",
+     "bucket": "Raises an error"
+    },
+    {
+     "text": "`pd.to_numeric(hours, errors='ignore')`",
+     "bucket": "Raises an error"
+    },
+    {
+     "text": "`hours[hours == np.nan]` to list the blanks",
+     "bucket": "Runs but gives a wrong answer"
+    },
+    {
+     "text": "`hours.fillna(0).mean()` for average time per job",
+     "bucket": "Runs but gives a wrong answer"
+    }
+   ],
+   "explain": "`== np.nan` returns an empty result, because NaN equals nothing. Filling with 0 drags the average down. The removed keywords stop with TypeError and ValueError."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks: *\"How long does a periodic service take on average?\"* Write a two-sentence answer from the numbers in this lesson.",
+   "answer": "One good answer:\n\n> \"A periodic service took **1.5 hours** on average in 2026, across the 2,506 of 2,526 jobs where hours were recorded. The other 20 have no hours, so I left them out rather than count them as zero, which would wrongly give 1.48.\"\n\nCheck yours: the number, how many values it is based on, and what you did with the blanks."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-7-c1",
+   "type": "mcq",
+   "prompt": "`hours == np.nan` returns…",
+   "options": [
+    "False for every row, even the blanks",
+    "True for the blanks",
+    "An error",
+    "The number of blanks"
+   ],
+   "answer": 0,
+   "explain": "NaN equals nothing. Use `hours.isna()`."
+  },
+  {
+   "id": "python-7-c2",
+   "type": "number",
+   "prompt": "What does `pd.Series([100, np.nan, 300]).mean()` return?",
+   "answer": 200,
+   "unit": "as a number",
+   "tolerance": 0,
+   "explain": "The blank is skipped: (100 + 300) ÷ 2 = **200.0**."
+  },
+  {
+   "id": "python-7-c3",
+   "type": "mcq",
+   "prompt": "In pandas 3, `pd.to_datetime` on a column of text dates like '2026-03-14' gives the dtype…",
+   "options": [
+    "datetime64[us]",
+    "datetime64[ns]",
+    "str",
+    "object"
+   ],
+   "answer": 0,
+   "explain": "Microseconds is the new default. Older tutorials show `[ns]`."
+  },
+  {
+   "id": "python-7-c4",
+   "type": "mcq",
+   "prompt": "`fillna(method='ffill')` was removed in pandas 3. Use…",
+   "options": [
+    "`.ffill()`",
+    "`.fillna(0)`",
+    "`.dropna()`",
+    "`errors='ignore'`"
+   ],
+   "answer": 0,
+   "explain": "It carries the last value forward."
+  }
+ ],
+ "study": {
+  "intro": "Twenty of Kavya's periodic jobs have no hours recorded. This lesson covers missing values in pandas 3: NaN, why == np.nan finds nothing, isna, dropna and fillna, why filling with 0 changes the mean, and converting text with to_numeric and to_datetime using errors='coerce', now that errors='ignore' and fillna(method=) are gone.",
+  "mistakes": "- **Testing `== np.nan`.** Use `isna()`.\n- **Filling blanks with 0 before a mean.** It drags the average down.\n- **Hiding the blanks.** Say how many values were missing.\n- **`errors='ignore'`.** Removed in pandas 3; use `errors='coerce'` and count the NaN.\n- **`fillna(method='ffill')`.** Removed; write `.ffill()`.",
+  "terms": [
+   [
+    "NaN",
+    "pandas' marker for a missing number, and for missing text in the `str` dtype."
+   ],
+   [
+    "NaT",
+    "\"Not a time\": a missing or unreadable date."
+   ],
+   [
+    "`isna()`",
+    "True where a value is missing; `.sum()` counts them."
+   ],
+   [
+    "`errors='coerce'`",
+    "Turns values that can't be converted into NaN or NaT."
+   ],
+   [
+    "`datetime64[us]`",
+    "pandas 3's default dtype for parsed dates, in microseconds."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Working with missing data",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+    "use": "NaN comparisons, isna, reductions skip missing values by default."
+   },
+   {
+    "title": "What's new in 3.0.0 (January 21, 2026)",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "use": "fillna(method=) and errors=\"ignore\" removed; dates parse to microseconds."
+   },
+   {
+    "title": "pandas.to_datetime",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html",
+    "use": "errors is \"raise\" or \"coerce\"; coerce sets invalid parsing to NaT."
+   },
+   {
+    "title": "Migration guides",
+    "by": "pandas documentation",
+    "url": "https://pandas.pydata.org/docs/user_guide/migration.html",
+    "use": "Missing values in the new str dtype are always NaN."
+   }
+  ]
+ }
+}

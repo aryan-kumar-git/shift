@@ -1,0 +1,93 @@
+{
+ "section": "python",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "python-7",
+   "type": "number",
+   "prompt": "What does `pd.Series([200, np.nan, 400]).mean()` return?",
+   "answer": 300,
+   "unit": "as a number",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-7",
+   "type": "mcq",
+   "prompt": "What does `pd.to_numeric(bills, errors='coerce')` do with a value like '₹900'?",
+   "options": [
+    "Turns it into NaN",
+    "Strips the ₹ and keeps 900",
+    "Stops with ValueError",
+    "Leaves it as text"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-8",
+   "type": "mcq",
+   "prompt": "In pandas 3, what does `jobs['parts_inr'][jobs['parts_inr'] < 0] = 0` do?",
+   "options": [
+    "Changes nothing and warns with ChainedAssignmentError",
+    "Sets the negative values to 0",
+    "Raises SettingWithCopyWarning",
+    "Drops the negative rows"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-8",
+   "type": "buckets",
+   "prompt": "Does each line change `leads`?",
+   "buckets": [
+    "Changes leads",
+    "Leaves leads unchanged"
+   ],
+   "items": [
+    {
+     "text": "`leads['source'] = leads['source'].str.lower()`",
+     "bucket": "Changes leads"
+    },
+    {
+     "text": "`leads['source'].fillna('unknown', inplace=True)`",
+     "bucket": "Leaves leads unchanged"
+    }
+   ]
+  },
+  {
+   "lesson": "python-9",
+   "type": "mcq",
+   "prompt": "Which join does `jobs.merge(dealers, on='dealer_id')` do?",
+   "options": [
+    "Inner",
+    "Left",
+    "Outer",
+    "Cross"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "python-9",
+   "type": "number",
+   "prompt": "Jobs with dealer_id 2, 2 and 5 merge (how='left') with a dealers table where dealer_id 2 appears twice and 5 once. How many rows come out?",
+   "answer": 5,
+   "unit": "rows",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-9",
+   "type": "mcq",
+   "prompt": "`applymap` was removed in pandas 3. What replaces it?",
+   "options": [
+    "`DataFrame.map`",
+    "`pd.concat`",
+    "`DataFrame.append`",
+    "`pd.merge`"
+   ],
+   "answer": 0,
+   "shuffle": true
+  }
+ ]
+}
