@@ -2,6 +2,7 @@
 //   check() -> null (not answered yet) | { correct: bool, note?: string }
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
+import { evaluate, inspect, show, isErr, colName, cellAt } from './formula.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -150,6 +151,66 @@ export const Activities = {
     };
   },
 
+  sheet(step) {  // a small spreadsheet: type a formula into the target cell, see the value or the Excel error, grade the value
+    const el = h('div', { class: 'q sql sheet' }, md(step.prompt));
+    const tgt = cellAt(step.target), grid = step.grid || [];
+    const rows = Math.max(grid.length, tgt.r + 1), cols = Math.max(...grid.map(r => r.length), tgt.c + 1);
+    let head = '<th scope="col"><span class="sr-only">Row</span></th>'; for (let c = 0; c < cols; c++) head += `<th scope="col">${colName(c)}</th>`;
+    let body = '';
+    for (let r = 0; r < rows; r++) {
+      body += `<tr><th scope="row">${r + 1}</th>`;
+      for (let c = 0; c < cols; c++) {
+        const raw = grid[r] ? grid[r][c] : undefined; const isT = r === tgt.r && c === tgt.c;
+        let v = raw === undefined || raw === null ? '' : raw;
+        if (typeof v === 'string' && v.startsWith('=')) { try { v = show(evaluate(v, grid)); } catch { v = '#VALUE!'; } }
+        else v = show(v);
+        body += `<td class="${isT ? 'target' : typeof raw === 'number' ? 'n' : ''}"${isT ? ' data-target=""' : ''}>${isT ? '' : esc(v)}</td>`;
+      }
+      body += '</tr>';
+    }
+    const sheetEl = h('div', { class: 'tbl sheet-grid' }, `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+    const cellOut = sheetEl.querySelector('[data-target]');
+    const ta = h('input', { type: 'text', class: 'code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'go', 'aria-label': `Formula for cell ${step.target}`, placeholder: '=' });
+    ta.value = step.starter || '';
+    const name = h('span', { class: 'cell-name', 'aria-hidden': 'true' }, esc(step.target));
+    const fbar = h('div', { class: 'formula-bar' }); fbar.append(name, ta);
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run formula');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    let last = null;
+    const exec = () => {
+      const f = ta.value.trim(); last = null; cellOut.textContent = ''; cellOut.classList.remove('bad');
+      if (!f) { out.innerHTML = `<p class="err">Type a formula for ${esc(step.target)} first, starting with =.</p>`; status.textContent = 'Not run'; return; }
+      if (!f.startsWith('=')) { out.innerHTML = '<p class="err">Start the formula with an equals sign, for example =SUM(B2:B5). Without it, the cell holds plain text.</p>'; status.textContent = 'Not run'; return; }
+      try {
+        const v = evaluate(f, grid), info = inspect(f); last = { v, ...info };
+        cellOut.textContent = show(v);
+        if (isErr(v)) { cellOut.classList.add('bad'); out.innerHTML = `<p class="err">${esc(v.code)}: ${esc(ERR_HELP[v.code] || 'Excel can’t calculate this formula.')}</p>`; status.textContent = 'Error, see below'; }
+        else { out.innerHTML = `<p class="muted">${esc(step.target)} shows ${esc(show(v))}</p>`; status.textContent = show(v); }
+      } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
+    };
+    run.onclick = exec;
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); exec(); } });
+    const con = h('div', { class: 'console' }); con.append(fbar, bar);
+    el.append(sheetEl, con, out);
+    return {
+      el, focus: ta, check: () => {
+        exec(); if (!last) return null;
+        const want = step.answer, v = last.v, tol = step.tolerance ?? 1e-9;
+        const same = typeof want === 'number' ? typeof v === 'number' && Math.abs(v - want) <= Math.max(tol, 1e-9 * Math.abs(want))
+          : typeof want === 'boolean' ? v === want
+          : typeof want === 'string' && want.startsWith('#') ? isErr(v) && v.code === want.toUpperCase()
+          : !isErr(v) && typeof v !== 'boolean' && show(v).trim().toLowerCase() === String(want).trim().toLowerCase();
+        const missing = (step.mustUse || []).filter(fn => !last.fns.has(String(fn).toUpperCase()));
+        let refsNeeded = false; try { refsNeeded = inspect(step.solution).refs; } catch { }
+        if (same && missing.length) return { correct: false, note: `The value is right, but this step asks you to use ${missing.join(' and ')}. One formula that works:\n${step.solution}` };
+        if (same && refsNeeded && !last.refs) return { correct: false, note: `The value is right, but the formula types the numbers in. Point it at the cells instead, so it updates when they change. One formula that works:\n${step.solution}` };
+        return { correct: same, note: same ? '' : `Your formula gives ${show(v)} and the expected value is ${show(want)}. One formula that works:\n${step.solution}` };
+      }
+    };
+  },
+
   reveal(step, ctx) {  // predict first (generation effect), then compare and grade yourself
     const el = h('div', { class: 'q' }, md(step.prompt));
     const ta = h('textarea', { rows: 4, placeholder: 'Write your answer before you reveal', 'aria-label': 'Your answer' });
@@ -207,6 +268,14 @@ export const Activities = {
   }
 };
 
+const ERR_HELP = {
+  '#DIV/0!': 'the formula divides by zero or by an empty cell. Check the cell you divide by.',
+  '#N/A': 'the value you looked up isn’t in the lookup range. Check the spelling, or use exact match.',
+  '#VALUE!': 'a text value is used where a number is needed, or an argument is the wrong kind. Check each cell the formula uses.',
+  '#REF!': 'the formula points outside the range it was given. Check the column or row number.',
+  '#NAME?': 'Excel doesn’t recognise a name in the formula. Check the function name, and put text inside quote marks.',
+  '#NUM!': 'the numbers can’t give a result, such as a rate that never converges. Check the inputs.'
+};
 function fmt(s) { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 function table(r) {
   if (!r.columns.length) return '<p class="muted">The query ran but returned no rows.</p>';

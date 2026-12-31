@@ -33,6 +33,13 @@ def check_step(s, where):
             if s.get('starter', '').strip() == s['solution'].strip(): pass  # a pre-typed first query is intended
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
+    elif t == 'sheet':
+        for k in ('prompt', 'grid', 'target', 'solution', 'answer'):
+            if k not in s: err(f'{where}: sheet step needs {k}')
+        if not re.fullmatch(r'[A-Z]{1,3}[0-9]+', str(s.get('target', ''))): err(f'{where}: sheet target must be a cell such as D2')
+        if not str(s.get('solution', '')).startswith('='): err(f'{where}: sheet solution must start with =')
+        if not isinstance(s.get('grid'), list) or not all(isinstance(r, list) for r in s.get('grid', [])): err(f'{where}: sheet grid must be a list of rows')
+        if 'mustUse' in s and not all(isinstance(x, str) for x in s['mustUse']): err(f'{where}: sheet mustUse must be function names')
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -53,7 +60,7 @@ for f in sorted((C / 'lessons').glob('*.json')):
     for q in L['cards']:
         if q['id'] in card_ids: err(f'duplicate card id {q["id"]}')
         card_ids.add(q['id']); check_step(q, f'{L["id"]} card {q["id"]}')
-        if q['type'] not in ('mcq', 'number', 'sql', 'reveal'): err(f'{q["id"]}: review cards must be quick types')
+        if q['type'] not in ('mcq', 'number', 'sql', 'sheet', 'reveal'): err(f'{q["id"]}: review cards must be quick types')
     lessons.append(L)
 ids = {l['id'] for l in lessons}
 for lid in base['path'] + base['bonus']:
@@ -79,7 +86,7 @@ for f in sorted((C / 'src' / 'tests').glob('*.json')):
     for i, q in enumerate(T['items']):
         check_step(q, f'{f.name} item {i + 1}')
         if q.get('lesson') not in gear['lessons']: err(f'{f.name} item {i + 1}: lesson must be one of {gear["lessons"]}')
-        if q['type'] not in ('mcq', 'number', 'sql', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
+        if q['type'] not in ('mcq', 'number', 'sql', 'sheet', 'buckets', 'order'): err(f'{f.name} item {i + 1}: test items must be checkable types')
     tests[key] = T['items']
 for s in base['sections']:
     for g in s['gears']:
