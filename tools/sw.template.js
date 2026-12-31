@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   // course content: try the network first so new lessons appear, but never wait more than 3 s on a weak signal,
   // and never keep an error page or a Wi-Fi login page as the offline copy
   if (url.pathname.includes('/content/')) { e.respondWith(content(e.request)); return; }
-  if (url.pathname.includes('/vendor/pyodide/')) { e.respondWith(pyodide(e.request)); return; }
+  if (url.pathname.includes('/vendor/pyodide/')) { e.respondWith(pyodide(e)); return; }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
 });
 
@@ -35,10 +35,24 @@ async function content(req) {
   return r || net;                           // nothing saved yet: wait for the network after all
 }
 
-async function pyodide(req) {               // cache first; a miss is fetched once and kept for offline use
+// The Python worker fetches each file twice (a counted download, then Pyodide's own load), so a second request
+// for a file that is still being saved waits for the copy instead of downloading it again
+const saving = new Map();
+async function pyodide(e) {                 // cache first; a miss is fetched once and kept for offline use
+  const req = e.request, key = req.url.split(/[?#]/)[0];
+  await saving.get(key);
   const hit = await caches.match(req, { ignoreSearch: true });
   if (hit) return hit;
   const r = await fetch(req);
-  if (r.ok) { const copy = r.clone(); caches.open(PY_CACHE).then(c => c.put(req, copy)); }
+  if (r.ok) {
+    const copy = r.clone();
+    const save = (async () => {
+      try { const c = await caches.open(PY_CACHE); await c.put(req, copy); }
+      catch { }                             // storage full: Python still runs, it just needs the network next time
+      finally { saving.delete(key); }
+    })();
+    saving.set(key, save);
+    try { e.waitUntil(save); } catch { }   // keep the service worker alive until the copy is saved
+  }
   return r;
 }

@@ -93,6 +93,11 @@ for s in base['sections']:
 for s in base['sections']:
     if not s.get('resume') and not s.get('note'): err(f'section {s["id"]} needs a resume line or a note saying why it has none')
 
+# Python step: js/pyrun.js lists every Pyodide file with its size for the download question and the progress line
+listed = {f: int(n) for f, n in re.findall(r"\['([\w.+-]+)', (\d+)\]", (ROOT / 'js' / 'pyrun.js').read_text())}
+shipped = {f.name: f.stat().st_size for f in (ROOT / 'vendor' / 'pyodide').iterdir() if f.is_file() and not f.name.startswith('.')}
+if listed != shipped: err(f'js/pyrun.js file sizes do not match vendor/pyodide/: {sorted(set(listed.items()) ^ set(shipped.items()))}')
+
 if errors:
     print('BUILD FAILED'); [print(' -', e) for e in errors]; sys.exit(1)
 
