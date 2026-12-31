@@ -242,7 +242,13 @@ export const Activities = {
     const status = h('span', { class: 'run-status' });
     const bar = h('div', { class: 'run-row' }); bar.append(run, status);
     let last = null;
-    const exec = () => {
+    const shown = () => {   // the target cell inside a wide grid, then the message: never left behind the bottom bar
+      const cr = cellOut.getBoundingClientRect(), br = sheetEl.getBoundingClientRect();
+      if (cr.left < br.left || cr.right > br.right) sheetEl.scrollLeft += cr.left - br.left - (br.width - cr.width) / 2;
+      out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const exec = () => { work(); shown(); };
+    const work = () => {
       const f = ta.value.trim(); last = null; cellOut.textContent = ''; cellOut.classList.remove('bad');
       if (!f) { out.innerHTML = `<p class="err">Type a formula for ${esc(step.target)} first, starting with =.</p>`; status.textContent = 'Not run'; return; }
       if (!f.startsWith('=')) { out.innerHTML = '<p class="err">Start the formula with an equals sign, for example =SUM(B2:B5). Without it, the cell holds plain text.</p>'; status.textContent = 'Not run'; return; }
@@ -261,7 +267,8 @@ export const Activities = {
     el.append(...[sheetEl, loopNote, con, out].filter(Boolean));
     return {
       el, focus: ta, check: () => {   // grading lives in formula.js, so tools/build.py checks each solution with the same rules
-        exec(); if (!last) return null;
+        exec(); if (!ta.value.trim()) return null;
+        if (!last) return { notYet: 'This formula can’t be worked out yet. Fix it using the message under it, then check again.' };   // not graded, so no try used
         return { correct: last.correct, note: last.note };
       }
     };

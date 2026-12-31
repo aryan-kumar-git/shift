@@ -12,7 +12,7 @@ class Rng { constructor(rows) { this.rows = rows; } get h() { return this.rows.l
 
 // ---------- tokens and parser
 const RE = {
-  ws: /\s+/y, str: /"((?:[^"]|"")*)"/y, err: /#(DIV\/0!|N\/A|VALUE!|REF!|NAME\?|NUM!|NULL!)/iy,
+  ws: /\s+/y, str: /"((?:[^"]|"")*)"/y, curly: /["“”„‟]([^"“”„‟]*)["“”„‟]/y, err: /#(DIV\/0!|N\/A|VALUE!|REF!|NAME\?|NUM!|NULL!)/iy,
   ref: /(\$?[A-Za-z]{1,3}\$?\d+)(?::(\$?[A-Za-z]{1,3}\$?\d+))?(?![A-Za-z0-9_(.])/y,
   num: /(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/y, name: /[A-Za-z_][A-Za-z0-9_.]*/y, op: /<=|>=|<>|[-+*/^&%=<>(),]/y
 };
@@ -22,6 +22,7 @@ function tokenize(src) {
   while (i < src.length) {
     if (at(RE.ws)) continue;
     if ((m = at(RE.str))) out.push({ k: 'str', v: m[1].replace(/""/g, '"') });
+    else if ((m = at(RE.curly))) out.push({ k: 'str', v: m[1] });   // “text” typed with curly quotes, as phone keyboards do: Excel on a phone accepts these too
     else if ((m = at(RE.err))) out.push({ k: 'err', v: m[0].toUpperCase() });
     else if ((m = at(RE.ref))) out.push(okCell(m[1]) && (!m[2] || okCell(m[2])) ? { k: 'ref', a: m[1], b: m[2] } : { k: 'name', v: m[0].toUpperCase() });   // ZZZ1 is past column XFD, so Excel reads it as a name
     else if ((m = at(RE.num))) { const v = parseFloat(m[0]); if (!Number.isFinite(v)) throw new SyntaxErr(`The number ${m[0]} is too large: Excel stops at about 1E+308. Use a smaller number.`); out.push({ k: 'num', v }); }
@@ -29,6 +30,8 @@ function tokenize(src) {
     else if ((m = at(RE.op))) out.push({ k: 'op', v: m[0] });
     else if (src[i] === '"') throw new SyntaxErr('A text value is missing its closing quote mark. Put " at the end of the text.');
     else if (src[i] === '{' || src[i] === '}') throw new SyntaxErr('Array constants such as {1,2,3} aren’t supported on this practice sheet yet. Use the cells in the grid instead, with a range such as A2:A5.');
+    else if (src[i] === ':') throw new SyntaxErr('A range needs a cell at each end, such as C2:C5. Whole columns or rows such as C:C or 2:2 aren’t supported on this practice sheet.');
+    else if (src[i] === '!' || (src[i] === "'" && /^'[^']*'!/.test(src.slice(i)))) throw new SyntaxErr('Everything here is on one sheet, so leave out the sheet name and the !: write C2:C5 instead of Sheet1!C2:C5.');
     else throw new SyntaxErr(`The character ${src[i]} can't be used here. Remove it, or put text inside quote marks.`);
   }
   return out;
@@ -45,6 +48,13 @@ export function parse(src) {
   const isOp = v => t[p] && t[p].k === 'op' && t[p].v === v;
   const expect = (v, msg) => { if (!isOp(v)) throw new SyntaxErr(msg); p++; };
   const nest = () => { if (++depth > MAX_DEPTH) throw new SyntaxErr(TOO_DEEP); };
+  const rng = k => k.a + (k.b ? ':' + k.b : '');
+  const gap = () => {   // the next token starts a new value with nothing joining it to the one before
+    const a = t[p - 1], b = t[p];
+    if (a && a.k === 'ref' && b.k === 'ref') return `A space between two ranges asks Excel for the cells they share, which this practice sheet doesn’t support. To use both, put a comma between them: ${rng(a)}, ${rng(b)}.`;
+    return 'Two values sit next to each other with nothing between them. Add an operator such as + or a comma.';
+  };
+  const joined = () => { if (t[p] && t[p].k !== 'op') throw new SyntaxErr(gap()); };
   const bin = (next, ops) => () => { let a = next(); while (t[p] && t[p].k === 'op' && ops.includes(t[p].v)) { const op = t[p++].v; a = { t: 'bin', op, a, b: next() }; } return a; };
   const unary = () => { let n = 0; while (isOp('-') || isOp('+')) if (t[p++].v === '-') n++; const a = primary(); return n ? { t: 'neg', a, n } : a; };   // =--A2 still turns text into a number
   const pct = () => { const a = unary(); let n = 0; while (isOp('%')) { p++; n++; } return n ? { t: 'pct', a, n } : a; };
@@ -59,19 +69,20 @@ export function parse(src) {
     if (k.k === 'name') {
       if (isOp('(')) {
         p++; nest(); const args = [];
-        if (!isOp(')')) for (;;) { args.push(isOp(',') || isOp(')') ? { t: 'blank' } : cmp()); if (isOp(',')) { p++; continue; } break; }
+        if (!isOp(')')) for (;;) { args.push(isOp(',') || isOp(')') ? { t: 'blank' } : cmp()); joined(); if (isOp(',')) { p++; continue; } break; }
         expect(')', `A bracket is missing. Close ${k.v}( with ) after its last argument.`); depth--;
         const name = k.v.replace(/^_XLFN\./, ''); shape(name, args);
+        if (!FN[name] && !LAZY[name] && NOT_YET.has(name)) throw new SyntaxErr(`${name} works in Excel, but this practice sheet doesn’t have it yet. ${ALT[name] || 'Use one of the functions from this lesson instead.'}`);
         return { t: 'fn', name, args };
       }
       if (k.v === 'TRUE' || k.v === 'FALSE') return { t: 'bool', v: k.v === 'TRUE' };
       return { t: 'name', v: k.v };
     }
-    if (k.v === '(') { nest(); const e = cmp(); expect(')', 'A bracket is missing. Every ( needs a matching ).'); depth--; return e; }
+    if (k.v === '(') { nest(); const e = cmp(); joined(); expect(')', 'A bracket is missing. Every ( needs a matching ).'); depth--; return e; }
     throw new SyntaxErr(`The formula has ${k.v} where a value or a cell was expected. Check the operators around it.`);
   }
   const ast = cmp();
-  if (p < t.length) throw new SyntaxErr(isOp(')') ? 'There is a ) without a matching (. Remove it or add the missing (.' : 'Two values sit next to each other with nothing between them. Add an operator such as + or a comma.');
+  if (p < t.length) throw new SyntaxErr(isOp(')') ? 'There is a ) without a matching (. Remove it or add the missing (.' : gap());
   return ast;
 }
 
@@ -231,7 +242,24 @@ const ARITY = { IF: [2, 3], IFERROR: [2, 2], NOT: [1, 1], ROUND: [2, 2], ROUNDUP
   VLOOKUP: [3, 4], XLOOKUP: [3, 6], INDEX: [2, 3], MATCH: [2, 3], PMT: [3, 5], NPV: [2, 255], IRR: [1, 2], LEFT: [1, 2], RIGHT: [1, 2], MID: [3, 3], LEN: [1, 1], TRIM: [1, 1],
   UPPER: [1, 1], LOWER: [1, 1], DATE: [3, 3], YEAR: [1, 1], MONTH: [1, 1], DAY: [1, 1], TEXT: [2, 2],
   SUM: [1, 255], AVERAGE: [1, 255], MIN: [1, 255], MAX: [1, 255], COUNT: [1, 255], COUNTA: [1, 255], AND: [1, 255], OR: [1, 255], CONCAT: [1, 253],
-  SUMIFS: [3, 255], COUNTIFS: [2, 255], AVERAGEIFS: [3, 255], TRUE: [0, 0], FALSE: [0, 0] };
+  SUMIFS: [3, 255], COUNTIFS: [2, 255], AVERAGEIFS: [3, 255], TRUE: [0, 0], FALSE: [0, 0],
+  CONCATENATE: [1, 255], IFNA: [2, 2], NA: [0, 0], ISBLANK: [1, 1], INT: [1, 1], MOD: [2, 2], MEDIAN: [1, 255] };
+// real Excel functions this practice sheet doesn't have, so the message says so instead of #NAME?
+const NOT_YET = new Set(('AGGREGATE AVERAGEA BYCOL BYROW CEILING CEILING.MATH CELL CHAR CHOOSE CHOOSECOLS CHOOSEROWS CLEAN CODE COLUMN COLUMNS CORREL '
+  + 'COUNTBLANK CUMIPMT CUMPRINC DATEDIF DATEVALUE DAVERAGE DAYS DAYS360 DCOUNT DGET DROP DSUM EDATE EFFECT EOMONTH EVEN EXACT EXP FACT FILTER FIND FIXED '
+  + 'FLOOR FLOOR.MATH FORECAST FREQUENCY FV GEOMEAN HLOOKUP HOUR HSTACK HYPERLINK INDIRECT IPMT ISERR ISERROR ISEVEN ISLOGICAL ISNA ISNONTEXT '
+  + 'ISNUMBER ISODD ISTEXT LAMBDA LARGE LN LOG LOG10 LOOKUP MAP MAXIFS MINIFS MINUTE MIRR MODE MODE.SNGL MROUND NETWORKDAYS NOMINAL NOW NPER NUMBERVALUE '
+  + 'OFFSET PERCENTILE PERCENTILE.INC PERCENTRANK PI POWER PPMT PRODUCT PROPER PV QUARTILE QUARTILE.INC QUOTIENT RAND RANDBETWEEN RANK RANK.EQ RATE REDUCE '
+  + 'REPLACE REPT ROW ROWS RRI SCAN SEARCH SECOND SEQUENCE SIGN SLN SLOPE SMALL SORT SORTBY SQRT STDEV STDEV.P STDEV.S SUBSTITUTE SUBTOTAL SUMPRODUCT '
+  + 'SUMSQ SWITCH TAKE TEXTAFTER TEXTBEFORE TEXTJOIN TEXTSPLIT TIME TIMEVALUE TODAY TOCOL TOROW TRANSPOSE TRUNC UNIQUE VALUE VAR VAR.P VAR.S VSTACK '
+  + 'WEEKDAY WEEKNUM WORKDAY XIRR XMATCH XNPV XOR YEARFRAC').split(' '));
+const ALT = {
+  TEXTJOIN: 'Use CONCAT or & instead.', HLOOKUP: 'Use XLOOKUP, or INDEX with MATCH, instead.', LOOKUP: 'Use XLOOKUP instead.', XMATCH: 'Use MATCH instead.',
+  SUMPRODUCT: 'Use SUMIFS, or SUM over a column that multiplies each row, instead.', MAXIFS: 'Use MAX over the rows you want instead.', MINIFS: 'Use MIN over the rows you want instead.',
+  TODAY: 'Type the date with DATE(year, month, day) instead.', NOW: 'Type the date with DATE(year, month, day) instead.', TRUNC: 'Use ROUNDDOWN instead.',
+  ISNUMBER: 'Use ISBLANK, or IFERROR around the calculation, instead.', ISERROR: 'Use IFERROR instead.', ISNA: 'Use IFNA instead.', COUNTBLANK: 'Use COUNTIF(range, "") instead.',
+  CHOOSE: 'Use IFS instead.', SWITCH: 'Use IFS instead.', SUBSTITUTE: 'Use LEFT, MID and RIGHT with & instead.', VALUE: 'Use --A2 to turn text into a number instead.'
+};
 function shape(name, a) {
   const ar = ARITY[name], n = a.length, s = k => k === 1 ? '' : 's';
   if (ar && ar[1] === 0 && n > 0) throw new SyntaxErr(`${name}( ) takes no arguments. Leave the brackets empty, or write ${name} on its own.`);
@@ -348,6 +376,7 @@ function textFmt(v, f) {
 const LAZY = {
   IF(a, x) { const c = bool(sc(ev(a[0], x))); if (isErr(c)) return c; if (c) return a[1].t === 'blank' ? 0 : ev(a[1], x); return a.length < 3 ? false : a[2].t === 'blank' ? 0 : ev(a[2], x); },
   IFERROR(a, x) { const v = ev(a[0], x); return isErr(sc(v)) && !(v instanceof Rng && (v.h > 1 || v.w > 1)) ? ev(a[1], x) : v === null ? 0 : v; },
+  IFNA(a, x) { const v = ev(a[0], x), s = sc(v); return isErr(s) && s.code === '#N/A' && !(v instanceof Rng && (v.h > 1 || v.w > 1)) ? ev(a[1], x) : v === null ? 0 : v; },
   IFS(a, x) {
     for (let i = 0; i < a.length; i += 2) { const c = bool(sc(ev(a[i], x))); if (isErr(c)) return c; if (c) return ev(a[i + 1], x); }
     return E.na;
@@ -447,7 +476,20 @@ const FN = {
   }),
   YEAR: text1(s => part(s, 'y')), MONTH: text1(s => part(s, 'm')), DAY: text1(s => part(s, 'd')),
   TEXT: text1((v, f) => textFmt(v, txt(f))),
-  TRUE: () => true, FALSE: () => false
+  TRUE: () => true, FALSE: () => false,
+  CONCATENATE: (...a) => {   // one value per argument; a whole range belongs in CONCAT
+    let s = '';
+    for (const x of a) {
+      if (x instanceof Rng && (x.h > 1 || x.w > 1)) throw new SyntaxErr('CONCATENATE joins one cell per argument. To join a whole range, use CONCAT, for example CONCAT(A2:A5).');
+      const v = sc(x); if (isErr(v)) return v; s += txt(v);
+    }
+    return s;
+  },
+  NA: () => E.na,
+  ISBLANK: v => v instanceof Rng ? (v.h === 1 && v.w === 1 ? v.rows[0][0] === null : new Rng(v.rows.map(r => r.map(c => c === null)))) : v === null,   // "" is not blank, as in Excel
+  INT: v => { const n = num(sc(v)); return isErr(n) ? n : Math.floor(n); },
+  MOD: (n, d) => { n = num(sc(n)); d = num(sc(d)); if (isErr(n)) return n; if (isErr(d)) return d; if (d === 0) return E.div0; const r = r15(n - d * Math.floor(n / d)); return Object.is(r, -0) ? 0 : r; },   // the sign follows the divisor, as in Excel
+  MEDIAN: (...a) => { const v = nums(a); if (isErr(v)) return v; if (!v.length) return E.num; v.sort((x, y) => x - y); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; }
 };
 function part(s, k) { s = num(s); if (isErr(s)) return s; if (s < 0) return E.num; return dateOf(s)[k]; }
 function logic(args, f) {
