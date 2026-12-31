@@ -372,6 +372,9 @@ input[type=range] { width: 100%; accent-color: var(--tcx, var(--blue)); height: 
 .result:empty { display: none; }
 .result .tbl { margin: 0; max-height: 320px; overflow: auto; }
 .result .err { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--red) 9%, var(--panel)); font-family: var(--mono); font-size: 14px; white-space: pre-wrap; }
+.result .py-out { margin: 0 0 8px; padding: 12px 14px; max-height: 320px; overflow: auto; border-radius: var(--r-sm); background: var(--panel); font-family: var(--mono); font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.py-ask p { margin: 0 0 10px; }
+.py-ask .key { min-height: 44px; }
 
 .clock { font: 600 38px/1 var(--num); margin: 16px 0 12px; }
 .tip { color: var(--muted); font-size: 15px; }

@@ -1,7 +1,8 @@
 // Interactive step types. Each returns { el, check?, selfPaced? }.
-//   check() -> null (not answered yet) | { correct: bool, note?: string }
+//   check() -> null (not answered yet) | { notYet: string } (not graded; the text says what to fix) | { correct: bool, note?: string }
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
+import * as Py from './pyrun.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -146,6 +147,63 @@ export const Activities = {
         const a = norm(last), b = norm(ref);
         const same = a.length === b.length && (step.ordered ? a.every((x, i) => x === b[i]) : [...a].sort().join('\n') === [...b].sort().join('\n'));
         return { correct: same, note: same ? '' : `One query that works:\n${step.solution}` };
+      }
+    };
+  },
+
+  python(step) {   // Python runs in a Pyodide worker; "check" is Python run after the learner's code, in the same namespace
+    const el = h('div', { class: 'q sql py' }, md(step.prompt));
+    const ta = h('textarea', { class: 'code', rows: 8, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Python code' });
+    ta.value = step.starter || '';
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run code');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const pre = text => text ? `<pre class="py-out">${esc(text)}</pre>` : '';
+    const err = text => `<p class="err">${esc(text)}</p>`;
+    let waiting = 0, asking = null;   // runs waiting or running (Python takes one at a time), and the download question on screen
+    const ask = need => asking ||= new Promise(res => {   // one plain question before any download
+      const size = Py.mb(need.bytes), pk = Py.list(need.names);
+      const text = need.core ? `Python runs on this device. ${pk ? `This code also uses ${pk}, so the first run downloads` : 'The first run downloads'} ${size} once. After that it works offline.`
+        : `This code uses ${pk}, which is not on this device yet. It downloads ${size} once. After that it works offline.`;
+      out.innerHTML = `<div class="py-ask"><p>${esc(text)}</p><button type="button" class="key primary py-get">Download ${esc(Py.list(need.core ? ['Python', ...need.names] : need.names))} (${size})</button></div>`;
+      status.textContent = 'Not run'; shown();
+      out.querySelector('.py-get').onclick = () => { asking = null; res(); };
+    });
+    const progress = (got, total, what) => {
+      out.innerHTML = `<p class="muted py-progress">${got < total ? `Downloading ${esc(what)}: ${Py.mb(got)} of ${Py.mb(total)}` : `Starting ${esc(what)}…`}</p>`;
+    };
+    const exec = async withCheck => {   // { passed } | { failed: note } | { error: message }
+      const code = ta.value, check = withCheck ? step.check : '';
+      waiting++; run.disabled = true; status.textContent = '';
+      try {
+        const need = await Py.need(code, check);
+        if (need) await ask(need);
+        out.innerHTML = `<p class="muted">${Py.started() ? 'Running…' : 'Starting Python…'}</p>`; status.textContent = 'Running';
+        const r = await Py.run(code, check, progress);
+        if (r.timeout) { status.textContent = 'Stopped'; out.innerHTML = err(r.error); return { error: r.error }; }
+        if (!r.ok) { status.textContent = 'Error, see below'; out.innerHTML = pre(r.out) + err(r.error); return { error: r.error }; }
+        if (!r.passed) { status.textContent = 'Check failed'; out.innerHTML = pre(r.out) + err(r.failed); return { failed: r.failed }; }
+        status.textContent = 'Ran'; out.innerHTML = pre(r.out) || '<p class="muted">The code ran and printed nothing.</p>';
+        return { passed: true };
+      } catch (e) {                      // Python could not start: the message says why and what to do
+        status.textContent = 'Not run'; out.innerHTML = err(e.message);
+        return { error: e.message };
+      } finally { if (--waiting === 0) run.disabled = false; shown(); }
+    };
+    run.onclick = () => exec(false);
+    if (step.schema) el.append(h('details', { class: 'schema' }, `<summary>Tables you can use</summary>${md(step.schema)}`));
+    const con = h('div', { class: 'console' }); con.append(ta, bar);
+    el.append(con, out);
+    return {
+      el, focus: ta, check: async () => {
+        if (!ta.value.trim()) return null;
+        const r = await exec(true);
+        if (r.passed) return { correct: true, note: '' };
+        if (r.failed) return { correct: false, note: r.failed };
+        // like the SQL step, code that stops with an error is not graded and costs no try
+        return { notYet: 'The code did not finish, so it was not checked. Fix the problem shown above, then check again.' };
       }
     };
   },

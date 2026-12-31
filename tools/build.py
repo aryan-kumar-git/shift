@@ -33,6 +33,11 @@ def check_step(s, where):
             if s.get('starter', '').strip() == s['solution'].strip(): pass  # a pre-typed first query is intended
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
+    elif t == 'python':   # fields only: the build never runs Pyodide
+        for k in ('prompt', 'check'):
+            if not isinstance(s.get(k), str) or not s[k].strip(): err(f'{where}: python step needs a non-empty "{k}"')
+        for k in ('starter', 'explain'):
+            if k in s and not isinstance(s[k], str): err(f'{where}: python "{k}" must be text')
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -87,6 +92,11 @@ for s in base['sections']:
         if (s['id'], g['n']) in tests: g['test'] = tests[(s['id'], g['n'])]
 for s in base['sections']:
     if not s.get('resume') and not s.get('note'): err(f'section {s["id"]} needs a resume line or a note saying why it has none')
+
+# Python step: js/pyrun.js lists every Pyodide file with its size for the download question and the progress line
+listed = {f: int(n) for f, n in re.findall(r"\['([\w.+-]+)', (\d+)\]", (ROOT / 'js' / 'pyrun.js').read_text())}
+shipped = {f.name: f.stat().st_size for f in (ROOT / 'vendor' / 'pyodide').iterdir() if f.is_file() and not f.name.startswith('.')}
+if listed != shipped: err(f'js/pyrun.js file sizes do not match vendor/pyodide/: {sorted(set(listed.items()) ^ set(shipped.items()))}')
 
 if errors:
     print('BUILD FAILED'); [print(' -', e) for e in errors]; sys.exit(1)
@@ -144,7 +154,7 @@ if '--no-pdf' not in sys.argv:
 assets = ['./', 'index.html', 'manifest.webmanifest']
 for d in ('css', 'js', 'vendor', 'fonts', 'icons', 'art', 'content', 'notes'):
     for f in sorted((ROOT / d).rglob('*')):
-        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts:
+        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts and 'pyodide' not in f.parts:  # Python is cached at runtime, on first use
             assets.append(str(f.relative_to(ROOT)))
 h = hashlib.sha256()
 for a in assets[1:]:
