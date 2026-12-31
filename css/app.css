@@ -364,6 +364,20 @@ input[type=range] { width: 100%; accent-color: var(--tcx, var(--blue)); height: 
 .sql .run-row .btn { display: flex; width: 100%; margin: 0; min-height: 46px; border-radius: 0 0 var(--r-md) var(--r-md); background: var(--code-bar); color: var(--code-ink); box-shadow: none; font-size: 16px; }
 .sql .run-row .btn:active { background: var(--code-bar-press); }
 @media (hover: hover) { .sql .run-row .btn:not(:disabled):hover { background: var(--code-bar-press); box-shadow: none; } }
+/* Sheet: the SQL console's formula bar under a small grid with column letters and row numbers */
+.sheet-grid { margin: 14px 0 0; }
+.sheet-grid table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sheet-grid th, .sheet-grid td { min-width: 44px; height: 36px; padding: 6px 10px; border: 1px solid var(--line); text-align: left; white-space: pre; }   /* pre: spaces in text cells stay visible */
+.sheet-grid thead th, .sheet-grid tbody th { background: var(--slot); color: var(--muted); font-weight: 500; font-size: 13px; text-align: center; }
+.sheet-grid td.n { text-align: right; }
+.sheet-grid td.target { outline: 2px solid var(--blue); outline-offset: -2px; text-align: right; font-weight: 600; }
+.sheet-grid td.target.bad { color: var(--red); }
+.sheet-step .sheet-text { white-space: pre-wrap; font-family: var(--mono); }
+.sheet-step .sheet-loop { margin: 10px 0 0; font-size: 14px; }
+.sheet-step .formula-bar { display: flex; align-items: stretch; margin-top: 14px; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--code-bg); overflow: hidden; }
+.sheet-step .cell-name { display: flex; align-items: center; padding: 0 14px; color: var(--code-ink); opacity: .78; font: 15px/1 var(--mono); border-right: 1px solid var(--code-bar); }
+.sheet-step input.code { flex: 1; min-width: 0; min-height: 52px; padding: 12px 14px; border: 0; background: transparent; color: var(--code-ink); font: 16px/1.4 var(--mono); caret-color: var(--code-ink); }
+.sheet-step input.code:focus { outline: none; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--blue) 35%, transparent); }
 .schema { margin: 10px 0 0; font-size: 15px; }
 .schema summary, .model summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--blue); font-weight: 500; }
 .run-row { position: relative; }
