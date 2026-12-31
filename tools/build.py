@@ -2,13 +2,43 @@
 """Build SHIFT: validate every lesson, compile content/course.json, make note-sheet PDFs, write sw.js.
     python3 tools/build.py            # everything
     python3 tools/build.py --no-pdf   # skip note sheets (faster while editing)
-Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, unknown ids)."""
-import json, sqlite3, sys, hashlib, html, pathlib, re
+Fails loudly if any answer can't be checked (bad option index, SQL that errors or returns nothing, a measure that
+errors or gives only blanks, unknown ids). Measure solutions run in Node through tools/check_measures.mjs."""
+import json, sqlite3, sys, hashlib, html, os, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = ROOT / 'content'
 errors = []
 def err(msg): errors.append(msg)
+measures = []  # measure steps, run together once every lesson has been read
+
+def node_binary():
+    """Node.js from PATH, or the copy that ships inside Playwright for Python."""
+    found = shutil.which('node')
+    if found: return found
+    try:
+        import playwright
+        bundled = pathlib.Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
+        return str(bundled) if bundled.is_file() else None
+    except ImportError:
+        return None
+
+def check_measures(items):
+    """Run every measure solution with js/dax.js (tools/check_measures.mjs), so a typo fails the build."""
+    node = node_binary()
+    if not node:
+        return err('measure steps need Node.js to check their solutions: install Node.js, or Playwright for Python (it includes Node), then build again')
+    try:
+        r = subprocess.run([node, str(ROOT / 'tools' / 'check_measures.mjs')], input=json.dumps(items), capture_output=True, text=True, encoding='utf-8', timeout=300)
+    except subprocess.TimeoutExpired:
+        return err('measure check did not finish within 5 minutes')
+    try:
+        results = json.loads(r.stdout)
+    except ValueError:
+        return err(f'measure check could not run: {(r.stderr or r.stdout).strip()[-600:]}')
+    for x in results:
+        if x.get('error'): err(f'{x["where"]}: measure solution fails: {x["error"]}')
+        elif x.get('blank'): err(f'{x["where"]}: measure solution gives only blanks (no rows and no total)')
 
 base = json.loads((C / 'src' / 'course_base.json').read_text())
 db = sqlite3.connect(C / 'db' / 'pitstop.db')
@@ -34,6 +64,7 @@ def check_step(s, where):
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
     elif t == 'measure':
+        before = len(errors)
         for k in ('prompt', 'groupBy', 'solution'):
             if not s.get(k): err(f'{where}: measure step needs {k}')
         if not re.match(r"^\s*(\[[^\]]+\]|[A-Za-z_][A-Za-z0-9_ ]*?)\s*:?=(?!=)", s.get('solution', '')): err(f'{where}: measure solution must start with "Name ="')
@@ -43,6 +74,7 @@ def check_step(s, where):
             m = re.match(r"^'?([^'\[]+)'?\[([^\]]+)\]$", str(g).strip())
             cols = [r[1].lower() for r in db.execute(f'PRAGMA table_info("{m[1]}")')] if m else []
             if not m or m[2].lower() not in cols: err(f'{where}: measure groupBy {g} is not a table[column] in pitstop.db')
+        if len(errors) == before: measures.append({'where': where, 'solution': s['solution'], 'groupBy': gb})   # well formed, so run it
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -97,6 +129,7 @@ for s in base['sections']:
         if (s['id'], g['n']) in tests: g['test'] = tests[(s['id'], g['n'])]
 for s in base['sections']:
     if not s.get('resume') and not s.get('note'): err(f'section {s["id"]} needs a resume line or a note saying why it has none')
+if measures: check_measures(measures)
 
 if errors:
     print('BUILD FAILED'); [print(' -', e) for e in errors]; sys.exit(1)

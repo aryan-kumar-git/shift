@@ -1,5 +1,6 @@
 // Interactive step types. Each returns { el, check?, selfPaced? }.
-//   check() -> null (not answered yet) | { correct: bool, note?: string }
+//   check() -> null (not answered yet) | { correct: bool, note?: string }; it may throw plain(message) when the
+//   answer can't be marked yet, and views.js shows that message on the Check bar without counting a try.
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
 import { runMeasure, cell } from './dax.js';
@@ -20,6 +21,7 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M6.5 6.5l11 11"/><path pathLength="1" d="M17.5 6.5l-11 11"/></svg>';
 const seedOf = s => [...String(s)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 100000, 17);
 let dbReady = false;
+const plain = message => Object.assign(new Error(message), { plain: true });   // a message for the Check bar
 const num = s => { const v = parseFloat(String(s).replace(/[,₹%\s]/g, '').replace('−', '-')); return Number.isFinite(v) ? v : null; };
 
 export const Activities = {
@@ -159,15 +161,15 @@ export const Activities = {
     const run = h('button', { type: 'button', class: 'key run' }, 'Run measure');
     const status = h('span', { class: 'run-status' });
     const bar = h('div', { class: 'run-row' }); bar.append(run, status);
-    let last = null;
+    let last = null, why = '';   // why the last run gave no table: 'empty', 'error' or 'db'
     const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const exec = async () => {
       let db; run.disabled = true;
       if (!dbReady) out.innerHTML = '<p class="muted">Loading the practice database…</p>';
       try { db = await ctx.db(); dbReady = true; }
-      catch { run.disabled = false; last = null; status.textContent = 'Not run'; out.innerHTML = '<p class="err">The practice database didn’t load. Check your connection, then run the measure again.</p>'; shown(); return; }
-      try { last = runMeasure(db, ta.value, step.groupBy || []); out.innerHTML = measureTable(last); status.textContent = last.rows.length === 1 ? '1 row' : `${last.rows.length.toLocaleString('en-IN')} rows`; }
-      catch (e) { last = null; out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
+      catch { run.disabled = false; last = null; why = 'db'; status.textContent = 'Not run'; out.innerHTML = '<p class="err">The practice database didn’t load. Check your connection, then run the measure again.</p>'; shown(); return; }
+      try { last = runMeasure(db, ta.value, step.groupBy || []); why = ''; out.innerHTML = measureTable(last); status.textContent = last.rows.length === 1 ? '1 row' : `${last.rows.length.toLocaleString('en-IN')} rows`; }
+      catch (e) { last = null; why = ta.value.trim() ? 'error' : 'empty'; out.innerHTML = `<p class="err">${esc(e.message)}</p>`; status.textContent = 'Error, see below'; }
       run.disabled = false; shown();
     };
     run.onclick = exec;
@@ -176,8 +178,15 @@ export const Activities = {
     el.append(con, out);
     return {
       el, focus: ta, check: async () => {
-        await exec(); if (!last) return null;
-        const ref = runMeasure(await ctx.db(), step.solution, step.groupBy || []);
+        await exec();
+        if (!last) {
+          if (why === 'empty') return null;
+          throw plain(why === 'db' ? 'The practice database didn’t load, so your measure can’t be checked yet. Check your connection, then press Check again.'
+            : 'Your measure has an error, shown above. Fix it, then press Check again.');
+        }
+        let ref;   // tools/build.py runs every solution, so this only fails if the course itself is broken
+        try { ref = runMeasure(await ctx.db(), step.solution, step.groupBy || []); }
+        catch (e) { throw plain(`This question can’t be marked, because its model answer doesn’t run: ${String(e.message).replace(/\.?$/, '.')} This is a fault in the course, not in your measure. Leave the lesson with the cross at the top.`); }
         const norm = r => [...r.rows.map(row => row.map((v, i) => i < row.length - 1 ? String(v ?? '').trim().toLowerCase() : cell(v)).join('|')), `total|${cell(r.total)}`];
         const a = norm(last), b = norm(ref);
         const same = a.length === b.length && (step.ordered ? a.every((x, i) => x === b[i]) : [...a].sort().join('\n') === [...b].sort().join('\n'));
