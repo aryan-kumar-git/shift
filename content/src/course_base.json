@@ -182,7 +182,12 @@
     },
     {
      "n": 2,
-     "title": "pandas: load, filter and group"
+     "title": "pandas: load, filter and group",
+     "lessons": [
+      "python-4",
+      "python-5",
+      "python-6"
+     ]
     },
     {
      "n": 3,
@@ -1384,7 +1389,10 @@
   "sql-12",
   "python-1",
   "python-2",
-  "python-3"
+  "python-3",
+  "python-4",
+  "python-5",
+  "python-6"
  ],
  "bonus": [
   "bay-1"
