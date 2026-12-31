@@ -2,6 +2,7 @@
 //   check() -> null (not answered yet) | { correct: bool, note?: string }
 //   selfPaced steps call ctx.finish(result) themselves (reveal, speak, ideas).
 import { md, esc } from './content.js';
+import * as Py from './pyrun.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -146,6 +147,58 @@ export const Activities = {
         const a = norm(last), b = norm(ref);
         const same = a.length === b.length && (step.ordered ? a.every((x, i) => x === b[i]) : [...a].sort().join('\n') === [...b].sort().join('\n'));
         return { correct: same, note: same ? '' : `One query that works:\n${step.solution}` };
+      }
+    };
+  },
+
+  python(step) {   // Python runs in a Pyodide worker; "check" is Python run after the learner's code, in the same namespace
+    const el = h('div', { class: 'q sql py' }, md(step.prompt));
+    const ta = h('textarea', { class: 'code', rows: 8, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Python code' });
+    ta.value = step.starter || '';
+    const out = h('div', { class: 'result', 'aria-live': 'polite' });
+    const run = h('button', { type: 'button', class: 'key run' }, 'Run code');
+    const status = h('span', { class: 'run-status' });
+    const bar = h('div', { class: 'run-row' }); bar.append(run, status);
+    const shown = () => out.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const pre = text => text ? `<pre class="py-out">${esc(text)}</pre>` : '';
+    const ask = () => new Promise(res => {   // one plain question before the one-time download
+      out.innerHTML = `<div class="py-ask"><p>Python runs on this device. The first run downloads ${Py.mb(Py.PY_BYTES)} once. After that it works offline.</p><button type="button" class="key primary py-get">Download Python (${Py.mb(Py.PY_BYTES)})</button></div>`;
+      status.textContent = 'Not run'; shown();
+      out.querySelector('.py-get').onclick = () => res();
+    });
+    const progress = (got, total) => { out.innerHTML = `<p class="muted py-progress">Downloading Python: ${Py.mb(got)} of ${Py.mb(total)}</p>`; };
+    const exec = async withCheck => {
+      run.disabled = true; status.textContent = '';
+      try {
+        if (!Py.running() && !(await Py.saved())) await ask();
+        out.innerHTML = '<p class="muted">Starting Python…</p>'; status.textContent = 'Running';
+        const r = await Py.run(ta.value, withCheck ? step.check : '', progress);
+        if (r.timeout) {
+          status.textContent = 'Stopped';
+          out.innerHTML = `<p class="err">The code ran for more than ${Py.TIME_LIMIT / 1000} seconds, so Python was restarted. Look for a loop that never ends, then run it again.</p>`;
+          return { error: 'The code ran too long and was stopped. Look for a loop that never ends.' };
+        }
+        if (!r.ok) { status.textContent = 'Error, see below'; out.innerHTML = pre(r.out) + `<p class="err">${esc(r.error)}</p>`; return { error: r.error }; }
+        if (withCheck && !r.passed) { status.textContent = 'Check failed'; out.innerHTML = pre(r.out) + `<p class="err">The check did not pass: ${esc(r.error)}</p>`; return { failed: r.error }; }
+        status.textContent = 'Ran'; out.innerHTML = pre(r.out) || '<p class="muted">The code ran and printed nothing.</p>';
+        return { passed: true };
+      } catch (e) {
+        status.textContent = 'Not run';
+        out.innerHTML = `<p class="err">Python did not start: ${esc(e.message)}. Check your connection, then run the code again.</p>`;
+        return null;
+      } finally { run.disabled = false; shown(); }
+    };
+    run.onclick = () => exec(false);
+    if (step.schema) el.append(h('details', { class: 'schema' }, `<summary>Tables you can use</summary>${md(step.schema)}`));
+    const con = h('div', { class: 'console' }); con.append(ta, bar);
+    el.append(con, out);
+    return {
+      el, focus: ta, check: async () => {
+        if (!ta.value.trim()) return null;
+        const r = await exec(true); if (!r) return null;
+        if (r.passed) return { correct: true, note: '' };
+        if (r.error) return { correct: false, note: `Your code stopped before the check ran: ${r.error}. Fix that line, then check again.` };
+        return { correct: false, note: `The check did not pass: ${r.failed}` };
       }
     };
   },

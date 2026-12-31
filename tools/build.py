@@ -33,6 +33,11 @@ def check_step(s, where):
             if s.get('starter', '').strip() == s['solution'].strip(): pass  # a pre-typed first query is intended
         except Exception as e:
             err(f'{where}: SQL solution fails: {e}')
+    elif t == 'python':   # fields only: the build never runs Pyodide
+        for k in ('prompt', 'check'):
+            if not isinstance(s.get(k), str) or not s[k].strip(): err(f'{where}: python step needs a non-empty "{k}"')
+        for k in ('starter', 'explain'):
+            if k in s and not isinstance(s[k], str): err(f'{where}: python "{k}" must be text')
     elif t == 'slider':
         if not (s['min'] < s['answer'] < s['max']): err(f'{where}: slider answer outside range')
     elif t == 'speak':
@@ -144,7 +149,7 @@ if '--no-pdf' not in sys.argv:
 assets = ['./', 'index.html', 'manifest.webmanifest']
 for d in ('css', 'js', 'vendor', 'fonts', 'icons', 'art', 'content', 'notes'):
     for f in sorted((ROOT / d).rglob('*')):
-        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts:
+        if f.is_file() and not f.name.startswith(('.', '_')) and f.suffix not in ('.txt',) and 'src' not in f.parts and 'pyodide' not in f.parts:  # Python is cached at runtime, on first use
             assets.append(str(f.relative_to(ROOT)))
 h = hashlib.sha256()
 for a in assets[1:]:
