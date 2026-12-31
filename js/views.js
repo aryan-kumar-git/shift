@@ -243,7 +243,11 @@ async function player(view, { track = null, steps, mode, onAnswer, onDone, exitT
         if (busy) return;                     // a double tap must not count as two tries
         if (askConf && !conf && tries === 0) { warn.textContent = 'Pick how sure you are first. It decides when this comes back for review.'; return; }
         busy = true; let r;
-        try { r = await act.check(); } finally { busy = false; }
+        try { r = await act.check(); }
+        catch (e) {   // a step throws plain(message) when it can't mark yet (activities.js); other errors get a general line. Neither counts as a try.
+          if (!e?.plain) console.warn(e);
+          warn.textContent = e?.plain ? e.message : 'This answer couldn’t be checked. Reload the page, then try again.'; return;
+        } finally { busy = false; }
         if (!r || r.notYet) { warn.textContent = r?.notYet || 'Answer the question first.'; return; }   // no grade, so no try used
         tries++; check.disabled = true;
         const final = r.correct || tries >= 2 || mode !== 'lesson';
