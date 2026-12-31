@@ -1,0 +1,120 @@
+{
+ "section": "python",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "python-10",
+   "type": "mcq",
+   "prompt": "Which chart suits Dwarka's weekly leads across 2026?",
+   "options": [
+    "A line chart in week order",
+    "A pie chart, one slice per week",
+    "Bars sorted by size",
+    "A scatter of week against source"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-10",
+   "type": "order",
+   "prompt": "Put the lines in order to draw and save a chart.",
+   "items": [
+    "fig, ax = plt.subplots()",
+    "by_type.plot(kind='barh', ax=ax)",
+    "ax.set_title('Repairs bring in the most')",
+    "fig.savefig('job_types.png')"
+   ]
+  },
+  {
+   "lesson": "python-10",
+   "type": "mcq",
+   "prompt": "Arjun's bar chart axis starts at ₹9,00,000. What is the problem?",
+   "options": [
+    "Bars must start at zero, or small gaps look huge",
+    "Nothing, it shows the detail",
+    "Bars should start at the average",
+    "Only line charts need an axis"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-11",
+   "type": "mcq",
+   "prompt": "Which call gives a conversion rate with months down the side and sources across the top?",
+   "options": [
+    "leads.pivot_table(values='converted', index='month', columns='source', aggfunc='mean')",
+    "leads.pivot_table(values='month', index='converted', columns='source', aggfunc='sum')",
+    "leads.pivot_table(values='source', index='month', columns='converted', aggfunc='count')",
+    "leads.groupby('source')['month'].sum()"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-11",
+   "type": "number",
+   "prompt": "Raw Dwarka leads show 160 \"whatsapp\" and 6 \"Whatsapp\". How many WhatsApp leads after `.str.strip().str.lower()`?",
+   "answer": 166,
+   "unit": "leads",
+   "tolerance": 0
+  },
+  {
+   "lesson": "python-11",
+   "type": "mcq",
+   "prompt": "A pivot cell shows a 100% conversion rate for referrals in August. What do you check first?",
+   "options": [
+    "How many leads sit behind that cell",
+    "The chart colour",
+    "Whether pandas is up to date",
+    "The September value"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-12",
+   "type": "buckets",
+   "prompt": "Reruns on a colleague's laptop, or breaks?",
+   "buckets": [
+    "Reruns",
+    "Breaks"
+   ],
+   "items": [
+    {
+     "text": "Reading data/dwarka_leads.csv from the shared project folder",
+     "bucket": "Reruns"
+    },
+    {
+     "text": "Reading a file from your own Downloads folder",
+     "bucket": "Breaks"
+    },
+    {
+     "text": "A cell that needs a variable from a deleted cell",
+     "bucket": "Breaks"
+    }
+   ]
+  },
+  {
+   "lesson": "python-12",
+   "type": "mcq",
+   "prompt": "What should you run before sharing a notebook report?",
+   "options": [
+    "Restart Kernel and Run All Cells",
+    "Only the summary cell",
+    "Each cell twice",
+    "Nothing more"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "python-12",
+   "type": "mcq",
+   "prompt": "pandas prints Dwarka's 2026 revenue as ₹18,443,000. SQL gave ₹1,84,43,000. What now?",
+   "options": [
+    "They match: the same number grouped in thousands and in lakh",
+    "Rerun the SQL, the numbers differ",
+    "Trust pandas over SQL",
+    "Divide the pandas figure by 10"
+   ],
+   "answer": 0
+  }
+ ]
+}

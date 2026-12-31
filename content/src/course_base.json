@@ -200,7 +200,12 @@
     },
     {
      "n": 4,
-     "title": "Charts and a notebook report"
+     "title": "Charts and a notebook report",
+     "lessons": [
+      "python-10",
+      "python-11",
+      "python-12"
+     ]
     },
     {
      "n": 5,
@@ -1400,7 +1405,10 @@
   "python-6",
   "python-7",
   "python-8",
-  "python-9"
+  "python-9",
+  "python-10",
+  "python-11",
+  "python-12"
  ],
  "bonus": [
   "bay-1"

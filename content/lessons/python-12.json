@@ -1,0 +1,217 @@
+{
+ "id": "python-12",
+ "section": "python",
+ "gear": 4,
+ "minutes": 13,
+ "title": "A notebook someone can rerun",
+ "resume": "build a notebook report that runs top to bottom on anyone's laptop, checks one number against SQL, and ends with a five-line summary",
+ "cues": [
+  "Why can a notebook work for you and fail for a colleague?",
+  "What should you run before you share a notebook?",
+  "How do you prove one pandas number is right?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's notebook shows \"Conversion 29.3%\" on his laptop. Kavya opens it and runs it top to bottom, and gets `NameError: name 'leads' is not defined`. What is the most likely cause?",
+   "options": [
+    "pandas is broken on Kavya's laptop",
+    "The cell that loaded leads was deleted or moved lower down, and Arjun's session still remembered leads from earlier",
+    "Kavya's laptop is too slow",
+    "The database has changed"
+   ],
+   "answer": 1,
+   "explain": "A notebook remembers everything you ran, in the order you ran it, not the order on the page. Arjun's screen looked fine because of a cell that no longer exists."
+  },
+  {
+   "type": "read",
+   "md": "### Markdown and code cells\nThe JupyterLab docs: \"Jupyter notebooks are documents that combine live runnable code with narrative text (Markdown), equations (LaTeX), images, interactive visualizations and other rich output\". The Notebook docs: \"There are three types of cells: code cells, markdown cells, and raw cells.\"\n\nAnd the key line: \"When a code cell is executed, code that it contains is sent to the kernel associated with the notebook.\" The kernel keeps every variable from every cell you ran, in the order you ran them, until you restart it."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun has three cells:\n\n```python\n# cell 1\nprice = 1000\n# cell 2: add 18% GST\nprice = price * 1.18\n# cell 3\nprint(f'₹{price:,.0f}')\n```\n\nHe runs cell 1, then cell 2, then cell 2 **again** by mistake, then cell 3. What amount does cell 3 print, in rupees?",
+   "answer": 1392,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "1000 × 1.18 × 1.18.",
+   "explain": "It prints **₹1,392**: GST was added twice. Run top to bottom once and it prints ₹1,180. Nothing on the page shows the double run."
+  },
+  {
+   "type": "read",
+   "md": "### Restart and run everything\nIn JupyterLab, the command is labelled **\"Restart Kernel and Run All Cells…\"** (Kernel menu). It throws away everything the kernel remembers and runs each cell from the top.\n\n> Before you share a notebook, run Restart Kernel and Run All Cells. If it finishes without an error and the numbers match, it will run for Kavya too."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the parts of Meera's notebook report in order.",
+   "items": [
+    "Markdown: the question Meera asked",
+    "Load the leads and sales data",
+    "Clean the source spellings",
+    "Pivot and total the numbers",
+    "Chart the finding",
+    "Markdown: the five-line summary"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Paths and encoding\nRead files from a folder inside the project, not from your Downloads folder:\n\n```python\nimport pandas as pd\nleads = pd.read_csv('data/dwarka_leads.csv', encoding='utf-8')\nprint(leads.shape)\nprint(leads.dtypes)\n```\n\n```\n(666, 4)\nlead_id      int64\nlead_date      str\nsource         str\nconverted    int64\ndtype: object\n```\n\n`data/dwarka_leads.csv` works for anyone who copies the whole project folder; `C:/Users/Arjun/Downloads/...` works only on Arjun's laptop.\n\nPython 3.15 uses UTF-8 by default, but its release notes say: \"For best compatibility between versions of Python, ensure that an explicit encoding argument is always provided.\" So pass `encoding='utf-8'`, and the ₹ sign reads the same on Windows with an older Python."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Will each line rerun on Kavya's laptop?",
+   "buckets": [
+    "Reruns for Kavya",
+    "Breaks for Kavya"
+   ],
+   "items": [
+    {
+     "text": "pd.read_csv('data/dwarka_leads.csv', encoding='utf-8') with the data folder shared",
+     "bucket": "Reruns for Kavya"
+    },
+    {
+     "text": "pd.read_csv('C:/Users/Arjun/Downloads/leads (3).csv')",
+     "bucket": "Breaks for Kavya"
+    },
+    {
+     "text": "A chart cell that uses a variable from a cell Arjun deleted",
+     "bucket": "Breaks for Kavya"
+    },
+    {
+     "text": "A notebook that finished Restart Kernel and Run All Cells without errors",
+     "bucket": "Reruns for Kavya"
+    }
+   ],
+   "explain": "Shared relative paths and a clean top-to-bottom run travel. Personal paths and hidden state do not."
+  },
+  {
+   "type": "read",
+   "md": "### Check one number against SQL\nIn the SQL section, Dwarka's 2026 sales revenue came to ₹1,84,43,000. Make the notebook prove it gets the same:\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nsales = pd.read_sql('SELECT price_paid FROM sales WHERE dealer_id = 2', con)\ntotal = sales['price_paid'].sum()\nprint(f'₹{total:,}')\nassert total == 18_443_000, 'does not match the SQL answer'\nprint('matches SQL')\n```\n\n```\n₹18,443,000\nmatches SQL\n```\n\nSame number: Python groups digits in thousands, the course writes lakh and crore. If the total were wrong, the notebook would stop on the spot, and the bottom line of the error would read:\n\n```\nAssertionError: does not match the SQL answer\n```"
+  },
+  {
+   "type": "mcq",
+   "prompt": "In a notebook, a cell that ends with a bare `rate` displays it like `repr`, the first line below. What does it mean?\n\n```python\nimport sqlite3\nimport pandas as pd\ncon = sqlite3.connect('pitstop.db')\nleads = pd.read_sql('SELECT converted FROM leads WHERE dealer_id = 2', con)\nrate = leads['converted'].mean()\nprint(repr(rate))\nprint(rate)\nprint(f'{rate:.1%}')\n```\n\n```\nnp.float64(0.2927927927927928)\n0.2927927927927928\n29.3%\n```",
+   "options": [
+    "np.float64(...) is an error message",
+    "np.float64(0.29...) is the same number with its type label; print() and an f-string show it plainly",
+    "np.float64 rounds the rate to 29%",
+    "It means pandas 3 returned the wrong type"
+   ],
+   "answer": 1,
+   "explain": "A bare value at the end of a cell displays like `repr`. Older tutorials show plain 0.29...; since NumPy 2.0, \"Scalars are now printed as np.float64(3.0) rather than just 3.0.\" For a report, format it: `f'{rate:.1%}'` gives 29.3%."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the five-line summary cell for Meera.",
+   "answer": "One good answer:\n\n> 1. **Sales:** Dwarka sold ₹1.84 crore in 2026, matching the SQL total.\n> 2. **Trend:** the low was April (₹8.0 lakh) and the peak October (₹23.6 lakh).\n> 3. **Leads:** 29.3% of 666 leads converted.\n> 4. **Sources:** referrals convert best (57.4%, only 61 leads); website worst (11.0%, 172 leads).\n> 5. **Caveat:** \"Whatsapp\" and \"whatsapp\" were merged; monthly rates with few leads are noisy.\n\nCheck yours: the headline number, a trend, the best and worst, and one caveat, each in plain words."
+  }
+ ],
+ "cards": [
+  {
+   "id": "python-12-c1",
+   "type": "mcq",
+   "prompt": "Before you share a notebook, run…",
+   "options": [
+    "Restart Kernel and Run All Cells",
+    "Only the last cell",
+    "The cells you changed today",
+    "Nothing: it already worked once"
+   ],
+   "answer": 0,
+   "explain": "It proves the notebook runs top to bottom."
+  },
+  {
+   "id": "python-12-c2",
+   "type": "mcq",
+   "prompt": "The Notebook docs list three types of cells. Which?",
+   "options": [
+    "Code, markdown and raw",
+    "Code, text and chart",
+    "Input, output and error",
+    "Python, SQL and Markdown"
+   ],
+   "answer": 0,
+   "explain": "Jupyter Notebook documentation."
+  },
+  {
+   "id": "python-12-c3",
+   "type": "number",
+   "prompt": "`price = 500`, then a cell `price = price * 1.18` is run twice. What is `price` now, in rupees (to the nearest rupee)?",
+   "answer": 696,
+   "unit": "rupees",
+   "tolerance": 1,
+   "explain": "500 × 1.18 × 1.18 = **696.2**. Once would give 590."
+  },
+  {
+   "id": "python-12-c4",
+   "type": "mcq",
+   "prompt": "Why pass `encoding='utf-8'` when Python 3.15 already defaults to UTF-8?",
+   "options": [
+    "So the file reads the same on older Python versions too",
+    "It makes the file smaller",
+    "pandas 3 requires it",
+    "It speeds up read_csv"
+   ],
+   "answer": 0,
+   "explain": "Python's 3.15 notes advise always giving an explicit encoding."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's notebook gives the right numbers on his laptop and a NameError on Kavya's. This lesson covers Markdown and code cells, why running cells out of order hides bugs, Restart Kernel and Run All Cells before you share, relative paths with encoding='utf-8', checking one number against the SQL answer, and a five-line summary.",
+  "mistakes": "- **Sharing without a clean run.** Restart and run all first.\n- **Paths into your Downloads folder.** Keep data inside the project.\n- **No encoding argument.** Pass encoding='utf-8'.\n- **Trusting a number you never checked.** Assert it against SQL.\n- **Ending on a table.** End on a short plain summary.",
+  "terms": [
+   [
+    "Kernel",
+    "The running Python behind a notebook; it keeps every variable you created."
+   ],
+   [
+    "Markdown cell",
+    "A cell of text: the question, notes and the summary."
+   ],
+   [
+    "Restart Kernel and Run All Cells",
+    "Clears the kernel and runs every cell from the top."
+   ],
+   [
+    "Relative path",
+    "A path inside the project folder, such as data/dwarka_leads.csv."
+   ],
+   [
+    "`assert`",
+    "Stops the notebook if a check fails."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Notebooks (JupyterLab 4.7 documentation)",
+    "by": "Project Jupyter",
+    "url": "https://jupyterlab.readthedocs.io/en/stable/user/notebook.html",
+    "use": "Notebooks combine runnable code with narrative text (Markdown)."
+   },
+   {
+    "title": "The Jupyter Notebook (Notebook documentation)",
+    "by": "Project Jupyter",
+    "url": "https://jupyter-notebook.readthedocs.io/en/stable/notebook.html",
+    "use": "Three types of cells; executed code is sent to the kernel."
+   },
+   {
+    "title": "Commands (JupyterLab 4.7 documentation)",
+    "by": "Project Jupyter",
+    "url": "https://jupyterlab.readthedocs.io/en/stable/user/commands.html",
+    "use": "The command label \"Restart Kernel and Run All Cells…\"."
+   },
+   {
+    "title": "What's New In Python 3.15",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/whatsnew/3.15.html",
+    "use": "UTF-8 by default in 3.15; always give an explicit encoding."
+   },
+   {
+    "title": "NumPy 2.0.0 Release Notes",
+    "by": "NumPy developers",
+    "url": "https://numpy.org/doc/stable/release/2.0.0-notes.html",
+    "use": "NumPy 2 prints scalars as np.float64(...)."
+   }
+  ]
+ }
+}
