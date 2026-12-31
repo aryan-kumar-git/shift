@@ -73,7 +73,8 @@ function lex(src) {
 function nameOf(src) {
   const m = /^\s*(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_ ]*?))\s*:?=(?!=)/.exec(src);
   const name = m ? (m[1] || m[2]).trim() : '';
-  const varBlock = m && m[2] && /^VAR\s/i.test(name) && /\bRETURN\b/i.test(src.slice(m[0].length));   // "VAR x = 1 RETURN x" has no name
+  const rest = m ? src.slice(m[0].length) : '';
+  const varBlock = m && m[2] && /^VAR\s/i.test(name) && /\bRETURN\b/i.test(rest) && !/^\s*VAR\b/i.test(rest);   // "VAR x = 1 RETURN x" has no name; "Var share = VAR t = …" does
   if (name && !varBlock) return [name, m[0].length];
   const s = src.trim();
   if (/^VAR\b/i.test(s)) fail('Give the measure a name before VAR, for example Average price = VAR total = SUM(sales[price_paid]) RETURN DIVIDE(total, COUNTROWS(sales)).');
@@ -276,7 +277,10 @@ function makeEngine(db) {
         break;
       case 'not': return `NOT (${filterSql(node.e, ctx, cols)})`;
       case 'in': return inSql(operand(node.l, ctx, cols), node.items.map(i => operand(i, ctx, cols)));
-      case 'call': if (node.f === 'NOT' && node.args.length === 1) return `NOT (${filterSql(node.args[0], ctx, cols)})`; break;
+      case 'call':
+        if (node.f === 'NOT' && node.args.length === 1) return `NOT (${filterSql(node.args[0], ctx, cols)})`;
+        if (node.f === 'ISBLANK' && node.args.length === 1 && node.args[0].k === 'col') return `(${operand(node.args[0], ctx, cols).sql} IS NULL)`;   // learn.microsoft.com/dax/isblank-function-dax
+        break;
       case 'col': {
         const o = operand(node, ctx, cols);
         if (o.type === 'text') fail(`${o.name} holds text, so it can’t be TRUE or FALSE on its own. Compare it with a value, for example ${o.name} = "${sample(o.col)}".`);
@@ -467,4 +471,8 @@ function measure(db, text, groupBy) {
 }
 
 /** Rounds to 2 dp and turns BLANK into an empty string, for display and grading. */
+// Two measure results match when their numbers agree to about 9 significant figures, so a rate such as 0.01495 is
+// never accepted as 0.01473, while the last-digit noise of a different but equivalent formula is ignored.
+export const same = (x, y) => typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)
+  ? Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y)) : cell(x) === cell(y);
 export const cell = v => isBlank(v) ? '' : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : typeof v === 'number' ? (Number.isFinite(v) ? String(Math.round(v * 100) / 100) : (v > 0 ? 'Infinity' : v < 0 ? '-Infinity' : 'NaN')) : String(v);

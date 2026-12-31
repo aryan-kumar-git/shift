@@ -5,7 +5,7 @@
 import { md, esc } from './content.js';
 import * as Py from './pyrun.js';
 import { calc, gradeSheet, show, isErr, colName, cellAt } from './formula.js';
-import { runMeasure, cell } from './dax.js';
+import { runMeasure, cell, same as sameValue } from './dax.js';
 
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
@@ -301,9 +301,11 @@ export const Activities = {
         let ref;   // tools/build.py runs every solution, so this only fails if the course itself is broken
         try { ref = runMeasure(await ctx.db(), step.solution, step.groupBy || []); }
         catch (e) { throw plain(`This question can’t be marked, because its model answer doesn’t run: ${String(e.message).replace(/\.?$/, '.')} This is a fault in the course, not in your measure. Leave the lesson with the cross at the top.`); }
-        const norm = r => [...r.rows.map(row => row.map((v, i) => i < row.length - 1 ? String(v ?? '').trim().toLowerCase() : cell(v)).join('|')), `total|${cell(r.total)}`];
-        const a = norm(last), b = norm(ref);
-        const same = a.length === b.length && (step.ordered ? a.every((x, i) => x === b[i]) : [...a].sort().join('\n') === [...b].sort().join('\n'));
+        // rows pair up by their labels (in order when step.ordered), then each value is compared as a number, not as rounded text
+        const rowsOf = r => [...r.rows.map(row => ({ k: row.slice(0, -1).map(v => String(v ?? '').trim().toLowerCase()).join('|'), v: row[row.length - 1] })), { k: '\u0000total', v: r.total }];
+        const byLabel = (x, y) => x.k < y.k ? -1 : x.k > y.k ? 1 : 0;
+        const a = rowsOf(last), b = rowsOf(ref); if (!step.ordered) { a.sort(byLabel); b.sort(byLabel); }
+        const same = a.length === b.length && a.every((x, i) => x.k === b[i].k && sameValue(x.v, b[i].v));
         return { correct: same, note: same ? '' : `The numbers don’t match the expected table. One measure that works:\n${step.solution}` };
       }
     };
@@ -383,7 +385,8 @@ function table(r) {
 }
 
 function measureTable(r) {
-  const fmt = v => v === null ? '' : typeof v === 'number' && Number.isFinite(v) ? (Math.round(v * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }) : cell(v);
+  // rates and shares below 1 keep 4 significant figures (0.01495), so two close rates never look the same; larger numbers keep 2 decimals
+  const fmt = v => v === null ? '' : typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-IN', v !== 0 && Math.abs(v) < 1 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 2 }) : cell(v);
   const g = r.columns.length - 1;
   const body = r.rows.map(row => `<tr>${row.map((v, i) => `<td${i >= g ? ' class="n"' : ''}>${esc(i < g ? (v ?? '') : fmt(v))}</td>`).join('')}</tr>`).join('');
   const total = `<tr class="total">${g ? `<th scope="row"${g > 1 ? ` colspan="${g}"` : ''}>Total</th>` : ''}<td class="n">${esc(fmt(r.total))}</td></tr>`;
