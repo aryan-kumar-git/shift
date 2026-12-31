@@ -1,0 +1,213 @@
+{
+ "id": "agile-1",
+ "section": "agile",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Values over rituals",
+ "resume": "use the Agile Manifesto's four values and key principles to judge how a team works, not which meetings it holds",
+ "cues": [
+  "What are the four value pairs of the Agile Manifesto?",
+  "What does \"while there is value in the items on the right\" change?",
+  "Why is \"agile means no documentation\" wrong?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun, on Saathi's next piece of work: *\"We're agile now, so no written spec for booking reminders. We'll just talk.\"* What does the Agile Manifesto actually say about documentation?",
+   "options": [
+    "Documentation is not allowed in agile work",
+    "It values working software over comprehensive documentation, and says the documentation still has value",
+    "It says nothing about documentation",
+    "Every feature needs a full specification before any code"
+   ],
+   "answer": 1,
+   "explain": "The manifesto ranks things. It does not ban the things it ranks lower."
+  },
+  {
+   "type": "read",
+   "md": "### The four values\nIn February 2001, seventeen people met at Snowbird, Utah, and wrote the **Manifesto for Agile Software Development**. It opens: *\"We are uncovering better ways of developing software by doing it and helping others do it.\"* Then four value pairs:\n- **Individuals and interactions** over processes and tools\n- **Working software** over comprehensive documentation\n- **Customer collaboration** over contract negotiation\n- **Responding to change** over following a plan\n\nThe line people skip is the one that matters most:\n\n> \"That is, while there is value in the items on the right, we value the items on the left more.\""
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort each item from the manifesto: is it on the left (valued more) or the right (valued less, still valued)?",
+   "buckets": [
+    "Left: valued more",
+    "Right: still has value"
+   ],
+   "items": [
+    {
+     "text": "Individuals and interactions",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Processes and tools",
+     "bucket": "Right: still has value"
+    },
+    {
+     "text": "Working software",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Comprehensive documentation",
+     "bucket": "Right: still has value"
+    },
+    {
+     "text": "Customer collaboration",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Contract negotiation",
+     "bucket": "Right: still has value"
+    },
+    {
+     "text": "Responding to change",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Following a plan",
+     "bucket": "Right: still has value"
+    }
+   ],
+   "explain": "Each pair is a preference when the two pull against each other. Neither side is thrown away."
+  },
+  {
+   "type": "read",
+   "md": "### Agile is not \"no documentation\"\nSaathi still needs Rakesh's price list, written down and kept current, or it cannot quote a price. Saathi also stores riders' phone numbers, so consent records are not optional either (the governance section covers the DPDP rules).\n\nWhat the manifesto says is narrower: a working chatbot in front of riders matters more than a perfect spec nobody reads. Write the documents people use, such as the price list, the acceptance criteria and the consent wording, and skip the ones written only to be signed.\n\nThe manifesto names values and principles. It does not name a single meeting. A team can hold every stand-up and still not work this way."
+  },
+  {
+   "type": "read",
+   "md": "### A few of the twelve principles\nThe manifesto comes with twelve principles. Some that matter for Saathi:\n1. \"Our highest priority is to satisfy the customer through early and continuous delivery of valuable software.\"\n2. \"Welcome changing requirements, even late in development.\"\n3. \"Deliver working software frequently, from a couple of weeks to a couple of months, with a preference to the shorter timescale.\"\n4. \"Business people and developers must work together daily throughout the project.\"\n5. \"Working software is the primary measure of progress.\"\n6. \"Simplicity--the art of maximizing the amount of work not done--is essential.\"\n\nThe numbers above are for this list only. On the site these are principles 1, 2, 3, 4, 7 and 10. Note the word **software**: the principles were written for software teams."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya's team works in **two-week** Sprints and shows working software at the end of each one. Over the next **12 weeks**, how many times will riders and Kavya see a working version of Saathi's new features?",
+   "answer": 6,
+   "unit": "times",
+   "tolerance": 0,
+   "hint": "12 weeks ÷ 2 weeks.",
+   "explain": "**6 times**. A single release at the end of 12 weeks would give one chance to learn. Two-week Sprints sit at the short end of \"a couple of weeks to a couple of months\", as the principle prefers."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun's update to Meera after six weeks: *\"The design document for booking reminders is 90% complete.\"* No rider has seen a reminder yet. Which principle says this is not real progress?",
+   "options": [
+    "\"Working software is the primary measure of progress.\"",
+    "\"Business people and developers must work together daily throughout the project.\"",
+    "\"Welcome changing requirements, even late in development.\"",
+    "\"Simplicity--the art of maximizing the amount of work not done--is essential.\""
+   ],
+   "answer": 0,
+   "explain": "A document 90% done delivers nothing to a rider. One working reminder sent to a real customer is progress."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh changes two prices in week 5, halfway through the team's plan for booking reminders. Which response fits the manifesto?",
+   "options": [
+    "Refuse the change until the next quarter because the plan is fixed",
+    "Take the change into the next Sprint, update the price list document, and tell riders the new price",
+    "Ignore the price list and let Saathi guess",
+    "Restart the project from the beginning"
+   ],
+   "answer": 1,
+   "explain": "Responding to change over following a plan. The plan and the price list both still exist; they get updated."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite Arjun's line, *\"We're agile, so no spec,\"* as one sentence that fits the manifesto.",
+   "answer": "One good sentence:\n\n> \"We'll write short acceptance criteria for booking reminders with Kavya, keep Rakesh's price list current, and show riders a working reminder in two weeks instead of writing a long spec first.\"\n\nCheck yours: some documentation stays, it is the useful kind, and working software comes early."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-1-c1",
+   "type": "mcq",
+   "prompt": "The Agile Manifesto values working software over…",
+   "options": [
+    "Comprehensive documentation",
+    "Customer collaboration",
+    "Responding to change",
+    "Individuals and interactions"
+   ],
+   "answer": 0,
+   "explain": "Documentation still has value; working software has more."
+  },
+  {
+   "id": "agile-1-c2",
+   "type": "mcq",
+   "prompt": "\"While there is value in the items on the right\" means…",
+   "options": [
+    "The right-hand items still matter, just less",
+    "The right-hand items should be dropped",
+    "Both sides matter equally",
+    "The right-hand items matter more"
+   ],
+   "answer": 0,
+   "explain": "It is a ranking, not a ban."
+  },
+  {
+   "id": "agile-1-c3",
+   "type": "number",
+   "prompt": "How many principles come with the Agile Manifesto?",
+   "answer": 12,
+   "unit": "principles",
+   "tolerance": 0,
+   "explain": "Four values, **twelve** principles."
+  },
+  {
+   "id": "agile-1-c4",
+   "type": "mcq",
+   "prompt": "According to the principles, the primary measure of progress is…",
+   "options": [
+    "Working software",
+    "Pages of documentation",
+    "Hours worked",
+    "Meetings held"
+   ],
+   "answer": 0,
+   "explain": "Principle 7."
+  }
+ ],
+ "study": {
+  "intro": "Arjun says agile means no written spec for Saathi. This lesson covers the 2001 Agile Manifesto: its four value pairs, the line \"while there is value in the items on the right, we value the items on the left more\", a few of its twelve principles, and why agile is a set of values and not \"no documentation\" or a list of meetings.",
+  "mistakes": "- **\"Agile means no documentation\".** The right-hand items still have value.\n- **Reading the values as bans.** They are preferences when two pull against each other.\n- **Counting documents as progress.** Working software is the measure.\n- **Equating agile with stand-ups.** The manifesto names no meetings.\n- **Changing \"software\" to \"products\".** Quote the principles as written.",
+  "terms": [
+   [
+    "Agile Manifesto",
+    "The 2001 statement of four values for software development."
+   ],
+   [
+    "Value pair",
+    "One preference, such as working software over comprehensive documentation."
+   ],
+   [
+    "Agile principles",
+    "The twelve principles published with the manifesto."
+   ],
+   [
+    "Working software",
+    "Software real users can use; the principles call it the primary measure of progress."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Manifesto for Agile Software Development (2001)",
+    "by": "The seventeen manifesto authors",
+    "url": "https://agilemanifesto.org/",
+    "use": "The four value pairs and the line \"while there is value in the items on the right, we value the items on the left more\"."
+   },
+   {
+    "title": "Principles behind the Agile Manifesto",
+    "by": "Agile Manifesto authors",
+    "url": "https://agilemanifesto.org/principles.html",
+    "use": "The twelve principles, quoted verbatim."
+   },
+   {
+    "title": "History: The Agile Manifesto",
+    "by": "agilemanifesto.org",
+    "url": "https://agilemanifesto.org/history.html",
+    "use": "The February 2001 meeting of seventeen people at Snowbird, Utah."
+   }
+  ]
+ }
+}

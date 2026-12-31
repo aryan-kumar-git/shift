@@ -1,0 +1,215 @@
+{
+ "id": "stake-4",
+ "section": "stake",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Choosing elicitation techniques",
+ "resume": "pick an elicitation technique for each stakeholder by what you need to learn from them",
+ "cues": [
+  "How many techniques does BABOK v3 describe?",
+  "When is observation better than an interview?",
+  "Why is elicited information called unconfirmed?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "You want to know how Pooja at the front desk answers price questions today, before Saathi takes some of them over. Which is the best first step?",
+   "options": [
+    "Send Pooja a questionnaire",
+    "Sit at the desk for a busy morning and watch how she handles price calls and WhatsApp messages",
+    "Ask Rakesh how the desk works",
+    "Hold a workshop with all four mechanics"
+   ],
+   "answer": 1,
+   "explain": "People describe their work in a tidier way than they do it. Watching the desk shows the real questions, the real answers and the workarounds."
+  },
+  {
+   "type": "read",
+   "md": "### What elicitation is\nIIBA's task card *Conduct Elicitation* gives the purpose: **\"To draw out, explore, and identify information relevant to the change.\"** Its output is **\"Unconfirmed elicited information captured in a format best suited to the elicitation activity used.\"**\n\nBABOK v3 describes **50 techniques** in chapter 10 and does not rank them. The ones you will use most for elicitation:\n\n| Technique | BABOK v3 |\n|---|---|\n| Interviews | 10.25 |\n| Workshops | 10.50 |\n| Observation | 10.31 |\n| Document analysis | 10.18 |\n| Survey or questionnaire | 10.45 |\n| Focus groups | 10.21 |\n| Prototyping | 10.36 |\n\nThe task card names benchmarking and market analysis, document analysis, interviews, focus groups and workshops as **frequently used**, and adds: **\"Refer to the BABOK Guide for the complete list of techniques.\"**"
+  },
+  {
+   "type": "read",
+   "md": "### Match the technique to the question\nNielsen Norman Group: **\"If we want to know what users actually do, we need to observe them or collect data about their behavior\"** (*User Interviews 101*). Ask yourself what you need to learn, then pick the technique.\n\n| You need to learn | Technique | At Pit Stop Dwarka |\n|---|---|---|\n| What people actually do | Observation | Pooja at the desk in the morning rush |\n| What the records say | Document analysis | Rakesh's price list, last month's job cards |\n| Why someone thinks what they think | Interview | Kavya on why she wants a range |\n| How common something is | Survey or questionnaire | Customers who had a general service |\n| How people react to an idea | Focus group or prototyping | Sample Saathi price replies |\n| What a group can agree | Workshop | Rakesh, Kavya and Meera on the wording |"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which technique fits each thing you need to learn?",
+   "buckets": [
+    "Observation",
+    "Document analysis",
+    "Interview",
+    "Survey or questionnaire"
+   ],
+   "items": [
+    {
+     "text": "How Pooja answers price questions during the morning rush",
+     "bucket": "Observation"
+    },
+    {
+     "text": "Which services the price list covers, and how often it changed this year",
+     "bucket": "Document analysis"
+    },
+    {
+     "text": "Why Kavya prefers a range over an exact price",
+     "bucket": "Interview"
+    },
+    {
+     "text": "What 400 recent customers expected to pay before pick-up",
+     "bucket": "Survey or questionnaire"
+    },
+    {
+     "text": "How many of last month's job cards had parts added after inspection",
+     "bucket": "Document analysis"
+    }
+   ],
+   "explain": "Watch for behaviour, read records for facts, interview for reasons, survey for how common something is."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun sends a short WhatsApp questionnaire to **400** customers who had a general service in the last three months. **60** reply. What is the response rate, in percent?",
+   "answer": 15,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "60 ÷ 400 × 100.",
+   "explain": "**15%**. The people who reply may not be typical: customers with a grievance may be keener to answer. Treat the survey as one input and check it against the job cards."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You want six walk-in customers to react together to three sample Saathi price replies and say what they would expect at pick-up. Which technique is this?",
+   "options": [
+    "A focus group",
+    "Document analysis",
+    "A requirements workshop with Rakesh and Kavya",
+    "Observation"
+   ],
+   "answer": 0,
+   "explain": "The BABOK glossary describes a focus group as a group formed to elicit ideas and attitudes about a product or service, where participants share impressions, preferences and needs, **\"guided by a moderator.\"** Showing sample replies adds a little prototyping."
+  },
+  {
+   "type": "mcq",
+   "prompt": "After the interview, your notes say *\"Inspection adds parts on most general services.\"* What should you do before treating this as a fact?",
+   "options": [
+    "Put it straight into the requirements",
+    "Check it back with Kavya and against last month's job cards, because elicited information is unconfirmed until checked",
+    "Ask Saathi",
+    "Delete it as an opinion"
+   ],
+   "answer": 1,
+   "explain": "IIBA calls the output of elicitation **unconfirmed** for a reason. Confirm it with the stakeholder and, where you can, with records."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write a short elicitation plan for Saathi's price answers: one technique for each of Pooja, the price list, Kavya, Mr Sethi and walk-in customers, with a reason.",
+   "answer": "One good plan:\n\n> **Pooja:** observation, one busy morning, to see the real price questions and answers.\n> **Price list and job cards:** document analysis, to see what is listed and what inspection added.\n> **Kavya:** interview, to understand why she wants a range.\n> **Mr Sethi:** interview, because 40 scooters is a big account with its own needs.\n> **Walk-in customers:** a short questionnaire, to see how common the pick-up surprise is.\n\nThen a workshop with Rakesh, Kavya and Meera to agree the wording. Check yours: each technique fits what you need to learn from that person."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-4-c1",
+   "type": "number",
+   "prompt": "How many techniques does BABOK v3 describe in chapter 10?",
+   "answer": 50,
+   "unit": "techniques",
+   "tolerance": 0,
+   "explain": "Sections 10.1 to 10.50."
+  },
+  {
+   "id": "stake-4-c2",
+   "type": "mcq",
+   "prompt": "The output of Conduct Elicitation is…",
+   "options": [
+    "Unconfirmed elicited information",
+    "Approved requirements",
+    "A signed contract",
+    "A test plan"
+   ],
+   "answer": 0,
+   "explain": "Confirm it before you rely on it."
+  },
+  {
+   "id": "stake-4-c3",
+   "type": "mcq",
+   "prompt": "To learn what people actually do, you should…",
+   "options": [
+    "Observe them or collect data on their behaviour",
+    "Ask them to describe it",
+    "Ask their manager",
+    "Guess"
+   ],
+   "answer": 0,
+   "explain": "NN/g, User Interviews 101."
+  },
+  {
+   "id": "stake-4-c4",
+   "type": "mcq",
+   "prompt": "A focus group is guided by…",
+   "options": [
+    "A moderator",
+    "The sponsor",
+    "A survey form",
+    "The developer"
+   ],
+   "answer": 0,
+   "explain": "BABOK glossary."
+  }
+ ],
+ "study": {
+  "intro": "Before Saathi can answer \"How much for a general service on my Activa?\", you need to know how prices are quoted today. This lesson covers the elicitation techniques in BABOK v3, how to match each one to what you need to learn (watch the desk, read the price list, interview Kavya, survey customers), and why elicited information stays unconfirmed until checked.",
+  "mistakes": "- **Interviewing for everything.** Pick the technique that fits the question.\n- **Asking people what they do.** Watch them or check the records.\n- **Skipping the documents.** The price list and job cards hold facts nobody remembers.\n- **Treating notes as requirements.** Elicited information is unconfirmed until checked.\n- **Trusting one survey.** Check who replied and compare with records.",
+  "terms": [
+   [
+    "Elicitation",
+    "Drawing out, exploring and identifying information relevant to the change."
+   ],
+   [
+    "Observation",
+    "Watching people do their work to see what they actually do."
+   ],
+   [
+    "Document analysis",
+    "Reading existing records, such as price lists and job cards, for facts."
+   ],
+   [
+    "Focus group",
+    "A moderated group that shares ideas and attitudes about a product or service."
+   ],
+   [
+    "Survey or questionnaire",
+    "The same questions sent to many people, to see how common something is."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Task card: Conduct Elicitation (v2.0, 2025)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/contentassets/a326eb5b0b074d1b8067d847b94c31ec/task-card-conduct-elicitation.pdf",
+    "use": "Purpose and output of Conduct Elicitation; frequently used techniques."
+   },
+   {
+    "title": "The Business Analysis Standard: preface (lists BABOK v3 chapter 10 techniques)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/knowledgehub/the-business-analysis-standard/preface/",
+    "use": "BABOK v3 chapter 10 technique names and section numbers; 50 techniques."
+   },
+   {
+    "title": "Task card: Prepare for Elicitation (v2.0, 2025)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/contentassets/f9d6452d436d43ddb73a79267ad146db/task-card-prepare-for-elicitation.pdf",
+    "use": "Frequently used techniques when preparing for elicitation."
+   },
+   {
+    "title": "BABOK Guide v3 glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "Definition of focus group."
+   },
+   {
+    "title": "User Interviews 101 (2023, reviewed 2026)",
+    "by": "Maria Rosala and Kara Pernice, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/user-interviews/",
+    "use": "Observe people or collect behaviour data to learn what they actually do."
+   }
+  ]
+ }
+}

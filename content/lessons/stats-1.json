@@ -1,0 +1,206 @@
+{
+ "id": "stats-1",
+ "section": "stats",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Probability you can use",
+ "resume": "use the complement, conditional probability, independence and Bayes' rule on real lead data",
+ "cues": [
+  "How do you get P(not A) from P(A)?",
+  "How do you check whether two events are independent?",
+  "Why does the base rate matter in Bayes' rule?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop Dwarka had **666** leads in 2026 and **195** of them bought, about 29%. Meera says: *\"So every lead has about a 29% chance of buying, wherever it came from.\"* What is wrong with that?",
+   "options": [
+    "Nothing, 29% applies to every lead",
+    "The chance depends on the source: 19 of 172 website leads bought (11%), but 35 of 61 referrals did (57%)",
+    "Probabilities can't be worked out from past data",
+    "The 29% should be rounded to 30%"
+   ],
+   "answer": 1,
+   "explain": "The overall rate mixes very different groups. Once you know the source, the chance changes: that is conditional probability."
+  },
+  {
+   "type": "read",
+   "md": "### The lead table\nAll Pit Stop Dwarka leads in 2026, from the course database (`leads`, dealer_id 2, source lower-cased so \"Whatsapp\" and \"whatsapp\" count together):\n\n| Source | Leads | Converted |\n|---|---|---|\n| walk-in | 267 | 95 |\n| website | 172 | 19 |\n| whatsapp | 166 | 46 |\n| referral | 61 | 35 |\n| **Total** | **666** | **195** |\n\n### Two rules\n- **Complement.** OpenStax: \"A′ consists of all outcomes that are NOT in A\", and P(A) + P(A′) = 1. So P(not converted) = 1 − 195/666 = 1 − 0.293 = 0.707.\n- **Conditional probability.** P(A | B) = P(A AND B) / P(B), for P(B) greater than zero. \"Given B\" means you shrink the world to the B rows. P(converted | website) = 19/172 = 0.110."
+  },
+  {
+   "type": "number",
+   "prompt": "From the table, what is **P(converted | referral)**, as a percentage to one decimal place?",
+   "answer": 57.4,
+   "unit": "percent",
+   "tolerance": 0.5,
+   "hint": "Only the referral row counts: converted referrals divided by all referrals.",
+   "explain": "35 / 61 = 0.574, so **57.4%**. A referral is about five times as likely to buy as a website lead (11.0%)."
+  },
+  {
+   "type": "read",
+   "md": "### Independence\nOpenStax: \"Two events A and B are independent events if the knowledge that one occurred does not affect the chance the other occurs.\" Any one of these checks is enough:\n- P(A | B) = P(A)\n- P(B | A) = P(B)\n- P(A AND B) = P(A)·P(B)\n\nAt Dwarka, P(converted) = 0.293 but P(converted | website) = 0.110. Knowing the source changes the chance, so in this data source and conversion are **not** independent.\n\n> \"Independent and mutually exclusive do not mean the same thing.\" Mutually exclusive events \"cannot occur at the same time\": one lead cannot be both a walk-in and a website lead."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Mutually exclusive, or can both happen to the same lead or job?",
+   "buckets": [
+    "Mutually exclusive",
+    "Can happen together"
+   ],
+   "items": [
+    {
+     "text": "A lead is a walk-in; that lead came from the website",
+     "bucket": "Mutually exclusive"
+    },
+    {
+     "text": "A lead is a referral; that lead converted",
+     "bucket": "Can happen together"
+    },
+    {
+     "text": "A job is periodic; that job is an accident repair",
+     "bucket": "Mutually exclusive"
+    },
+    {
+     "text": "A job is a repair; its bill is over ₹5,000",
+     "bucket": "Can happen together"
+    },
+    {
+     "text": "A lead came through WhatsApp; it did not convert",
+     "bucket": "Can happen together"
+    }
+   ],
+   "explain": "Each lead has one source and each job one job type, so those pairs exclude each other. Mutually exclusive events with non-zero chances are never independent: if one happens, the other cannot."
+  },
+  {
+   "type": "read",
+   "md": "### Bayes' rule\nOpenStax *Principles of Data Science* (3.4) gives Bayes' Theorem as:\n\n`P(A|B) = P(A)·P(B|A) / [P(A)·P(B|A) + P(A′)·P(B|A′)]`\n\nIt turns P(B | A) round into P(A | B), and the **base rate** P(A) matters a lot.\n\nSuppose 3% of bikes reaching Pit Stop Dwarka have a worn clutch plate. A quick check catches 75% of worn plates but also flags 15% of good ones. When the check says \"worn\", how often is it right? (The numbers are those of the book's Example 3.21, a screening test.)"
+  },
+  {
+   "type": "number",
+   "prompt": "Work it out: P(worn) = 0.03, P(flag | worn) = 0.75, P(flag | good) = 0.15. What is **P(worn | flag)**, as a whole percentage?",
+   "answer": 13,
+   "unit": "percent",
+   "tolerance": 1,
+   "hint": "Top: 0.03 × 0.75. Bottom: the same, plus 0.97 × 0.15.",
+   "explain": "0.0225 / (0.0225 + 0.1455) = 0.134, about **13%**. Most flags come from the many good plates, because good plates outnumber worn ones 97 to 3. Always ask for the base rate."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The check flags a bike. What should the workshop do?",
+   "options": [
+    "Replace the clutch plate straight away",
+    "Treat the flag as a reason to inspect, since about 87% of flagged bikes have a good plate",
+    "Ignore the check: it is useless",
+    "Flag every bike so none are missed"
+   ],
+   "answer": 1,
+   "explain": "A 13% hit rate is still more than four times the 3% base rate, so the check is useful for deciding where to look, not for deciding what to replace."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks: *\"Of the leads that bought, what share came from the website?\"* Answer with Bayes' rule, then check it by counting.",
+   "answer": "One good answer:\n\n> **Bayes:** P(website | converted) = P(website) · P(converted | website) / P(converted) = (172/666 × 19/172) / (195/666) = 19/195 = **9.7%**.\n> **Count check:** 19 of the 195 buyers were website leads: 9.7%.\n\nSo website leads are 26% of all leads (172/666) but under 10% of buyers. Check yours: you divided by the 195 buyers, not by the 172 website leads."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-1-c1",
+   "type": "mcq",
+   "prompt": "P(not A) equals…",
+   "options": [
+    "1 − P(A)",
+    "P(A) − 1",
+    "1 / P(A)",
+    "P(A) × P(A)"
+   ],
+   "answer": 0,
+   "explain": "P(A) + P(A′) = 1."
+  },
+  {
+   "id": "stats-1-c2",
+   "type": "mcq",
+   "prompt": "P(A | B) equals…",
+   "options": [
+    "P(A AND B) / P(B)",
+    "P(A) × P(B)",
+    "P(A AND B) / P(A)",
+    "P(A) + P(B)"
+   ],
+   "answer": 0,
+   "explain": "Shrink the world to B, then ask how much of it is also A."
+  },
+  {
+   "id": "stats-1-c3",
+   "type": "mcq",
+   "prompt": "A and B are independent if…",
+   "options": [
+    "Knowing one occurred does not change the chance of the other",
+    "They cannot happen together",
+    "They have the same probability",
+    "Both are rare"
+   ],
+   "answer": 0,
+   "explain": "Mutually exclusive is a different idea."
+  },
+  {
+   "id": "stats-1-c4",
+   "type": "number",
+   "prompt": "Dwarka 2026: 19 of 172 website leads converted. What is P(not converted | website), as a percentage to one decimal place?",
+   "answer": 89.0,
+   "unit": "percent",
+   "tolerance": 0.5,
+   "explain": "153 / 172 = **89.0%**, the complement of 11.0%."
+  }
+ ],
+ "study": {
+  "intro": "Meera thinks every lead has a 29% chance of buying. This lesson uses Dwarka's 666 leads from 2026 to cover the complement rule, conditional probability (website 11% against referral 57%), how to test independence and why it differs from mutually exclusive, and Bayes' rule, where a check that catches 75% of worn plates is right only 13% of the times it flags one.",
+  "mistakes": "- **Using the overall rate for every case.** Condition on what you know.\n- **Dividing by the wrong total.** \"Given B\" means divide by the B count.\n- **Confusing P(A | B) with P(B | A).** Turn it round with Bayes' rule.\n- **Ignoring the base rate.** A rare condition makes most flags false.\n- **Calling mutually exclusive events independent.** If one rules out the other, they are dependent.",
+  "terms": [
+   [
+    "Complement",
+    "All outcomes not in A; P(A′) = 1 − P(A)."
+   ],
+   [
+    "Conditional probability",
+    "P(A | B) = P(A AND B) / P(B), the chance of A once B is known."
+   ],
+   [
+    "Independent events",
+    "Knowing one occurred does not change the chance of the other."
+   ],
+   [
+    "Mutually exclusive events",
+    "Events that cannot occur at the same time."
+   ],
+   [
+    "Bayes' rule",
+    "Gets P(A | B) from P(A), P(B | A) and P(B | A′)."
+   ],
+   [
+    "Base rate",
+    "How common A is before any evidence, P(A)."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 3.1 Terminology (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+    "use": "Complement and the conditional probability formula."
+   },
+   {
+    "title": "Introductory Statistics 2e, 3.2 Independent and Mutually Exclusive Events (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+    "use": "Definition and tests of independence; mutually exclusive is not the same thing."
+   },
+   {
+    "title": "Principles of Data Science, 3.4 Probability Theory (2025)",
+    "by": "OpenStax",
+    "url": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+    "use": "Bayes' Theorem and Example 3.21 (3% base rate, 75% true positives, 15% false positives, 13%)."
+   }
+  ]
+ }
+}

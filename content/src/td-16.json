@@ -1,0 +1,102 @@
+{
+ "id": "td-16",
+ "title": "Planning the AI quote pilot as sprints with Kavya",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The planning meeting\nMeera has approved an 8-week pilot of AI-drafted repair quotes: **at least 300 quotes**, and **zero quotes sent without an advisor's check**. Kavya, as Product Owner, wants it planned in two-week sprints with Arjun, Neha and Farhan. Arjun is also acting as Scrum Master, part time. You are the BA.\n\nWhat you bring:\n- **Velocity:** 18, 22 and 20 points in the last three sprints, an average of 20.\n- **Not yet sized:** whether the drafts are good enough at all. Arjun suggests a three-day spike.\n- **The build backlog, sized by the Developers (40 points):**\n\n| Item | Points |\n|---|---|\n| Test set of 200 past quotes, with Rakesh's correct prices | 5 |\n| Connect the job card system to the model | 8 |\n| Advisor check screen: approve or change; nothing sends without it | 8 |\n| Consent wording for storing bike details | 3 |\n| Log every draft and change, without phone numbers | 5 |\n| Weekly pilot report for Meera | 3 |\n| Hindi version of the quote message | 8 |\n\nInterviewers ask this too: \"How would you plan an AI feature in Scrum?\""
+  },
+  {
+   "type": "mcq",
+   "prompt": "What should Sprint 1 start with?",
+   "options": [
+    "The Hindi version, because riders will like it",
+    "The three-day spike on draft quality, with the test set it needs to measure against",
+    "Connecting every system, with testing left to the last sprint",
+    "The weekly report for Meera"
+   ],
+   "answer": 1,
+   "explain": "If the spike shows the drafts are poor, the rest of the plan changes. Learn that in the first week, not the sixth."
+  },
+  {
+   "type": "number",
+   "prompt": "The build is **40** points at an average velocity of **20**. Then the pilot runs **8** weeks. How many weeks from the first build sprint to the end of the pilot, at the average?",
+   "answer": 12,
+   "unit": "weeks",
+   "tolerance": 0,
+   "hint": "40 ÷ 20 = 2 sprints of 2 weeks, plus 8.",
+   "explain": "**12 weeks** at the average. At 18 points a sprint the build spills into a third sprint, so say **about 12 to 14 weeks**, not a single date."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya: *\"Let's take 30 points into Sprint 1 so we finish sooner.\"* What do you say?",
+   "options": [
+    "Agree: more points means more done",
+    "Plan around 20, the team's recent range being 18 to 22, and leave room for the spike; taking in more than the team has delivered usually means work carried over, not more done",
+    "Take 40 and see what happens",
+    "Stop using points"
+   ],
+   "answer": 1,
+   "explain": "Velocity is a planning aid, not a target. In the Scrum Guide, \"Through discussion with the Product Owner, the Developers select items from the Product Backlog to include in the current Sprint.\" Pushing the number up is how teams start inflating points."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the Sprint 1 goal and three Definition of Done lines for the pilot work.",
+   "answer": "One good version:\n\n> **Sprint goal:** know whether AI drafts are good enough to pilot, and let an advisor review a draft for a real job card in test, with nothing sent to a customer.\n> **Done lines:**\n> 1. No draft can reach a customer without an advisor's approval.\n> 2. The draft test set has been run, and the change rate and every wrong price are recorded.\n> 3. No real phone numbers in test data or logs; the consent wording is agreed with Kavya.\n\nCheck yours: a goal about an outcome, not a points total, and Done lines that cover the safety bar, evaluation and data rules."
+  },
+  {
+   "type": "speak",
+   "prompt": "Walk Kavya through the plan out loud: the spike, the build sprints, the pilot, and how you will know whether it worked.",
+   "seconds": 120,
+   "rubric": [
+    "Started with the spike and the decision it feeds",
+    "Used the team's real velocity and gave a range, not a single date",
+    "Put the advisor check and data rules in the Definition of Done",
+    "Kept the Hindi version as something Kavya can reorder",
+    "Restated the pilot bar: 8 weeks, at least 300 quotes, none sent unchecked",
+    "Named who decides at each point"
+   ],
+   "model": "\"Sprint 1 starts with a three-day spike. Arjun and Neha run the model on our test set of past quotes and tell us how often an advisor would need to change the draft. If it is far off, you decide whether we change approach or stop, before we spend more.\n\nIf it is good enough, the build is about 40 points, Hindi included. The team has done 18 to 22 a sprint, so that is two sprints, possibly three. The Definition of Done includes three things for every item: no draft reaches a customer without an advisor's approval, the test set is run and recorded, and no real phone numbers appear in test data.\n\nThe Hindi message is 8 of those points. It is yours to order; if you move it to after the pilot starts, the rest is more likely to fit in two sprints.\n\nThen the pilot runs for four sprints, eight weeks. We need at least 300 quotes and zero sent unchecked. Meera gets a weekly report. So from today, about 12 to 14 weeks to a decision on whether to scale.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera: *\"Just tell me the date AI quotes go live everywhere.\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Gave a range rather than a single date",
+    "Explained the spike decides whether there is a build at all",
+    "Linked the range to the team's real velocity",
+    "Made the pilot decision the point where going live everywhere is decided",
+    "Kept the advisor check as a condition",
+    "Kept it short and plain"
+   ],
+   "model": "\"I can give you a range, not a date. The first week tells us whether the drafts are good enough to build on. If they are, the build takes about four to six weeks at the pace this team has actually worked, then the eight-week pilot. So a decision on going live everywhere in about 12 to 14 weeks. That decision is yours, with the pilot numbers in front of you, and every quote stays checked by an advisor until then.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Humanizing Work Guide to Splitting User Stories",
+   "by": "Richard Lawrence and Peter Green (Humanizing Work)",
+   "url": "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
+   "use": "Break Out a Spike."
+  },
+  {
+   "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+   "by": "Martin Zinkevich (Google for Developers)",
+   "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+   "use": "Design and implement metrics first."
+  },
+  {
+   "title": "IBM SPSS Modeler CRISP-DM Guide (PDF)",
+   "by": "IBM",
+   "url": "https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/17.0FP1/en/ModelerCRISPDM.pdf",
+   "use": "Benchmarks with specific numbers; evaluation with decision makers."
+  },
+  {
+   "title": "The 2020 Scrum Guide",
+   "by": "Ken Schwaber and Jeff Sutherland",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "use": "The Definition of Done, Sprint forecasts, and the Developers selecting Sprint work with the Product Owner."
+  }
+ ]
+}

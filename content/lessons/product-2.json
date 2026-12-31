@@ -1,0 +1,201 @@
+{
+ "id": "product-2",
+ "section": "product",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Vanity or actionable",
+ "resume": "tell vanity metrics from actionable ones and test every metric against Ries's three A's",
+ "cues": [
+  "What makes a metric a vanity metric?",
+  "What are Ries's three A's?",
+  "How do you turn a total into something you can act on?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's monthly report opens with: *\"Total conversations with Saathi since launch: up again.\"* Kavya asks what she should change next month because of it. What is the problem with the headline?",
+   "options": [
+    "It is too small a number",
+    "A running total can only go up, so it says nothing about what is working or what to change",
+    "Conversations should be counted weekly, not monthly",
+    "Nothing; growth is good news"
+   ],
+   "answer": 1,
+   "explain": "A cumulative count rises even in a bad month. It cannot tell Kavya what to do."
+  },
+  {
+   "type": "read",
+   "md": "### Vanity metrics\nEric Ries set out the idea in blog posts in 2009 and 2010, before his book *The Lean Startup* (2011) made it famous. In 2009 he wrote that vanity metrics **\"might make you feel good, but they don't offer clear guidance for what to do\"**, and that **\"The only metrics that entrepreneurs should invest energy in collecting are those that help them make decisions.\"**\n\nIn 2010 he named the trap: **\"This is the curse of vanity metrics, numbers which look good on paper but aren't action oriented: website hits, message volume, or 'billions and billions served.'\"**\n\n\"Message volume\" is close to home. Saathi's 3,000 conversations a month is a volume."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Vanity or actionable, for Kavya running Saathi?",
+   "buckets": [
+    "Vanity",
+    "Actionable"
+   ],
+   "items": [
+    {
+     "text": "Total conversations since launch",
+     "bucket": "Vanity"
+    },
+    {
+     "text": "Total WhatsApp messages Saathi has sent",
+     "bucket": "Vanity"
+    },
+    {
+     "text": "Contacts who have saved Saathi's number",
+     "bucket": "Vanity"
+    },
+    {
+     "text": "Share of conversations reaching a price answer, week by week",
+     "bucket": "Actionable"
+    },
+    {
+     "text": "Booking rate for riders shown the new price list against the old one",
+     "bucket": "Actionable"
+    }
+   ],
+   "explain": "Totals grow on their own. Rates and comparisons show cause and effect, so they point at a decision."
+  },
+  {
+   "type": "read",
+   "md": "### The three A's\nIn the 2010 post Ries wrote: **\"I recommend you follow the three A's of metrics. All metrics should be actionable, accessible, and auditable...\"**\n\n- **Actionable:** it shows cause and effect, so you know what to do next.\n- **Accessible:** the people who use it can understand it.\n- **Auditable:** you can trace it back to real customers. In 2009 he described good reports as ones that **\"allow us to audit their accuracy by tracing reports back to the individual people who generated their data.\"**\n\nVanity numbers still have a place. Ries: **\"This 'success theater' is occasionally useful for PR or getting through a tough board meeting.\"** Just don't run the product on them."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi's dashboard shows 400 bookings for September. Kavya tries to match them to job cards and cannot: the dashboard counts a tap on \"Book\", not a confirmed slot. Which A fails?",
+   "options": [
+    "Auditable",
+    "Actionable",
+    "Accessible",
+    "None of them"
+   ],
+   "answer": 0,
+   "explain": "If you can't trace the number back to real customers and records, you can't trust it."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh gets a sheet of 40 columns with names like `cnv_pa_r` and `bk_cf_7d`, and no labels. He ignores it. Which A fails?",
+   "options": [
+    "Accessible",
+    "Auditable",
+    "Actionable",
+    "All three"
+   ],
+   "answer": 0,
+   "explain": "A metric the price-list owner can't read won't change any price."
+  },
+  {
+   "type": "number",
+   "prompt": "Suppose next month Saathi has **3,600** conversations, up from 3,000, but still only **1,800** reach a price answer. What share reach a price answer, in percent?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "1,800 ÷ 3,600.",
+   "explain": "**50%**, down from 60%. The vanity number rose 20% while the actionable one fell. Something in the chat is losing people before the price."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: \"Is total conversations a good metric for this bot? What would you track instead?\" Answer in three lines.",
+   "answer": "One good answer:\n\n> **On its own, no:** it is a volume. It can rise while fewer people get a price or book, so it gives no guidance.\n> **Instead:** share of conversations reaching a price answer and price-answer-to-booking rate, weekly, split by new and returning riders.\n> **Check:** each one traces back to real chats and job cards, and Kavya and Rakesh can read it.\n\nCheck yours: a rate or a comparison in place of a total, and a word on the three A's."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-2-c1",
+   "type": "mcq",
+   "prompt": "Ries's three A's of metrics are…",
+   "options": [
+    "Actionable, accessible and auditable",
+    "Accurate, available and aligned",
+    "Absolute, average and annual",
+    "Ambitious, agreed and assigned"
+   ],
+   "answer": 0,
+   "explain": "Ries, 2010 blog post."
+  },
+  {
+   "id": "product-2-c2",
+   "type": "mcq",
+   "prompt": "A vanity metric…",
+   "options": [
+    "Looks good but gives no guidance on what to do",
+    "Is always calculated wrongly",
+    "Is any percentage",
+    "Is kept private to the team"
+   ],
+   "answer": 0,
+   "explain": "Message volume is Ries's own example."
+  },
+  {
+   "id": "product-2-c3",
+   "type": "mcq",
+   "prompt": "A metric is auditable when…",
+   "options": [
+    "You can trace it back to real customers and records",
+    "It has a nice chart",
+    "It goes up every month",
+    "An auditor has signed it"
+   ],
+   "answer": 0,
+   "explain": "Trace the report back to the people behind it."
+  },
+  {
+   "id": "product-2-c4",
+   "type": "number",
+   "prompt": "4,000 conversations; 2,000 reach a price answer. Share reaching a price answer, in percent?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "2,000 ÷ 4,000 = **50%**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's report leads with total conversations, and that number only goes up. This lesson covers Eric Ries's split between vanity and actionable metrics, from blog posts in 2009 and 2010 before The Lean Startup (2011), his three A's (actionable, accessible, auditable), and how to turn a Saathi count into a rate Kavya can act on.",
+  "mistakes": "- **Leading with a running total.** It only goes up.\n- **Volume without a rate.** Divide by the step before.\n- **Metrics nobody can read.** Label them for the people who use them.\n- **Numbers you can't trace.** Match them to chats and job cards.\n- **Dating the three A's to 2011.** Ries wrote them up in 2010.",
+  "terms": [
+   [
+    "Vanity metric",
+    "A number that looks good but gives no guidance on what to do."
+   ],
+   [
+    "Actionable metric",
+    "A metric that shows cause and effect, so it points at a decision."
+   ],
+   [
+    "Accessible",
+    "Understandable by the people who use the metric."
+   ],
+   [
+    "Auditable",
+    "Traceable back to the real customers and records behind it."
+   ],
+   [
+    "Success theatre",
+    "Ries's phrase (\"success theater\") for showing off vanity numbers."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Beware of Vanity Metrics (for Harvard Business Review) (2010)",
+    "by": "Eric Ries (Startup Lessons Learned blog)",
+    "url": "https://www.startuplessonslearned.com/2010/02/beware-of-vanity-metrics-for-harvard.html",
+    "use": "Vanity metrics as \"message volume\" and similar; the three A's; \"success theater\"."
+   },
+   {
+    "title": "Vanity Metrics vs. Actionable Metrics (2009)",
+    "by": "Eric Ries (guest post on Tim Ferriss's blog)",
+    "url": "https://tim.blog/2009/05/19/vanity-metrics-vs-actionable-metrics/",
+    "use": "Vanity metrics give no clear guidance; collect metrics that help decisions; auditing by tracing to people."
+   },
+   {
+    "title": "Every Product Needs a North Star Metric (undated blog post)",
+    "by": "Amplitude",
+    "url": "https://amplitude.com/blog/product-north-star-metric",
+    "use": "Registered users and DAU as weak North Stars: counts that need not reflect value."
+   }
+  ]
+ }
+}

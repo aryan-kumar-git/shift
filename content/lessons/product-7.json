@@ -1,0 +1,210 @@
+{
+ "id": "product-7",
+ "section": "product",
+ "gear": 3,
+ "minutes": 12,
+ "title": "First, check the data",
+ "resume": "check that a drop is real, then work through a set order before naming a cause",
+ "cues": [
+  "What should you check before looking for a cause?",
+  "Which two points in time are you comparing?",
+  "Which internal and external changes line up with the drop?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya messages you: *\"Saathi bookings fell from about 100 a week to 70 in the week starting Monday 12 October.\"* Meera wants to know if Saathi should be switched off. What do you do first?",
+   "options": [
+    "Ask Arjun to undo every change made this month",
+    "Check the number is real: compare Saathi's booking count with the job cards for the same week",
+    "Tell Meera it is the festive season",
+    "Offer a discount to win the bookings back"
+   ],
+   "answer": 1,
+   "explain": "A drop you have not checked might be a tracking fault. Confirm it before anyone spends time explaining it."
+  },
+  {
+   "type": "read",
+   "md": "### Five usual suspects\nSequoia's data science series \"Analyzing Metric Changes\" opens with a list:\n\n> \"Metric changes are almost always due to one or more of the following factors: product changes, seasonal factors, competition, mix shift, and data quality.\"\n\nIts action plan says where to begin: \"Investigate issues with data quality first, as they may be the easiest to identify. Look for logging issues related to product changes\".\n\nSo before you hunt for a cause, make sure the drop happened."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Each clue comes from a different week. Suspect the data, or a real change?",
+   "buckets": [
+    "Suspect the data",
+    "Looks like a real change"
+   ],
+   "items": [
+    {
+     "text": "The dashboard shows zero bookings on Tuesday, yet the bays were full of Saathi customers",
+     "bucket": "Suspect the data"
+    },
+    {
+     "text": "Bookings doubled overnight with no rise in conversations or job cards",
+     "bucket": "Suspect the data"
+    },
+    {
+     "text": "A tracking tag went missing in the new release",
+     "bucket": "Suspect the data"
+    },
+    {
+     "text": "Job cards for Saathi customers fell by the same 30 a week",
+     "bucket": "Looks like a real change"
+    },
+    {
+     "text": "The front desk also sees fewer riders arriving with a Saathi confirmation",
+     "bucket": "Looks like a real change"
+    }
+   ],
+   "explain": "When the tracked number and an independent count disagree, suspect the tracking. When they agree, the change is probably real."
+  },
+  {
+   "type": "read",
+   "md": "### Is the drop real?\nSequoia gives a quick test: \"if number of sessions is correlated with DAU, and you see a change in DAU but not number of sessions, a logging bug may be the problem.\" Amplitude's guide adds instrumentation faults (\"Event handlers might fire multiple times unintentionally\") and bots (\"Automated bot traffic can skew metrics significantly\").\n\nIt happens to big teams too. LinkedIn traced one alert to \"a tag for the traffic was missing from the new version of data manager inside iOS app.\"\n\nFor Saathi, Kavya counts the job cards for riders who booked through Saathi in the week of 12 October: **70**, the same as Saathi's own count. Conversations started held at about 700 a week."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi's count comes from its booking event. The job cards come from the front desk. Both say 70. What does that tell you?",
+   "options": [
+    "The tracking is broken",
+    "The drop is real: two independent counts agree",
+    "The festive season caused it",
+    "Nothing until a month has passed"
+   ],
+   "answer": 1,
+   "explain": "Two independent sources agree, so it is not a logging fault. It says nothing yet about the cause."
+  },
+  {
+   "type": "read",
+   "md": "### Define it, date it, list the changes\n1. **Define the metric and the comparison.** Sequoia's action plan opens here: \"The first step is selecting two points in time that best represent the change in metric you are investigating.\" This lesson puts a quick reality check on the count just before it, because a broken count makes the rest pointless; in practice you settle the two together. LinkedIn's ThirdEye tool compares with \"the same time period from the week prior\" by default. For Saathi: completed bookings, week of 5 October (about 100) against week of 12 October (70).\n2. **Find when it started.** Daily counts show the fall begins on Monday 12 October.\n3. **List internal changes.** Arjun's log shows a WhatsApp message-template change on Sunday 11 October. Rakesh confirms no price change.\n4. **List external changes.** FADA's festive window opened on 11 October.\n\nTwo candidates begin on the same day. The next two lessons separate them."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the diagnosis in the working order this lesson uses.",
+   "items": [
+    "Check the data: is the drop real, or a tracking fault?",
+    "Define the metric, the two dates and the baseline",
+    "Find the day the change started",
+    "List internal changes: releases, prices, staffing",
+    "List external changes: season, festivals, competitors"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Weekly Saathi bookings fell from **100** to **70**. By what percentage did they fall?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(100 − 70) ÷ 100.",
+   "explain": "**30%**. State the drop with both numbers and the dates: \"from about 100 to 70, week of 12 October against the week before\"."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: *\"Bookings through your chatbot fell 30% last week. Walk me through your first five minutes.\"* Answer for Saathi.",
+   "answer": "One good answer:\n\n> 1. **Is it real?** Compare Saathi's count with the job cards, check a related number such as conversations started, and ask Arjun whether any tracking changed.\n> 2. **Define it.** Completed Saathi bookings, week of 12 October (70) against the week before (about 100).\n> 3. **When did it start?** Daily counts: from Monday 12 October.\n> 4. **What changed inside?** Arjun's template change on 11 October; no price change.\n> 5. **What changed outside?** The festive window opened on 11 October.\n\nCheck yours: data first, a named baseline, a start date, then internal and external candidates, with no conclusion yet."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-7-c1",
+   "type": "mcq",
+   "prompt": "Sequoia says to investigate which first when a metric changes?",
+   "options": [
+    "Data quality",
+    "Competitors",
+    "Seasonality",
+    "Mix shift"
+   ],
+   "answer": 0,
+   "explain": "It may be the easiest to identify."
+  },
+  {
+   "id": "product-7-c2",
+   "type": "mcq",
+   "prompt": "DAU falls but sessions, which normally move with it, stay flat. The likely cause is…",
+   "options": [
+    "A logging bug",
+    "A competitor",
+    "The season",
+    "A price rise"
+   ],
+   "answer": 0,
+   "explain": "Sequoia, Part VII."
+  },
+  {
+   "id": "product-7-c3",
+   "type": "number",
+   "prompt": "Bookings fell from 100 to 70 a week. Percentage fall?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "(100 − 70) ÷ 100 = **30%**."
+  },
+  {
+   "id": "product-7-c4",
+   "type": "mcq",
+   "prompt": "Which is on Sequoia's list of factors behind metric changes?",
+   "options": [
+    "Product changes",
+    "The dashboard colours",
+    "The analyst's job title",
+    "The day of the review"
+   ],
+   "answer": 0,
+   "explain": "With seasonal factors, competition, mix shift and data quality."
+  }
+ ],
+ "study": {
+  "intro": "Saathi bookings fell from about 100 to 70 in the week starting Monday 12 October, and Meera wants to know why. This lesson covers a working order for any metric drop: check the data and tracking first, as Sequoia advises, then define the metric and baseline, find when the fall started, and list internal and external changes.",
+  "mistakes": "- **Hunting for causes first.** Check the data before anyone explains it.\n- **No baseline.** Name the two periods you compare.\n- **Trusting one count.** Cross-check with job cards or a related metric.\n- **Ignoring the change log.** Releases and template edits are prime suspects.\n- **Forgetting the outside world.** Season, festivals and competitors move numbers too.",
+  "terms": [
+   [
+    "Data quality",
+    "Whether the numbers are recorded correctly, with no missing, doubled or broken events."
+   ],
+   [
+    "Instrumentation",
+    "The tracking code that records events such as a completed booking."
+   ],
+   [
+    "Baseline",
+    "The period you compare against, such as the week before."
+   ],
+   [
+    "Internal cause",
+    "Something the team changed: a release, a price, staffing."
+   ],
+   [
+    "External cause",
+    "Something outside the team: season, festivals, competitors."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Analyzing Metric Changes (series introduction)",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/analyzing-metric-changes",
+    "use": "The five usual factors behind metric changes."
+   },
+   {
+    "title": "Analyzing Metric Changes Part VII: Action Plan",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/analyzing-metric-changes-part-vii-action-plan",
+    "use": "Pick two points in time; investigate data quality first; a correlated metric as a logging check."
+   },
+   {
+    "title": "Debug metric spikes and dips (updated Oct 2026)",
+    "by": "Amplitude docs",
+    "url": "https://amplitude.com/docs/feature-experiment/troubleshooting/debug-metric-spikes-dips",
+    "use": "Instrumentation faults, bot traffic and outliers as data checks."
+   },
+   {
+    "title": "Analyzing anomalies with ThirdEye (2020)",
+    "by": "Chang, Yang, Sun and Wang, LinkedIn Engineering",
+    "url": "https://www.linkedin.com/blog/engineering/analytics/analyzing-anomalies-with-thirdeye",
+    "use": "Week-prior baseline; a real alert traced to a missing tracking tag."
+   }
+  ]
+ }
+}

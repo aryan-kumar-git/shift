@@ -1,0 +1,181 @@
+{
+ "id": "uat-10",
+ "section": "uat",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Statistical acceptance",
+ "resume": "run UAT for an AI feature against threshold criteria, with repeated runs and a large enough test set",
+ "cues": [
+  "Why are acceptance criteria for AI features often thresholds?",
+  "What does non-determinism mean for running a test once?",
+  "How big should an AI acceptance test set be?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks Saathi a warranty question in UAT and the answer is right. She asks the same question again and the answer is wrong. Arjun: *\"It passed the first time.\"* What should the test do?",
+   "options": [
+    "Count the first answer only",
+    "Ask each question several times and judge every answer, because the same input can give different outputs",
+    "Remove that question from the set",
+    "Restart the server"
+   ],
+   "answer": 1,
+   "explain": "An AI feature can answer the same question differently. One run proves little."
+  },
+  {
+   "type": "read",
+   "md": "### Thresholds and non-determinism\nISTQB's AI Testing syllabus, version 2.0 (April 2026), says that **for AI-based systems, acceptance criteria often need to be statistical, probabilistic, or threshold-based rather than binary**, for example **accuracy of 95% for an image recognition system**.\n\nIt explains why: AI-based systems **often exhibit non-deterministic behavior, meaning the same inputs may not always yield the same output**. So **the test suite must be sufficiently large to provide statistically significant results**.\n\nIn UAT that means:\n- a **fixed set** of real questions, agreed before testing;\n- each question **run more than once**;\n- **every answer judged**, and the rate compared with the threshold."
+  },
+  {
+   "type": "number",
+   "prompt": "UAT plan: **200** warranty questions, each asked **3** times. The threshold is **95%** of all answers correct. At most how many answers can be wrong?",
+   "answer": 30,
+   "unit": "answers",
+   "tolerance": 0,
+   "hint": "200 × 3 = 600 answers. 5% of 600.",
+   "explain": "**30**. And the hard limit still applies on its own: zero answers that confirm cover the booklet excludes."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sound UAT practice for an AI feature, or not?",
+   "buckets": [
+    "Sound",
+    "Not sound"
+   ],
+   "items": [
+    {
+     "text": "Fixing the question set before testing starts",
+     "bucket": "Sound"
+    },
+    {
+     "text": "Dropping questions Saathi gets wrong",
+     "bucket": "Not sound"
+    },
+    {
+     "text": "Asking each question three times and judging all three",
+     "bucket": "Sound"
+    },
+    {
+     "text": "Testing 10 questions and calling it 100%",
+     "bucket": "Not sound"
+    },
+    {
+     "text": "Reporting the rate separately for Hindi and English",
+     "bucket": "Sound"
+    }
+   ],
+   "explain": "A fixed, large enough set, repeated runs, honest counting, per language."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi scores 96% overall but 89% on Hindi questions, against 92% per language. What does the completion report say?",
+   "options": [
+    "Passed: 96% overall",
+    "The Hindi criterion failed; recommend reject for Hindi or release English only, with reservations",
+    "Round 89% up",
+    "Hide the Hindi figure"
+   ],
+   "answer": 1,
+   "explain": "Each criterion is checked on its own. An average can hide a failing group."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks why 10 test questions isn't enough. Answer in two sentences.",
+   "answer": "One good answer:\n\n> \"With 10 questions, one lucky or unlucky answer moves the score by 10 points, so 10 out of 10 tells us very little about the next thousand customers. A few hundred real questions, each asked more than once, gives a score we can trust enough to sign.\"\n\nCheck yours: why small samples swing, and what a sound set looks like."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-10-c1",
+   "type": "mcq",
+   "prompt": "For AI features, acceptance criteria are often…",
+   "options": [
+    "Statistical or threshold-based",
+    "Always binary",
+    "Unwritten",
+    "Set after testing"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AI v2.0."
+  },
+  {
+   "id": "uat-10-c2",
+   "type": "mcq",
+   "prompt": "Non-determinism means…",
+   "options": [
+    "The same input may not always give the same output",
+    "The system is broken",
+    "The system is slow",
+    "Tests can't be written"
+   ],
+   "answer": 0,
+   "explain": "So run each test more than once."
+  },
+  {
+   "id": "uat-10-c3",
+   "type": "number",
+   "prompt": "500 answers judged, threshold 98% correct. At most how many can be wrong?",
+   "answer": 10,
+   "unit": "answers",
+   "tolerance": 0,
+   "explain": "2% of 500 = **10**."
+  },
+  {
+   "id": "uat-10-c4",
+   "type": "mcq",
+   "prompt": "An AI test suite should be…",
+   "options": [
+    "Large enough for statistically significant results",
+    "As small as possible",
+    "Changed after each failure",
+    "Run once"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AI v2.0, 4.1.2."
+  }
+ ],
+ "study": {
+  "intro": "Saathi answered Kavya's warranty question correctly once and wrongly the next time. This lesson covers why ISTQB's AI Testing syllabus (v2.0, 2026) expects threshold-based acceptance criteria for AI features, what non-determinism means for UAT, and how to run a fixed, large enough question set with repeated runs.",
+  "mistakes": "- **One run per question.** Repeat them.\n- **Small sets.** One answer swings the score.\n- **Dropping hard questions.** The set is fixed.\n- **Only an overall average.** Check each group.\n- **Forgetting the hard limit.** It applies on its own.",
+  "terms": [
+   [
+    "Non-determinism",
+    "An outcome not uniquely determined by its initial conditions."
+   ],
+   [
+    "Threshold criterion",
+    "An acceptance criterion stated as a minimum rate on a fixed set."
+   ],
+   [
+    "Fixed test set",
+    "Questions agreed before testing and not changed during it."
+   ],
+   [
+    "Hard limit",
+    "A zero-tolerance criterion for the costliest error."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester AI Testing Syllabus v2.0 (Apr 2026)",
+    "by": "ISTQB, copy hosted by ATSQA",
+    "url": "https://atsqa.org/assets/documents/ISTQB%20_CTAI_Syllabus_v2.0.pdf",
+    "use": "Threshold-based acceptance criteria; non-determinism; test suites large enough for statistically significant results."
+   },
+   {
+    "title": "ISTQB releases Certified Tester AI Testing (CT-AI) Syllabus Version 2.0",
+    "by": "ISTQB",
+    "url": "https://istqb.org/istqb-releases-certified-tester-ai-testing-ct-ai-syllabus-version-2-0/",
+    "use": "Version 2.0 adds coverage of testing generative AI and large language models."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definition of non-determinism."
+   }
+  ]
+ }
+}

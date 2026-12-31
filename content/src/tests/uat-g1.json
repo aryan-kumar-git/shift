@@ -1,0 +1,84 @@
+{
+ "section": "uat",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "uat-1",
+   "type": "buckets",
+   "prompt": "Test condition or test case?",
+   "buckets": [
+    "Test condition",
+    "Test case"
+   ],
+   "items": [
+    {
+     "text": "Opted-out customers get no message",
+     "bucket": "Test condition"
+    },
+    {
+     "text": "Job 4480, opted out, marked ready: expect no message",
+     "bucket": "Test case"
+    }
+   ]
+  },
+  {
+   "lesson": "uat-1",
+   "type": "mcq",
+   "prompt": "What is the test oracle for a price answer?",
+   "options": [
+    "The current price list",
+    "The chatbot",
+    "The tester's memory",
+    "The server log"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-2",
+   "type": "number",
+   "prompt": "Allowed range **1 to 30**. How many values does **2-value** BVA test on both boundaries?",
+   "answer": 4,
+   "unit": "values",
+   "tolerance": 0
+  },
+  {
+   "lesson": "uat-2",
+   "type": "mcq",
+   "prompt": "Which set covers all three partitions for \"1 to 30 days ahead\"?",
+   "options": [
+    "−2, 15, 45",
+    "1, 2, 3",
+    "15, 16, 17",
+    "30, 31, 32"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-3",
+   "type": "number",
+   "prompt": "Three yes/no conditions. How many columns in the full decision table?",
+   "answer": 8,
+   "unit": "columns",
+   "tolerance": 0
+  },
+  {
+   "lesson": "uat-3",
+   "type": "buckets",
+   "prompt": "Valid or invalid booking transition?",
+   "buckets": [
+    "Valid",
+    "Invalid"
+   ],
+   "items": [
+    {
+     "text": "Confirmed to In service",
+     "bucket": "Valid"
+    },
+    {
+     "text": "Collected to Requested",
+     "bucket": "Invalid"
+    }
+   ]
+  }
+ ]
+}

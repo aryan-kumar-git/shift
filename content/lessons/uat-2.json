@@ -1,0 +1,174 @@
+{
+ "id": "uat-2",
+ "section": "uat",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Partitions and boundaries",
+ "resume": "choose test values with equivalence partitioning and 2-value or 3-value boundary value analysis",
+ "cues": [
+  "Why can't you test every possible value?",
+  "What is an equivalence partition?",
+  "How do 2-value and 3-value boundary analysis differ?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Online booking allows slots **1 to 30 days** ahead. Arjun proposes testing every day from −10 to 100. Kavya proposes testing only \"15 days ahead\". What is the better approach?",
+   "options": [
+    "Arjun's: test everything",
+    "Pick one value from each group that should behave the same, plus the values at and around each edge, where mistakes cluster",
+    "Kavya's: one value is enough",
+    "Skip testing dates"
+   ],
+   "answer": 1,
+   "explain": "Testing everything is wasteful; one value misses edge mistakes. Partitions and boundaries give a small, sharp set."
+  },
+  {
+   "type": "read",
+   "md": "### Exhaustive testing is impossible\nThe ISTQB Foundation syllabus lists seven testing principles. One is that **exhaustive testing is impossible**: testing everything isn't feasible except in trivial cases, so you focus the effort with test techniques and risk.\n\n**Equivalence partitioning (EP)** divides inputs into **partitions** that should be handled the same way, and tests **one representative from each**. The syllabus: partitions must not overlap, and full coverage includes the **invalid** partitions too.\n\nFor \"1 to 30 days ahead\": three partitions, **0 or fewer** (invalid), **1 to 30** (valid), **31 or more** (invalid). Three tests: say −2, 15 and 45."
+  },
+  {
+   "type": "read",
+   "md": "### Boundaries\n**Boundary value analysis (BVA)** tests the edges of ordered partitions, because that's where mistakes like \"<\" instead of \"≤\" hide. The syllabus covers two versions:\n- **2-value BVA**: each boundary value and its closest neighbour in the adjacent partition;\n- **3-value BVA**: each boundary value and **both** its neighbours. It is more rigorous and can catch defects 2-value misses.\n\nFor 1 to 30, the boundary values are the edges of every partition: **0, 1, 30 and 31**.\n- 2-value: **0, 1, 30, 31**.\n- 3-value: each of those with both neighbours, **−1, 0, 1, 2, 29, 30, 31, 32**."
+  },
+  {
+   "type": "number",
+   "prompt": "Fleet bookings allow **2 to 10** bikes in one booking, giving three partitions: 1 or fewer, 2 to 10, and 11 or more. Using **3-value** BVA, how many distinct values do you test?",
+   "answer": 8,
+   "unit": "values",
+   "tolerance": 0,
+   "hint": "The boundary values are 1, 2, 10 and 11. Take each with both its neighbours.",
+   "explain": "**8 values**: 0, 1, 2, 3, 9, 10, 11, 12. 2-value BVA gives 4: 1, 2, 10, 11."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For \"1 to 30 days ahead\", which partition does each test value fall in?",
+   "buckets": [
+    "Invalid (too soon)",
+    "Valid",
+    "Invalid (too far)"
+   ],
+   "items": [
+    {
+     "text": "0 days (today)",
+     "bucket": "Invalid (too soon)"
+    },
+    {
+     "text": "1 day ahead",
+     "bucket": "Valid"
+    },
+    {
+     "text": "30 days ahead",
+     "bucket": "Valid"
+    },
+    {
+     "text": "31 days ahead",
+     "bucket": "Invalid (too far)"
+    },
+    {
+     "text": "3 days in the past",
+     "bucket": "Invalid (too soon)"
+    }
+   ],
+   "explain": "Each partition gets a representative; each edge gets the boundary and its neighbours."
+  },
+  {
+   "type": "reveal",
+   "prompt": "The rule changes to \"same-day bookings allowed before 14:00\". Which new boundaries do you test?",
+   "answer": "One good set:\n\n> **Days ahead:** the lower edge moves, so the boundary values there are −1 and 0; 3-value BVA tests −2, −1, 0 and 1 (and keep 29, 30, 31, 32).\n> **Time of day for same-day bookings:** the boundary values are 13:59 and 14:00, so 3-value BVA tests 13:58, 13:59, 14:00 and 14:01, and confirm exactly what \"before 14:00\" means for 14:00 itself with Kavya.\n\nCheck yours: the moved boundary, the new time boundary, and a question about the exact edge."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-2-c1",
+   "type": "mcq",
+   "prompt": "Equivalence partitioning tests…",
+   "options": [
+    "One representative from each partition",
+    "Every value",
+    "Only valid values",
+    "Only boundaries"
+   ],
+   "answer": 0,
+   "explain": "Including invalid partitions."
+  },
+  {
+   "id": "uat-2-c2",
+   "type": "number",
+   "prompt": "Range 5 to 20. How many values does 2-value BVA test on both boundaries?",
+   "answer": 4,
+   "unit": "values",
+   "tolerance": 0,
+   "explain": "4, 5, 20, 21."
+  },
+  {
+   "id": "uat-2-c3",
+   "type": "mcq",
+   "prompt": "3-value BVA tests each boundary and…",
+   "options": [
+    "Both its neighbours",
+    "One neighbour",
+    "No neighbours",
+    "Random values"
+   ],
+   "answer": 0,
+   "explain": "More rigorous than 2-value."
+  },
+  {
+   "id": "uat-2-c4",
+   "type": "mcq",
+   "prompt": "Which ISTQB principle explains why we use techniques to choose tests?",
+   "options": [
+    "Exhaustive testing is impossible",
+    "Defects cluster together",
+    "Tests wear out",
+    "Testing is context dependent"
+   ],
+   "answer": 0,
+   "explain": "Except in trivial cases."
+  }
+ ],
+ "study": {
+  "intro": "Online booking allows slots 1 to 30 days ahead, and the team can't agree how many dates to test. This lesson covers why exhaustive testing is impossible, how equivalence partitioning picks one value per partition (including invalid ones), and how 2-value and 3-value boundary value analysis test the edges where mistakes hide.",
+  "mistakes": "- **Testing only valid values.** Invalid partitions matter.\n- **Skipping the edges.** \"<\" versus \"≤\" hides there.\n- **Overlapping partitions.** Each value belongs to one.\n- **Guessing the edge meaning.** Confirm what \"before 14:00\" includes.\n- **Testing everything.** Use techniques instead.",
+  "terms": [
+   [
+    "Equivalence partition",
+    "A group of inputs the system should treat the same way."
+   ],
+   [
+    "Boundary value",
+    "A value at the edge of an ordered partition."
+   ],
+   [
+    "2-value BVA",
+    "Each boundary and its nearest neighbour in the next partition."
+   ],
+   [
+    "3-value BVA",
+    "Each boundary and both its neighbours."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Exhaustive testing is impossible; equivalence partitioning; 2-value and 3-value boundary value analysis."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of equivalence partitioning and boundary value analysis."
+   },
+   {
+    "title": "Boundary Value Analysis According to the ISTQB Foundation Level Syllabus (white paper)",
+    "by": "Hamburg and Roman, ISTQB",
+    "url": "https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf",
+    "use": "Every partition edge is a boundary value; worked 2-value and 3-value examples."
+   }
+  ]
+ }
+}

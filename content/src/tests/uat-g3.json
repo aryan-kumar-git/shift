@@ -1,0 +1,86 @@
+{
+ "section": "uat",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "uat-7",
+   "type": "buckets",
+   "prompt": "Error, defect or failure?",
+   "buckets": [
+    "Error",
+    "Defect",
+    "Failure"
+   ],
+   "items": [
+    {
+     "text": "Rakesh mistypes a price",
+     "bucket": "Error"
+    },
+    {
+     "text": "The wrong price stored in the list",
+     "bucket": "Defect"
+    },
+    {
+     "text": "Saathi quotes a customer the wrong price",
+     "bucket": "Failure"
+    }
+   ]
+  },
+  {
+   "lesson": "uat-7",
+   "type": "mcq",
+   "prompt": "Which field lets a developer reproduce a defect?",
+   "options": [
+    "The test steps that detected it",
+    "The priority",
+    "The status",
+    "The author's role"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-8",
+   "type": "mcq",
+   "prompt": "A typo on the launch banner, launch tomorrow. Best description?",
+   "options": [
+    "Low severity, high priority",
+    "High severity, low priority",
+    "Not a defect",
+    "High severity, high priority"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-8",
+   "type": "mcq",
+   "prompt": "After a fix, which testing checks that nothing else broke?",
+   "options": [
+    "Regression testing",
+    "Confirmation testing",
+    "Alpha testing",
+    "Smoke testing only"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-9",
+   "type": "number",
+   "prompt": "**50** requirements, **45** with at least one test case. Coverage in percent?",
+   "answer": 90,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "uat-9",
+   "type": "mcq",
+   "prompt": "A requirement has no test cases and no open defects. What does that mean?",
+   "options": [
+    "It is untested: a coverage gap",
+    "It passed",
+    "It is low risk",
+    "It can be deleted"
+   ],
+   "answer": 0
+  }
+ ]
+}

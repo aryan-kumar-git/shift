@@ -1,0 +1,199 @@
+{
+ "id": "stats-5",
+ "section": "stats",
+ "gear": 2,
+ "minutes": 13,
+ "title": "The central limit theorem",
+ "resume": "explain a sampling distribution, check when the central limit theorem can be trusted, and work out a standard error",
+ "cues": [
+  "What is a sampling distribution?",
+  "Why is \"n ≥ 30\" only a rule of thumb?",
+  "What happens to the standard error when you take four times the data?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Dwarka's 364 bills in 2026 average **₹2,194**, but the median is **₹1,320**: most bills are small and a few repair and accident jobs are large. You draw 30 bills at random, average them, and repeat this thousands of times. What do those averages look like?",
+   "options": [
+    "The same right skew as the bills themselves",
+    "Much less skewed than the bills, centred near ₹2,194, and far narrower",
+    "Spread more widely than the bills",
+    "Centred on the median, ₹1,320"
+   ],
+   "answer": 1,
+   "explain": "Averages of random samples pile up around the true mean and lose most of the skew. How much skew is left depends on the sample size, which is this lesson."
+  },
+  {
+   "type": "read",
+   "md": "### Sampling distributions\nTake one random sample of 30 bills and you get one average. Take another and you get a slightly different one. The pattern of all those averages is the **sampling distribution** of the mean.\n\nOpenStax (7.1) puts the **central limit theorem** like this: \"as n increases, the random variable x̄ which consists of sample means, tends to be normally distributed\", and the original distribution \"can be any distribution\".\n\nDwarka's bills are right-skewed: mean ₹2,194, median ₹1,320. OpenStax notes that \"when the distribution is skewed to the right, the mean is often greater than the median.\" The bills themselves will never look like a bell. Their averages can."
+  },
+  {
+   "type": "read",
+   "md": "### Watching it happen on Dwarka's bills\nA simulation: treat the 364 bills of 2026 as the population, draw 10,000 random samples (with replacement) of each size, and average each one. The bills have a skewness of **1.52** (0 is symmetric).\n\n| Sample size | Spread of the averages (SD) | Skewness of the averages |\n|---|---|---|\n| 5 | ₹893 | 0.67 |\n| 30 | ₹361 | 0.31 |\n| 60 | ₹260 | 0.25 |\n\nEvery set of averages centres near ₹2,194. As n grows they get narrower and closer to symmetric, but at n = 60 a little skew is still left."
+  },
+  {
+   "type": "read",
+   "md": "### When you can lean on it\n\"n ≥ 30\" is a classroom rule of thumb, not a law, and OpenStax gives no threshold. OpenIntro (*Introduction to Modern Statistics* 2e) sets two conditions:\n1. \"The sample observations must be independent.\"\n2. The sample size depends on the skew: \"slight skew is okay for sample sizes of 15, moderate skew for sample sizes of 30, and strong skew for sample sizes of 60.\"\n\nFor heavily skewed business numbers, Kohavi and colleagues (2014) use a stricter rule: \"355 × s² for each variant, where s is the skewness coefficient\", recommended \"when the |skewness| > 1\". Their revenue per user had skewness 17.9 and needed 114k users per variant.\n\nOn Dwarka's bills, 355 × 1.52² ≈ 820 bills, more than twice the 364 the branch did all year. Periodic bills alone have a skewness of 0.06, close to symmetric."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Can you lean on the central limit theorem for the average?",
+   "buckets": [
+    "Likely fine",
+    "Be careful"
+   ],
+   "items": [
+    {
+     "text": "20 periodic bills from 20 different riders, roughly symmetric, no outliers",
+     "bucket": "Likely fine"
+    },
+    {
+     "text": "20 bills drawn from all job types together, strongly right-skewed",
+     "bucket": "Be careful"
+    },
+    {
+     "text": "80 periodic bills drawn at random from the year",
+     "bucket": "Likely fine"
+    },
+    {
+     "text": "40 bills from the same 4 fleet bikes, 10 each",
+     "bucket": "Be careful"
+    },
+    {
+     "text": "Revenue per customer with skewness 18, from 5,000 customers",
+     "bucket": "Be careful"
+    }
+   ],
+   "explain": "Slight skew needs about 15, strong skew about 60, and extreme skew far more. Ten bills from one bike are not independent."
+  },
+  {
+   "type": "read",
+   "md": "### Standard error\nThe spread of the sampling distribution has its own name. OpenStax calls σ/√n \"the standard error of the mean\". OpenIntro replaces the unknown σ with the sample SD: **SE ≈ s/√n**.\n\nCheck it against the simulation: all-bill SD ₹1,999 ÷ √30 = ₹365, close to the ₹361 the simulation found.\n\nBecause of the square root, halving the standard error takes **four times** the data. A smaller standard error makes the estimate more precise. It does nothing about bias."
+  },
+  {
+   "type": "number",
+   "prompt": "Periodic bills at Dwarka have a standard deviation of **₹236**. You draw a random sample of **16** periodic bills. What is the standard error of their average, in rupees?",
+   "answer": 59,
+   "unit": "rupees",
+   "tolerance": 1,
+   "hint": "236 ÷ √16.",
+   "explain": "**₹59**: 236 ÷ 4. The sample average will usually land within a few multiples of ₹59 of the true periodic mean."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya wants that standard error down from ₹59 to about **₹30**. How many periodic bills does the sample need?",
+   "options": [
+    "32 bills",
+    "64 bills",
+    "128 bills",
+    "18 bills"
+   ],
+   "answer": 1,
+   "explain": "Halving the standard error takes four times the data: 236 ÷ √64 = ₹29.5."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun pulls 25 bills of every job type at random. They average **₹2,600**. He says: *\"So the true mean is ₹2,600, and the central limit theorem guarantees it.\"* Correct him in three lines.",
+   "answer": "One good reply:\n\n> The standard error is about ₹1,999 ÷ √25 ≈ ₹400, so ₹2,600 is only about one standard error from the year's ₹2,194. That is an ordinary result, not the true mean.\n> The theorem is about the shape of the averages, and with skewness 1.52 a sample of 25 is small: OpenIntro wants about 60 for strong skew.\n> For a typical bill, report the median, or the average by job type.\n\nCheck yours: the standard error, the skew, and no \"guarantee\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-5-c1",
+   "type": "mcq",
+   "prompt": "The central limit theorem is about the shape of…",
+   "options": [
+    "The distribution of sample means",
+    "The raw data",
+    "The population itself",
+    "A single sample"
+   ],
+   "answer": 0,
+   "explain": "The raw bills stay skewed; their averages tend towards normal."
+  },
+  {
+   "id": "stats-5-c2",
+   "type": "number",
+   "prompt": "SD ₹236, random sample of 64 bills. Standard error of the mean, in rupees?",
+   "answer": 29.5,
+   "unit": "rupees",
+   "tolerance": 0.5,
+   "explain": "236 ÷ 8 = **₹29.5**."
+  },
+  {
+   "id": "stats-5-c3",
+   "type": "mcq",
+   "prompt": "OpenIntro's guide for strongly skewed data: a sample of about…",
+   "options": [
+    "60",
+    "15",
+    "30",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "Slight skew 15, moderate 30, strong 60."
+  },
+  {
+   "id": "stats-5-c4",
+   "type": "mcq",
+   "prompt": "To halve a standard error you need…",
+   "options": [
+    "Four times the data",
+    "Twice the data",
+    "Half the data",
+    "A different average"
+   ],
+   "answer": 0,
+   "explain": "SE = s/√n, so the square root matters."
+  }
+ ],
+ "study": {
+  "intro": "Dwarka's bills are right-skewed, yet averages of random samples of them pile up in a near bell shape. This lesson covers sampling distributions, the central limit theorem and its conditions, why \"n ≥ 30\" is a rule of thumb (OpenIntro's 15, 30 and 60; Kohavi's 355 × skewness²), and the standard error s/√n.",
+  "mistakes": "- **Treating n ≥ 30 as a law.** The size needed depends on the skew.\n- **Expecting the raw data to turn normal.** Only the averages do.\n- **Ignoring independence.** Ten bills from one bike are not ten views.\n- **Doubling data to halve the error.** It takes four times.\n- **Thinking precision removes bias.** A small SE can still be wrong.",
+  "terms": [
+   [
+    "Sampling distribution",
+    "The pattern of a statistic across many random samples."
+   ],
+   [
+    "Central limit theorem",
+    "Sample means tend towards a normal shape as n grows."
+   ],
+   [
+    "Standard error",
+    "The standard deviation of a statistic across samples; s/√n for a mean."
+   ],
+   [
+    "Skewness",
+    "How lopsided a distribution is; 0 means symmetric."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 7.1 The Central Limit Theorem for Sample Means (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages",
+    "use": "The central limit theorem for sample means; the original distribution can be any distribution; σ/√n as the standard error of the mean."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, ch. 19 Inference for a single mean (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/inference-one-mean",
+    "use": "Independence; 15, 30 and 60 for slight, moderate and strong skew; SE ≈ s/√n."
+   },
+   {
+    "title": "Seven Rules of Thumb for Web Site Experimenters (KDD 2014)",
+    "by": "Kohavi, Deng, Longbotham & Xu",
+    "url": "https://exp-platform.com/Documents/2014%20experimentersRulesOfThumb.pdf",
+    "use": "Rule #7: 355 × skewness² observations per variant when |skewness| > 1."
+   },
+   {
+    "title": "Introductory Statistics 2e, 2.6 Skewness and the Mean, Median, and Mode (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-6-skewness-and-the-mean-median-and-mode",
+    "use": "With right skew the mean is often greater than the median."
+   }
+  ]
+ }
+}

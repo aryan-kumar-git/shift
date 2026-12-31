@@ -1,0 +1,187 @@
+{
+ "id": "req-7",
+ "section": "req",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Quality needs a number",
+ "resume": "turn vague quality words into measurable requirements with a fit criterion, and check requirements against ISO 29148's characteristics",
+ "cues": [
+  "What is a fit criterion?",
+  "What are Scale, Meter, Past and Goal in Planguage?",
+  "Name four characteristics of a well-formed requirement."
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The booking requirement says: *\"The system must be fast and easy to use.\"* At sign-off, Arjun says it is fast; Kavya says it isn't. Who is right?",
+   "options": [
+    "Arjun, because he built it",
+    "Neither can be proved right: the requirement has no measure, so it can't be tested",
+    "Kavya, because she uses it",
+    "The fastest person"
+   ],
+   "answer": 1,
+   "explain": "A requirement you can't test turns sign-off into an argument."
+  },
+  {
+   "type": "read",
+   "md": "### Fit criteria and Planguage\nThe **Volere** template (James and Suzanne Robertson) says that to fully specify a requirement you must add **a measurement against which it can be tested**, called a **fit criterion**. One of its examples: an anonymous survey shows that 75 percent of intended users are regularly using the product after a three-week familiarisation period.\n\nTom Gilb's **Planguage** gives a pattern for quality requirements:\n- **Scale**: the unit you measure in;\n- **Meter**: how you will measure it;\n- **Past**: a level measured in the past, used as the baseline;\n- **Goal**: the target level you aim to reach."
+  },
+  {
+   "type": "order",
+   "prompt": "Build \"easy to book\" in Planguage order.",
+   "items": [
+    "Scale: minutes from opening the booking page to a confirmed slot",
+    "Meter: timed sessions with 10 first-time customers, in English and Hindi",
+    "Past: about 6 minutes by phone today",
+    "Goal: 8 of 10 customers confirm within 2 minutes"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Characteristics of a good requirement\nThe requirements engineering standard **ISO/IEC/IEEE 29148:2018** lists characteristics of an individual requirement. In summary, each one should be **necessary**, **appropriate** (the right level of detail, with no needless design constraints), **unambiguous** (one interpretation), **complete**, **singular** (one capability, not several joined with \"and\"), **feasible**, **verifiable** (confirmable by inspection, analysis, demonstration or test), **correct** and **conforming** to the agreed template.\n\nIt also lists characteristics for a **set** of requirements, such as complete and consistent. A third edition is in draft, so details may change."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which 29148 characteristic does each requirement break most clearly?",
+   "buckets": [
+    "Singular",
+    "Unambiguous",
+    "Verifiable",
+    "Appropriate"
+   ],
+   "items": [
+    {
+     "text": "\"The system shall send reminders and accept payments and show prices.\"",
+     "bucket": "Singular"
+    },
+    {
+     "text": "\"Bookings shall be confirmed quickly.\"",
+     "bucket": "Verifiable"
+    },
+    {
+     "text": "\"The customer shall see the last service.\" (Last finished, or last booked?)",
+     "bucket": "Unambiguous"
+    },
+    {
+     "text": "\"Booking data shall be stored in a MySQL table called bk_main.\"",
+     "bucket": "Appropriate"
+    }
+   ],
+   "explain": "Joined capabilities, unmeasurable words, two meanings, and design detail in a business requirement."
+  },
+  {
+   "type": "number",
+   "prompt": "Desk calls about job status: **Past** 600 a month, **Goal** 300 a month. What percentage reduction is the goal?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(600 − 300) ÷ 600 × 100.",
+   "explain": "**50%**. Writing Past and Goal side by side makes the size of the promise visible."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite \"the system must be fast\" as a testable requirement in one sentence.",
+   "answer": "One good rewrite:\n\n> \"On a 4G phone, the booking page shows free slots within 2 seconds for at least 95% of page loads, measured over a week of real traffic.\"\n\nCheck yours: a unit, a level, a share of cases, and how and where it is measured."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-7-c1",
+   "type": "mcq",
+   "prompt": "A fit criterion is…",
+   "options": [
+    "A measurement against which a requirement can be tested",
+    "A design choice",
+    "A priority",
+    "A user role"
+   ],
+   "answer": 0,
+   "explain": "Volere template."
+  },
+  {
+   "id": "req-7-c2",
+   "type": "mcq",
+   "prompt": "In Planguage, \"Past\" is…",
+   "options": [
+    "A level measured in the past, the baseline",
+    "The target",
+    "The unit",
+    "The method"
+   ],
+   "answer": 0,
+   "explain": "Scale, Meter, Past, Goal."
+  },
+  {
+   "id": "req-7-c3",
+   "type": "mcq",
+   "prompt": "\"The system shall book, remind and bill\" breaks which 29148 characteristic?",
+   "options": [
+    "Singular",
+    "Feasible",
+    "Correct",
+    "Conforming"
+   ],
+   "answer": 0,
+   "explain": "One capability per requirement."
+  },
+  {
+   "id": "req-7-c4",
+   "type": "number",
+   "prompt": "Past 40 complaints a month, Goal 30. Percentage reduction?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "10 ÷ 40 = **25%**."
+  }
+ ],
+ "study": {
+  "intro": "The booking requirement says \"fast and easy to use\", and Arjun and Kavya can't agree at sign-off. This lesson shows how to add a fit criterion (Volere), use Tom Gilb's Planguage pattern of Scale, Meter, Past and Goal, and check each requirement against the characteristics listed in ISO/IEC/IEEE 29148.",
+  "mistakes": "- **Quality words with no number.** Add a fit criterion.\n- **No baseline.** Record the Past level.\n- **Several capabilities in one line.** Keep each singular.\n- **Design detail in business requirements.** Say what, not how.\n- **Averages only.** Say what share of cases must meet it.",
+  "terms": [
+   [
+    "Fit criterion",
+    "A measurement that shows whether a requirement is met."
+   ],
+   [
+    "Planguage",
+    "Tom Gilb's language for quality requirements: Scale, Meter, Past, Goal."
+   ],
+   [
+    "Verifiable",
+    "Can be confirmed by inspection, analysis, demonstration or test."
+   ],
+   [
+    "Singular",
+    "States one capability only."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Volere Requirements Specification Template (Edition 20)",
+    "by": "James and Suzanne Robertson, Atlantic Systems Guild",
+    "url": "https://www.volere.org/templates/volere-requirements-specification-template/",
+    "use": "Fit criteria and their examples."
+   },
+   {
+    "title": "How to Quantify Quality: Finding Scales of Measure (Overload 70, Dec 2005)",
+    "by": "Tom Gilb, ACCU",
+    "url": "https://accu.org/journals/overload/13/70/gilb_299",
+    "use": "Scales of measure and meters for quality."
+   },
+   {
+    "title": "ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering",
+    "by": "IEEE SA (standard page; text paywalled)",
+    "url": "https://standards.ieee.org/ieee/29148/6937/",
+    "use": "ISO/IEC/IEEE 29148:2018 is the current edition."
+   },
+   {
+    "title": "ImReq: An LLM-Powered Tool for Assessing and Improving Software Requirements Quality (arXiv, Nov 2026)",
+    "by": "Inthongsuk et al. (summary of ISO 29148's characteristics)",
+    "url": "https://arxiv.org/abs/2611.36969",
+    "use": "A summary of the standard's nine characteristics of an individual requirement."
+   }
+  ]
+ }
+}

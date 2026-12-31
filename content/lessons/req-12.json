@@ -1,0 +1,181 @@
+{
+ "id": "req-12",
+ "section": "req",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Qualities that only AI needs",
+ "resume": "add AI-specific quality characteristics from ISO/IEC 25059 to a requirements checklist, and write monitoring requirements for after launch",
+ "cues": [
+  "Name three sub-characteristics ISO/IEC 25059 adds for AI systems.",
+  "What is intervenability?",
+  "Why does an AI feature need a monitoring requirement?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi passed its golden set in December. In March, after a price-list format change, its answers quietly got worse. Which requirement was missing?",
+   "options": [
+    "A faster server",
+    "A monitoring requirement: a measure tracked after launch, with a threshold that triggers a review",
+    "A bigger launch",
+    "A new logo"
+   ],
+   "answer": 1,
+   "explain": "AI quality can drift after launch. Acceptance at go-live isn't enough."
+  },
+  {
+   "type": "read",
+   "md": "### ISO/IEC 25059:2023\nISO/IEC 25059 is a **quality model for AI systems**, an extension of the SQuaRE quality standards. Its 2023 edition builds on the 2011 version of ISO/IEC 25010 and adds or modifies sub-characteristics:\n- **user controllability**: how far a user can appropriately intervene in the system's functioning in time;\n- **functional adaptability**: learning from data or previous actions;\n- **functional correctness**, modified because AI systems don't usually give correct output in every case;\n- **robustness**: keeping performance across circumstances;\n- **transparency**: communicating appropriate information about the system;\n- **intervenability**: how far an **operator** can intervene in time to prevent harm.\n\nFor **quality in use** it adds **societal and ethical risk mitigation** and transparency. A second edition is in draft."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which ISO/IEC 25059 sub-characteristic does each Saathi requirement address?",
+   "buckets": [
+    "Intervenability",
+    "Robustness",
+    "Transparency",
+    "User controllability"
+   ],
+   "items": [
+    {
+     "text": "Kavya can switch off warranty answers from the admin screen within one minute",
+     "bucket": "Intervenability"
+    },
+    {
+     "text": "Accuracy stays within 3 points on messages with typos and mixed Hindi and English",
+     "bucket": "Robustness"
+    },
+    {
+     "text": "Every answer shows the source document and its date",
+     "bucket": "Transparency"
+    },
+    {
+     "text": "A customer can say \"stop\" and the chat hands over to a person",
+     "bucket": "User controllability"
+    }
+   ],
+   "explain": "Operators stepping in, steady performance on messy input, explaining itself, and users taking control."
+  },
+  {
+   "type": "read",
+   "md": "### Monitoring after launch\nGoogle's **People + AI Guidebook** (version 2, six chapters, from \"User Needs + Defining Success\" to \"Errors + Graceful Failure\") gives a monitoring example in its first chapter: *\"If users' average rate of rejection of smart playlists and routes goes above 20%, we should check our ML model.\"*\n\nThe same shape works for Saathi: a **measure** you can see in production, a **threshold**, and an **action**. For example, if more than 10% of warranty answers in a week are followed by \"talk to a person\", rerun the golden set and review a sample."
+  },
+  {
+   "type": "number",
+   "prompt": "Last week **60** of **400** warranty answers were followed by a request for a person. What percentage is that?",
+   "answer": 15,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "60 ÷ 400 × 100.",
+   "explain": "**15%**, above the 10% trigger, so the golden set is rerun and a sample of chats reviewed."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one intervenability requirement and one monitoring requirement for warranty answers.",
+   "answer": "One good pair:\n\n> **Intervenability:** \"The service lead can switch warranty answers off, for all customers, from the admin screen; within one minute Saathi replies 'a person will confirm warranty questions' instead.\"\n> **Monitoring:** \"Each week, the share of warranty answers followed by a request for a person is reported; above 10%, the golden set is rerun and 30 chats are reviewed within two working days.\"\n\nCheck yours: who can intervene, how fast, a measure, a threshold and an action."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-12-c1",
+   "type": "mcq",
+   "prompt": "ISO/IEC 25059 is…",
+   "options": [
+    "A quality model for AI systems",
+    "A privacy law",
+    "A test framework",
+    "A cloud standard"
+   ],
+   "answer": 0,
+   "explain": "An extension of the SQuaRE standards."
+  },
+  {
+   "id": "req-12-c2",
+   "type": "mcq",
+   "prompt": "Intervenability is about…",
+   "options": [
+    "An operator stepping in in time to prevent harm",
+    "Speed",
+    "Colour schemes",
+    "Pricing"
+   ],
+   "answer": 0,
+   "explain": "User controllability is the user's version."
+  },
+  {
+   "id": "req-12-c3",
+   "type": "mcq",
+   "prompt": "Which is a 25059 quality-in-use sub-characteristic?",
+   "options": [
+    "Societal and ethical risk mitigation",
+    "Installability",
+    "Compatibility",
+    "Maintainability"
+   ],
+   "answer": 0,
+   "explain": "Along with transparency."
+  },
+  {
+   "id": "req-12-c4",
+   "type": "number",
+   "prompt": "45 of 300 answers led to a request for a person. Percentage?",
+   "answer": 15,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "45 ÷ 300 = **15%**."
+  }
+ ],
+ "study": {
+  "intro": "Saathi passed its golden set in December, but its answers quietly got worse in March. This lesson adds AI-specific qualities from ISO/IEC 25059:2023 (such as robustness, transparency, user controllability and intervenability) to the requirements checklist, and shows how to write monitoring requirements with a measure, a threshold and an action.",
+  "mistakes": "- **Acceptance only at go-live.** Monitor after launch.\n- **No off switch.** Specify who can intervene and how fast.\n- **Testing only clean input.** Require robustness on messy messages.\n- **Monitoring with no action.** Say what happens at the threshold.\n- **Quoting the draft second edition as final.** Use the 2023 edition.",
+  "terms": [
+   [
+    "ISO/IEC 25059",
+    "The quality model for AI systems (2023)."
+   ],
+   [
+    "Robustness",
+    "Keeping performance across circumstances, including messy input."
+   ],
+   [
+    "Intervenability",
+    "How far an operator can step in, in time, to prevent harm."
+   ],
+   [
+    "User controllability",
+    "How far a user can appropriately intervene in the system."
+   ],
+   [
+    "Monitoring requirement",
+    "A measure tracked after launch, with a threshold and an action."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISO/IEC 25059:2023 Quality model for AI systems",
+    "by": "ISO/IEC, via the IEC Webstore",
+    "url": "https://webstore.iec.ch/publication/86756",
+    "use": "A quality model for AI systems, an extension of SQuaRE (edition 1, June 2023)."
+   },
+   {
+    "title": "ISO/IEC 25059",
+    "by": "arc42 quality (on the draft second edition)",
+    "url": "https://quality.arc42.org/standards/iso-25059",
+    "use": "A second edition is in draft."
+   },
+   {
+    "title": "People + AI Guidebook (v2, updated May 2021)",
+    "by": "Google PAIR",
+    "url": "https://pair.withgoogle.com/guidebook-v2/",
+    "use": "The People + AI Guidebook, version 2, and its six chapters."
+   },
+   {
+    "title": "User Needs + Defining Success",
+    "by": "Google PAIR, People + AI Guidebook",
+    "url": "https://pair.withgoogle.com/chapter/user-needs/",
+    "use": "Monitoring example: check the model if the rejection rate goes above 20%."
+   }
+  ]
+ }
+}

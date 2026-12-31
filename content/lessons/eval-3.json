@@ -1,0 +1,216 @@
+{
+ "id": "eval-3",
+ "section": "eval",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Who does the grading",
+ "resume": "choose between code checks, human review and an LLM judge for each criterion, and validate an LLM judge against human labels",
+ "cues": [
+  "What are the three kinds of grader, and what is each one good at?",
+  "Name three known biases of a model used as a judge.",
+  "Why can high overall agreement hide a bad judge?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Farah Siddiqui in finance has done the maths: grading 40 chats a day by hand takes Kavya about an hour. *\"Can't the AI check itself?\"*\n\nWhat is the best answer?",
+   "options": [
+    "Yes. Ask Saathi after each reply whether it was right",
+    "No. People must grade every reply for as long as Saathi runs",
+    "Partly. Code checks what can be exact, a model grades the fuzzy criteria once it has been checked against Rakesh's grades, and people spot-check",
+    "No. AI can't judge text at all"
+   ],
+   "answer": 2,
+   "explain": "Most real eval setups mix graders. Asking Saathi to mark its own work just produces more likely-sounding text. Grading everything by hand doesn't scale. The skill is matching each criterion to the right grader."
+  },
+  {
+   "type": "read",
+   "md": "### Three kinds of grader\n**Code checks.** Exact rules a program can test:\n- the price in the reply matches the price list;\n- a job number has four digits;\n- the reply arrived within 60 seconds.\n\nCode is instant, nearly free and the same every time. It can't judge tone or whether a reply actually answered the question.\n\n**People.** Rakesh and Kavya know what right looks like. They set the correct grades and spot-check the rest. People are slow and expensive, so Anthropic's guide says to avoid human grading where another method will do.\n\n**A model as judge.** A separate model call gets the reply, the rubric and one pass-or-fail question. It can grade fuzzy criteria like tone on every chat, but it has to be tested before you trust it.\n\n> The rule: code wherever a check can be exact, a model judge only where you must, and people to set the truth and audit."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Assign each of Saathi's checks to the right grader.",
+   "buckets": [
+    "Code check",
+    "Model judge",
+    "Person"
+   ],
+   "items": [
+    {
+     "text": "The quoted price matches the price list",
+     "bucket": "Code check"
+    },
+    {
+     "text": "The reply arrives within 60 seconds",
+     "bucket": "Code check"
+    },
+    {
+     "text": "The job number in the reply has four digits",
+     "bucket": "Code check"
+    },
+    {
+     "text": "The tone is polite and plain, not pushy",
+     "bucket": "Model judge"
+    },
+    {
+     "text": "The reply answers what the customer actually asked",
+     "bucket": "Model judge"
+    },
+    {
+     "text": "Setting the correct grades for the 50 replies the judge is tested on",
+     "bucket": "Person"
+    },
+    {
+     "text": "A monthly spot-check of chats the judge passed",
+     "bucket": "Person"
+    }
+   ],
+   "explain": "Anything with one right answer in Pit Stop's data goes to code. Fuzzy, language-level criteria go to a model judge. People set the answer key and audit, because the judge is only as good as the grades it is checked against."
+  },
+  {
+   "type": "read",
+   "md": "### A model judge has habits\nA NeurIPS 2023 study of models used as judges found three biases:\n- **Position bias:** it favours whichever answer it is shown first.\n- **Verbosity bias:** it favours longer answers, even when they are no better.\n- **Self-enhancement bias:** it favours answers written by its own model.\n\nThe same study found that strong judges agreed with people more than 80% of the time, about as often as people agree with each other. That holds only for what they were tested on.\n\n**How to use one well:**\n- give it the rubric;\n- ask one pass-or-fail question per criterion;\n- ask for its reasoning **before** the verdict;\n- when comparing two answers, swap their order.\n\nThen test it against grades from a person before letting it grade everything."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The judge compares two Saathi replies to the same booking question. The short one is correct and complete. The long one repeats itself and adds a paragraph about the festive offer. The judge picks the long one. Which bias is this most likely to be?",
+   "options": [
+    "Position bias",
+    "Verbosity bias",
+    "Self-enhancement bias",
+    "Criteria drift"
+   ],
+   "answer": 1,
+   "explain": "Preferring the longer answer when it adds nothing is verbosity bias. To check for position bias as well, swap the order and run the comparison again."
+  },
+  {
+   "type": "number",
+   "prompt": "Rakesh grades **50** replies on **Price correct**. The judge grades the same 50 and gives the same grade as Rakesh on **46** of them. What is their agreement, in percent?",
+   "answer": 92,
+   "unit": "%",
+   "tolerance": 0.5,
+   "hint": "Same grade ÷ all replies.",
+   "explain": "46 ÷ 50 = **92%**. That sounds excellent. The next question shows why it isn't enough on its own."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Look closer at those 50 replies. Rakesh failed **6** of them. The judge failed only **2** of those 6, and it passed all 44 replies Rakesh passed. Is the judge ready to grade every chat?",
+   "options": [
+    "Yes. 92% agreement is above the 80% in the research",
+    "No. It caught only 2 of 6 real failures, so fix the judge prompt and test it again on fresh graded replies",
+    "Yes, as long as it is cheaper than Kavya",
+    "No. Model judges never work for prices"
+   ],
+   "answer": 1,
+   "explain": "When failures are rare, a judge that passes nearly everything still scores high agreement: 44 passes plus 2 caught failures makes 46 of 50. What matters is how many real failures it catches (here 2 of 6, a third) and how many real passes it keeps (44 of 44). Practitioners check both separately. And in this case, a price check belongs to code anyway."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Answer Farah's question, *\"Can't the AI check itself?\"*, in three or four plain sentences.",
+   "answer": "One good answer:\n\n> \"Partly, and we can make it cheap. Anything exact, like prices, job numbers and reply times, gets checked by code on every chat, for almost nothing. For fuzzy things like tone, a separate AI grader uses Rakesh's rubric, but only after we've tested it against Rakesh's own grades and seen that it catches the failures he catches. Kavya's daily hour becomes a short weekly spot-check of the grader's calls.\"\n\nCheck yours: did you say \"partly\", name what code checks, make the AI grader earn trust first, and keep a person in the loop?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-3-c1",
+   "type": "mcq",
+   "prompt": "Which grader should check that a quoted price matches the price list?",
+   "options": [
+    "A code check",
+    "A model judge",
+    "A person, every time",
+    "The assistant itself"
+   ],
+   "answer": 0,
+   "explain": "One right answer in the data: exact, instant, nearly free."
+  },
+  {
+   "id": "eval-3-c2",
+   "type": "mcq",
+   "prompt": "A model judge favours whichever answer it is shown first. What is this called?",
+   "options": [
+    "Position bias",
+    "Verbosity bias",
+    "Self-enhancement bias",
+    "Criteria drift"
+   ],
+   "answer": 0,
+   "explain": "Swap the order and compare again to check for it."
+  },
+  {
+   "id": "eval-3-c3",
+   "type": "number",
+   "prompt": "A person marks **5** replies as failures. The judge catches **3** of them. What percent of real failures did the judge catch?",
+   "answer": 60,
+   "unit": "%",
+   "tolerance": 0.5,
+   "explain": "3 ÷ 5 = **60%**, however high the overall agreement looks."
+  },
+  {
+   "id": "eval-3-c4",
+   "type": "mcq",
+   "prompt": "Before letting a model judge grade every chat, what must you do?",
+   "options": [
+    "Compare its grades with a person's on the same replies, failures included",
+    "Ask it how confident it is",
+    "Give it a higher temperature",
+    "Make it grade with a 1-to-10 scale"
+   ],
+   "answer": 0,
+   "explain": "Scale up only once it agrees with human grades, including on the failures."
+  }
+ ],
+ "study": {
+  "intro": "Grading every Saathi chat by hand doesn't scale, and letting the model grade itself without checks isn't evaluation. Most real setups mix three graders: code for exact rules, a model judge for fuzzy ones, and people to set the truth. This lesson decides which grader checks each of Saathi's criteria, and how to tell whether the judge can be trusted.",
+  "mistakes": "- **Using a model judge where code would do.** Prices and times have one right answer.\n- **Trusting a judge you haven't tested.** Compare it with a person's grades first.\n- **Reading overall agreement when failures are rare.** Check how many real failures it catches.\n- **Asking for a verdict with no reasoning.** Ask for the reasoning first, then pass or fail.\n- **Comparing two answers in one fixed order.** Swap them to catch position bias.",
+  "terms": [
+   [
+    "Code-based grading",
+    "A program checks an exact rule, such as the price matching the price list."
+   ],
+   [
+    "LLM-as-a-judge",
+    "A separate model call grades an output against a rubric."
+   ],
+   [
+    "Position bias",
+    "A judge favouring the answer shown first."
+   ],
+   [
+    "Verbosity bias",
+    "A judge favouring longer answers that are no better."
+   ],
+   [
+    "Self-enhancement bias",
+    "A judge favouring answers from its own model."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+    "use": "The section on grading evaluations: code first, human grading as a last resort, test a model grader before scaling, reasoning before the score."
+   },
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "The LLM-as-a-judge section: pass or fail for reliability, position and verbosity bias, scale only once it agrees with human labels."
+   },
+   {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS 2023)",
+    "by": "Zheng, Chiang, Sheng et al. (LMSYS)",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "use": "The abstract and bias sections: position, verbosity and self-enhancement bias, and over 80% agreement with humans."
+   },
+   {
+    "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide (2024, updated 2026)",
+    "by": "Hamel Husain, practitioner",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "use": "The section on checking a judge by the failures it catches and the passes it keeps. A practitioner source."
+   }
+  ]
+ }
+}

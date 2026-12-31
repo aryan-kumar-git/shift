@@ -1,0 +1,201 @@
+{
+ "id": "llm-3",
+ "section": "llm",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Same question, different answers",
+ "resume": "choose model settings for consistency and design answers so facts like prices never depend on generated text",
+ "cues": [
+  "What does temperature change about how the next token is picked?",
+  "Does temperature 0 guarantee the same answer every time? Why not?",
+  "Where should a price in a reply come from?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks the test version of Saathi the same question three times: *\"How much is a periodic service for a Glide?\"* Dwarka's price list says **₹1,199**. Two replies say ₹1,199 in different words. The third says **₹1,299**. What is the most likely cause?",
+   "options": [
+    "Each reply picks its next tokens by sampling, so wording, and sometimes a number, can change",
+    "WhatsApp changed the price in transit",
+    "The price list changed between the questions",
+    "Kavya typed the question slightly differently"
+   ],
+   "answer": 0,
+   "explain": "The model chooses among likely next tokens each time. Usually that only changes the wording. When the number itself is being generated, it can change too."
+  },
+  {
+   "type": "read",
+   "md": "### Sampling and temperature\nAt each step the model gives every possible next token a probability. The reply is built by **sampling**: picking from those probabilities, so a likely token is picked most often, but not always.\n\n**Temperature** reshapes those probabilities:\n- **Low** temperature sharpens them, so the top choice wins almost every time. Replies are steadier.\n- **High** temperature flattens them, so less likely tokens get picked more. Replies vary more.\n\nOpenAI's API, for example, accepts values from 0 to 2, with 1 as the default."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort Saathi's tasks by the temperature that suits them.",
+   "buckets": [
+    "Keep it low",
+    "Higher is fine"
+   ],
+   "items": [
+    {
+     "text": "Telling a customer the price of a service",
+     "bucket": "Keep it low"
+    },
+    {
+     "text": "Saying whether a bike is ready",
+     "bucket": "Keep it low"
+    },
+    {
+     "text": "Pulling the model, date and phone number out of a message into a booking form",
+     "bucket": "Keep it low"
+    },
+    {
+     "text": "Sorting a message into booking, question or complaint",
+     "bucket": "Keep it low"
+    },
+    {
+     "text": "Suggesting five wordings for a festive service reminder",
+     "bucket": "Higher is fine"
+    },
+    {
+     "text": "Brainstorming names for a monsoon check-up offer",
+     "bucket": "Higher is fine"
+    }
+   ],
+   "explain": "Anything a customer or a system will rely on should be steady. Variety only helps where you want options to choose from, and a person picks the final one."
+  },
+  {
+   "type": "read",
+   "md": "### Temperature 0 is not a promise\nIt is tempting to set temperature to 0 and call the answers fixed. They aren't:\n- Anthropic's documentation says that even at 0, results are not fully deterministic, and identical inputs can give different outputs.\n- Researchers at Thinking Machines Lab (2025) traced one cause: how busy the provider's servers are changes how requests are batched, which can change the result.\n- Some newer models **ignore** a custom temperature altogether.\n\nSo consistency has to be **designed in**:\n> Facts like prices, slots and job status come from your systems and are inserted into the reply. The model chooses the words around them, never the number."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for a reliable price answer in order.",
+   "items": [
+    "Work out the model and job type from the message, and ask if it is unclear",
+    "Look up the price in the price list (a system lookup, not the model)",
+    "Insert that exact figure into the reply",
+    "Add that the final bill depends on what the inspection finds",
+    "Check a sample of price replies against the list every week"
+   ],
+   "explain": "The model helps understand the question and phrase the answer. The number comes from the system, and someone keeps checking."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Farah says: *\"Just set temperature to 0. Then the prices will always be right, won't they?\"* What is the best reply?",
+   "options": [
+    "Yes, temperature 0 makes every answer identical and correct",
+    "No: 0 makes replies steadier, but not guaranteed identical, and steady is not the same as correct. Prices should come from the price list, not the model.",
+    "No, temperature has nothing to do with consistency",
+    "Yes, as long as we also use a bigger model"
+   ],
+   "answer": 1,
+   "explain": "Two separate points: temperature 0 is not fully deterministic, and a model can be steadily wrong if it never had the right price. Design the number out of the model's hands."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya runs the Glide price question **50** times. **47** replies say ₹1,199 and **3** give other prices. What percent of replies were wrong?",
+   "answer": 6,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "Wrong ÷ total × 100.",
+   "explain": "3 ÷ 50 = 0.06, so **6%**.\n\nIf a quarter of Dwarka's 1,200 chats a month ask about price, that is about 18 wrong quotes a month, each one an argument at Rakesh's counter. Small rates matter at volume, which is why you measure them."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's **settings note** for Kavya: for each task (prices, job status, sorting messages, reminder wording), say how steady it must be and how you will make it so.",
+   "answer": "A strong note:\n- **Prices:** must be exact. The figure comes from the price list and is inserted into the reply; low temperature for the wording; weekly sample check.\n- **Job status:** must be exact. Live from ServiceDesk; if the lookup fails, say so and hand to Kavya.\n- **Sorting messages:** must be steady. Low temperature, a fixed list of categories, and a test set to check it.\n- **Reminder wording:** variety is welcome. Higher temperature to get options; Kavya picks one before anything is sent.\n\nThe key move is the same in every line: decide where the facts come from, then let the model handle only the words."
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-3-c1",
+   "type": "mcq",
+   "prompt": "Lowering temperature makes a model:",
+   "options": [
+    "Pick its top-scoring tokens more often, so replies are steadier",
+    "Smarter",
+    "Faster and cheaper",
+    "Use more of its training data"
+   ],
+   "answer": 0,
+   "explain": "It sharpens the probabilities. It doesn't add knowledge."
+  },
+  {
+   "id": "llm-3-c2",
+   "type": "mcq",
+   "prompt": "Does temperature 0 guarantee identical answers?",
+   "options": [
+    "No; providers say results can still vary, for example with server load",
+    "Yes, always",
+    "Only in English",
+    "Only for short answers"
+   ],
+   "answer": 0,
+   "explain": "Steadier, not guaranteed identical. Some newer models ignore the setting entirely."
+  },
+  {
+   "id": "llm-3-c3",
+   "type": "mcq",
+   "prompt": "Where should the price in Saathi's reply come from?",
+   "options": [
+    "A price-list lookup, inserted into the reply",
+    "The model, at temperature 0",
+    "The model, if it sounds confident",
+    "Whatever the customer suggests"
+   ],
+   "answer": 0,
+   "explain": "The model writes the words; the system supplies the number."
+  },
+  {
+   "id": "llm-3-c4",
+   "type": "number",
+   "prompt": "In a test, **4** of **80** replies gave the wrong slot time. What percent is that?",
+   "answer": 5,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "4 ÷ 80 = 0.05, so **5%**."
+  }
+ ],
+ "study": {
+  "intro": "Stakeholders expect software to give the same answer to the same question. Language models don't, by design. This lesson explains why, how to choose settings, and the design rule that matters more than any setting: the facts that matter never come from generated text. You will turn the measurements here into a full evaluation set later in the track.",
+  "mistakes": "- **\"Temperature 0 means deterministic.\"** Steadier, not guaranteed identical.\n- **\"Steady means correct.\"** A model can give the same wrong price every time if it never had the right one.\n- **Letting the model generate numbers that matter.** Look them up and insert them.\n- **High temperature for anything a system reads.** Extraction and classification need steady output.\n- **Testing once.** Run the same question many times and count.",
+  "terms": [
+   [
+    "Sampling",
+    "Picking the next token from the model's probabilities instead of always taking the top one."
+   ],
+   [
+    "Temperature",
+    "A setting that sharpens (low) or flattens (high) those probabilities."
+   ],
+   [
+    "Deterministic",
+    "Same input, same output, every time. LLM APIs do not guarantee this."
+   ],
+   [
+    "Template answer",
+    "A reply where facts are inserted from a system and the model only writes the surrounding words."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Glossary",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+    "use": "The entry for temperature: not fully deterministic even at 0."
+   },
+   {
+    "title": "Chat Completions API reference: temperature and seed",
+    "by": "OpenAI",
+    "url": "https://developers.openai.com/api/reference/resources/chat",
+    "use": "The temperature parameter (0 to 2, default 1) and the note that determinism is not guaranteed."
+   },
+   {
+    "title": "Defeating Nondeterminism in LLM Inference (Sep 2025)",
+    "by": "Horace He, Thinking Machines Lab",
+    "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+    "use": "The opening sections: why temperature 0 still varies in practice."
+   }
+  ]
+ }
+}

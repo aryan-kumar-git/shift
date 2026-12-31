@@ -1,0 +1,185 @@
+{
+ "id": "req-3",
+ "section": "req",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Given, when, then",
+ "resume": "write acceptance criteria as Given/When/Then scenarios, and tell acceptance criteria apart from the Definition of Done",
+ "cues": [
+  "What do Given, When and Then each describe?",
+  "When do you use a Scenario Outline?",
+  "How is the Definition of Done different from acceptance criteria?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The \"job ready\" story is built. Arjun says it works; Kavya says it doesn't, because delayed jobs get no message. What would have prevented the argument?",
+   "options": [
+    "A longer story",
+    "Agreed examples written before building: \"given a job is delayed, when the new time is set, then the customer gets a message with it\"",
+    "A bigger team",
+    "A different developer"
+   ],
+   "answer": 1,
+   "explain": "Concrete examples agreed up front turn opinions into checks."
+  },
+  {
+   "type": "read",
+   "md": "### The shape of a scenario\nDan North's 2006 article \"Introducing BDD\" describes acceptance criteria as scenarios with this shape, worked out with business analyst Chris Matts:\n- **Given** some initial context;\n- **When** an event occurs;\n- **Then** ensure some outcomes.\n\nThe **Gherkin** language, used by the Cucumber tool, formalises it. Its docs describe **Given** steps as the initial context, **When** steps as an event or action, and **Then** steps as an expected outcome. **And** and **But** replace a repeated Given or Then so the scenario reads more fluently. A **Scenario** (or Example) is a concrete example that illustrates a business rule."
+  },
+  {
+   "type": "order",
+   "prompt": "Build the scenario for a delayed job, in Gherkin order.",
+   "items": [
+    "Scenario: Customer is told about a delay",
+    "Given job 4471 is due at 17:00",
+    "And the customer opted in to WhatsApp updates",
+    "When the advisor changes the due time to 19:00",
+    "Then the customer gets a WhatsApp message with the new time"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Many examples, one rule\nA **Scenario Outline** runs the same scenario with different values, listed in an **Examples** table:\n\n> **Scenario Outline:** Ready message\n> **Given** a job with status <status>\n> **When** the status is saved\n> **Then** the customer gets <message>\n> **Examples:** ready gives \"Your bike is ready\"; parts awaited gives \"We're waiting on parts\".\n\n### Acceptance criteria and the Definition of Done\nAcceptance criteria are specific to one story. The **Definition of Done** in the Scrum Guide (2020) is different: a formal description of the state of the Increment when it meets the quality measures required for the product. A team's might include \"tested, reviewed, deployed to staging\". A Product Backlog item that doesn't meet it can't be released or even presented at the Sprint Review. The Scrum Guide doesn't use the phrase \"acceptance criteria\"; they are a common practice alongside it."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Acceptance criterion for this story, or part of the Definition of Done?",
+   "buckets": [
+    "Acceptance criterion",
+    "Definition of Done"
+   ],
+   "items": [
+    {
+     "text": "A delayed job sends the customer the new time",
+     "bucket": "Acceptance criterion"
+    },
+    {
+     "text": "Code is reviewed by a second developer",
+     "bucket": "Definition of Done"
+    },
+    {
+     "text": "Customers who opted out get no message",
+     "bucket": "Acceptance criterion"
+    },
+    {
+     "text": "Automated tests pass in the build",
+     "bucket": "Definition of Done"
+    }
+   ],
+   "explain": "Acceptance criteria are about this story's behaviour; the Definition of Done applies to every item."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one Given/When/Then scenario for \"customers who opted out get no message\".",
+   "answer": "One good scenario:\n\n> **Scenario:** No message for customers who opted out\n> **Given** job 4480 is in progress\n> **And** the customer has not opted in to WhatsApp updates\n> **When** the advisor marks the job ready\n> **Then** no WhatsApp message is sent\n> **And** the job card shows \"customer to be called\"\n\nCheck yours: one context, one action, observable outcomes, and real values."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-3-c1",
+   "type": "mcq",
+   "prompt": "In Gherkin, a When step describes…",
+   "options": [
+    "An event or action",
+    "The initial context",
+    "The expected outcome",
+    "The test data"
+   ],
+   "answer": 0,
+   "explain": "Given is context; Then is the outcome."
+  },
+  {
+   "id": "req-3-c2",
+   "type": "mcq",
+   "prompt": "To run one scenario with several sets of values, use…",
+   "options": [
+    "A Scenario Outline with Examples",
+    "A Background",
+    "A Feature",
+    "A comment"
+   ],
+   "answer": 0,
+   "explain": "One rule, many examples."
+  },
+  {
+   "id": "req-3-c3",
+   "type": "mcq",
+   "prompt": "The Definition of Done applies to…",
+   "options": [
+    "Every item in the Increment",
+    "One story only",
+    "Only bugs",
+    "Only the last sprint"
+   ],
+   "answer": 0,
+   "explain": "Acceptance criteria are per story."
+  },
+  {
+   "id": "req-3-c4",
+   "type": "mcq",
+   "prompt": "Whose 2006 article \"Introducing BDD\" set out the given/when/then shape?",
+   "options": [
+    "Dan North, 2006",
+    "Bill Wake, 2003",
+    "Ron Jeffries, 2001",
+    "The Scrum Guide, 2020"
+   ],
+   "answer": 0,
+   "explain": "Worked out with business analyst Chris Matts."
+  }
+ ],
+ "study": {
+  "intro": "The \"job ready\" story is built, and Arjun and Kavya disagree about whether it works. This lesson shows how to write acceptance criteria as Given/When/Then scenarios in Gherkin, when to use a Scenario Outline with an Examples table, and how story-level acceptance criteria differ from the Scrum Definition of Done.",
+  "mistakes": "- **Criteria written after building.** Agree them first.\n- **Several actions in one scenario.** One When per scenario.\n- **Vague outcomes.** Then steps must be observable.\n- **Mixing up DoD and criteria.** DoD applies to everything.\n- **Missing the unhappy paths.** Delays, opt-outs, errors.",
+  "terms": [
+   [
+    "Acceptance criteria",
+    "Conditions a specific story must meet to be accepted."
+   ],
+   [
+    "Gherkin",
+    "The Given/When/Then language used by Cucumber."
+   ],
+   [
+    "Scenario Outline",
+    "A scenario run once for each row of an Examples table."
+   ],
+   [
+    "Definition of Done",
+    "The Scrum commitment describing the quality every Increment must meet."
+   ],
+   [
+    "BDD",
+    "Behaviour-driven development, described by Dan North in \"Introducing BDD\" (2006)."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introducing BDD (2006)",
+    "by": "Dan North",
+    "url": "https://dannorth.net/blog/introducing-bdd/",
+    "use": "Given some initial context, when an event occurs, then ensure some outcomes."
+   },
+   {
+    "title": "Gherkin Reference",
+    "by": "Cucumber docs (accessed 31 Dec 2026)",
+    "url": "https://cucumber.io/docs/gherkin/reference/",
+    "use": "Given, When and Then steps; Scenario; Scenario Outline with Examples; Background."
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "The Definition of Done is the commitment for the Increment; items that don't meet it can't be released."
+   },
+   {
+    "title": "Essential XP: Card, Conversation, Confirmation (Aug 2001)",
+    "by": "Ron Jeffries",
+    "url": "https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/",
+    "use": "Confirmation is the acceptance test."
+   }
+  ]
+ }
+}

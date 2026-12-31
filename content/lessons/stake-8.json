@@ -1,0 +1,229 @@
+{
+ "id": "stake-8",
+ "section": "stake",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Facilitating the room",
+ "resume": "facilitate a workshop as a neutral steward of process, guide the group through the groan zone, and draw out quiet people",
+ "cues": [
+  "What does a facilitator own, and what do they not own?",
+  "What are the zones of Kaner's Diamond?",
+  "How do you hear from someone who does not speak up?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "You are facilitating. Rakesh says Saathi should quote the exact list price; Kavya says it should give a range. You privately think Kavya is right. What do you do?",
+   "options": [
+    "Back Kavya, since you are the BA",
+    "Keep your view out of it, run the discussion so both cases are heard, and if you must add a fact, say you are stepping out of the facilitator role first",
+    "Back Rakesh, since he owns the price list",
+    "Move on to the next item"
+   ],
+   "answer": 1,
+   "explain": "The facilitator owns the process, not the answer. If the group thinks you have picked a side, they stop trusting the process."
+  },
+  {
+   "type": "read",
+   "md": "### Neutral on content, firm on process\nThe BABOK glossary's requirements workshop runs **\"under the guidance of a skilled neutral facilitator.\"**\n\nThe IAF Core Competencies (2021) ask the facilitator to **\"Distinguish process from task and content\"** and to **\"Trust group potential and model neutrality\"**, staying **\"Vigilant to minimise influence on group outcomes and the content of the discussions.\"**\n\nThe IAF Code of Ethics, value 6: **\"We practice stewardship of process and impartiality toward content.\"** A BA often knows the content too. The Code covers that: when the group needs knowledge only you have, **\"we offer it after explaining our change in role.\"**"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Process or content? Which of these is yours to decide as facilitator?",
+   "buckets": [
+    "Process (yours)",
+    "Content (the group's)"
+   ],
+   "items": [
+    {
+     "text": "Setting the timebox for each question",
+     "bucket": "Process (yours)"
+    },
+    {
+     "text": "Whether Saathi quotes ₹1,200 to ₹1,800 or one exact figure",
+     "bucket": "Content (the group's)"
+    },
+    {
+     "text": "Asking Imran to speak before Rakesh",
+     "bucket": "Process (yours)"
+    },
+    {
+     "text": "Which services usually need extra parts after inspection",
+     "bucket": "Content (the group's)"
+    },
+    {
+     "text": "Moving the bookings idea to the parking lot",
+     "bucket": "Process (yours)"
+    }
+   ],
+   "explain": "You decide how the group works: time, order, who speaks, what is parked. The group decides what the answer is."
+  },
+  {
+   "type": "read",
+   "md": "### Kaner's Diamond\nIn the *Facilitator's Guide to Participatory Decision-Making* (3rd ed., 2014), Sam Kaner and colleagues describe the **Diamond of Participatory Decision-Making**. It runs through five zones:\n1. **Business as usual**: the familiar opinions come out first.\n2. **Divergent zone**: the group goes wide, with more options and more points of view.\n3. **Groan zone**: the ideas clash and people get frustrated. Kaner: **\"After a period of divergent thinking, most groups enter a Groan Zone. It's almost inevitable.\"**\n4. **Convergent zone**: the group narrows the options down.\n5. **Closure zone**: the decision.\n\nKaner again: **\"The facilitator's main objective in the Groan Zone is to help the group develop a shared framework of understanding.\"** It is a normal stage, not a sign the workshop is failing."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the zones of Kaner's Diamond in order.",
+   "items": [
+    "Business as usual",
+    "Divergent zone",
+    "Groan zone",
+    "Convergent zone",
+    "Closure zone"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Forty minutes in, Rakesh says, *\"We're going round in circles,\"* and Kavya is short with him. What is happening, and what do you do?",
+   "options": [
+    "The workshop has failed, so end it",
+    "Call a vote immediately",
+    "The group is in the groan zone. Help them build shared understanding, for example by asking each to say what the other is worried about",
+    "Take over and give your own answer"
+   ],
+   "answer": 2,
+   "explain": "The groan zone is expected after divergent thinking. Rushing to a vote here usually gives a decision that falls apart later. Helping each side understand the other's concern is the way through."
+  },
+  {
+   "type": "read",
+   "md": "### Hearing the quiet people\nImran inspects most of the bikes. He knows which services usually need extra parts, which is exactly what the range-or-exact question turns on. With Meera and Rakesh in the room he says very little. One of the IAF competency headings is **\"Create and Sustain a Participatory Environment\"**. In practice:\n- **Ask beforehand.** A ten-minute chat with Imran before the workshop, so his facts are on the table.\n- **Ask by name, with a specific question.** *\"Imran, on the last ten general services, how many needed parts beyond the list?\"*\n- **Write first, then talk.** Two minutes of silent writing on sticky notes before discussion, so the loudest voice doesn't set the frame.\n- **Go round the room** for one point each.\n\nOn calls it is harder. Rogelberg says remote participants **\"tend to just disappear into the background\"**, so call on people by name and use the chat."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Imran has not spoken in 30 minutes. Which move is most likely to get his knowledge into the room?",
+   "options": [
+    "\"Anyone else?\"",
+    "\"Imran, on the last ten general services, how many needed parts beyond the list?\"",
+    "\"Imran, do you agree with Rakesh?\"",
+    "Wait until he speaks up"
+   ],
+   "answer": 1,
+   "explain": "A specific question about something he knows is easy to answer. \"Do you agree with Rakesh?\" puts him on a side; \"Anyone else?\" lets him stay quiet."
+  },
+  {
+   "type": "reveal",
+   "prompt": "You need to tell the group that last month there were 12 complaints about the price going up at pick-up. Nobody has mentioned it. Write what you say.",
+   "answer": "One good way:\n\n> \"I'm stepping out of the facilitator role for a moment to add a fact. Last month we had 12 complaints from customers who said the price went up at pick-up. That's the data; what it means for Saathi is for you to decide. Back in the facilitator role: Kavya, Rakesh, how does that change your view?\"\n\nCheck yours: you name the change of role, give the fact without a verdict, and hand the question back to the group."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-8-c1",
+   "type": "mcq",
+   "prompt": "The IAF Code says facilitators practise stewardship of process and…",
+   "options": [
+    "Impartiality toward content",
+    "Ownership of the outcome",
+    "Control of the decision",
+    "Loyalty to the sponsor"
+   ],
+   "answer": 0,
+   "explain": "IAF Statement of Values and Code of Ethics, value 6."
+  },
+  {
+   "id": "stake-8-c2",
+   "type": "mcq",
+   "prompt": "In Kaner's Diamond, the stage after divergent thinking is usually…",
+   "options": [
+    "The groan zone",
+    "Closure",
+    "Business as usual",
+    "The vote"
+   ],
+   "answer": 0,
+   "explain": "\"It's almost inevitable.\""
+  },
+  {
+   "id": "stake-8-c3",
+   "type": "mcq",
+   "prompt": "A facilitator with a fact the group needs should…",
+   "options": [
+    "Say they are stepping out of the role, then give it",
+    "Keep it to themselves",
+    "Use it to push the decision",
+    "Email it after the workshop"
+   ],
+   "answer": 0,
+   "explain": "IAF Code: offer it after explaining the change in role."
+  },
+  {
+   "id": "stake-8-c4",
+   "type": "mcq",
+   "prompt": "The best way to draw out a quiet expert is…",
+   "options": [
+    "A specific question, by name, about what they know",
+    "\"Anyone else?\"",
+    "Asking if they agree with the boss",
+    "Waiting"
+   ],
+   "answer": 0,
+   "explain": "Or ask them before the workshop."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh and Kavya disagree in the workshop, and you privately agree with Kavya. This lesson covers the facilitator's neutral role as the IAF describes it, stepping out of that role to add a fact, Kaner's Diamond from divergent thinking through the groan zone to convergence, and ways to hear quiet people such as Imran.",
+  "mistakes": "- **Taking sides.** Own the process, not the answer.\n- **Slipping in facts silently.** Say you are stepping out of the role.\n- **Panicking in the groan zone.** It is a normal stage.\n- **Voting to escape the groan.** Build shared understanding first.\n- **\"Anyone else?\"** Ask the quiet expert a specific question by name.",
+  "terms": [
+   [
+    "Facilitator",
+    "The person who guides the group's process and stays neutral on content."
+   ],
+   [
+    "Process and content",
+    "How the group works, and what it decides."
+   ],
+   [
+    "Divergent thinking",
+    "Opening up options and points of view."
+   ],
+   [
+    "Groan zone",
+    "The frustrating stretch between divergent and convergent thinking."
+   ],
+   [
+    "Convergent thinking",
+    "Narrowing options down towards a decision."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "IAF Core Competencies (2021)",
+    "by": "International Association of Facilitators",
+    "url": "https://iaf-world.info/wp-content/uploads/files/IAF-Core-Competencies-2021-English.(Revised-December-6).pdf",
+    "use": "Competency headings; \"Distinguish process from task and content\"; model neutrality."
+   },
+   {
+    "title": "IAF Statement of Values and Code of Ethics (adopted June 2004)",
+    "by": "International Association of Facilitators",
+    "url": "https://iaf-world.org/wp-content/uploads/2025/09/IAF-Statement-of-Values-Code-of-Ethics.pdf",
+    "use": "Value 6: stewardship of process, impartiality toward content, explaining a change in role."
+   },
+   {
+    "title": "BABOK Guide v3 glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "A requirements workshop runs under a skilled neutral facilitator."
+   },
+   {
+    "title": "Facilitator's Guide to Participatory Decision-Making, 3rd ed. (2014), ch. 1 \"The Dynamics of Group Decision-Making\"",
+    "by": "Sam Kaner and others (Jossey-Bass/Wiley)",
+    "url": "https://sog.unc.edu/sites/default/files/course_materials/Chapter%201-The_Dynamic_of_Group_Decision-Making%29.pdf",
+    "use": "The Diamond of Participatory Decision-Making and its zones (p. 20)."
+   },
+   {
+    "title": "Facilitator's Guide to Participatory Decision-Making, 3rd ed. (2014), ch. 19 \"Facilitating in the Groan Zone\"",
+    "by": "Sam Kaner and others (Jossey-Bass/Wiley)",
+    "url": "https://www.sog.unc.edu/sites/www.sog.unc.edu/files/course_materials/Chapter%2019-Facilitating%20in%20the%20Groan%20Zone.pdf",
+    "use": "The groan zone is almost inevitable; build a shared framework of understanding (pp. 280-281)."
+   },
+   {
+    "title": "Less fluff, more stuff: how to make meetings more productive (2019)",
+    "by": "Knowledge at Wharton, interviewing Steven Rogelberg",
+    "url": "https://knowledge.wharton.upenn.edu/article/less-fluff-more-stuff-how-to-make-meetings-more-productive",
+    "use": "Rogelberg: remote participants tend to disappear into the background."
+   }
+  ]
+ }
+}

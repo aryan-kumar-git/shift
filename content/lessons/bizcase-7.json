@@ -1,0 +1,143 @@
+{
+ "id": "bizcase-7",
+ "section": "bizcase",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Money later is worth less",
+ "resume": "convert future amounts to present value with a discount rate",
+ "cues": [
+  "Why is a rupee next year worth less than a rupee today?",
+  "What is a discount factor?",
+  "How does a higher discount rate change present value?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A fleet customer offers Pit Stop either **1,00,000** rupees today or **1,00,000** rupees in two years for the same contract. Which should Meera take?",
+   "options": [
+    "They are the same",
+    "Today: money now can repay the loan or be invested, and future money carries the risk it never arrives",
+    "In two years",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "Money has a time value. The same amount later is worth less today."
+  },
+  {
+   "type": "read",
+   "md": "### Present value\nTo compare money at different times, convert each amount to its **present value**: what it is worth today.\n\n**Present value = future amount ÷ (1 + r)^t**, where **r** is the **discount rate** per year and **t** is the number of years.\n\nThe number **1 ÷ (1 + r)^t** is the **discount factor**. At 12% a year:\n\n| Year | Discount factor |\n|---|---|\n| 1 | 0.893 |\n| 2 | 0.797 |\n| 3 | 0.712 |\n\nSo 1,000 rupees in three years is worth about 712 rupees today, at 12%."
+  },
+  {
+   "type": "number",
+   "prompt": "At a discount rate of **10%**, what is the present value of **1,10,000** rupees received in one year, in rupees?",
+   "answer": 100000,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "110,000 ÷ 1.10.",
+   "explain": "**1,00,000 rupees**. Put another way: 1 lakh today, earning 10%, becomes 1.1 lakh in a year."
+  },
+  {
+   "type": "mcq",
+   "prompt": "If Pit Stop uses a higher discount rate, what happens to the present value of benefits that arrive in year 3?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same",
+    "It becomes negative"
+   ],
+   "answer": 1,
+   "explain": "A higher rate shrinks future money more. Options whose benefits come late look worse."
+  },
+  {
+   "type": "number",
+   "prompt": "Using the 12% table, what is the present value of **3,90,000** rupees received in year **2**, in thousands of rupees? (Round to the nearest thousand.)",
+   "answer": 311,
+   "unit": "thousand rupees",
+   "tolerance": 1,
+   "hint": "390 × 0.797.",
+   "explain": "**About 311 thousand rupees**. The same 3.9 lakh in year 1 would be worth about 348 thousand."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain the time value of money to Meera in two sentences, with a Pit Stop example.",
+   "answer": "One good answer:\n\n> \"A lakh today is worth more than a lakh in two years, because today we could use it to pay down the 12% loan, and later money might not come. So when we compare options, we shrink each year's money by our 12% rate before adding it up.\"\n\nCheck yours: why money later is worth less, and what you do about it in a comparison."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-7-c1",
+   "type": "number",
+   "prompt": "Present value of 1,20,000 rupees in one year at 20%, in rupees?",
+   "answer": 100000,
+   "unit": "rupees",
+   "tolerance": 0,
+   "explain": "120,000 ÷ 1.2 = **1,00,000**."
+  },
+  {
+   "id": "bizcase-7-c2",
+   "type": "mcq",
+   "prompt": "The discount factor for year t at rate r is…",
+   "options": [
+    "1 ÷ (1 + r)^t",
+    "(1 + r)^t",
+    "r × t",
+    "1 − r"
+   ],
+   "answer": 0,
+   "explain": "Multiply future amounts by it."
+  },
+  {
+   "id": "bizcase-7-c3",
+   "type": "mcq",
+   "prompt": "A higher discount rate makes late benefits…",
+   "options": [
+    "Worth less today",
+    "Worth more today",
+    "Unchanged",
+    "Disappear"
+   ],
+   "answer": 0,
+   "explain": "Late benefits shrink more."
+  },
+  {
+   "id": "bizcase-7-c4",
+   "type": "number",
+   "prompt": "Discount factor 0.8. Present value of 50 thousand rupees, in thousands?",
+   "answer": 40,
+   "unit": "thousand rupees",
+   "tolerance": 0,
+   "explain": "50 × 0.8 = **40**."
+  }
+ ],
+ "study": {
+  "intro": "A fleet customer offers the same 1 lakh today or in two years, and Meera wants to know if it matters. This lesson covers the time value of money: why money later is worth less, how to turn future amounts into present value with a discount rate and discount factors, and how a higher rate shrinks late benefits most.",
+  "mistakes": "- **Adding money from different years.** Discount first.\n- **Dividing by (1 + r) only once, whatever the year.** Use the power t.\n- **Ignoring the rate's effect.** Late benefits shrink most.\n- **Using a percentage as a whole number.** 12% is 0.12.\n- **Forgetting risk.** Uncertain future money is worth less.",
+  "terms": [
+   [
+    "Time value of money",
+    "Money now is worth more than the same amount later."
+   ],
+   [
+    "Present value",
+    "What a future amount is worth today."
+   ],
+   [
+    "Discount rate",
+    "The yearly rate used to convert future money to today's value."
+   ],
+   [
+    "Discount factor",
+    "1 ÷ (1 + r)^t, multiplied by a future amount."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Principles of Finance 2e, 16.2 Net Present Value (NPV) Method",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-2-net-present-value-npv-method",
+    "use": "Present values of cash inflows and outflows."
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "section": "bfsi",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "bfsi-7",
+   "type": "number",
+   "prompt": "Acquisition cost **₹2,00,000**, new loans **400**. Blended CAC, in rupees per loan?",
+   "answer": 500,
+   "unit": "rupees per loan",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-7",
+   "type": "number",
+   "prompt": "Ad spend **₹50,000**; expected interest from the loans it brought **₹1,25,000**. ROAS in percent?",
+   "answer": 250,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-7",
+   "type": "mcq",
+   "prompt": "A channel has a ROAS of 200%, but its CAC is higher than the contribution per loan. What follows?",
+   "options": [
+    "It loses money on each first loan, before credit losses",
+    "It is profitable because ROAS is above 100%",
+    "CAC does not matter once ROAS is known",
+    "Contribution includes CAC already"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-8",
+   "type": "mcq",
+   "prompt": "Which is closest to lifetime value as a16z defines it?",
+   "options": [
+    "Future net profit from the customer over the relationship",
+    "Average loan × loans per customer",
+    "Total amount lent to the customer",
+    "Revenue in the first year"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-8",
+   "type": "number",
+   "prompt": "Per loan: interest **₹3,000**, cost of funds **₹1,500**, expected credit loss **₹500**, servicing **₹400**. **2** loans per borrower. LTV on this course's definition, in rupees?",
+   "answer": 1200,
+   "unit": "rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-9",
+   "type": "buckets",
+   "prompt": "Put each bank term loan in its bucket.",
+   "buckets": [
+    "SMA-0",
+    "SMA-1",
+    "SMA-2",
+    "NPA"
+   ],
+   "items": [
+    {
+     "text": "20 days past due",
+     "bucket": "SMA-0"
+    },
+    {
+     "text": "50 days past due",
+     "bucket": "SMA-1"
+    },
+    {
+     "text": "70 days past due",
+     "bucket": "SMA-2"
+    },
+    {
+     "text": "100 days past due",
+     "bucket": "NPA"
+    }
+   ]
+  },
+  {
+   "lesson": "bfsi-9",
+   "type": "number",
+   "prompt": "A vintage of **400** loans has **24** loans more than 30 days past due. What share is that, in percent?",
+   "answer": 6,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-9",
+   "type": "mcq",
+   "prompt": "Under RBI's ECL Directions for commercial banks, from 1 April 2027 a loan more than 30 days past due is presumed to be…",
+   "options": [
+    "Stage 2, with a significant increase in credit risk",
+    "An NPA",
+    "Stage 1",
+    "Written off"
+   ],
+   "answer": 0
+  }
+ ]
+}

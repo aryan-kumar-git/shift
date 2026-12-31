@@ -1,0 +1,196 @@
+{
+ "id": "stats-6",
+ "section": "stats",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Confidence intervals",
+ "resume": "build a 95% confidence interval for a proportion and say what it does and does not mean",
+ "cues": [
+  "Does \"95% confidence\" describe the method or this one interval?",
+  "How do you work out the margin of error for a proportion?",
+  "Which condition must hold before you use it?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Dwarka's website leads in 2026: **19 of 172** converted (11.0%), and the 95% confidence interval runs from about **6.4% to 15.7%**. Kavya asks what that means. Which statement is right?",
+   "options": [
+    "There is a 95% probability that the true rate lies between 6.4% and 15.7%",
+    "The method that built it captures the true rate in about 95% of samples",
+    "95% of website leads convert at between 6.4% and 15.7%",
+    "Next year's rate will fall in this range 95% of the time"
+   ],
+   "answer": 1,
+   "explain": "The 95% belongs to the method. This one interval either contains the true rate or it doesn't."
+  },
+  {
+   "type": "read",
+   "md": "### What the 95% belongs to\nOpenStax (8.1): \"it is more accurate to state that the confidence level is the percent of confidence intervals\" ... \"that contain the true population parameter when repeated samples are taken.\"\n\nOpenIntro calls the probability reading \"one of the most common errors\": \"the confidence level only quantifies how plausible it is that the parameter is in the interval.\"\n\nSo say \"we are 95% confident the rate is between 6.4% and 15.7%\", meaning 95% of intervals built this way contain the true value. Don't say \"there's a 95% chance it's in here.\"\n\nHere the \"true rate\" is the rate the website would go on producing; 2026's 172 leads are a sample of that."
+  },
+  {
+   "type": "read",
+   "md": "### Margin of error for a proportion\nOpenIntro: \"The distance given by z* × SE is called the margin of error.\" OpenStax (8.3) gives the proportion version, with 1.96 for 95%:\n\n```\nmargin = 1.96 × √( p(1 − p) / n )\n```\n\nAll 666 Dwarka leads in 2026: p = 195 ÷ 666 = 0.293.\n\n```\nSE     = √(0.293 × 0.707 / 666) = 0.0176\nmargin = 1.96 × 0.0176          = 0.0346\n```\n\nSo **29.3% ± 3.5 points**, about 25.8% to 32.7%.\n\nThe condition: enough successes and failures. OpenStax asks for more than 5 of each and OpenIntro for \"at least 10 expected successes and 10 expected failures\". This course uses OpenIntro's 10. Here 195 and 471 pass easily."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for a 95% interval for a conversion rate in order.",
+   "items": [
+    "Count the conversions and the number of leads",
+    "Check there are at least 10 conversions and 10 non-conversions",
+    "Work out p and the standard error √(p(1 − p)/n)",
+    "Multiply the standard error by 1.96",
+    "Report p with that margin either side"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Website leads: **19** of **172** converted. What is the 95% margin of error, in percentage points? Give one decimal place.",
+   "answer": 4.7,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "hint": "p = 19 ÷ 172 = 0.1105; SE = √(0.1105 × 0.8895 ÷ 172).",
+   "explain": "SE = 0.0239, and 1.96 × 0.0239 = 0.0468, so **4.7 points**: 11.0% ± 4.7, or 6.4% to 15.7%. With 19 conversions and 153 non-conversions, the condition holds."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Referral leads: **35 of 61** converted (57.4%), with a margin of **±12.4 points**. Website leads had ±4.7. Why is the referral interval so much wider?",
+   "options": [
+    "Referral leads are a biased sample",
+    "There are far fewer of them, and a rate near 50% has the largest p(1 − p), so the standard error is bigger",
+    "A higher rate is always measured less accurately than a lower one",
+    "The 1.96 changes with the lead source"
+   ],
+   "answer": 1,
+   "explain": "SE = √(0.574 × 0.426 ÷ 61) = 0.063, against 0.024 for website leads. Fewer leads and a rate nearer 50% both widen it."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Correct or wrong way to report the website interval?",
+   "buckets": [
+    "Correct",
+    "Wrong"
+   ],
+   "items": [
+    {
+     "text": "\"We are 95% confident the website conversion rate is between 6.4% and 15.7%.\"",
+     "bucket": "Correct"
+    },
+    {
+     "text": "\"Intervals built this way capture the true rate in about 95% of samples.\"",
+     "bucket": "Correct"
+    },
+    {
+     "text": "\"There is a 95% chance the true rate is in this interval.\"",
+     "bucket": "Wrong"
+    },
+    {
+     "text": "\"95% of website leads convert at a rate between 6.4% and 15.7%.\"",
+     "bucket": "Wrong"
+    },
+    {
+     "text": "\"The margin is only 4.7 points, so 11.0% is a fair estimate for all Dwarka leads.\"",
+     "bucket": "Wrong"
+    }
+   ],
+   "explain": "The confidence is in the method. And a margin of error covers sampling noise only: website leads are a biased sample of all leads (stats-4), however narrow the interval."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Kavya a two-line note comparing walk-in and website conversion at Dwarka in 2026. Walk-ins: **95 of 267** converted.",
+   "answer": "One good note:\n\n> Walk-in leads converted at **35.6%** (95% CI 29.8% to 41.3%, 267 leads); website leads at **11.0%** (6.4% to 15.7%, 172 leads).\n> The gap is far wider than either margin. Gear 3 tests it formally before we act on it.\n\nWalk-in working: p = 0.356, SE = √(0.356 × 0.644 ÷ 267) = 0.0293, margin = 1.96 × 0.0293 = 0.057. Check yours: each rate with its interval and its n, and no \"95% chance\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-6-c1",
+   "type": "mcq",
+   "prompt": "A 95% confidence interval means…",
+   "options": [
+    "95% of intervals built this way contain the true value",
+    "A 95% chance this interval contains it",
+    "95% of the data lie inside it",
+    "The estimate is 95% accurate"
+   ],
+   "answer": 0,
+   "explain": "The 95% describes the method."
+  },
+  {
+   "id": "stats-6-c2",
+   "type": "number",
+   "prompt": "120 of 400 Saathi chats end in a booking (p = 0.30). 95% margin of error, in percentage points, to one decimal?",
+   "answer": 4.5,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "explain": "1.96 × √(0.3 × 0.7 ÷ 400) = 0.045, so **4.5 points**."
+  },
+  {
+   "id": "stats-6-c3",
+   "type": "mcq",
+   "prompt": "The z value for a 95% interval is…",
+   "options": [
+    "1.96",
+    "1.645",
+    "2.58",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 8.3 uses 1.96 at 95%."
+  },
+  {
+   "id": "stats-6-c4",
+   "type": "mcq",
+   "prompt": "Before using the interval for a proportion, OpenIntro checks…",
+   "options": [
+    "At least 10 expected successes and 10 expected failures",
+    "At least 30 observations",
+    "A normal population",
+    "A p-value under 0.05"
+   ],
+   "answer": 0,
+   "explain": "OpenStax asks for more than 5 of each; this course uses 10."
+  }
+ ],
+ "study": {
+  "intro": "Website leads at Dwarka converted at 11.0%, 19 of 172, with a 95% interval of about 6.4% to 15.7%. This lesson covers what that 95% belongs to (the method, not this one interval), the margin of error 1.96 × √(p(1 − p)/n), the condition of at least 10 successes and 10 failures, and why sample size and p set the width.",
+  "mistakes": "- **\"A 95% chance it's in here.\"** The 95% belongs to the method.\n- **Reading the interval as the spread of the data.** It is about the rate.\n- **Skipping the success and failure check.** Count at least 10 of each.\n- **Comparing rates without their n.** Small groups give wide intervals.\n- **Thinking a narrow interval fixes bias.** It covers sampling noise only.",
+  "terms": [
+   [
+    "Confidence interval",
+    "A range from a method that captures the true value in a stated share of samples."
+   ],
+   [
+    "Confidence level",
+    "The share of intervals built this way that contain the true value."
+   ],
+   [
+    "Margin of error",
+    "z* × SE; 1.96 × SE at 95%."
+   ],
+   [
+    "Standard error of a proportion",
+    "√(p(1 − p)/n)."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 8.1 A Single Population Mean using the Normal Distribution (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "use": "The confidence level is the percent of intervals that contain the true parameter over repeated samples."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, ch. 13 Inference with mathematical models (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/foundations-mathematical",
+    "use": "The probability reading as a common error; margin of error = z* × SE; at least 10 expected successes and failures."
+   },
+   {
+    "title": "Introductory Statistics 2e, 8.3 A Population Proportion (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion",
+    "use": "The error bound for a proportion with z = 1.96 at 95%; the more-than-five condition."
+   }
+  ]
+ }
+}

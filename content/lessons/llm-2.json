@@ -1,0 +1,215 @@
+{
+ "id": "llm-2",
+ "section": "llm",
+ "gear": 1,
+ "minutes": 13,
+ "title": "What it knows, and what you must give it",
+ "resume": "separate what a model knows from what it must be given, and explain why models hallucinate",
+ "cues": [
+  "What is the difference between training data and the context window?",
+  "Why do models give confident wrong answers instead of saying \"I don't know\"?",
+  "Why is pasting everything into the prompt a bad idea?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "In the vendor's demo, a customer asks the bot when Pit Stop Dwarka is open on Sunday. It replies: *\"We're open 8 AM to 2 PM on Sundays.\"* Dwarka is **closed on Sundays**. What is the most likely reason?",
+   "options": [
+    "A bug in WhatsApp changed the message",
+    "The model was never given Dwarka's hours, so it wrote a plausible answer",
+    "The model was trained on Pit Stop's old opening hours",
+    "Someone at Pit Stop told the vendor the wrong hours"
+   ],
+   "answer": 1,
+   "explain": "Dwarka's hours were not in the model's training data and nobody put them in the conversation. Asked anyway, it produced the kind of answer a dealer usually gives. That is a hallucination."
+  },
+  {
+   "type": "read",
+   "md": "### Two places knowledge can come from\n**Training data.** The huge body of text the model learned from. It is general (what engine oil does, what ABS means), it stops at a **cutoff date**, and it does not include Pit Stop's private or changing facts.\n\n**The context window.** Everything sent to the model for this reply: the instructions, the conversation so far, and any documents or records you add. Anthropic's documentation calls it the model's **working memory**.\n\n> If a fact is specific to Pit Stop, recent, or changes often, it must be in the context window, or the model will guess."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Kavya Rao answers Dwarka's WhatsApp today. Sort her most common messages by where Saathi's answer must come from.",
+   "buckets": [
+    "Training is enough",
+    "Must be given",
+    "Hand to a person"
+   ],
+   "items": [
+    {
+     "text": "What does engine oil actually do?",
+     "bucket": "Training is enough"
+    },
+    {
+     "text": "What does ABS on a bike mean?",
+     "bucket": "Training is enough"
+    },
+    {
+     "text": "How much is a periodic service for my Glide at Dwarka?",
+     "bucket": "Must be given"
+    },
+    {
+     "text": "Bhaiya, meri bike ready hai? Job number 4471.",
+     "bucket": "Must be given"
+    },
+    {
+     "text": "Are you open this Sunday?",
+     "bucket": "Must be given"
+    },
+    {
+     "text": "My brakes squeal and pull to one side. Is it safe to ride?",
+     "bucket": "Hand to a person"
+    },
+    {
+     "text": "I want a refund for last week's repair.",
+     "bucket": "Hand to a person"
+    }
+   ],
+   "explain": "General knowledge is fine from training. Prices, job status and hours are Pit Stop's own, changing facts, so they must be supplied, ideally live from the booking system. Safety judgements and refunds need a human who can take responsibility."
+  },
+  {
+   "type": "read",
+   "md": "### Why models make things up\nA hallucination is a fluent, confident answer that is wrong. It is not a random glitch.\n\nA 2025 paper from OpenAI and Georgia Tech explains why: training and evaluation **reward guessing over admitting uncertainty**. A model is scored like a student on a multiple-choice exam where a blank earns nothing and a guess sometimes earns marks. So it learns to guess.\n\nFor Saathi, that means two things:\n1. **Give it the facts** it needs, in the context window.\n2. **Tell it what to do when a fact is missing:** say so, and hand over to Kavya. Then check that it does."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which change would best stop the Sunday-hours mistake from happening again?",
+   "options": [
+    "Add \"Be accurate and don't make mistakes\" to the instructions",
+    "Put Dwarka's hours and holidays in the context, and tell Saathi to say it will check and hand over when something isn't there",
+    "Switch to a bigger, newer model",
+    "Raise the temperature so it thinks more creatively"
+   ],
+   "answer": 1,
+   "explain": "The model needs the fact, and a rule for when facts are missing. \"Be accurate\" gives it neither. A bigger model still has never seen Dwarka's hours. Temperature is the next lesson, and raising it makes guesses more varied, not more correct."
+  },
+  {
+   "type": "read",
+   "md": "### The context window has limits\nThe context window has a maximum size, and every token in it costs money on every turn. Bigger is not automatically better either: Anthropic notes that accuracy can drop as more and more text is packed in.\n\nThe usual answer is **retrieval-augmented generation (RAG)**: for each question, find the few relevant pieces (this model's price, this job's status) and put only those in the context. Grounding the model this way reduces errors, but only as well as the retrieval works. If the wrong page is fetched, the answer is wrong with confidence."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun Nair in IT suggests: *\"Easiest fix: paste the full 300-page service manual and all of this year's job records into every chat.\"* What is the best reply?",
+   "options": [
+    "Agree, because more information always means better answers",
+    "Agree, but only for Hindi chats",
+    "Retrieve only the pages and records relevant to each question; the full dump costs more on every turn and can make answers worse",
+    "Refuse, because models should never see job records"
+   ],
+   "answer": 2,
+   "explain": "Every token is paid for on every turn, there is a size limit, and accuracy can fall as context grows. Fetch the relevant pieces per question. Job records are fine to use, with the access controls Arjun would set anyway."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's **knowledge list**: the facts and records it must be given to answer Dwarka's service questions, and how each should arrive (fixed document or live from a system).",
+   "answer": "A strong list:\n- **Opening hours and holidays.** Fixed document, updated when they change.\n- **Service price list** by model and job type, with what is and isn't included. Fixed document, versioned.\n- **Free-service schedule** by model. Fixed document.\n- **Slot availability.** Live from ServiceDesk, the booking system.\n- **Job status** by job number. Live from ServiceDesk.\n- **Handoff rules:** safety questions, refunds, complaints and anything not covered go to Kavya, with her hours.\n\nIf you also wrote down **who owns** each item and **how often** it is updated, that is exactly what an AI BA adds."
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-2-c1",
+   "type": "mcq",
+   "prompt": "The context window is:",
+   "options": [
+    "Everything sent to the model for this reply: instructions, conversation and added documents",
+    "All the text the model was trained on",
+    "The chat screen the customer sees",
+    "The model's long-term memory of past customers"
+   ],
+   "answer": 0,
+   "explain": "Working memory for this reply, separate from training data."
+  },
+  {
+   "id": "llm-2-c2",
+   "type": "mcq",
+   "prompt": "According to the 2025 OpenAI and Georgia Tech paper, why do models hallucinate?",
+   "options": [
+    "Training and evaluation reward guessing over admitting uncertainty",
+    "Random hardware errors",
+    "Their training data is mostly fiction",
+    "They are told to make things up"
+   ],
+   "answer": 0,
+   "explain": "Like an exam where a blank scores nothing, so guessing pays."
+  },
+  {
+   "id": "llm-2-c3",
+   "type": "mcq",
+   "prompt": "A customer asks Saathi whether job 4471 is ready. Where must the answer come from?",
+   "options": [
+    "Live from the booking system, put into the context",
+    "The model's training data",
+    "Saathi's best guess",
+    "A fixed FAQ written last month"
+   ],
+   "answer": 0,
+   "explain": "Job status is Pit Stop's own and changes by the hour."
+  },
+  {
+   "id": "llm-2-c4",
+   "type": "mcq",
+   "prompt": "Why not paste every document into every chat?",
+   "options": [
+    "It costs more on every turn, has a size limit, and can lower accuracy",
+    "Models can't read documents",
+    "It is against WhatsApp rules",
+    "It makes replies shorter"
+   ],
+   "answer": 0,
+   "explain": "Retrieve the relevant pieces per question instead."
+  }
+ ],
+ "study": {
+  "intro": "The most common failure in real AI assistants is not a broken model. It is a model that was never given the facts, answering anyway. As an AI BA, you decide what the assistant must know, where each fact comes from, and what it does when a fact is missing. The knowledge list you write at the end is Saathi's first requirements artefact.",
+  "mistakes": "- **Assuming the model \"knows the business\".** Private, recent or changing facts are not in training data.\n- **Fixing hallucination with \"be accurate\".** Give the fact and a rule for when it is missing.\n- **Thinking a bigger model solves it.** A bigger model still has never seen your price list.\n- **Dumping everything into the prompt.** Costly, limited, and it can lower accuracy.\n- **Treating RAG as a guarantee.** Wrong retrieval gives confident wrong answers.",
+  "terms": [
+   [
+    "Training data",
+    "The text a model learned from. General, fixed at a cutoff date."
+   ],
+   [
+    "Context window",
+    "Everything sent with one request: instructions, conversation, added documents. The model's working memory."
+   ],
+   [
+    "Hallucination",
+    "A fluent, confident answer that is wrong or made up."
+   ],
+   [
+    "Grounding",
+    "Making the model answer from supplied sources rather than from memory."
+   ],
+   [
+    "Retrieval-augmented generation (RAG)",
+    "Fetching the relevant documents for each question and adding them to the context."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Context windows",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "use": "The first section: what the context window is, and the note that more context is not automatically better."
+   },
+   {
+    "title": "Why Language Models Hallucinate (2025)",
+    "by": "Kalai, Nachum, Vempala and Zhang, OpenAI and Georgia Tech",
+    "url": "https://arxiv.org/abs/2509.04664",
+    "use": "The abstract and introduction: why training and evaluation reward guessing."
+   },
+   {
+    "title": "Glossary",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+    "use": "The entries for RAG and context window."
+   },
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)",
+    "by": "Lewis et al., Facebook AI Research and UCL",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "use": "The abstract, for where the RAG idea comes from."
+   }
+  ]
+ }
+}

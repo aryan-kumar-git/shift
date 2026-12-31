@@ -1,0 +1,193 @@
+{
+ "id": "rag-7",
+ "section": "rag",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Giving the model tools",
+ "resume": "explain how tool calling works (the model requests, your code runs) and write clear tool definitions",
+ "cues": [
+  "Who actually runs a tool the model asks for?",
+  "What goes in a tool definition?",
+  "What makes a tool description good?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi will check slots in ServiceDesk by \"calling a tool\". Rakesh asks: *\"So the AI logs into ServiceDesk and does things itself?\"* What is the accurate answer?",
+   "options": [
+    "Yes, the model connects to ServiceDesk directly",
+    "No. The model only asks for a tool to be called, with arguments; Pit Stop's own code decides whether to run it, runs it, and returns the result",
+    "No, tools are just a figure of speech",
+    "Yes, but only at night"
+   ],
+   "answer": 1,
+   "explain": "This is the most important fact about tools. The model proposes; your code disposes. That is where the controls in gear 4 live."
+  },
+  {
+   "type": "read",
+   "md": "### How tool calling works\nAnthropic's docs: tool use, also called **function calling**, lets the model call functions that you define. The model decides **when** to call a tool from the user's request and the tool's **description**.\n\nFor tools you define (client tools), the flow is:\n1. You send the request with your **tool definitions**.\n2. The model replies with a **tool call**: the tool's name and its arguments. Anthropic marks this with a stop reason of `tool_use`.\n3. **Your code runs the operation** and sends back the result.\n4. The model uses the result to continue, perhaps calling another tool, perhaps replying.\n\nOpenAI describes it the same way: a multi-step conversation between your application and the model. Some tools, such as a provider's web search, run on the **provider's** servers instead, and the provider returns the result."
+  },
+  {
+   "type": "order",
+   "prompt": "Put a slot check in order.",
+   "items": [
+    "Saathi's app sends the customer's message with the tool definitions",
+    "The model replies with a call: find_slots(date: Saturday, service_type: periodic)",
+    "Pit Stop's code checks the arguments and queries ServiceDesk",
+    "The code returns the free slots to the model",
+    "The model writes the reply offering those slots"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Writing tool definitions\nA definition has a **name**, a **description**, and an **input schema** (a JSON Schema, as in gear 2 of prompt engineering) for the arguments.\n\nAnthropic's docs call detailed descriptions **by far the most important factor in tool performance**, and suggest **at least 3 to 4 sentences** per tool: what it does, when to use it, and how it behaves. Its engineering post on writing tools adds:\n- **unambiguous parameter names**: not `user` but `user_id`;\n- **namespacing**: group related tools under a common prefix, such as `servicedesk_`;\n- return only **high-signal** information, not everything the system knows.\n\nOpenAI gives similar advice: clear, detailed function names and parameter descriptions."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Strong or weak tool definition?",
+   "buckets": [
+    "Strong",
+    "Weak"
+   ],
+   "items": [
+    {
+     "text": "Name: get",
+     "bucket": "Weak"
+    },
+    {
+     "text": "Name: servicedesk_get_job_status",
+     "bucket": "Strong"
+    },
+    {
+     "text": "Parameter: id",
+     "bucket": "Weak"
+    },
+    {
+     "text": "Parameter: job_number, described as \"the 4-digit job number on the customer's job card\"",
+     "bucket": "Strong"
+    },
+    {
+     "text": "Description: \"Gets data.\"",
+     "bucket": "Weak"
+    },
+    {
+     "text": "Description saying what it returns, when to use it, and that it can't change a job",
+     "bucket": "Strong"
+    }
+   ],
+   "explain": "The model chooses and fills tools from their names and descriptions alone. Vague names and one-line descriptions lead to wrong tools and wrong arguments."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the description for servicedesk_find_slots in three or four sentences.",
+   "answer": "One good description:\n\n> \"Finds free service slots at Pit Stop Dwarka for a given date and service type. Use it when a customer wants to book or move a service, after you know the date they want. It returns up to five free start times, each with how long the job takes. It does not book anything; use servicedesk_create_booking for that, and only after the customer has chosen a slot.\"\n\nCheck yours: what it does, when to use it, what it returns, and what it doesn't do."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-7-c1",
+   "type": "mcq",
+   "prompt": "When the model \"calls\" one of your tools, who runs it?",
+   "options": [
+    "Your application code",
+    "The model itself",
+    "The customer",
+    "Nobody"
+   ],
+   "answer": 0,
+   "explain": "The model requests; your code runs it (provider-hosted tools are the exception)."
+  },
+  {
+   "id": "rag-7-c2",
+   "type": "mcq",
+   "prompt": "A tool definition has a name, a description and…",
+   "options": [
+    "An input schema for its arguments",
+    "A temperature",
+    "A price",
+    "A login"
+   ],
+   "answer": 0,
+   "explain": "A JSON Schema."
+  },
+  {
+   "id": "rag-7-c3",
+   "type": "mcq",
+   "prompt": "Anthropic calls which factor the most important in tool performance?",
+   "options": [
+    "Detailed descriptions",
+    "Short names",
+    "Many tools",
+    "Low temperature"
+   ],
+   "answer": 0,
+   "explain": "At least 3 to 4 sentences per tool."
+  },
+  {
+   "id": "rag-7-c4",
+   "type": "mcq",
+   "prompt": "Which parameter name is better?",
+   "options": [
+    "job_number",
+    "id",
+    "x",
+    "data"
+   ],
+   "answer": 0,
+   "explain": "Unambiguous names."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh thought the AI would log into ServiceDesk and act on its own. This lesson explains how tool calling really works: the model asks for a tool with arguments, and Pit Stop's code decides, runs it and returns the result. It covers what goes into a tool definition and how to write names and descriptions the model can use correctly.",
+  "mistakes": "- **Thinking the model runs tools.** Your code does.\n- **One-line descriptions.** Write what, when and how.\n- **Vague names and parameters.** Use job_number, not id.\n- **Returning everything.** Return only what the next step needs.\n- **Tools that both read and change.** Keep reading and booking separate.",
+  "terms": [
+   [
+    "Tool (function) calling",
+    "The model requesting a defined function with arguments, which your code runs."
+   ],
+   [
+    "Tool definition",
+    "A tool's name, description and input schema."
+   ],
+   [
+    "Tool call",
+    "The model's request: which tool, with which arguments."
+   ],
+   [
+    "Tool result",
+    "What your code sends back after running the tool."
+   ],
+   [
+    "Namespacing",
+    "Grouping related tools under a shared prefix."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Tool use with Claude",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    "use": "Tool use: the model decides from descriptions; tool_use stop reason; your code runs client tools; server tools."
+   },
+   {
+    "title": "Define tools",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+    "use": "Name, description, input schema; detailed descriptions are the most important factor; 3 to 4 sentences."
+   },
+   {
+    "title": "Writing effective tools for agents, with agents (Sep 2025)",
+    "by": "Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "use": "Namespacing, unambiguous parameter names, returning high-signal information."
+   },
+   {
+    "title": "Function calling",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/function-calling",
+    "use": "Functions defined by JSON schema; a multi-step conversation; clear names and descriptions."
+   }
+  ]
+ }
+}

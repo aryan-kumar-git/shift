@@ -1,0 +1,94 @@
+{
+ "section": "llm",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "llm-10",
+   "type": "buckets",
+   "prompt": "Which approach fits best?",
+   "buckets": [
+    "Better instructions",
+    "Retrieval",
+    "Fine-tuning"
+   ],
+   "items": [
+    {
+     "text": "Saathi must know this week's courtesy-bike availability",
+     "bucket": "Retrieval"
+    },
+    {
+     "text": "Replies use too much jargon",
+     "bucket": "Better instructions"
+    },
+    {
+     "text": "At very large scale, tone still drifts after prompts and examples were tested",
+     "bucket": "Fine-tuning"
+    }
+   ]
+  },
+  {
+   "lesson": "llm-10",
+   "type": "mcq",
+   "prompt": "Why not train Pit Stop's prices into a fine-tuned model?",
+   "options": [
+    "Prices change, models learn new facts poorly from training, and the answer can't be traced to a row",
+    "Fine-tuned models can't handle numbers",
+    "It is illegal",
+    "Retrieval can't store prices"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-11",
+   "type": "number",
+   "prompt": "In a month of 1,500 messages, 600 are status questions and 300 are bookings, all answered from ServiceDesk by code. What percent is that?",
+   "answer": 60,
+   "unit": "%",
+   "tolerance": 0.2
+  },
+  {
+   "lesson": "llm-11",
+   "type": "buckets",
+   "prompt": "Who or what should handle it?",
+   "buckets": [
+    "Plain code",
+    "Language model",
+    "A person"
+   ],
+   "items": [
+    {
+     "text": "Stating job 5102's ready time",
+     "bucket": "Plain code"
+    },
+    {
+     "text": "Working out what \"kal slot milega?\" is asking",
+     "bucket": "Language model"
+    },
+    {
+     "text": "\"There's smoke coming from the engine\"",
+     "bucket": "A person"
+    }
+   ]
+  },
+  {
+   "lesson": "llm-12",
+   "type": "number",
+   "prompt": "Monthly costs: model ₹1,500, review ₹5,000, evaluation ₹2,500, upkeep ₹1,000. What percent of the total is the model? (One decimal place.)",
+   "answer": 15,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "llm-12",
+   "type": "mcq",
+   "prompt": "Which sentence belongs in a leadership briefing on Saathi?",
+   "options": [
+    "\"In 300 test price questions it gave no wrong prices, and a code check holds any mismatch.\"",
+    "\"It is always right.\"",
+    "\"It understands customers like a person.\"",
+    "\"Once it is live we can stop checking it.\""
+   ],
+   "answer": 0
+  }
+ ]
+}

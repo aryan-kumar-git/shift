@@ -1,0 +1,102 @@
+{
+ "section": "stats",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "stats-4",
+   "type": "buckets",
+   "prompt": "Name the sampling method.",
+   "buckets": [
+    "Stratified",
+    "Cluster",
+    "Convenience"
+   ],
+   "items": [
+    {
+     "text": "A random pick from each lead source, in proportion to its share",
+     "bucket": "Stratified"
+    },
+    {
+     "text": "Every job card from 5 days chosen at random",
+     "bucket": "Cluster"
+    },
+    {
+     "text": "The chats that came in this morning",
+     "bucket": "Convenience"
+    }
+   ]
+  },
+  {
+   "lesson": "stats-4",
+   "type": "mcq",
+   "prompt": "A satisfaction survey sent only through Saathi on WhatsApp gets 1,000 replies. What is the main problem?",
+   "options": [
+    "Customers who don't use WhatsApp had little chance to be asked",
+    "The sample is too small",
+    "It has more than 30 replies",
+    "Surveys cannot be sampled"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-4",
+   "type": "number",
+   "prompt": "A proportionate stratified sample of **100** from **666** leads, of which **267** are walk-ins. How many walk-ins go in?",
+   "answer": 40,
+   "unit": "leads",
+   "tolerance": 1
+  },
+  {
+   "lesson": "stats-5",
+   "type": "number",
+   "prompt": "Periodic bills have SD **₹236**. Standard error of the mean for a random sample of **16**, in rupees?",
+   "answer": 59,
+   "unit": "rupees",
+   "tolerance": 1
+  },
+  {
+   "lesson": "stats-5",
+   "type": "mcq",
+   "prompt": "Why is \"n ≥ 30\" only a rule of thumb?",
+   "options": [
+    "The sample size needed depends on how skewed the data are",
+    "It should be n ≥ 100",
+    "The theorem needs normal raw data",
+    "OpenStax sets it at 25"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-5",
+   "type": "mcq",
+   "prompt": "To cut a standard error in half, you need…",
+   "options": [
+    "Four times the data",
+    "Twice the data",
+    "A median instead",
+    "Fewer outliers only"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-6",
+   "type": "number",
+   "prompt": "**19** of **172** website leads converted. 95% margin of error, in percentage points, to one decimal?",
+   "answer": 4.7,
+   "unit": "percentage points",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "stats-6",
+   "type": "mcq",
+   "prompt": "Which is the right reading of a 95% confidence interval?",
+   "options": [
+    "95% of intervals built this way contain the true value",
+    "There is a 95% chance this interval contains the true value",
+    "95% of the data fall inside it",
+    "The true value is at its centre"
+   ],
+   "answer": 0
+  }
+ ]
+}

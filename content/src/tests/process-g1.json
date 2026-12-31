@@ -1,0 +1,81 @@
+{
+ "section": "process",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "process-1",
+   "type": "mcq",
+   "prompt": "What should you agree before mapping the detail of a process?",
+   "options": [
+    "Its start, end, outputs and customers",
+    "The diagram colours",
+    "The drawing tool",
+    "The number of boxes"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-1",
+   "type": "buckets",
+   "prompt": "Input or output of the service process?",
+   "buckets": [
+    "Input",
+    "Output"
+   ],
+   "items": [
+    {
+     "text": "Parts from the dealer",
+     "bucket": "Input"
+    },
+    {
+     "text": "The invoice",
+     "bucket": "Output"
+    }
+   ]
+  },
+  {
+   "lesson": "process-2",
+   "type": "number",
+   "prompt": "Lanes of consecutive steps: Customer, Desk, Desk, Mechanic, Mechanic, Desk, Customer. How many hand-offs?",
+   "answer": 4,
+   "unit": "hand-offs",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-2",
+   "type": "mcq",
+   "prompt": "Why give each role its own lane?",
+   "options": [
+    "So hand-offs between roles are visible",
+    "To make the map longer",
+    "To hide waits",
+    "Because BPMN forbids columns"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-3",
+   "type": "mcq",
+   "prompt": "Where should you map the as-is service process?",
+   "options": [
+    "In the service bay and at the desk, watching real jobs",
+    "From the procedure binder",
+    "In a workshop with managers only",
+    "From the app's screens"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-3",
+   "type": "mcq",
+   "prompt": "A mechanic suggests an improvement during observation. What do you do?",
+   "options": [
+    "Record it on a separate ideas list",
+    "Add it to the as-is map",
+    "Ignore it",
+    "Tell Meera it is already done"
+   ],
+   "answer": 0
+  }
+ ]
+}

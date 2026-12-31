@@ -1,0 +1,197 @@
+{
+ "id": "rag-1",
+ "section": "rag",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Cutting documents into chunks",
+ "resume": "choose a chunking approach for each kind of document, with sensible size and overlap, and test it on your own content",
+ "cues": [
+  "Why are documents split into chunks before embedding?",
+  "What do chunk size and overlap trade off?",
+  "When does chunking along a document's structure help?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun loaded the 300-page service manual into Saathi's search one page per vector. Asked *\"How often should Glide brake pads be checked?\"*, it fetches a page about the Ridge 200 chain, which mentions brakes once. Why?",
+   "options": [
+    "The embedding model can't read manuals",
+    "A whole page mixes several topics into one vector, so no single topic is represented well",
+    "The question was in English",
+    "The manual is too short"
+   ],
+   "answer": 1,
+   "explain": "One vector per page blurs everything on the page together. Smaller, focused pieces, called chunks, each say one thing clearly."
+  },
+  {
+   "type": "read",
+   "md": "### Why chunk\nBefore documents are embedded, they are split into **chunks**. AWS describes the pipeline: documents are split into manageable chunks, the chunks are turned into embeddings, and the embeddings go into a vector index.\n\nMicrosoft's guidance gives two reasons:\n- to stay under the input limits of the embedding and chat models;\n- because content can be **poorly represented as a single vector** when one piece covers many topics, as the manual page did.\n\n### Size and overlap\nSmaller chunks are more precise; larger ones carry more context. AWS puts it this way: small chunks are more precise, but retrieval aims for comprehensive context, and some systems retrieve a small chunk and then hand the model its larger parent.\n\n**Overlap** repeats a little text at each boundary, so a sentence cut in half still appears whole somewhere. Starting points from the providers:\n- Microsoft: **512 tokens** with **25% overlap**;\n- AWS: a default of about **300 tokens**.\n\nAnthropic's retrieval post sums it up: chunk size, boundaries and overlap all affect retrieval performance. Treat these numbers as starting points to test, not as rules."
+  },
+  {
+   "type": "number",
+   "prompt": "Microsoft's suggested start is chunks of **512** tokens with **25%** overlap. How many tokens does each chunk share with the next?",
+   "answer": 128,
+   "unit": "tokens",
+   "tolerance": 0,
+   "hint": "25% of 512.",
+   "explain": "0.25 × 512 = **128 tokens**, about 500 characters of shared text at each boundary."
+  },
+  {
+   "type": "read",
+   "md": "### Chunking along the structure\nMany documents already have natural pieces: headings, sections, table rows, question-and-answer pairs. Microsoft notes that headings in HTML or Markdown can be used to chunk by section, and for parsed content, such as HTML or output from its advanced parsers, AWS's chunker respects page and section boundaries rather than merging across them.\n\nDoes it beat fixed-size chunks? The evidence is mixed:\n- a 2024 study of **financial reports** found chunking by the documents' structural elements largely improved results;\n- another 2024 study found that the extra cost of **semantic chunking** was not justified by consistent gains.\n\nSo: chunk along the structure where the document has a strong one, and **test on your own content** with golden-set questions. For Pit Stop:\n- the **price list:** one row per chunk, so a price never splits from its model;\n- the **FAQ:** one question and its answer per chunk;\n- the **manual:** by section heading;\n- **long chat logs** with no headings: fixed size with overlap."
+  },
+  {
+   "type": "buckets",
+   "prompt": "How should each document be chunked first?",
+   "buckets": [
+    "Along its structure",
+    "Fixed size with overlap"
+   ],
+   "items": [
+    {
+     "text": "The price list (one row per model and job)",
+     "bucket": "Along its structure"
+    },
+    {
+     "text": "The 60-answer FAQ",
+     "bucket": "Along its structure"
+    },
+    {
+     "text": "The service manual, which has clear section headings",
+     "bucket": "Along its structure"
+    },
+    {
+     "text": "A year of exported WhatsApp conversations, with no headings",
+     "bucket": "Fixed size with overlap"
+    },
+    {
+     "text": "Long, unformatted notes from a technician's training course",
+     "bucket": "Fixed size with overlap"
+    }
+   ],
+   "explain": "Where the document already breaks into meaningful units, use them. Where it doesn't, fixed size with overlap is the sensible default. Either way, the golden set decides."
+  },
+  {
+   "type": "mcq",
+   "prompt": "One chunk of the manual ends *\"Brake pad wear limits are shown in the table below.\"* and the table lands in the next chunk. What should you change?",
+   "options": [
+    "Nothing, the model will guess the table",
+    "Chunk by section, so the sentence and its table stay together, or add enough overlap to keep them joined",
+    "Make every chunk one sentence long",
+    "Remove the table from the manual"
+   ],
+   "answer": 1,
+   "explain": "A chunk that refers to something it doesn't contain is a retrieval failure waiting to happen. Structure-aware boundaries, or overlap, keep the pieces together."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Arjun a three-line chunking plan for the price list, the FAQ and the manual, with how you will check it.",
+   "answer": "One good plan:\n\n> \"Price list: one chunk per row (model, job, price, valid-from date), so a price never separates from its model. FAQ: one chunk per question and answer. Manual: one chunk per section heading, split further at about 512 tokens with 25% overlap where a section is long. We'll check by running the golden set's price and FAQ questions and seeing whether the right chunk is in the top results.\"\n\nCheck yours: a method per document, a size where needed, and a test."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-1-c1",
+   "type": "mcq",
+   "prompt": "Why split documents into chunks before embedding?",
+   "options": [
+    "To stay within input limits and so each vector represents one focused piece",
+    "To make documents shorter to read",
+    "Because models can't read PDFs",
+    "To hide information"
+   ],
+   "answer": 0,
+   "explain": "One vector for many topics represents none of them well."
+  },
+  {
+   "id": "rag-1-c2",
+   "type": "mcq",
+   "prompt": "Smaller chunks are more…, larger chunks carry more…",
+   "options": [
+    "Precise; context",
+    "Expensive; speed",
+    "Accurate; errors",
+    "Private; data"
+   ],
+   "answer": 0,
+   "explain": "The core chunk-size trade-off."
+  },
+  {
+   "id": "rag-1-c3",
+   "type": "number",
+   "prompt": "400-token chunks with 25% overlap. Tokens of overlap?",
+   "answer": 100,
+   "unit": "tokens",
+   "tolerance": 0,
+   "explain": "0.25 × 400 = **100**."
+  },
+  {
+   "id": "rag-1-c4",
+   "type": "mcq",
+   "prompt": "Does structure-based chunking always beat fixed-size chunking?",
+   "options": [
+    "No, evidence is mixed, so test on your own content",
+    "Yes, always",
+    "No, it is always worse",
+    "Only for images"
+   ],
+   "answer": 0,
+   "explain": "It helped on financial reports; semantic chunking showed no consistent gain in another study."
+  }
+ ],
+ "study": {
+  "intro": "A whole manual page as one vector found the wrong page for a brake question. This lesson covers why documents are split into chunks, how chunk size and overlap trade precision against context, the providers' starting points, and when chunking along a document's own structure (rows, sections, FAQ pairs) helps, tested on Pit Stop's content.",
+  "mistakes": "- **One vector per page or document.** Mixed topics blur together.\n- **Treating 512 tokens as a rule.** It is a starting point to test.\n- **Splitting a reference from what it refers to.** Keep sentences and tables together.\n- **Assuming one method wins everywhere.** The evidence is mixed.\n- **No test.** Check retrieval with golden-set questions.",
+  "terms": [
+   [
+    "Chunk",
+    "A piece of a document embedded and retrieved on its own."
+   ],
+   [
+    "Chunk size",
+    "How long each chunk is, usually in tokens."
+   ],
+   [
+    "Overlap",
+    "Text repeated at the boundary between chunks."
+   ],
+   [
+    "Structure-based chunking",
+    "Splitting along headings, sections, rows or other natural units."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Chunk documents (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 17 Nov 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+    "use": "Why chunk; 512 tokens with 25% overlap as a starting point; chunking by heading."
+   },
+   {
+    "title": "How content chunking works for knowledge bases (Amazon Bedrock)",
+    "by": "AWS documentation (accessed 31 Dec 2026)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+    "use": "Chunk, embed, index; the precision-context trade-off; ~300-token default; respecting section boundaries."
+   },
+   {
+    "title": "Introducing Contextual Retrieval (Sep 2024)",
+    "by": "Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+    "use": "Chunk size, boundaries and overlap affect retrieval performance."
+   },
+   {
+    "title": "Financial Report Chunking for Effective Retrieval Augmented Generation (2024, preprint)",
+    "by": "Jimeno Yepes, You, Milczek, Laverde and Li",
+    "url": "https://arxiv.org/abs/2402.05131",
+    "use": "The abstract: element-type chunking improved results on financial reports."
+   },
+   {
+    "title": "Is Semantic Chunking Worth the Computational Cost? (2024, preprint)",
+    "by": "Qu, Tu and Bao",
+    "url": "https://arxiv.org/abs/2410.13070",
+    "use": "The abstract: semantic chunking's cost not justified by consistent gains."
+   }
+  ]
+ }
+}

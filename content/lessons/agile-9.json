@@ -1,0 +1,216 @@
+{
+ "id": "agile-9",
+ "section": "agile",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Kanban and flow",
+ "resume": "run a Kanban board with controlled work in progress, track the four flow metrics, and use Little's Law within its limits",
+ "cues": [
+  "What does the Kanban Guide ask you to do about work in progress?",
+  "What are the four flow metrics?",
+  "When does Little's Law hold?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's support board has columns **To do, In progress, Review, Done**. Fifteen tickets sit in In progress, each touched a little, and customers are waiting a week. What helps most?",
+   "options": [
+    "Start more tickets so more work is moving",
+    "Stop starting new tickets until some in progress are finished",
+    "Add another column to the board",
+    "Ask customers to raise fewer tickets"
+   ],
+   "answer": 1,
+   "explain": "Kanban University suggests the mantra \"Stop starting, start finishing.\" Less work in progress, finished sooner."
+  },
+  {
+   "type": "read",
+   "md": "### Two Kanbans\n**The Kanban Guide** (May 2025 edition, v2025.5) has three practices: defining and visualising the workflow, actively managing items in it, and improving it. On work in progress (WIP) it says: **\"Kanban system members must explicitly control the number of work items in a workflow from started to finished.\"** The 2025 revision is **\"Less explicit (and hence more flexible) how WIP is controlled\"**, and it renamed Kanban measures to **Flow Metrics**.\n\n**The Kanban Method** from Kanban University (its official guide is at v2.1, November 2026, content unchanged) is blunter: **\"In Kanban, we limit the WIP to balance utilization and still ensure the flow of work.\"**\n\nAt Pit Stop Dwarka, Kavya's service-floor board (To do, In progress, Waiting for parts, Done) might allow only **three bikes** in Waiting for parts."
+  },
+  {
+   "type": "read",
+   "md": "### The four flow metrics\nThe Kanban Guide lists four mandatory flow metrics:\n\n| Metric | Kanban Guide definition |\n|---|---|\n| WIP | \"The number of work items started but not finished.\" |\n| Throughput | \"The number of work items finished per unit of time.\" |\n| Work Item Age | \"The elapsed time between when a work item started and the current date.\" |\n| Cycle Time | \"The elapsed time between when a work item started and when a work item finished.\" |\n\nKanban University uses different words: **\"Lead time is how long a single work item takes to pass through the system, from the commitment point to completion\"** and **\"Delivery rate is the number of work items completed per unit of time\"**. The Kanban Guide allows this: \"Cycle Time could be Flow Time, Throughput could be Delivery Rate\"."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which flow metric is each fact from Saathi's support board?",
+   "buckets": [
+    "WIP",
+    "Throughput",
+    "Work item age",
+    "Cycle time"
+   ],
+   "items": [
+    {
+     "text": "Nine tickets are started but not finished right now",
+     "bucket": "WIP"
+    },
+    {
+     "text": "The team closed 14 tickets last week",
+     "bucket": "Throughput"
+    },
+    {
+     "text": "The Hindi-reply bug was started six days ago and is still open",
+     "bucket": "Work item age"
+    },
+    {
+     "text": "The payment-link ticket took three days from start to finish",
+     "bucket": "Cycle time"
+    }
+   ],
+   "explain": "WIP counts unfinished work; work item age shows how long each unfinished item has been going, so it shows what is stuck today."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya learnt \"lead time\" on a Kanban University course; Arjun reads \"cycle time\" in the Kanban Guide. What should the team do?",
+   "options": [
+    "Agree in writing which start and end points the board measures, then use one name",
+    "Treat lead time as always wrong",
+    "Assume both guides mean exactly the same points",
+    "Measure nothing until the guides agree"
+   ],
+   "answer": 0,
+   "explain": "Kanban University's lead time runs from the commitment point to completion; the Kanban Guide's cycle time runs from started to finished. Write down which one you mean."
+  },
+  {
+   "type": "read",
+   "md": "### Little's Law\nLittle and Graves (2008) quote the operations form **TH = WIP / CT**: throughput equals WIP divided by cycle time. Rearranged:\n\n> **Average cycle time = average WIP ÷ average throughput**\n\nIf Kavya's board has **12** jobs in progress and the team finishes **4** a day, a job takes about **3 days** on average.\n\nIt has conditions. The authors write: **\"Our original development of Little's Law assumes a stable system with a stationary arrival process\"**. They also need **conservation of flow** (on average, work in equals work out) and **\"all jobs that enter the shop will eventually be completed\"**.\n\nThe Kanban Guide does not name Little's Law; it points to queuing theory. Use the law to explain why less WIP means faster jobs, not to promise a customer a date."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's support board averages **10** tickets in progress and the team finishes **5** tickets a day. What is the average cycle time?",
+   "answer": 2,
+   "unit": "days",
+   "tolerance": 0,
+   "hint": "Average WIP ÷ average throughput.",
+   "explain": "**2 days**: 10 ÷ 5."
+  },
+  {
+   "type": "number",
+   "prompt": "The service floor finishes **6** bikes a day. Kavya wants the average cycle time to be **2** days. Roughly how many bikes can be in progress on average?",
+   "answer": 12,
+   "unit": "bikes",
+   "tolerance": 0,
+   "hint": "WIP = cycle time × throughput.",
+   "explain": "**12 bikes**. With more in progress at the same throughput, the average job takes longer."
+  },
+  {
+   "type": "mcq",
+   "prompt": "In Diwali week, tickets arrive twice as fast as the team closes them, and several are abandoned half-done. What about Little's Law that week?",
+   "options": [
+    "Its assumptions fail, since flow is not stable and some jobs never finish, so the average will mislead",
+    "It holds exactly, whatever happens",
+    "Use it to promise each customer a reply date",
+    "Double the throughput in the formula to make up for it"
+   ],
+   "answer": 0,
+   "explain": "The law needs a stable system, work in roughly equal to work out, and every job eventually finished."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write a WIP policy for the Waiting for parts column, and name the flow metric you will watch.",
+   "answer": "One good policy:\n\n> \"No more than three bikes in Waiting for parts. When it is full, Kavya chases the oldest parts order before accepting another job that needs parts. We check work item age every morning: any bike waiting more than two days gets a call to the customer.\"\n\nCheck yours: a number for the control, what happens when it is reached, and a metric that shows stuck work."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-9-c1",
+   "type": "mcq",
+   "prompt": "The May 2025 Kanban Guide says Kanban system members must… the number of work items in a workflow.",
+   "options": [
+    "Explicitly control",
+    "Never measure",
+    "Maximise",
+    "Leave to the customer"
+   ],
+   "answer": 0,
+   "explain": "It doesn't say how; a limit is one way."
+  },
+  {
+   "id": "agile-9-c2",
+   "type": "mcq",
+   "prompt": "Work item age is…",
+   "options": [
+    "Time since an unfinished item started",
+    "Time from start to finish",
+    "Items finished per week",
+    "Items in progress"
+   ],
+   "answer": 0,
+   "explain": "It shows what is stuck now."
+  },
+  {
+   "id": "agile-9-c3",
+   "type": "number",
+   "prompt": "Average WIP 8, average throughput 4 a day. Average cycle time, in days?",
+   "answer": 2,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "8 ÷ 4 = **2**."
+  },
+  {
+   "id": "agile-9-c4",
+   "type": "mcq",
+   "prompt": "Little's Law needs…",
+   "options": [
+    "A stable system where work in roughly equals work out and nothing is abandoned",
+    "A Scrum team",
+    "Story points",
+    "A Kanban University certificate"
+   ],
+   "answer": 0,
+   "explain": "Little and Graves (2008)."
+  }
+ ],
+ "study": {
+  "intro": "Kavya's service floor and Saathi's support tickets both run on Kanban boards, and jobs are piling up in progress. This lesson covers the May 2025 Kanban Guide (control WIP, four flow metrics), how Kanban University's terms differ, and Little's Law linking WIP, throughput and cycle time, with the assumptions it needs.",
+  "mistakes": "- **Starting more to look busy.** Stop starting, start finishing.\n- **Mixing up lead time and cycle time.** Write down your start and end points.\n- **Watching only cycle time.** It only measures finished items; work item age shows what is stuck.\n- **Trusting Little's Law in a surge.** It needs a stable system.\n- **Promising customers the average.** An average is not a guarantee.",
+  "terms": [
+   [
+    "WIP",
+    "Work items started but not finished."
+   ],
+   [
+    "Throughput",
+    "Work items finished per unit of time."
+   ],
+   [
+    "Work item age",
+    "Time since an unfinished item started."
+   ],
+   [
+    "Cycle time",
+    "Time from when an item started to when it finished (Kanban Guide)."
+   ],
+   [
+    "Lead time",
+    "Kanban University: time from the commitment point to completion."
+   ],
+   [
+    "Little's Law",
+    "Average cycle time = average WIP ÷ average throughput, in a stable system."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Kanban Guide (May 2025, v2025.5)",
+    "by": "John Coleman, Daniel Vacanti and contributors",
+    "url": "https://kanbanguides.org/english/",
+    "use": "Practices; \"explicitly control\" WIP; the four flow metrics and their definitions; 2025 adaptations; other names allowed."
+   },
+   {
+    "title": "The Official Guide to the Kanban Method (v2.1, November 2026)",
+    "by": "Kanban University",
+    "url": "https://kanban.university/kanban-guide/",
+    "use": "Kanban Method practices; \"limit the WIP\"; \"Stop starting, start finishing.\"; lead time and delivery rate."
+   },
+   {
+    "title": "Little's Law, chapter 5 in Building Intuition (Springer, 2008) (PDF)",
+    "by": "John D.C. Little and Stephen C. Graves",
+    "url": "https://www.ic.unicamp.br/~nfonseca/MO648/doc/Little%27s%20Law-Published.pdf",
+    "use": "TH = WIP / CT; stable system, conservation of flow, all jobs completed."
+   }
+  ]
+ }
+}

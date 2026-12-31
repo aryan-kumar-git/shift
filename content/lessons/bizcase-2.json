@@ -1,0 +1,183 @@
+{
+ "id": "bizcase-2",
+ "section": "bizcase",
+ "gear": 1,
+ "minutes": 12,
+ "title": "The five cases",
+ "resume": "structure a business case with the Five Case Model: strategic, economic, commercial, financial and management",
+ "cues": [
+  "Name the five cases.",
+  "Which case asks \"can we afford it?\"",
+  "Which case compares options for value for money?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's business case for pick-up and drop is all numbers: costs, revenue, payback. Meera asks: *\"Who will run it, and what if the van breaks down?\"* What is missing?",
+   "options": [
+    "More numbers",
+    "Whole parts of the case: why change, whether it can be bought sensibly, and whether it can be delivered, not only whether it pays",
+    "A shorter summary",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "Money is one question. A sound case also answers why, how to buy it, and how to deliver it."
+  },
+  {
+   "type": "read",
+   "md": "### The Five Case Model\nThe UK Treasury's **Green Book** (2026 edition) calls the **Five Case Model** a framework for developing business cases: five **distinct but closely linked perspectives on the same proposal**. Its business case guidance says a case built this way shows the proposal:\n- **Strategic**: **provides strategic fit and is supported by a compelling case for change**;\n- **Economic**: **provides the best value for money**;\n- **Commercial**: **involves viable commercial agreements with suppliers**;\n- **Financial**: **is affordable and has agreed sources of funding**;\n- **Management**: **is set up for successful delivery**.\n\nIt is written for UK public spending, where \"value for money\" means value to society. For a business, read it as value to the business; the five questions still fit."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which case answers each question about pick-up and drop?",
+   "buckets": [
+    "Strategic",
+    "Economic",
+    "Commercial",
+    "Financial",
+    "Management"
+   ],
+   "items": [
+    {
+     "text": "Why do we need to change at all?",
+     "bucket": "Strategic"
+    },
+    {
+     "text": "Which option gives the most value for the money?",
+     "bucket": "Economic"
+    },
+    {
+     "text": "Which supplier, and on what contract terms: servicing, penalties, who carries the breakdown risk?",
+     "bucket": "Commercial"
+    },
+    {
+     "text": "Can we pay for it this year, and from where?",
+     "bucket": "Financial"
+    },
+    {
+     "text": "Who runs it, by when, and what if a rider is off sick?",
+     "bucket": "Management"
+    }
+   ],
+   "explain": "Each case is a different question about the same proposal."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Pick-up and drop has the best value for money of all options, but Pit Stop can't fund the van until April. Which case flags the problem?",
+   "options": [
+    "Strategic",
+    "Economic",
+    "Financial",
+    "Commercial"
+   ],
+   "answer": 2,
+   "explain": "Value for money and affordability are different questions. A good option can still be unaffordable now."
+  },
+  {
+   "type": "read",
+   "md": "### Stages\nFor a project, the guidance builds the case in three stages: a **Strategic Outline Case**, then an **Outline Business Case**, then a **Full Business Case**, adding detail as decisions firm up. Smaller, lower-risk proposals can use a single-stage **Business Justification Case**.\n\nFor a decision the size of a van at Pit Stop, a short single-stage case covering all five questions is plenty."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one sentence for the management case of pick-up and drop.",
+   "answer": "One good sentence:\n\n> \"Kavya owns the service; two riders start on 1 February after a week's training; Rakesh covers scheduling when Kavya is away; if the van is off the road, bookings switch to a delivery partner the same day.\"\n\nCheck yours: an owner, a start date, cover, and a fallback."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-2-c1",
+   "type": "mcq",
+   "prompt": "The economic case asks…",
+   "options": [
+    "Which option gives the best value for money",
+    "Can we afford it",
+    "Who will deliver it",
+    "Why change"
+   ],
+   "answer": 0,
+   "explain": "Green Book."
+  },
+  {
+   "id": "bizcase-2-c2",
+   "type": "mcq",
+   "prompt": "The financial case asks…",
+   "options": [
+    "Is it affordable, with agreed funding",
+    "Is it the best value",
+    "Who supplies it",
+    "Is it strategic"
+   ],
+   "answer": 0,
+   "explain": "Affordability, not value."
+  },
+  {
+   "id": "bizcase-2-c3",
+   "type": "mcq",
+   "prompt": "The commercial case asks…",
+   "options": [
+    "Are there viable agreements with suppliers",
+    "Why change",
+    "Who runs it",
+    "Can we afford it"
+   ],
+   "answer": 0,
+   "explain": "Buying it sensibly."
+  },
+  {
+   "id": "bizcase-2-c4",
+   "type": "mcq",
+   "prompt": "The management case asks…",
+   "options": [
+    "Is it set up for successful delivery",
+    "Is it the cheapest",
+    "Is it strategic",
+    "Is it funded"
+   ],
+   "answer": 0,
+   "explain": "Owners, plan, risks."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's pick-up and drop case is all numbers, and Meera asks who will run it. This lesson covers the UK Treasury's Five Case Model from the 2026 Green Book: the strategic, economic, commercial, financial and management cases, the question each answers, and how the guidance builds a case in stages before a decision.",
+  "mistakes": "- **Only the money.** Answer all five questions.\n- **Confusing value and affordability.** They differ.\n- **No owner or fallback.** That's the management case.\n- **Skipping \"why change\".** Start strategic.\n- **A huge case for a small decision.** Scale it.",
+  "terms": [
+   [
+    "Five Case Model",
+    "Strategic, economic, commercial, financial and management cases."
+   ],
+   [
+    "Economic case",
+    "Which option gives the best value for money."
+   ],
+   [
+    "Financial case",
+    "Whether the proposal is affordable and funded."
+   ],
+   [
+    "Management case",
+    "Whether it is set up for successful delivery."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "The Five Case Model as a framework for business cases (para 3.12)."
+   },
+   {
+    "title": "Guidance on Developing Business Cases for Projects and Programmes 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf",
+    "use": "What each case shows; Strategic Outline, Outline and Full Business Case stages."
+   },
+   {
+    "title": "The Green Book: UK government guidance on appraisal (2026)",
+    "by": "HM Treasury",
+    "url": "https://www.gov.uk/government/publications/the-green-book--2",
+    "use": "The 2026 edition; previous editions withdrawn."
+   }
+  ]
+ }
+}

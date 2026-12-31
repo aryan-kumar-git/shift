@@ -1,0 +1,200 @@
+{
+ "id": "stake-11",
+ "section": "stake",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Negotiating on interests",
+ "resume": "use the four principles of Getting to Yes to find the interests behind positions, and know your BATNA before you start",
+ "cues": [
+  "What are the four principles of principled negotiation?",
+  "How does a position differ from an interest?",
+  "What is a BATNA, and why work it out before the meeting?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Rakesh: *\"Exact price.\"* Kavya: *\"A range.\"* Which question is most likely to move them forward?",
+   "options": [
+    "\"Which of you is right?\"",
+    "\"What would each of you be protecting with your answer?\"",
+    "\"Can you each give a little?\"",
+    "\"Shall we ask Meera to choose?\""
+   ],
+   "answer": 1,
+   "explain": "Each of them has stated a position. The question that helps is about the interests behind it, because two positions can clash while the interests behind them fit together."
+  },
+  {
+   "type": "read",
+   "md": "### Principled negotiation\nRoger Fisher and William Ury's *Getting to Yes* (1981; with Bruce Patton, 2nd edition 1991, 3rd edition 2011) describes a method \"called principled negotiation or negotiation on the merits\". It \"can be boiled down to four basic points\":\n1. **People**: separate the people from the problem.\n2. **Interests**: focus on interests, not positions.\n3. **Options**: invent options for mutual gain. Generate several possibilities before deciding.\n4. **Criteria**: insist that the result be based on some objective standard.\n\nAlongside these sits **BATNA**, \"your Best Alternative to a Negotiated Agreement\" (Harvard Program on Negotiation). It is not one of the four points. It is what you will do if there is no agreement, and it tells you when to walk away."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Position or interest?",
+   "buckets": [
+    "Position",
+    "Interest"
+   ],
+   "items": [
+    {
+     "text": "Saathi must quote the exact list price",
+     "bucket": "Position"
+    },
+    {
+     "text": "Customers should not feel tricked when they collect the bike",
+     "bucket": "Interest"
+    },
+    {
+     "text": "Saathi must give a range, never one number",
+     "bucket": "Position"
+    },
+    {
+     "text": "Mechanics should not be blamed when inspection finds worn brake shoes",
+     "bucket": "Interest"
+    },
+    {
+     "text": "A vague answer should not send riders to the garage down the road",
+     "bucket": "Interest"
+    }
+   ],
+   "explain": "A position is the answer someone has already decided on. An interest is the need or worry that led them to it. You negotiate on interests."
+  },
+  {
+   "type": "read",
+   "md": "### Interests at Pit Stop Dwarka\n| Person | Position | Interests behind it |\n|---|---|---|\n| Rakesh | Exact prices | One trusted price list; customers not put off by vague answers |\n| Kavya | A range | Inspection often adds parts; Pooja and the mechanics not blamed at pick-up |\n| Meera | (none yet) | Fewer of the 12 monthly \"price went up\" complaints |\n\nThese interests are compatible. An **option for mutual gain** might quote the exact list price for the service, say plainly that inspection can add parts, and promise a call before anything is added.\n\nThen test it against an **objective standard**, not against who argues harder. Pit Stop's own job cards show how often a general service needs extra parts."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun pulls the job cards for the last **200** general services. **130** needed no extra parts. What percentage needed extra parts after inspection?",
+   "answer": 35,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(200 − 130) ÷ 200 × 100.",
+   "explain": "**35 percent**, about one in three. That number backs both sides: most customers pay the list price, as Rakesh says, but a third need more, as Kavya says. The answer Saathi gives should say both."
+  },
+  {
+   "type": "order",
+   "prompt": "Put your preparation and the meeting in order.",
+   "items": [
+    "Work out what happens if there is no agreement",
+    "Open with the shared problem: the 12 complaints",
+    "Ask each person what their answer protects",
+    "Generate several options before choosing one",
+    "Choose using the job-card data"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "If Rakesh and Kavya cannot agree by Friday, what is the most sensible BATNA for you as the BA?",
+   "options": [
+    "Launch with exact prices and hope",
+    "Meera decides after hearing both, and until then Saathi passes price questions to Pooja at the desk",
+    "Drop Saathi altogether",
+    "Let Arjun pick"
+   ],
+   "answer": 1,
+   "explain": "A good BATNA is realistic and safe. Kaner calls Meera's role here \"person-in-charge decides after discussion\", one of the common decision rules. Knowing your BATNA keeps you from accepting a bad deal just to close the meeting."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the answer Saathi gives to \"How much for a general service on my Activa?\" so that it meets Rakesh's, Kavya's and Meera's interests.",
+   "answer": "One good version:\n\n> \"A general service on an Activa is ₹1,200 from our price list. About one bike in three needs extra parts after inspection, which can take it up to about ₹1,800. We will call you for approval before adding anything.\"\n\nCheck yours: the exact list price (Rakesh), honest about inspection with a figure from the job cards (Kavya), and a promise that stops surprises at pick-up (Meera)."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-11-c1",
+   "type": "mcq",
+   "prompt": "Which is one of the four principles of Getting to Yes?",
+   "options": [
+    "Focus on interests, not positions",
+    "Never move first",
+    "Split the difference",
+    "Start with your highest demand"
+   ],
+   "answer": 0,
+   "explain": "With people, options and criteria."
+  },
+  {
+   "id": "stake-11-c2",
+   "type": "mcq",
+   "prompt": "BATNA stands for…",
+   "options": [
+    "Best Alternative to a Negotiated Agreement",
+    "Basic Agreement Terms and Notes",
+    "Bargaining Approach To New Agreements",
+    "Best Answer To the Negotiator's Ask"
+   ],
+   "answer": 0,
+   "explain": "What you do if there is no deal."
+  },
+  {
+   "id": "stake-11-c3",
+   "type": "mcq",
+   "prompt": "\"Saathi must give a range\" is…",
+   "options": [
+    "A position",
+    "An interest",
+    "An objective criterion",
+    "A BATNA"
+   ],
+   "answer": 0,
+   "explain": "The interest is not being blamed when inspection adds parts."
+  },
+  {
+   "id": "stake-11-c4",
+   "type": "number",
+   "prompt": "300 services, 210 needed no extra parts. Percentage needing extra parts?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "90 ÷ 300 × 100 = **30**."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh and Kavya each hold a position: exact prices or a range. This lesson covers principled negotiation from Getting to Yes: separate the people from the problem, focus on interests rather than positions, invent options for mutual gain, and use objective criteria such as job-card data. It also covers knowing your BATNA first.",
+  "mistakes": "- **Bargaining over positions.** Ask what each answer protects.\n- **Splitting the difference.** Look for options that meet both interests.\n- **Deciding on the first idea.** Generate several options first.\n- **Arguing harder.** Use an objective standard, like the job cards.\n- **No BATNA.** Know what you will do if there is no deal.",
+  "terms": [
+   [
+    "Position",
+    "The answer someone has already decided they want."
+   ],
+   [
+    "Interest",
+    "The need or worry that led to a position."
+   ],
+   [
+    "Option for mutual gain",
+    "A solution that meets both sides' interests."
+   ],
+   [
+    "Objective criteria",
+    "A fair standard, independent of either side's will."
+   ],
+   [
+    "BATNA",
+    "Best Alternative to a Negotiated Agreement: what you do if there is no deal."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Getting to Yes: Negotiating Agreement Without Giving In, 2nd ed. (1991), excerpts",
+    "by": "Roger Fisher, William Ury and Bruce Patton",
+    "url": "https://www.uwo.ca/sci/correct/csi_cat/2023resources/getting-to-yes-excerpts-6-12-23-25.pdf",
+    "use": "The four basic points of principled negotiation, in the authors' words."
+   },
+   {
+    "title": "Principled Negotiation: Focus on Interests to Create Value (3 Nov 2026)",
+    "by": "Katie Shonk, Program on Negotiation, Harvard Law School",
+    "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/",
+    "use": "The four principles and the definition of BATNA."
+   },
+   {
+    "title": "Common Decision Rules",
+    "by": "Scrum.org",
+    "url": "https://www.scrum.org/node/71677",
+    "use": "Common decision rules, including person-in-charge decides after discussion."
+   }
+  ]
+ }
+}

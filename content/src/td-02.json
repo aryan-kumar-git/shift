@@ -1,0 +1,43 @@
+{
+ "id": "td-02",
+ "title": "Saathi kick-off: scope it out loud",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Opening a scoping meeting\nYou are running the first meeting on Saathi with Meera (the sponsor) and Rakesh (Dwarka's service manager). Before anyone talks about features, get five things on the table:\n1. **Goal:** the business result, as a number if you can.\n2. **Users:** who will message Saathi, and who works with it at Pit Stop.\n3. **Scope:** what it will do first, and what it will **not** do.\n4. **Risks and handoff:** what goes wrong if it is wrong, and when a person takes over.\n5. **Success measure:** how you will know it works.\n\nAsk before you propose. Interviewers score the questions as much as the answers."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera opens with: *\"Just make it answer everything.\"* Write the **first three questions** you would ask her.",
+   "answer": "Strong first questions:\n1. \"What result do you want in three months? For example, no message waiting overnight, or more bookings from WhatsApp?\" (**goal**)\n2. \"What do customers ask about most today? Kavya could pull last month's messages for us.\" (**users and scope, from evidence**)\n3. \"What must it never get wrong, or never answer at all, like safety or refunds?\" (**risks and handoff**)\n\nAvoid starting with tools, models or features. \"Which AI should we use?\" is a week-three question."
+  },
+  {
+   "type": "speak",
+   "prompt": "Rakesh asks: *\"And what happens when it quotes a customer the wrong price?\"* Answer him out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Took the risk seriously and named its cost (an angry customer at his counter)",
+    "Explained simply why it could happen (the model writes likely text, and replies vary)",
+    "Described the control: prices come from the price list, not the model",
+    "Named the handoff: unclear or missing prices go to Kavya",
+    "Offered a measure, such as checking a weekly sample of price replies",
+    "No jargon Rakesh would not use"
+   ],
+   "model": "\"You're right to worry; a wrong quote lands on your counter. On its own, the model writes the most likely answer, and it can vary or simply guess. So we won't let it make up prices at all. It will look the price up in your price list and put that exact number in the reply, with a line that the final bill depends on the inspection. If the job isn't in the list, it tells the customer Kavya will confirm, and passes it to her. And every week we'll check a sample of price replies against the list, and you'll see the results.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Now open the meeting yourself. In about two minutes, set out the **goal, users, scope, risks and success measure** for Saathi's first version.",
+   "seconds": 120,
+   "rubric": [
+    "Stated the goal as a business result",
+    "Named the users on both sides (customers, and Kavya)",
+    "Said clearly what is out of scope for version one",
+    "Covered risks and when a person takes over",
+    "Gave at least one measurable success measure",
+    "Finished in about two minutes"
+   ],
+   "model": "\"Thanks for making time. Saathi's goal is simple: no Dwarka customer should wait until morning for a service answer. Today about a third of our 40 daily WhatsApp messages arrive after closing.\n\nThe users are our service customers, many writing in Hindi or Hinglish, and Kavya, who will take over anything Saathi can't handle.\n\nFor version one, Saathi answers the common questions, quotes prices from the price list, shows slots and job status from ServiceDesk, and books slots. It will not give safety advice, handle refunds or complaints, or answer anything outside service; those go straight to Kavya.\n\nThe main risks are wrong prices and wrong promises, so prices and statuses always come from our systems, never from the model.\n\nWe'll call it working if after-hours messages get a useful reply within a minute, wrong price quotes stay under one percent in our weekly check, and Kavya's repeat questions drop. I'd like to agree those numbers today.\""
+  }
+ ]
+}

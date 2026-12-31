@@ -1,0 +1,208 @@
+{
+ "id": "bfsi-7",
+ "section": "bfsi",
+ "gear": 3,
+ "minutes": 13,
+ "title": "CAC, ROAS and contribution per loan",
+ "resume": "work out CAC by channel, ROAS for a campaign and contribution per loan, and say which channel pays",
+ "cues": [
+  "How do you calculate blended CAC, and why split it by channel?",
+  "What does a ROAS of 240% mean for a lender, and what does it leave out?",
+  "What is contribution per loan, and why compare it with CAC?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Sahaj spent **₹1,50,000** on a WhatsApp ad campaign for repair loans, and it brought **150** loans of **₹24,000**: ₹36 lakh lent. Kavya says: *\"₹36 lakh from ₹1.5 lakh of ads is a 24 times return.\"* What is wrong with that?",
+   "options": [
+    "Nothing; that is the return on the ads",
+    "Money lent is not money earned: the borrower pays it back. The return has to be measured on what Sahaj earns from the loans, such as interest",
+    "The campaign should have spent more",
+    "Returns can only be measured for online shops"
+   ],
+   "answer": 1,
+   "explain": "A lender's \"sales\" are not the amount it lends. Count what the loans earn."
+  },
+  {
+   "type": "read",
+   "md": "### Sahaj's first quarter at Pit Stop\nSahaj shares a partner report on repair loans disbursed through Pit Stop from April to June 2026. These are the story's illustrative numbers, not market data. To keep the sums simple, every loan is the worked ₹24,000 loan.\n\n| Channel | Loans disbursed | Acquisition cost |\n|---|---|---|\n| In-store referral (₹300 fee per loan, paid by Sahaj to Pit Stop) | 350 | ₹1,05,000 |\n| WhatsApp ad campaign | 150 | ₹1,50,000 |\n| Total | 500 | ₹2,55,000 |\n\n### CAC\n**Customer acquisition cost (CAC)** is what it costs to win one borrower. a16z's *16 Startup Metrics* defines **blended CAC** as \"total acquisition cost / total new customers acquired across all channels\".\n\nWork it out for each channel too, with the same formula. A blended figure can hide a channel that costs far more than the rest."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the blended CAC across both channels, in rupees per loan?",
+   "answer": 510,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "hint": "₹2,55,000 ÷ 500 loans.",
+   "explain": "**₹510 per loan**: ₹2,55,000 ÷ 500 = ₹510. By channel, though, in-store costs ₹300 a loan and WhatsApp costs ₹1,50,000 ÷ 150 = ₹1,000 a loan."
+  },
+  {
+   "type": "read",
+   "md": "### ROAS\nGoogle Ads Help describes target ROAS as \"the average conversion value (for example, revenue) you'd like to get for each dollar you spend on ads\", with the example \"$5 USD in sales ÷ $1 USD in ad spend x 100% = 500% target ROAS\".\n\nSo **ROAS = conversion value ÷ ad spend × 100%**.\n\nFor a lender, the conversion value is a choice the team has to agree. This course uses **the interest the loans are expected to earn**, never the amount lent.\n\nThe worked loan from lesson 1: ₹24,000 at 18% a year on a reducing balance, 12 EMIs of ₹2,200.32. If every EMI is paid, the borrower pays 12 × ₹2,200.32 − ₹24,000 = ₹2,403.84, about **₹2,404** of interest in total."
+  },
+  {
+   "type": "number",
+   "prompt": "Using ₹2,404 of interest per loan, what is the ROAS of the WhatsApp campaign (150 loans, ₹1,50,000 spend), in percent? (Round to the nearest whole number.)",
+   "answer": 240,
+   "unit": "percent",
+   "tolerance": 1,
+   "hint": "150 × 2,404 = 3,60,600. Divide by 1,50,000 and multiply by 100.",
+   "explain": "**About 240%**: 150 × ₹2,404 = ₹3,60,600, and ₹3,60,600 ÷ ₹1,50,000 × 100 = 240.4%. That is ₹2.40 of expected interest for every ₹1 of ads. Counting the ₹36 lakh lent instead would give 2,400%, which is the mistake from the start of the lesson."
+  },
+  {
+   "type": "read",
+   "md": "### Contribution per loan\nROAS compares revenue with ad spend only. It ignores what it costs to make and run the loan.\n\na16z defines contribution margin as \"revenue from customer minus variable costs associated with a customer\". For one of Sahaj's loans (illustrative):\n\n| Item | Per loan |\n|---|---|\n| Interest earned | ₹2,404 |\n| Cost of funds (Sahaj borrows at 10% a year; the loan's balance at the start of each month averages about ₹13,355, and 10% × ₹13,355 is about ₹1,335) | ₹1,335 |\n| Servicing (EMI collection, reminders, statements) | ₹300 |\n\nCredit losses are a variable cost too. Lesson 8 adds them."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the contribution per loan before credit losses, in rupees?",
+   "answer": 769,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "hint": "2,404 − 1,335 − 300.",
+   "explain": "**₹769 per loan**: ₹2,404 − ₹1,335 − ₹300 = ₹769, before any loan goes bad."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Contribution is ₹769 a loan. In-store CAC is ₹300 and WhatsApp CAC is ₹1,000. What does that tell you about the first loan from each channel?",
+   "options": [
+    "Both channels make money, because ROAS is above 100%",
+    "In-store leaves ₹469 after acquisition; WhatsApp loses ₹231, even with a 240% ROAS",
+    "WhatsApp is better because it brought more loans per rupee",
+    "Neither channel makes money"
+   ],
+   "answer": 1,
+   "explain": "In-store: ₹769 − ₹300 = ₹469. WhatsApp: ₹769 − ₹1,000 = −₹231. A ROAS above 100% does not mean a channel pays. Compare CAC with what each loan contributes."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Where does each cost belong in Sahaj's unit economics?",
+   "buckets": [
+    "Acquisition cost (CAC)",
+    "Variable cost per loan",
+    "Not a cost: the loan itself"
+   ],
+   "items": [
+    {
+     "text": "The ₹300 referral fee Sahaj pays Pit Stop",
+     "bucket": "Acquisition cost (CAC)"
+    },
+    {
+     "text": "WhatsApp ad spend",
+     "bucket": "Acquisition cost (CAC)"
+    },
+    {
+     "text": "Interest Sahaj pays on the money it borrows to lend",
+     "bucket": "Variable cost per loan"
+    },
+    {
+     "text": "EMI reminder messages and payment collection",
+     "bucket": "Variable cost per loan"
+    },
+    {
+     "text": "The ₹24,000 paid into the rider's bank account",
+     "bucket": "Not a cost: the loan itself"
+    }
+   ],
+   "explain": "CAC wins the borrower. Variable costs come with each loan. The principal is lent and repaid, so it is neither revenue nor cost."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write two or three sentences to Meera and Kavya on which channel Sahaj and Pit Stop should grow.",
+   "answer": "One good answer:\n\n> \"In-store referrals cost ₹300 a loan and each loan contributes about ₹769, so they pay back on the first loan. WhatsApp ads show a 240% ROAS but cost ₹1,000 a loan, so each WhatsApp loan loses about ₹231 before any credit losses. I suggest we grow in-store referrals and test cheaper WhatsApp targeting before spending more there.\"\n\nCheck yours: CAC by channel, contribution per loan, and why ROAS alone misleads."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-7-c1",
+   "type": "number",
+   "prompt": "₹90,000 of acquisition cost brought 300 loans. Blended CAC, in rupees?",
+   "answer": 300,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "explain": "90,000 ÷ 300 = **₹300**."
+  },
+  {
+   "id": "bfsi-7-c2",
+   "type": "mcq",
+   "prompt": "ROAS is…",
+   "options": [
+    "Conversion value ÷ ad spend × 100%",
+    "Ad spend ÷ loans disbursed",
+    "Profit ÷ revenue",
+    "Amount lent ÷ ad spend"
+   ],
+   "answer": 0,
+   "explain": "Google Ads Help: $5 ÷ $1 × 100% = 500%."
+  },
+  {
+   "id": "bfsi-7-c3",
+   "type": "mcq",
+   "prompt": "For a lender's ROAS, this course takes the conversion value as…",
+   "options": [
+    "What the loans are expected to earn, such as interest",
+    "The amount lent",
+    "The number of clicks",
+    "The ad spend"
+   ],
+   "answer": 0,
+   "explain": "The amount lent is repaid; it is not revenue."
+  },
+  {
+   "id": "bfsi-7-c4",
+   "type": "number",
+   "prompt": "Revenue per loan ₹2,000, variable costs ₹1,400. Contribution per loan, in rupees?",
+   "answer": 600,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "explain": "2,000 − 1,400 = **₹600**."
+  }
+ ],
+ "study": {
+  "intro": "Sahaj's WhatsApp campaign brought 150 repair loans and Kavya calls it a 24 times return. This lesson covers blended and channel CAC as a16z defines it, ROAS as Google defines it and why a lender counts interest earned, not money lent, and contribution per loan, which shows that a 240% ROAS channel can still lose money on each loan.",
+  "mistakes": "- **Counting money lent as revenue.** The principal is repaid; count interest and fees.\n- **Only a blended CAC.** Split it by channel to find the costly one.\n- **Reading ROAS above 100% as profit.** ROAS ignores the cost of making and running the loan.\n- **Leaving out cost of funds.** A lender pays for the money it lends.\n- **An unagreed conversion value.** Write down what \"value\" means before comparing ROAS figures.",
+  "terms": [
+   [
+    "CAC",
+    "Cost of winning one new borrower; blended CAC is total acquisition cost ÷ new customers across all channels."
+   ],
+   [
+    "ROAS",
+    "Conversion value ÷ ad spend × 100%."
+   ],
+   [
+    "Conversion value",
+    "What the team counts as the value of a conversion; for a lender, expected interest earned."
+   ],
+   [
+    "Contribution margin",
+    "Revenue from a customer minus the variable costs of serving them."
+   ],
+   [
+    "Cost of funds",
+    "What the lender pays for the money it lends out."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "16 Startup Metrics (2015)",
+    "by": "Jeff Jordan, Anu Hariharan, Frank Chen and Preethi Kasireddy, a16z",
+    "url": "https://a16z.com/16-startup-metrics/",
+    "use": "Blended CAC formula and contribution margin definition."
+   },
+   {
+    "title": "About Target ROAS bidding",
+    "by": "Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/6268637?hl=en",
+    "use": "Target ROAS definition and the 500% worked example."
+   },
+   {
+    "title": "Rediscovering The Fundamentals Of Lending (2017)",
+    "by": "Wing Venture Capital",
+    "url": "https://www.wing.vc/content/rediscovering-the-fundamentals-of-lending",
+    "use": "Repeat usage gives more chances to recoup acquisition costs."
+   }
+  ]
+ }
+}

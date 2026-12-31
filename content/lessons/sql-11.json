@@ -1,0 +1,255 @@
+{
+ "id": "sql-11",
+ "section": "sql",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Schema design basics",
+ "resume": "explain primary keys, foreign keys, one-to-many links and third normal form using the Pit Stop tables",
+ "cues": [
+  "What is the difference between a primary key and a foreign key?",
+  "In plain words, what does third normal form ask of a column?",
+  "Why should lead source be a lookup value, not free text?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop Dwarka is renamed **Pit Stop Dwarka Sector 12**. In the Pit Stop database, how many rows must change?",
+   "options": [
+    "Every sale, lead and service job at Dwarka",
+    "One row in dealers, because sales, leads and service jobs store only dealer_id",
+    "Twelve, one per dealer",
+    "None, because names cannot change"
+   ],
+   "answer": 1,
+   "explain": "The name is stored once. Other tables point at it with dealer_id, so a rename is a one-row change."
+  },
+  {
+   "type": "read",
+   "md": "### Keys\n- A **primary key** identifies each row. SQLite's CREATE TABLE page: **\"Each table in SQLite may have at most one PRIMARY KEY.\"** In Pit Stop: dealer_id in dealers, job_id in service_jobs.\n- A **foreign key** is a column that points at another table's key. SQLite: **\"SQL foreign key constraints are used to enforce \"exists\" relationships between tables.\"** It calls the table being pointed at the **parent** and the one holding the pointer the **child**.\n\n**One-to-many:** one dealer has many service jobs, and each job belongs to one dealer. So dealer_id sits in service_jobs (the child), never a list of job IDs in dealers.\n\n> pitstop.db declares no foreign key constraints, and SQLite says they are **\"disabled by default (for backwards compatibility)\"**. So nothing stops a job pointing at a dealer that doesn't exist. You check it yourself."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort the columns of **service_jobs**.",
+   "buckets": [
+    "Primary key",
+    "Foreign key",
+    "Plain attribute"
+   ],
+   "items": [
+    {
+     "text": "job_id",
+     "bucket": "Primary key"
+    },
+    {
+     "text": "dealer_id",
+     "bucket": "Foreign key"
+    },
+    {
+     "text": "model_id",
+     "bucket": "Foreign key"
+    },
+    {
+     "text": "job_type",
+     "bucket": "Plain attribute"
+    },
+    {
+     "text": "labour_inr",
+     "bucket": "Plain attribute"
+    },
+    {
+     "text": "hours",
+     "bucket": "Plain attribute"
+    }
+   ],
+   "explain": "job_id identifies the job; dealer_id and model_id point at dealers and models; the rest describe the job."
+  },
+  {
+   "type": "sql",
+   "prompt": "Orphan check: count the **service_jobs** whose dealer_id has **no matching row in dealers**. Return one number.",
+   "starter": "SELECT COUNT(*)\nFROM service_jobs s\nLEFT JOIN dealers d ON d.dealer_id = s.dealer_id\nWHERE ",
+   "solution": "SELECT COUNT(*) FROM service_jobs s LEFT JOIN dealers d ON d.dealer_id = s.dealer_id WHERE d.dealer_id IS NULL;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "After a LEFT JOIN, unmatched rows have NULL in every dealers column: WHERE d.dealer_id IS NULL.",
+   "explain": "**0 orphans.** With no foreign key constraint declared, this query is how you know every job points at a real dealer."
+  },
+  {
+   "type": "sql",
+   "prompt": "Primary key check: show **total_rows** (COUNT of all rows) and **distinct_ids** (COUNT of distinct job_id) in service_jobs, in that order.",
+   "starter": "SELECT COUNT(*) AS total_rows,\n       ",
+   "solution": "SELECT COUNT(*) AS total_rows, COUNT(DISTINCT job_id) AS distinct_ids FROM service_jobs;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "COUNT(DISTINCT job_id) AS distinct_ids.",
+   "explain": "**4,170 and 4,170.** Equal numbers mean job_id is unique, as a primary key must be."
+  },
+  {
+   "type": "read",
+   "md": "### Third normal form, in plain words\nMicrosoft's guide to normalization says the aim is **\"eliminating redundancy and inconsistent dependency\"**, and sums up third normal form as **\"Eliminate fields that don't depend on the key.\"**\n\nIn plain words: every column in a table should describe the thing that table's key identifies, and nothing else.\n- In **sales**, price_paid describes the sale: it belongs.\n- A dealer's city describes the **dealer**, not the sale. Stored in sales, it would repeat 183 times for Karol Bagh and could drift out of step. It belongs in dealers, reached through dealer_id.\n\nThe guide also notes that **\"third normal form is considered the highest level necessary for most applications.\"**"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Designing **sales** in third normal form: keep each column in sales, or move it to another table?",
+   "buckets": [
+    "Keep in sales",
+    "Move to another table"
+   ],
+   "items": [
+    {
+     "text": "price_paid",
+     "bucket": "Keep in sales"
+    },
+    {
+     "text": "payment",
+     "bucket": "Keep in sales"
+    },
+    {
+     "text": "sale_date",
+     "bucket": "Keep in sales"
+    },
+    {
+     "text": "The dealer's city",
+     "bucket": "Move to another table"
+    },
+    {
+     "text": "The model's segment",
+     "bucket": "Move to another table"
+    },
+    {
+     "text": "The model's list price",
+     "bucket": "Move to another table"
+    }
+   ],
+   "explain": "City depends on the dealer, segment and list price on the model. Only facts about the sale itself stay; the rest are reached through dealer_id and model_id."
+  },
+  {
+   "type": "mcq",
+   "prompt": "leads.source holds free text, and 27 leads say `Whatsapp` while 1,884 say `whatsapp`. What design stops this?",
+   "options": [
+    "A note in the data dictionary asking staff to type carefully",
+    "Cleaning with LOWER() in every report",
+    "A lead_sources table with one row per source, and leads storing its source_id",
+    "Allowing only upper-case letters"
+   ],
+   "answer": 2,
+   "explain": "A lookup table holds each allowed value once. Leads point at it, so a new spelling cannot creep in, and a rename is one row. LOWER() hides the problem in each report; it doesn't fix the data."
+  },
+  {
+   "type": "sql",
+   "prompt": "Build the starting list for that lookup table: the **distinct source values**, cleaned with **LOWER(TRIM(source))** and named **source**.",
+   "starter": "SELECT DISTINCT ",
+   "solution": "SELECT DISTINCT LOWER(TRIM(source)) AS source FROM leads;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "SELECT DISTINCT LOWER(TRIM(source)) AS source FROM leads;",
+   "explain": "**4 values**: walk-in, referral, whatsapp and website. Plain `SELECT DISTINCT source` gives 5, because of the two WhatsApp spellings."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Interviewers ask candidates to design a schema for an everyday app. Pit Stop is adding **pick-up and drop**: a customer books a pick-up for a bike, a rider is assigned, and the booking may lead to a service job. Sketch the tables and keys.",
+   "answer": "One good design:\n\n| Table | Key | Points at |\n|---|---|---|\n| customers | customer_id | |\n| riders | rider_id | dealer_id |\n| bookings | booking_id | customer_id, dealer_id, rider_id, model_id |\n| booking_statuses | status_id | |\n\n- bookings also holds pickup_time, drop_time and status_id (a lookup, like lead source).\n- service_jobs gets a booking_id column, empty for walk-in jobs, so you can count jobs that came from pick-up.\n\nCheck yours: one table per thing, a key in each, the \"many\" side holding the pointer, and fixed lists as lookups."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-11-c1",
+   "type": "mcq",
+   "prompt": "A primary key…",
+   "options": [
+    "Identifies each row of its table",
+    "Points at another table",
+    "Can appear twice in a table",
+    "Must be text"
+   ],
+   "answer": 0,
+   "explain": "At most one per table in SQLite."
+  },
+  {
+   "id": "sql-11-c2",
+   "type": "mcq",
+   "prompt": "One dealer has many service jobs. Where does dealer_id go?",
+   "options": [
+    "In service_jobs, as a foreign key",
+    "In dealers, as a list of job IDs",
+    "In both, as a list",
+    "In a new table only"
+   ],
+   "answer": 0,
+   "explain": "The \"many\" side holds the pointer."
+  },
+  {
+   "id": "sql-11-c3",
+   "type": "mcq",
+   "prompt": "Third normal form, in plain words:",
+   "options": [
+    "Every column describes the thing the table's key identifies",
+    "Every table has three columns",
+    "No table has NULLs",
+    "Every column is indexed"
+   ],
+   "answer": 0,
+   "explain": "\"Eliminate fields that don't depend on the key.\""
+  },
+  {
+   "id": "sql-11-c4",
+   "type": "mcq",
+   "prompt": "In SQLite, foreign key constraints are…",
+   "options": [
+    "Disabled by default, enabled per connection",
+    "Always enforced",
+    "Not supported",
+    "Enforced only on text columns"
+   ],
+   "answer": 0,
+   "explain": "With PRAGMA foreign_keys = ON."
+  }
+ ],
+ "study": {
+  "intro": "Renaming a Pit Stop branch should change one row, not hundreds. This lesson covers primary and foreign keys, one-to-many links such as dealers to service jobs, third normal form in plain words, and why lead source belongs in a lookup table. You also run orphan and key checks, since pitstop.db declares no foreign key constraints.",
+  "mistakes": "- **Storing names in every row.** Store an ID and keep the name once.\n- **A list of IDs in one column.** Put the pointer on the \"many\" side.\n- **Facts about the dealer in sales.** Move them to dealers.\n- **Free-text categories.** Use a lookup table.\n- **Trusting keys you never checked.** Run orphan and uniqueness checks.",
+  "terms": [
+   [
+    "Primary key",
+    "The column that identifies each row of a table."
+   ],
+   [
+    "Foreign key",
+    "A column that points at the primary key of another table."
+   ],
+   [
+    "Parent and child table",
+    "The table pointed at, and the table holding the pointer."
+   ],
+   [
+    "One-to-many",
+    "One row in one table matches many rows in another."
+   ],
+   [
+    "Third normal form",
+    "Every non-key column depends on the table's key and nothing else."
+   ],
+   [
+    "Lookup table",
+    "A small table of allowed values that other tables point at."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "CREATE TABLE",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_createtable.html",
+    "use": "At most one PRIMARY KEY per table."
+   },
+   {
+    "title": "SQLite Foreign Key Support",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/foreignkeys.html",
+    "use": "Foreign keys enforce \"exists\" relationships; parent and child tables; disabled by default."
+   },
+   {
+    "title": "Description of the database normalization basics",
+    "by": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description",
+    "use": "Normalization aims and third normal form: eliminate fields that don't depend on the key."
+   }
+  ]
+ }
+}

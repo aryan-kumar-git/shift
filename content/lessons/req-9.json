@@ -1,0 +1,191 @@
+{
+ "id": "req-9",
+ "section": "req",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Service levels and accessibility",
+ "resume": "write service-level objectives as percentiles, and set an accessibility target with WCAG 2.2 and India's rules in mind",
+ "cues": [
+  "What is the difference between an SLI and an SLO?",
+  "Why are percentiles better than averages?",
+  "Which WCAG level is the usual target?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun reports: *\"Average page load is 1.2 seconds, well under our 2-second target.\"* Customers still complain the page is slow. How can both be true?",
+   "options": [
+    "Customers are wrong",
+    "An average hides the slow tail: most loads are fast, but a share of customers wait much longer. Use a percentile instead",
+    "The clock is broken",
+    "Averages are always too high"
+   ],
+   "answer": 1,
+   "explain": "Averages smooth over the people having a bad time."
+  },
+  {
+   "type": "read",
+   "md": "### SLIs and SLOs\nGoogle's Site Reliability Engineering book defines:\n- a **service level indicator (SLI)**: a carefully defined quantitative measure of some aspect of the service, such as how long requests take;\n- a **service level objective (SLO)**: a target value or range for that measure.\n\nIts examples are written as **percentiles**: \"99% of Get RPC calls will complete in less than 10 ms.\" It warns that **most metrics are better thought of as distributions rather than averages**, and that SLOs should say **how they're measured** and under what conditions."
+  },
+  {
+   "type": "number",
+   "prompt": "Out of **2,000** page loads last week, **1,940** showed free slots within 2 seconds. What percentage met the target?",
+   "answer": 97,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "1,940 ÷ 2,000 × 100.",
+   "explain": "**97%**. If the SLO says 95%, it is met; if it says 99%, it isn't, even though the average looked fine."
+  },
+  {
+   "type": "read",
+   "md": "### Accessibility\nThe usual target is **level AA**. Use **WCAG 2.2**, the latest version; some policies, including GIGW 3.0, still cite WCAG 2.1, and 2.2 is backwards compatible with it. WCAG 2.2 became a W3C Recommendation in October 2023 (the current dated version is 12 December 2024), and was approved as the international standard **ISO/IEC 40500:2025**. WCAG 3 is still a working draft.\n\nIn India:\n- **GIGW 3.0** binds **government** websites and apps.\n- For private service providers, section 46 of the **Rights of Persons with Disabilities Act, 2016** applies. In November 2024 the Supreme Court held that the existing rule (Rule 15(1) of the RPwD Rules) went against the Act, because it set only recommended guidelines rather than mandatory standards, and told the government to frame mandatory rules. Draft rules issued in 2026 would make the standard IS 17802 compulsory for ICT products and services; they are not final yet.\n\nUntil they are, WCAG 2.2 AA is a sound target. Check the latest rules before relying on dates."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Well-written service or accessibility requirement, or not?",
+   "buckets": [
+    "Well written",
+    "Needs work"
+   ],
+   "items": [
+    {
+     "text": "95% of booking page loads show free slots within 2 seconds, measured over each week",
+     "bucket": "Well written"
+    },
+    {
+     "text": "Average load time under 2 seconds",
+     "bucket": "Needs work"
+    },
+    {
+     "text": "The booking flow meets WCAG 2.2 level AA, checked by an accessibility audit before launch",
+     "bucket": "Well written"
+    },
+    {
+     "text": "The site should be accessible",
+     "bucket": "Needs work"
+    }
+   ],
+   "explain": "Percentiles with a measurement window; a named standard and level with a check."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"average is 1.2 seconds\" in two sentences, and propose the SLO.",
+   "answer": "One good reply:\n\n> \"The average looks fine, but it hides the customers who wait five seconds or more, and they are the ones complaining. Let's set the objective as '95% of booking page loads show free slots within 2 seconds, measured weekly on real traffic' and track the slowest 5% separately.\"\n\nCheck yours: why averages mislead, a percentile, a threshold and a measurement window."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-9-c1",
+   "type": "mcq",
+   "prompt": "An SLO is…",
+   "options": [
+    "A target value for a service level indicator",
+    "A kind of server",
+    "A legal contract",
+    "A test case"
+   ],
+   "answer": 0,
+   "explain": "The SLI is the measure itself."
+  },
+  {
+   "id": "req-9-c2",
+   "type": "mcq",
+   "prompt": "Why use percentiles rather than averages?",
+   "options": [
+    "Averages hide the slow tail",
+    "Percentiles are always lower",
+    "Averages are illegal",
+    "Percentiles need no data"
+   ],
+   "answer": 0,
+   "explain": "Distributions, not averages."
+  },
+  {
+   "id": "req-9-c3",
+   "type": "number",
+   "prompt": "4,750 of 5,000 loads met the target. Percentage?",
+   "answer": 95,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "4,750 ÷ 5,000 = **95%**."
+  },
+  {
+   "id": "req-9-c4",
+   "type": "mcq",
+   "prompt": "GIGW 3.0 applies to…",
+   "options": [
+    "Government websites and apps",
+    "All private companies",
+    "Only banks",
+    "Only mobile games"
+   ],
+   "answer": 0,
+   "explain": "Private services fall under the RPwD Act."
+  }
+ ],
+ "study": {
+  "intro": "Arjun says average page load is 1.2 seconds, but customers still say booking is slow. This lesson covers service level indicators and objectives from Google's SRE book, why percentiles beat averages, and how to set an accessibility target using WCAG 2.2 level AA, with India's GIGW and RPwD rules in view.",
+  "mistakes": "- **Average-only targets.** Use percentiles.\n- **No measurement window.** Say over what period.\n- **\"Accessible\" with no standard.** Name WCAG 2.2 AA.\n- **Assuming GIGW binds private firms.** It covers government.\n- **Quoting draft rules as final.** Check their status.",
+  "terms": [
+   [
+    "SLI",
+    "Service level indicator: a quantitative measure of the service."
+   ],
+   [
+    "SLO",
+    "Service level objective: a target for an SLI."
+   ],
+   [
+    "Percentile",
+    "The value below which a given share of measurements fall."
+   ],
+   [
+    "WCAG 2.2 AA",
+    "The W3C's WCAG 2.2 at conformance level AA, the usual accessibility target."
+   ],
+   [
+    "RPwD Act",
+    "India's Rights of Persons with Disabilities Act, 2016."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Service Level Objectives (Site Reliability Engineering, ch. 4)",
+    "by": "Jones, Wilkes and Murphy, with Smith; Google",
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "use": "SLI and SLO definitions; percentile examples; distributions rather than averages; how SLOs are measured."
+   },
+   {
+    "title": "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C Recommendation, 12 Dec 2024)",
+    "by": "W3C",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "use": "WCAG 2.2, current dated version 12 December 2024."
+   },
+   {
+    "title": "WCAG 2.2 approved as ISO/IEC international standard (Oct 2025)",
+    "by": "W3C",
+    "url": "https://www.w3.org/press-releases/2025/wcag22-iso-pas/",
+    "use": "WCAG 2.2 approved as ISO/IEC 40500:2025."
+   },
+   {
+    "title": "GIGW 3.0: Scope and Objective",
+    "by": "NIC and MeitY (accessed 31 Dec 2026)",
+    "url": "https://guidelines.india.gov.in/scope-and-objective/",
+    "use": "GIGW 3.0 applies to government websites and apps."
+   },
+   {
+    "title": "Rule 15(1) contravenes legislative intent of RPWD Act; SC directs Union to form mandatory rules (Nov 2024)",
+    "by": "SCC Online",
+    "url": "https://www.scconline.com/blog/post/2024/11/12/union-mandate-rules-under-rpwd-act-ensure-accessibility-of-public-places-supreme-court/",
+    "use": "Supreme Court directs mandatory accessibility rules under the RPwD Act."
+   },
+   {
+    "title": "DEPwD Issues Draft Rules on ICT Accessibility (Sep 2026)",
+    "by": "Vincular (law firm)",
+    "url": "https://www.vincular.in/depwd-issues-draft-rules-on-ict-accessibility",
+    "use": "Draft 2026 rules on ICT accessibility, open for consultation in September 2026 and not final in the latest sources found."
+   }
+  ]
+ }
+}

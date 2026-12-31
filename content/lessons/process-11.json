@@ -1,0 +1,187 @@
+{
+ "id": "process-11",
+ "section": "process",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Rule bots, AI and people",
+ "resume": "decide which process steps suit rule-based automation (RPA), which suit AI, and which stay with people",
+ "cues": [
+  "What is RPA?",
+  "How does AI-based automation differ from a rule-based bot?",
+  "Which steps should stay with a person?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun proposes \"AI for everything\" in the new service process, including copying each confirmed booking from the app into the accounts system. Is AI the right tool for that step?",
+   "options": [
+    "Yes, AI is always better",
+    "Probably not: it is a fixed, rule-based copy between systems. A rule-based bot or a direct integration does it the same way every time",
+    "Only on weekends",
+    "No step should be automated"
+   ],
+   "answer": 1,
+   "explain": "Match the tool to the step. Fixed rules suit rule-based automation; messy inputs suit AI."
+  },
+  {
+   "type": "read",
+   "md": "### RPA\nIEEE 2755-2017, a guide to terms and concepts in intelligent process automation, defines **robotic process automation (RPA)** (as quoted by Wewerka and Reichert) as **a preconfigured software instance that uses business rules and predefined activity choreography to complete the autonomous execution of** processes, activities, transactions and tasks **in one or more unrelated software systems**, to deliver a result or service, **with human exception management**.\n\nIn plain words: a software \"bot\" that follows fixed rules to click through existing systems as a person would, and hands exceptions to a person.\n\nWewerka and Reichert's review contrasts this with **intelligent or cognitive automation**, which works with **unstructured data** and gives a **probabilistic outcome**: it can be wrong, so it needs checks a rule-based bot doesn't."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Rule-based automation, AI, or a person?",
+   "buckets": [
+    "Rule-based",
+    "AI",
+    "Person"
+   ],
+   "items": [
+    {
+     "text": "Copy each confirmed booking into the accounts system",
+     "bucket": "Rule-based"
+    },
+    {
+     "text": "Read a customer's Hindi voice note and draft a job description",
+     "bucket": "AI"
+    },
+    {
+     "text": "Approve an extra repair costing the customer 4,500 rupees",
+     "bucket": "Person"
+    },
+    {
+     "text": "Send the \"bike ready\" WhatsApp when the job is marked ready",
+     "bucket": "Rule-based"
+    },
+    {
+     "text": "Sign off the brakes as safe after repair",
+     "bucket": "Person"
+    }
+   ],
+   "explain": "Fixed rules: bot. Messy input: AI, with checks. Costly or safety decisions: a named person."
+  },
+  {
+   "type": "read",
+   "md": "### Human oversight by risk\nNIST's AI Risk Management Framework (1.0, 2023; a draft update, SI RMF 2.0, was released in December 2026 for comment until 8 February 2027) asks organisations to define **roles and responsibilities for human-AI configurations and oversight**. It notes that **some AI systems may not require human oversight**, while **other systems may specifically require human oversight**.\n\nA practical rule for a BA: let automation handle **low-risk, reversible** steps. Keep a **named human approval step** where a decision costs the customer money, affects safety, or can't easily be undone."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi drafts repair quotes from the mechanic's notes. What should the to-be process include?",
+   "options": [
+    "Send every AI quote to the customer automatically",
+    "The advisor checks and approves each AI-drafted quote before it is sent, because a wrong quote costs the customer money",
+    "No quotes at all",
+    "Let the customer correct it"
+   ],
+   "answer": 1,
+   "explain": "AI drafts; a person approves where errors cost money. Measure how often the advisor changes the draft."
+  },
+  {
+   "type": "reveal",
+   "prompt": "For the step \"send reminder the day before the booking\", pick rule-based, AI or person, and say why in one sentence.",
+   "answer": "One good answer:\n\n> **Rule-based.** The trigger (booking tomorrow) and the message are fixed, it is low-risk and easy to correct, and a rule does it the same way every time with no AI cost or error rate.\n\nCheck yours: the choice tied to how fixed the input is and what a mistake would cost."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-11-c1",
+   "type": "mcq",
+   "prompt": "RPA uses…",
+   "options": [
+    "Business rules and predefined steps across existing systems",
+    "Machine learning only",
+    "Physical robots",
+    "Customer surveys"
+   ],
+   "answer": 0,
+   "explain": "IEEE 2755-2017."
+  },
+  {
+   "id": "process-11-c2",
+   "type": "mcq",
+   "prompt": "AI-based automation differs from RPA because its outcome is…",
+   "options": [
+    "Probabilistic, so it can be wrong",
+    "Always identical",
+    "Always cheaper",
+    "Not software"
+   ],
+   "answer": 0,
+   "explain": "So it needs checks."
+  },
+  {
+   "id": "process-11-c3",
+   "type": "mcq",
+   "prompt": "Which step should keep a human approval?",
+   "options": [
+    "Approving an extra repair the customer pays for",
+    "Sending a reminder",
+    "Copying a booking",
+    "Logging a timestamp"
+   ],
+   "answer": 0,
+   "explain": "Costly decisions keep a person."
+  },
+  {
+   "id": "process-11-c4",
+   "type": "mcq",
+   "prompt": "NIST's AI RMF says human oversight…",
+   "options": [
+    "Is required by some systems and not others",
+    "Is never needed",
+    "Is always needed for every system",
+    "Is only for robots"
+   ],
+   "answer": 0,
+   "explain": "Define it by risk."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants AI in every step of the new service process. This lesson covers robotic process automation as IEEE 2755 defines it, how AI-based automation differs (messy inputs, probabilistic outcomes), and how to decide by risk which steps stay with a person, informed by NIST's AI Risk Management Framework on human oversight.",
+  "mistakes": "- **AI for fixed rules.** Use a rule or integration.\n- **Rules for messy input.** That's where AI helps.\n- **No human on costly decisions.** Keep an approver.\n- **Unchecked AI drafts.** Measure how often they change.\n- **Automating a broken step.** Fix the process first.",
+  "terms": [
+   [
+    "RPA",
+    "A software bot following business rules across existing systems, with human exception handling."
+   ],
+   [
+    "Intelligent automation",
+    "Automation that handles unstructured input with probabilistic outcomes."
+   ],
+   [
+    "Human-in-the-loop",
+    "A named person checks or approves an automated step."
+   ],
+   [
+    "Exception handling",
+    "How cases the rules can't handle reach a person."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "IEEE 2755-2017 Guide for Terms and Concepts in Intelligent Process Automation",
+    "by": "IEEE Standards Association",
+    "url": "https://standards.ieee.org/standard/2755-2017.html",
+    "use": "IEEE guide to terms and concepts in intelligent process automation."
+   },
+   {
+    "title": "Robotic Process Automation: A Systematic Literature Review and Assessment Framework (2020)",
+    "by": "J. Wewerka and M. Reichert, Ulm University",
+    "url": "https://arxiv.org/abs/2012.11951",
+    "use": "Quotes the IEEE RPA definition; contrasts RPA with intelligent automation."
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (Jan 2023)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "Human-AI roles and oversight; some systems need oversight and some don't."
+   },
+   {
+    "title": "Super Intelligence Risk Management Framework (draft 2.0, Dec 2026)",
+    "by": "NIST",
+    "url": "https://www.nist.gov/itl/si-risk-management-framework",
+    "use": "December 2026 draft update to the AI RMF."
+   }
+  ]
+ }
+}

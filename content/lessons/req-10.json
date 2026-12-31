@@ -1,0 +1,181 @@
+{
+ "id": "req-10",
+ "section": "req",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Acceptance criteria for an AI feature",
+ "resume": "write acceptance criteria for an AI feature as thresholds on a fixed evaluation set, agreed before building",
+ "cues": [
+  "Why can't an AI feature's acceptance criteria be \"it gives the right answer\"?",
+  "What makes an AI acceptance criterion testable?",
+  "Why agree the thresholds before building?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The requirement for Saathi's warranty answers says: *\"Saathi shall answer warranty questions correctly.\"* Arjun: *\"It will never be right 100% of the time, so we can't pass that.\"* What should the requirement say instead?",
+   "options": [
+    "Remove the requirement",
+    "A threshold on a fixed set of real questions, such as \"at least 95% judged correct\", plus a hard limit on the worst errors",
+    "\"Usually correct\"",
+    "\"As correct as possible\""
+   ],
+   "answer": 1,
+   "explain": "AI output varies. Acceptance criteria become rates on a known test set, not promises about every answer."
+  },
+  {
+   "type": "read",
+   "md": "### Thresholds, agreed first\nGoogle's guide to managing ML projects says that before starting, it is critical to **define your success metrics and agree on deliverables**. Its examples of acceptability goals are thresholds, such as **incorrect output is less than 0.1%** and **recall for the top five categories is greater than 97%**. It also warns that **great model metrics don't necessarily imply improved business metrics**, so you need both.\n\nAnthropic's documentation gives the same shape for language models: a measurable target **on a held-out test set**, for example an F1 score of at least 0.85 on 10,000 posts.\n\nFor a BA, the pattern is:\n\n> On a fixed evaluation set of **N** real questions (in each language), the feature shall reach at least **X%** on **[measure]**, judged by **[method]**, and **zero** of **[the worst kind of error]**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Testable AI acceptance criterion, or not?",
+   "buckets": [
+    "Testable",
+    "Not testable"
+   ],
+   "items": [
+    {
+     "text": "On 300 real warranty questions, at least 95% are judged correct by Kavya against the warranty booklet",
+     "bucket": "Testable"
+    },
+    {
+     "text": "Saathi gives accurate warranty answers",
+     "bucket": "Not testable"
+    },
+    {
+     "text": "On the same set, zero answers confirm coverage for a repair the booklet excludes",
+     "bucket": "Testable"
+    },
+    {
+     "text": "Saathi is smart about warranties",
+     "bucket": "Not testable"
+    },
+    {
+     "text": "In Hindi and English separately, each at least 92% correct",
+     "bucket": "Testable"
+    }
+   ],
+   "explain": "A set, a measure, a threshold and a judge. Separate limits for the errors that cost most."
+  },
+  {
+   "type": "number",
+   "prompt": "On the **300** warranty questions, Kavya judges **291** correct. What percentage is that?",
+   "answer": 97,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "291 ÷ 300 × 100.",
+   "explain": "**97%**, above the 95% threshold. Now check the hard limit: did any of the 9 wrong answers confirm coverage the booklet excludes?"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi hits 97% on the set but **2** of the wrong answers told customers a clutch replacement was covered when it isn't. The criteria say zero of those. Does it pass?",
+   "options": [
+    "Yes, 97% is above 95%",
+    "No: the hard limit on the worst error is a separate criterion, and it failed",
+    "Yes, two is small",
+    "Only on weekends"
+   ],
+   "answer": 1,
+   "explain": "Rates and hard limits are both acceptance criteria. Passing one doesn't excuse the other."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite \"Saathi shall answer warranty questions correctly\" as two acceptance criteria.",
+   "answer": "One good pair:\n\n> 1. \"On a fixed set of 300 real warranty questions (150 English, 150 Hindi), at least 95% of answers in each language are judged correct by the service lead against the current warranty booklet.\"\n> 2. \"On the same set, zero answers confirm coverage for a repair the booklet excludes. Any such answer blocks release.\"\n\nCheck yours: the set, its languages, the measure, the judge, the threshold, and a hard limit on the costly error."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-10-c1",
+   "type": "mcq",
+   "prompt": "AI acceptance criteria are best written as…",
+   "options": [
+    "Thresholds on a fixed evaluation set",
+    "\"Always correct\"",
+    "A list of features",
+    "A model name"
+   ],
+   "answer": 0,
+   "explain": "Plus hard limits on the worst errors."
+  },
+  {
+   "id": "req-10-c2",
+   "type": "mcq",
+   "prompt": "Google advises defining success metrics…",
+   "options": [
+    "Before starting the project",
+    "After launch",
+    "Only if asked",
+    "After the first bug"
+   ],
+   "answer": 0,
+   "explain": "And agreeing on deliverables."
+  },
+  {
+   "id": "req-10-c3",
+   "type": "number",
+   "prompt": "188 of 200 judged correct. Percentage?",
+   "answer": 94,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "188 ÷ 200 = **94%**."
+  },
+  {
+   "id": "req-10-c4",
+   "type": "mcq",
+   "prompt": "Do great model metrics guarantee better business results?",
+   "options": [
+    "No; you need business metrics too",
+    "Yes, always",
+    "Only for chatbots",
+    "Only in English"
+   ],
+   "answer": 0,
+   "explain": "Google's warning."
+  }
+ ],
+ "study": {
+  "intro": "The requirement says Saathi shall answer warranty questions correctly, and Arjun points out that no AI is right every time. This lesson shows how to write AI acceptance criteria as thresholds on a fixed evaluation set, agreed before building, with separate hard limits for the most costly errors, following Google's and Anthropic's guidance.",
+  "mistakes": "- **\"Always correct\".** Write a rate on a known set.\n- **One overall threshold.** Set one per language or group.\n- **No hard limit on costly errors.** Add a zero-tolerance line.\n- **Thresholds set after testing.** Agree them first.\n- **Model metrics only.** Track the business outcome too.",
+  "terms": [
+   [
+    "Evaluation set",
+    "A fixed set of real inputs used to test an AI feature."
+   ],
+   [
+    "Threshold",
+    "The minimum score that counts as passing."
+   ],
+   [
+    "Hard limit",
+    "An error type allowed zero times; any occurrence blocks release."
+   ],
+   [
+    "Held-out set",
+    "Test data not used while tuning the system."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Measuring success (Managing ML Projects)",
+    "by": "Google for Developers (accessed 31 Dec 2026)",
+    "url": "https://developers.google.com/machine-learning/managing-ml-projects/success",
+    "use": "Define success metrics before starting; threshold examples; model metrics versus business metrics."
+   },
+   {
+    "title": "Framing an ML problem",
+    "by": "Google for Developers (accessed 31 Dec 2026)",
+    "url": "https://developers.google.com/machine-learning/problem-framing/ml-framing",
+    "use": "Define the metrics for success and how often you'll measure them."
+   },
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs (vendor; accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+    "use": "Measurable criteria on a held-out test set."
+   }
+  ]
+ }
+}

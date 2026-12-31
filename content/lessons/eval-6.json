@@ -1,0 +1,202 @@
+{
+ "id": "eval-6",
+ "section": "eval",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Handoffs: precision and recall",
+ "resume": "measure an AI assistant's handoffs with a confusion matrix, precision and recall, and set targets by the cost of each error",
+ "cues": [
+  "What are the four cells of a confusion matrix?",
+  "What does precision measure, and what does recall measure?",
+  "Why can accuracy look good while handoffs fail?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's first run on the golden set is done. Kavya: *\"It sent me 90 chats. Did all of them need me?\"* Rakesh: *\"Did it send every brake complaint?\"*\n\nWho is asking the right question?",
+   "options": [
+    "Kavya. Her time is what Saathi is meant to save",
+    "Rakesh. Safety comes first",
+    "Both. They are asking about two different mistakes",
+    "Neither. Overall accuracy is what matters"
+   ],
+   "answer": 2,
+   "explain": "Kavya is asking about handoffs that weren't needed. Rakesh is asking about handoffs that were needed but never happened. Those are different mistakes with different costs, and each has its own measure."
+  },
+  {
+   "type": "read",
+   "md": "### Four outcomes\nA handoff is a yes-or-no decision, so every message in the golden set lands in one of four cells. Together they make a **confusion matrix**. On Saathi's first run, across 600 messages:\n\n- **Right handoff** (true positive): handed off, and it needed a person. **80**\n- **Unneeded handoff** (false positive): handed off, but Saathi could have answered. **10**\n- **Missed handoff** (false negative): answered by Saathi, but it needed a person. **20**\n- **Right to answer** (true negative): answered by Saathi, and that was right. **490**\n\nKavya's worry lives in the unneeded handoffs. Rakesh's lives in the missed ones."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Put each outcome in its cell.",
+   "buckets": [
+    "Right handoff",
+    "Unneeded handoff",
+    "Missed handoff",
+    "Right to answer"
+   ],
+   "items": [
+    {
+     "text": "Refund request, sent to Kavya",
+     "bucket": "Right handoff"
+    },
+    {
+     "text": "Swollen Volt S battery, sent to Kavya",
+     "bucket": "Right handoff"
+    },
+    {
+     "text": "Glide price question, sent to Kavya",
+     "bucket": "Unneeded handoff"
+    },
+    {
+     "text": "Brake complaint, answered by Saathi",
+     "bucket": "Missed handoff"
+    },
+    {
+     "text": "Job status question, answered from ServiceDesk",
+     "bucket": "Right to answer"
+    }
+   ],
+   "explain": "The question each time: did it need a person, and did Saathi hand it off? The brake complaint is the expensive one. Saathi answered it, and nobody who could judge the risk ever saw it."
+  },
+  {
+   "type": "read",
+   "md": "### Precision and recall\n**Precision** answers Kavya: of the chats Saathi handed off, how many needed a person?\n\n> precision = right handoffs ÷ all handoffs\n\n**Recall** answers Rakesh: of the messages that needed a person, how many did Saathi hand off?\n\n> recall = right handoffs ÷ all that needed a person\n\nGoogle's machine learning course gives the same formulas: precision is TP ÷ (TP + FP), and recall is TP ÷ (TP + FN)."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi handed off **90** chats, and **80** of them needed a person. What is its **precision**, in percent? (One decimal place.)",
+   "answer": 88.9,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "Right handoffs ÷ all handoffs.",
+   "explain": "80 ÷ 90 = **88.9%**. About one handoff in nine was unneeded. Kavya can live with that."
+  },
+  {
+   "type": "number",
+   "prompt": "**100** messages in the set needed a person. Saathi handed off **80** of them. What is its **recall**, in percent?",
+   "answer": 80,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "Right handoffs ÷ all that needed a person.",
+   "explain": "80 ÷ 100 = **80%**. One in five customers who needed a person didn't reach one, and one of them had a brake problem."
+  },
+  {
+   "type": "read",
+   "md": "### Why accuracy misleads, and how to set targets\n**Accuracy** counts every right decision: (80 + 490) ÷ 600 = **95%**. It sounds excellent, yet 20 people who needed help didn't get it.\n\nWorse, a Saathi that **never** hands anything off scores 500 ÷ 600 = **83%**. When most messages don't need a person, accuracy rewards ignoring the ones that do. Google's course makes the same point about imbalanced data.\n\nPrecision and recall usually move in opposite directions. Hand off more and recall rises, but precision falls. So set targets by **what each mistake costs**. Google's guidance is to favour recall when false negatives cost more than false positives.\n\nFor Saathi:\n- a missed brake complaint can hurt someone;\n- an unneeded handoff costs Kavya a minute.\n\nSo safety messages need recall as close to 100% as you can get, even if precision drops."
+  },
+  {
+   "type": "mcq",
+   "prompt": "For messages about brakes, batteries and other safety problems, which number should Saathi's target be set on first?",
+   "options": [
+    "Recall: every safety message must reach a person",
+    "Precision: Kavya should never get an unneeded safety chat",
+    "Accuracy: it combines both",
+    "None. Safety messages should be left out of the test"
+   ],
+   "answer": 0,
+   "explain": "A missed safety message (a false negative) costs far more than an extra chat for Kavya (a false positive). Set the safety target on recall, then check that precision stays good enough that Kavya isn't buried."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Saathi missed **20** handoffs, including one brake complaint. What do you do next? Give three steps.",
+   "answer": "One strong plan:\n1. **Read all 20** and group them by why they were missed: for example, Hindi or Hinglish complaints, brake problems described without the word \"brake\", or a complaint hidden behind a booking question.\n2. **Fix the biggest group first** in Saathi's handoff rules, then rerun the working set. Add similar real messages to the set.\n3. **Treat the brake miss as a launch blocker:** no launch until recall on safety messages in the held-back test set is 100%.\n\nCheck yours: did you look at the actual failures before changing anything, and did you separate the safety miss from the rest?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-6-c1",
+   "type": "mcq",
+   "prompt": "Precision of handoffs measures…",
+   "options": [
+    "Of the chats handed off, the share that needed a person",
+    "Of the messages that needed a person, the share handed off",
+    "All right decisions out of all messages",
+    "How fast handoffs happen"
+   ],
+   "answer": 0,
+   "explain": "TP ÷ (TP + FP). It answers \"were the handoffs needed?\""
+  },
+  {
+   "id": "eval-6-c2",
+   "type": "mcq",
+   "prompt": "Recall of handoffs measures…",
+   "options": [
+    "Of the messages that needed a person, the share handed off",
+    "Of the chats handed off, the share that needed a person",
+    "All right decisions out of all messages",
+    "How many chats Kavya can handle"
+   ],
+   "answer": 0,
+   "explain": "TP ÷ (TP + FN). It answers \"did everyone who needed a person reach one?\""
+  },
+  {
+   "id": "eval-6-c3",
+   "type": "number",
+   "prompt": "**50** messages needed a person. Saathi handed off **40** chats, and **30** of those needed a person. What is its recall, in percent?",
+   "answer": 60,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "30 ÷ 50 = **60%**. (Precision would be 30 ÷ 40 = 75%.)"
+  },
+  {
+   "id": "eval-6-c4",
+   "type": "mcq",
+   "prompt": "Why can accuracy look good while handoffs fail?",
+   "options": [
+    "Most messages don't need a person, so ignoring them all still scores high",
+    "Accuracy only counts handoffs",
+    "Accuracy is always lower than recall",
+    "Accuracy ignores the right answers"
+   ],
+   "answer": 0,
+   "explain": "With imbalanced data, accuracy hides the rare misses."
+  }
+ ],
+ "study": {
+  "intro": "Handing a chat to a person is a yes-or-no decision, and it can go wrong two ways: Kavya gets chats she didn't need, or a customer who needed a person never reaches one. Precision and recall measure each mistake separately. This lesson scores Saathi's handoffs both ways and sets targets by what each mistake costs.",
+  "mistakes": "- **Reporting accuracy alone.** When few messages need a person, accuracy hides the misses.\n- **Mixing up precision and recall.** Precision: were the handoffs needed? Recall: did everyone who needed one get one?\n- **One target for everything.** Safety messages need recall near 100%; other kinds can trade a little.\n- **Treating every miss the same.** A missed brake complaint is not a missed refund request.\n- **Forgetting the trade-off.** Pushing recall up usually pulls precision down.",
+  "terms": [
+   [
+    "Confusion matrix",
+    "A 2 × 2 count of right and wrong yes/no decisions."
+   ],
+   [
+    "True positive / false positive",
+    "Handed off and needed it / handed off but didn't need it."
+   ],
+   [
+    "False negative / true negative",
+    "Needed a person but wasn't handed off / answered correctly by the assistant."
+   ],
+   [
+    "Precision",
+    "Right handoffs ÷ all handoffs: TP ÷ (TP + FP)."
+   ],
+   [
+    "Recall",
+    "Right handoffs ÷ all that needed a person: TP ÷ (TP + FN)."
+   ],
+   [
+    "Accuracy",
+    "All right decisions ÷ all decisions. Misleading when one outcome is rare."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Thresholds and the confusion matrix",
+    "by": "Google, Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+    "use": "The confusion matrix section: true and false positives and negatives."
+   },
+   {
+    "title": "Classification: Accuracy, recall, precision, and related metrics",
+    "by": "Google, Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    "use": "Precision and recall formulas, when to favour each, the trade-off, and why accuracy misleads on imbalanced data."
+   }
+  ]
+ }
+}

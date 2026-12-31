@@ -1,0 +1,191 @@
+{
+ "id": "bfsi-8",
+ "section": "bfsi",
+ "gear": 3,
+ "minutes": 13,
+ "title": "LTV for a loan",
+ "resume": "estimate a borrower's lifetime value from net profit, not revenue, and read LTV:CAC with care",
+ "cues": [
+  "What does a16z say lifetime value measures?",
+  "What goes into this course's LTV for a loan?",
+  "Why is LTV:CAC a forecast rather than a fact?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's dashboard shows **\"LTV ₹36,000\"** per borrower: an average loan of ₹24,000 times 1.5 loans per borrower. Against a CAC of ₹510, that is an LTV:CAC of about 70. Is a borrower worth ₹36,000 to Sahaj?",
+   "options": [
+    "Yes, that is their lifetime value",
+    "No: ₹36,000 is money lent and paid back. Lifetime value should count only what Sahaj keeps after its costs and losses",
+    "Yes, as long as they repay early",
+    "No, because LTV can never be higher than CAC"
+   ],
+   "answer": 1,
+   "explain": "Lending ₹36,000 earns Sahaj a small fraction of that. The rest is the borrower's own money coming back."
+  },
+  {
+   "type": "read",
+   "md": "### Lifetime value is profit, not revenue\na16z's *16 Startup Metrics*: \"Lifetime value is the present value of the future net profit from the customer over the duration of the relationship.\"\n\nIt warns: \"A common mistake is to estimate the LTV as a present value of revenue\", instead of \"calculating it as net profit of the customer over the life of the relationship.\"\n\nIn lending, that mistake is easy to make. One lending-technology firm's research blog (FinBox, 2022) defines \"Customer Lifetime Value (Average value of a loan x Number of loans per customer)\". That is a revenue figure, and worse, it counts principal that is repaid. Arjun's ₹36,000 is built the same way."
+  },
+  {
+   "type": "read",
+   "md": "### This course's LTV for a loan\nNo regulator or bank publishes a standard LTV formula for loans. This course uses its own definition, built on a16z's net-profit rule:\n\n**Net profit per loan = interest and fees − cost of funds − expected credit losses − servicing and collection costs.**\n\n**LTV = net profit per loan × loans expected per borrower over the relationship.**\n\n**Expected credit loss per loan = share of loans expected to default × average loss on a defaulted loan.**\n\na16z uses present value. For loans of a year or so, this course leaves out discounting to keep the sums simple; discount if the relationship runs for years.\n\nSahaj's assumptions (illustrative): interest ₹2,404, cost of funds ₹1,335 and servicing ₹300 per loan, as in lesson 7. **3 in 100** loans are expected to default, losing **₹12,300** each on average. One borrower in two comes back for a second loan, so **1.5 loans** per borrower."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the expected credit loss per loan, in rupees?",
+   "answer": 369,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "hint": "0.03 × 12,300.",
+   "explain": "**₹369 per loan**: 0.03 × ₹12,300 = ₹369. Put another way, 3 defaults × ₹12,300 = ₹36,900, spread across 100 loans."
+  },
+  {
+   "type": "number",
+   "prompt": "What is a borrower's LTV by this course's definition, in rupees?",
+   "answer": 600,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "Net profit per loan: 2,404 − 1,335 − 369 − 300. Then multiply by 1.5 loans.",
+   "explain": "Net profit per loan is ₹2,404 − ₹1,335 − ₹369 − ₹300 = **₹400**; ₹400 × 1.5 loans gives an LTV of **₹600**. Compare that with Arjun's ₹36,000."
+  },
+  {
+   "type": "buckets",
+   "prompt": "With an LTV of ₹600, does each acquisition route earn back its CAC over the relationship?",
+   "buckets": [
+    "Earns back its CAC",
+    "Does not earn back its CAC"
+   ],
+   "items": [
+    {
+     "text": "In-store referral, CAC ₹300",
+     "bucket": "Earns back its CAC"
+    },
+    {
+     "text": "WhatsApp ads to new riders, CAC ₹1,000",
+     "bucket": "Does not earn back its CAC"
+    },
+    {
+     "text": "Both channels blended, CAC ₹510",
+     "bucket": "Earns back its CAC"
+    },
+    {
+     "text": "A test WhatsApp message to past Pit Stop customers, CAC ₹450 (illustrative)",
+     "bucket": "Earns back its CAC"
+    }
+   ],
+   "explain": "LTV:CAC is ₹600 ÷ ₹300 = 2.0 in-store, ₹600 ÷ ₹1,000 = 0.6 for WhatsApp ads, ₹600 ÷ ₹510 = about 1.2 blended and ₹600 ÷ ₹450 = about 1.3 for the test. Only the ads to new riders lose money."
+  },
+  {
+   "type": "read",
+   "md": "### Read LTV:CAC with care\nWing VC, writing on lending: \"What matters is not absolute customer acquisition costs, but customer acquisition costs relative to LTV.\" It adds that \"Products built around repeat usage have many more opportunities to recoup acquisition costs and drive up LTV.\"\n\nBut CAC is spent today and LTV is a forecast. The default rate, the loss per default and the 1.5 loans per borrower are all assumptions. Sahaj's April–June loans have not finished repaying, so their real losses are not known yet.\n\nTest the answer: change one assumption and see whether the decision flips. Treat any rule-of-thumb ratio you hear as a starting question, not a standard."
+  },
+  {
+   "type": "number",
+   "prompt": "If the default rate turns out to be **5 in 100** instead of 3 (same ₹12,300 loss each), what is the LTV, in rupees? (Round to the nearest rupee.)",
+   "answer": 231,
+   "unit": "rupees",
+   "tolerance": 1,
+   "hint": "Expected loss 0.05 × 12,300 = 615. Net profit per loan 2,404 − 1,335 − 615 − 300. Then × 1.5.",
+   "explain": "Net profit per loan falls to ₹2,404 − ₹1,335 − ₹615 − ₹300 = ₹154, so LTV is ₹154 × 1.5 = **₹231**: below the ₹510 blended CAC. Two more defaults per hundred turn a paying portfolio into a losing one."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya wants to put \"LTV:CAC 1.2\" on Saathi's partner dashboard. Write the caption that should sit under it, in one or two sentences.",
+   "answer": "One good answer:\n\n> \"LTV is net profit per borrower over the relationship (interest minus cost of funds, expected credit losses and servicing), on this course's definition. It assumes 3% defaults and 1.5 loans per borrower; at 5% defaults it falls below CAC, so we update it as the April–June loans repay.\"\n\nCheck yours: what LTV counts, the key assumptions, and when it will be revised."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-8-c1",
+   "type": "mcq",
+   "prompt": "a16z: lifetime value is the present value of the future…",
+   "options": [
+    "Net profit from the customer over the relationship",
+    "Revenue from the customer",
+    "Loans made to the customer",
+    "Ad spend on the customer"
+   ],
+   "answer": 0,
+   "explain": "Profit, not revenue."
+  },
+  {
+   "id": "bfsi-8-c2",
+   "type": "number",
+   "prompt": "Expected default rate 2%, average loss on a default ₹10,000. Expected credit loss per loan, in rupees?",
+   "answer": 200,
+   "unit": "rupees per loan",
+   "tolerance": 0,
+   "explain": "0.02 × 10,000 = **₹200**."
+  },
+  {
+   "id": "bfsi-8-c3",
+   "type": "number",
+   "prompt": "Net profit per loan ₹500, 2 loans per borrower. LTV in rupees, on this course's definition?",
+   "answer": 1000,
+   "unit": "rupees",
+   "tolerance": 0,
+   "explain": "500 × 2 = **₹1,000**."
+  },
+  {
+   "id": "bfsi-8-c4",
+   "type": "mcq",
+   "prompt": "\"LTV = average loan × loans per customer\" is…",
+   "options": [
+    "A revenue figure that counts repaid principal, not lifetime value",
+    "The a16z definition",
+    "An RBI definition",
+    "Correct for short loans"
+   ],
+   "answer": 0,
+   "explain": "a16z calls revenue-based LTV a common mistake."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's dashboard says each Sahaj borrower is worth ₹36,000, which is just money lent and repaid. This lesson covers lifetime value as a16z defines it (net profit, not revenue), this course's own LTV for a loan, expected credit loss per loan, LTV:CAC by channel, and why a small change in the default rate can flip the answer.",
+  "mistakes": "- **Revenue-based LTV.** Count net profit, as a16z says.\n- **Counting principal.** Money lent comes back; it is not earned.\n- **Leaving out credit losses.** Expected defaults are a cost of every loan.\n- **Treating LTV as known.** It is a forecast until the loans repay.\n- **Presenting the formula as a standard.** Say it is your working definition.",
+  "terms": [
+   [
+    "Lifetime value (LTV)",
+    "Net profit a customer brings over the whole relationship."
+   ],
+   [
+    "Net profit per loan",
+    "Interest and fees minus cost of funds, expected credit losses and servicing costs (this course's definition)."
+   ],
+   [
+    "Expected credit loss",
+    "Share of loans expected to default × average loss on a default."
+   ],
+   [
+    "LTV:CAC",
+    "Lifetime value divided by acquisition cost; above 1 means the borrower earns back what it cost to win them."
+   ],
+   [
+    "Sensitivity test",
+    "Changing one assumption to see whether the decision changes."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "16 Startup Metrics (2015)",
+    "by": "Jeff Jordan, Anu Hariharan, Frank Chen and Preethi Kasireddy, a16z",
+    "url": "https://a16z.com/16-startup-metrics/",
+    "use": "LTV as present value of future net profit; revenue-based LTV is a common mistake."
+   },
+   {
+    "title": "Rediscovering The Fundamentals Of Lending (2017)",
+    "by": "Wing Venture Capital",
+    "url": "https://www.wing.vc/content/rediscovering-the-fundamentals-of-lending",
+    "use": "CAC matters relative to LTV; repeat usage helps recoup acquisition costs."
+   },
+   {
+    "title": "A Lender's Guide to Achieving Positive Unit Economics (2022)",
+    "by": "FinBox Research",
+    "url": "https://research.finbox.in/blog/a-lenders-guide-to-achieving-positive-unit-economics/",
+    "use": "Example of a revenue-based lending LTV, shown as what to avoid."
+   }
+  ]
+ }
+}

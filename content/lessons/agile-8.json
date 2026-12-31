@@ -1,0 +1,199 @@
+{
+ "id": "agile-8",
+ "section": "agile",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Velocity and forecasting",
+ "resume": "use velocity as a range to forecast how many sprints a backlog needs, without turning it into a target",
+ "cues": [
+  "Does the Scrum Guide mention velocity?",
+  "How many sprints for 100 points at 20 points a sprint?",
+  "Why give a range rather than one date?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"The team did 20 points last sprint. Make it 25 this sprint.\"* What is the problem with this?",
+   "options": [
+    "Nothing, a target will motivate the team",
+    "Once velocity is a target, the team can size items bigger and reach 25 without delivering any more",
+    "25 is not a card in the Planning Poker deck",
+    "Velocity can only go down over time"
+   ],
+   "answer": 1,
+   "explain": "Points are the team's own estimates. Push on the number and the estimates move, not the work."
+  },
+  {
+   "type": "read",
+   "md": "### What velocity is, and isn't\n**Velocity** is the amount of work, in points, a team finishes in a sprint. The Scrum.org glossary calls it **\"an optional, but often used, indication of the amount of Product Backlog turned into an Increment\"**.\n\nThe 2020 Scrum Guide never mentions velocity. It talks about forecasts: **\"the more the Developers know about their past performance, their upcoming capacity, and their Definition of Done, the more confident they will be in their Sprint forecasts.\"** And on longer-range tools: **\"Various practices exist to forecast progress, like burn-downs, burn-ups, or cumulative flows. While proven useful, these do not replace the importance of empiricism.\"**\n\nSaathi's team works in two-week sprints. Its last three velocities were **18, 22 and 20** points."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the average velocity of the last three sprints: **18**, **22** and **20** points?",
+   "answer": 20,
+   "unit": "points per sprint",
+   "tolerance": 0,
+   "hint": "Add them and divide by 3.",
+   "explain": "**20 points a sprint**: 60 ÷ 3."
+  },
+  {
+   "type": "number",
+   "prompt": "The items ahead of the AI quote work (pick-up status updates, booking reminders, Hindi replies, the fleet report, payment links) add up to **100** points. At an average of **20** points a sprint, how many sprints is that?",
+   "answer": 5,
+   "unit": "sprints",
+   "tolerance": 0,
+   "hint": "100 ÷ 20.",
+   "explain": "**5 sprints**, which is **10 weeks** at two weeks a sprint. That is the middle of the forecast, not a promise."
+  },
+  {
+   "type": "read",
+   "md": "### Forecast a range\nOne number hides how much the team's pace varies. Use the slowest and fastest recent sprints as well:\n\n| Velocity used | Sprints for 100 points | Weeks |\n|---|---|---|\n| 22 (fastest) | 4.5, so about 5 | about 10 |\n| 20 (average) | 5 | 10 |\n| 18 (slowest) | 5.6, so about 6 | about 12 |\n\nSo the honest forecast is **5 to 6 sprints, 10 to 12 weeks**, and only if the backlog doesn't grow and Neha and Farhan stay on the team. Update it at every Sprint Review.\n\nRemember Jeffries: using points to predict \"when we'll be done\" is **\"at best a weak idea\"**. A range says that out loud."
+  },
+  {
+   "type": "number",
+   "prompt": "If the team only manages its slowest recent pace, **18** points a sprint, how many sprints will 100 points take? (Count a part-sprint as a whole one.)",
+   "answer": 6,
+   "unit": "sprints",
+   "tolerance": 0,
+   "hint": "100 ÷ 18 is about 5.6.",
+   "explain": "**6 sprints**: five sprints give only 90 points, so the work spills into a sixth."
+  },
+  {
+   "type": "buckets",
+   "prompt": "A planning aid, or a misuse of velocity?",
+   "buckets": [
+    "Planning aid",
+    "Misuse"
+   ],
+   "items": [
+    {
+     "text": "Using the last three sprints to decide how much to take into Sprint Planning",
+     "bucket": "Planning aid"
+    },
+    {
+     "text": "Paying a bonus when velocity rises",
+     "bucket": "Misuse"
+    },
+    {
+     "text": "Forecasting a range of sprints for the fleet report",
+     "bucket": "Planning aid"
+    },
+    {
+     "text": "Ranking Arjun's team against another team by points",
+     "bucket": "Misuse"
+    },
+    {
+     "text": "Re-estimating items higher so the number looks better",
+     "bucket": "Misuse"
+    }
+   ],
+   "explain": "Velocity helps the team plan its own work. Rewards, rankings and inflated estimates all turn it into a target."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Farhan is away for one week of the next two-week sprint. What should happen to the plan for that sprint?",
+   "options": [
+    "Plan less work than usual, because capacity is lower",
+    "Keep 20 points, because velocity is fixed",
+    "Ask Arjun and Neha to work weekends",
+    "Raise the estimates so the total still looks like 20"
+   ],
+   "answer": 0,
+   "explain": "The Scrum Guide ties forecasts to past performance and upcoming capacity. Less capacity, smaller forecast."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the message to Meera giving the forecast for the 100 points of backlog.",
+   "answer": "One good message:\n\n> \"At our recent pace of 18 to 22 points a sprint, the 100 points ahead of the AI quote work should take 5 to 6 sprints, that is 10 to 12 weeks. That assumes the team stays as it is and nothing new jumps the queue. We'll update the range at every Sprint Review, and if you add items, it will move.\"\n\nCheck yours: a range, the assumptions, and when it will be updated."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-8-c1",
+   "type": "mcq",
+   "prompt": "In the 2020 Scrum Guide, velocity is…",
+   "options": [
+    "Not mentioned",
+    "A required commitment",
+    "One of the three artifacts",
+    "Part of the Sprint Goal"
+   ],
+   "answer": 0,
+   "explain": "Scrum.org calls it \"optional\"."
+  },
+  {
+   "id": "agile-8-c2",
+   "type": "number",
+   "prompt": "60 points of backlog, average velocity 20. How many sprints?",
+   "answer": 3,
+   "unit": "sprints",
+   "tolerance": 0,
+   "explain": "60 ÷ 20 = **3**."
+  },
+  {
+   "id": "agile-8-c3",
+   "type": "number",
+   "prompt": "Forecast of 5 two-week sprints. How many weeks?",
+   "answer": 10,
+   "unit": "weeks",
+   "tolerance": 0,
+   "explain": "5 × 2 = **10** weeks."
+  },
+  {
+   "id": "agile-8-c4",
+   "type": "mcq",
+   "prompt": "The better forecast to give a sponsor is…",
+   "options": [
+    "A range such as 5 to 6 sprints, updated each sprint",
+    "One fixed date",
+    "The fastest sprint times the backlog",
+    "Whatever the sponsor asks for"
+   ],
+   "answer": 0,
+   "explain": "A range shows the uncertainty."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants to know when Saathi's next 100 points of backlog will be done, and asks for 25 points a sprint. This lesson covers velocity as an optional planning aid that the Scrum Guide never names, why it must not become a target, and how to forecast from the last three sprints (18, 22, 20) as a range, not one date.",
+  "mistakes": "- **Making velocity a target.** Estimates inflate and nothing more ships.\n- **Comparing teams.** Each team's points are its own scale.\n- **Promising one date.** Give a range and update it.\n- **Ignoring capacity.** Leave and holidays shrink the next sprint.\n- **Counting half-done work.** Only work that meets the Definition of Done counts.",
+  "terms": [
+   [
+    "Velocity",
+    "Points of work a team finishes in a sprint; optional and team-specific."
+   ],
+   [
+    "Forecast",
+    "A best estimate of what will be done by when, revised as the team learns."
+   ],
+   [
+    "Capacity",
+    "How much the team can work in a coming sprint, given leave and other duties."
+   ],
+   [
+    "Empiricism",
+    "Deciding from what has actually happened; the Scrum Guide says forecasting tools don't replace it."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Scrum Glossary",
+    "by": "Scrum.org",
+    "url": "https://www.scrum.org/resources/scrum-glossary",
+    "use": "Velocity: \"an optional, but often used, indication of the amount of Product Backlog turned into an Increment\"."
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "No velocity; forecasts from past performance and upcoming capacity; forecasting practices do not replace empiricism."
+   },
+   {
+    "title": "Story Points Revisited (23 May 2019), Wayback Machine copy of ronjeffries.com",
+    "by": "Ron Jeffries",
+    "url": "https://web.archive.org/web/20250104090214/https://ronjeffries.com/articles/019-01ff/story-points/Index.html",
+    "use": "Predicting \"when we'll be done\" from points \"at best a weak idea\"; comparing teams on velocity \"harmful\"."
+   }
+  ]
+ }
+}

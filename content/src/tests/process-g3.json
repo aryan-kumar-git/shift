@@ -1,0 +1,73 @@
+{
+ "section": "process",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "process-7",
+   "type": "buckets",
+   "prompt": "Value-added or waste?",
+   "buckets": [
+    "Value-added",
+    "Waste"
+   ],
+   "items": [
+    {
+     "text": "Fitting new brake pads",
+     "bucket": "Value-added"
+    },
+    {
+     "text": "The bike waits for a free bay",
+     "bucket": "Waste"
+    }
+   ]
+  },
+  {
+   "lesson": "process-7",
+   "type": "mcq",
+   "prompt": "A mechanic redoes a repair because the wrong part was fitted. Which waste?",
+   "options": [
+    "Correction",
+    "Inventory",
+    "Overproduction",
+    "Conveyance"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-8",
+   "type": "number",
+   "prompt": "Average **18** bikes in the workshop, throughput **6** bikes an hour. Average lead time in hours?",
+   "answer": 3,
+   "unit": "hours",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-8",
+   "type": "number",
+   "prompt": "Lead time **200** minutes, value-added time **30** minutes. Process cycle efficiency in percent?",
+   "answer": 15,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-9",
+   "type": "number",
+   "prompt": "Capacities per hour: **8**, **3**, **6**, **9**. Most bikes per hour the process can deliver?",
+   "answer": 3,
+   "unit": "bikes an hour",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-9",
+   "type": "mcq",
+   "prompt": "What comes right after \"identify the constraint\"?",
+   "options": [
+    "Exploit the constraint",
+    "Elevate the constraint",
+    "Repeat",
+    "Subordinate the constraint to everything else"
+   ],
+   "answer": 0
+  }
+ ]
+}

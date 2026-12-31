@@ -1,0 +1,222 @@
+{
+ "id": "agile-2",
+ "section": "agile",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Scrum in one sprint",
+ "resume": "name Scrum's accountabilities, events with their timeboxes, and artifacts with their commitments, using the 2020 Scrum Guide",
+ "cues": [
+  "Who are the three accountabilities in Scrum?",
+  "What are the five events and their timeboxes?",
+  "Which commitment goes with each artifact?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's next work runs in Scrum. Meera pays for it, Kavya runs the service floor, and Arjun leads the code. In Scrum terms, who is accountable for maximising the value of the product?",
+   "options": [
+    "Meera, because she is the sponsor",
+    "Kavya, as the Product Owner",
+    "Arjun, because he leads the developers",
+    "Whoever is free that week"
+   ],
+   "answer": 1,
+   "explain": "The Scrum Guide puts value with the Product Owner. Meera sponsors the work, but Kavya is the Product Owner for Saathi."
+  },
+  {
+   "type": "read",
+   "md": "### Three accountabilities\nThe **2020 Scrum Guide** is still the current edition; its revision history lists nothing after the 2020 changes. It speaks of **accountabilities**, not job titles:\n- **Product Owner**: \"accountable for maximizing the value of the product resulting from the work of the Scrum Team.\" For Saathi, that is **Kavya**.\n- **Developers**: \"committed to creating any aspect of a usable Increment each Sprint.\" That is **Arjun, Neha and Farhan**.\n- **Scrum Master**: \"accountable for establishing Scrum as defined in the Scrum Guide.\" Arjun does this part time for now.\n\nWatch the last one. When a deadline is close, a part-time Scrum Master who is also the lead developer tends to drop the Scrum Master work first."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which accountability covers each piece of Saathi work?",
+   "buckets": [
+    "Product Owner",
+    "Developers",
+    "Scrum Master"
+   ],
+   "items": [
+    {
+     "text": "Making sure Saathi delivers as much value as it can for riders and the business",
+     "bucket": "Product Owner"
+    },
+    {
+     "text": "Building the \"your bike is ready\" message and its tests",
+     "bucket": "Developers"
+    },
+    {
+     "text": "Helping the team run Scrum as the guide defines it, events included",
+     "bucket": "Scrum Master"
+    },
+    {
+     "text": "Producing a usable Increment by the end of the Sprint",
+     "bucket": "Developers"
+    }
+   ],
+   "explain": "Value sits with Kavya, the usable Increment with the Developers, and Scrum itself with the Scrum Master."
+  },
+  {
+   "type": "read",
+   "md": "### Five events and their timeboxes\nThe **Sprint** holds the other four events. The guide gives these timeboxes:\n\n| Event | Timebox in the 2020 guide |\n|---|---|\n| Sprint | one month or less |\n| Sprint Planning | up to 8 hours for a one-month Sprint |\n| Daily Scrum | 15 minutes |\n| Sprint Review | up to 4 hours for a one-month Sprint |\n| Sprint Retrospective | up to 3 hours for a one-month Sprint |\n\nFor Planning, Review and Retrospective the guide adds: \"For shorter Sprints, the event is usually shorter.\" It gives no exact figure for a two-week Sprint like Kavya's. The one-month numbers are ceilings, not targets."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the events inside one of Kavya's Sprints in the order they happen.",
+   "items": [
+    "Sprint Planning",
+    "Daily Scrum, every working day",
+    "Sprint Review",
+    "Sprint Retrospective"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "For a **one-month** Sprint, add up the maximum timeboxes of Sprint Planning, the Sprint Review and the Sprint Retrospective. How many hours is that?",
+   "answer": 15,
+   "unit": "hours",
+   "tolerance": 0,
+   "hint": "8 + 4 + 3.",
+   "explain": "**15 hours** at most for a one-month Sprint. Kavya's Sprints are two weeks, and the guide says only that these events are \"usually shorter\" for shorter Sprints. Agree your own timeboxes inside those ceilings."
+  },
+  {
+   "type": "read",
+   "md": "### Three artifacts, three commitments\nThe artifacts are the **Product Backlog**, the **Sprint Backlog** and the **Increment**. Each carries a commitment:\n\n> \"For the Product Backlog it is the Product Goal. For the Sprint Backlog it is the Sprint Goal. For the Increment it is the Definition of Done.\"\n\nThe Product Goal, Sprint Goal and Definition of Done are **commitments**, not artifacts. For Saathi, the Definition of Done might include \"tested on WhatsApp with real price-list data\".\n\n### The Expansion Pack\nYou may see the **Scrum Guide Expansion Pack** (John Coleman, Ralph Jocham and Jeff Sutherland; first published in 2025, now v2026.1). It talks about \"Product Developers\" and a \"Definition of Output Done\", and its \"AI and Scrum\" page says: \"The SGEP view is that Scrum is mutable (the 2020 Scrum Guide considers it immutable)\". It is an optional companion that departs from the 2020 guide in places. It is not a new Scrum Guide."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which commitment goes with the Sprint Backlog?",
+   "options": [
+    "The Sprint Goal",
+    "The Product Goal",
+    "The Definition of Done",
+    "Team velocity"
+   ],
+   "answer": 0,
+   "explain": "Product Backlog with the Product Goal, Sprint Backlog with the Sprint Goal, Increment with the Definition of Done."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Neha forwards a post: *\"Scrum now has Product Developers and a Definition of Output Done.\"* What should the team take from it?",
+   "options": [
+    "The 2020 Scrum Guide has been replaced, so rename everything",
+    "Those terms come from the Scrum Guide Expansion Pack, an optional companion; the 2020 guide is still the current Scrum Guide",
+    "Scrum has been withdrawn",
+    "Developers are no longer part of Scrum"
+   ],
+   "answer": 1,
+   "explain": "Teach and use the 2020 terms. Read the Expansion Pack as one view, by authors who include a Scrum co-creator."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya's next two-week Sprint is about pick-up status updates on WhatsApp. Write a one-line Sprint Goal.",
+   "answer": "One good goal:\n\n> \"Riders whose bike is ready get a WhatsApp message from Saathi saying so, with the amount due.\"\n\nCheck yours: one outcome a rider would notice, not a list of tasks such as \"build the template, write the tests\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-2-c1",
+   "type": "mcq",
+   "prompt": "Scrum's three accountabilities are…",
+   "options": [
+    "Product Owner, Scrum Master and Developers",
+    "Sponsor, analyst and testers",
+    "Project manager, architect and coders",
+    "Customer, supplier and auditor"
+   ],
+   "answer": 0,
+   "explain": "2020 Scrum Guide."
+  },
+  {
+   "id": "agile-2-c2",
+   "type": "number",
+   "prompt": "How long is the Daily Scrum, in minutes?",
+   "answer": 15,
+   "unit": "minutes",
+   "tolerance": 0,
+   "explain": "A **15-minute** event for the Developers."
+  },
+  {
+   "id": "agile-2-c3",
+   "type": "mcq",
+   "prompt": "The commitment for the Increment is…",
+   "options": [
+    "The Definition of Done",
+    "The Sprint Goal",
+    "The Product Goal",
+    "The release date"
+   ],
+   "answer": 0,
+   "explain": "It defines when work counts as part of the Increment."
+  },
+  {
+   "id": "agile-2-c4",
+   "type": "mcq",
+   "prompt": "Sprint Planning's maximum timebox for a one-month Sprint is…",
+   "options": [
+    "8 hours",
+    "4 hours",
+    "3 hours",
+    "15 minutes"
+   ],
+   "answer": 0,
+   "explain": "Usually shorter for shorter Sprints."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's next work runs in two-week Sprints with Kavya as Product Owner. This lesson covers the 2020 Scrum Guide: three accountabilities, five events and their timeboxes, three artifacts and the commitment each carries, and why the 2025 Scrum Guide Expansion Pack is an optional companion, not a new guide.",
+  "mistakes": "- **Calling the goals artifacts.** Product Goal, Sprint Goal and Definition of Done are commitments.\n- **Treating timeboxes as targets.** The one-month figures are ceilings.\n- **Making the sponsor the Product Owner.** Meera sponsors; Kavya owns the product.\n- **Dropping Scrum Master work under pressure.** Watch a part-time Scrum Master.\n- **Adopting Expansion Pack terms as official.** The 2020 guide is current.",
+  "terms": [
+   [
+    "Product Owner",
+    "Accountable for maximising the value of the product."
+   ],
+   [
+    "Developers",
+    "The people committed to creating a usable Increment each Sprint."
+   ],
+   [
+    "Scrum Master",
+    "Accountable for establishing Scrum as the guide defines it."
+   ],
+   [
+    "Sprint",
+    "A fixed-length event of one month or less that holds the other events."
+   ],
+   [
+    "Increment",
+    "The usable result of the work; its commitment is the Definition of Done."
+   ],
+   [
+    "Sprint Goal",
+    "The commitment that goes with the Sprint Backlog."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "Accountabilities, events and timeboxes, artifacts and their commitments; \"For shorter Sprints, the event is usually shorter.\""
+   },
+   {
+    "title": "Scrum Guide revision history",
+    "by": "Ken Schwaber and Jeff Sutherland (scrumguides.org)",
+    "url": "https://scrumguides.org/revisions.html",
+    "use": "No revision after the 2020 Scrum Guide."
+   },
+   {
+    "title": "Scrum Guide Expansion Pack (v2026.1)",
+    "by": "John Coleman, Ralph Jocham and Jeff Sutherland",
+    "url": "https://scrumexpansion.org/scrum-guide-expanded/",
+    "use": "The Expansion Pack: \"Product Developers\", \"Definition of Output Done\", a companion that departs from the 2020 guide in places."
+   },
+   {
+    "title": "AI and Scrum (Scrum Guide Expansion Pack, v2026.1)",
+    "by": "Ralph Jocham and Jeff Sutherland",
+    "url": "https://scrumexpansion.org/ai-and-scrum/",
+    "use": "The Expansion Pack view that Scrum is \"mutable\", where the 2020 guide considers it immutable."
+   }
+  ]
+ }
+}

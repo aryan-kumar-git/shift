@@ -1,0 +1,85 @@
+{
+ "section": "bizcase",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "bizcase-1",
+   "type": "buckets",
+   "prompt": "Need or solution?",
+   "buckets": [
+    "Need",
+    "Solution"
+   ],
+   "items": [
+    {
+     "text": "We lose 30 customers a month to long visits",
+     "bucket": "Need"
+    },
+    {
+     "text": "Buy a van",
+     "bucket": "Solution"
+    }
+   ]
+  },
+  {
+   "lesson": "bizcase-1",
+   "type": "mcq",
+   "prompt": "What should every option be judged against?",
+   "options": [
+    "The business need and desired outcomes",
+    "The cheapest price",
+    "The newest technology",
+    "What competitors do"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-2",
+   "type": "mcq",
+   "prompt": "Which case asks whether the proposal is affordable and funded?",
+   "options": [
+    "Financial",
+    "Economic",
+    "Strategic",
+    "Management"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-2",
+   "type": "mcq",
+   "prompt": "Which case asks who will run the service and what happens if it fails?",
+   "options": [
+    "Management",
+    "Commercial",
+    "Economic",
+    "Financial"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-3",
+   "type": "mcq",
+   "prompt": "Why is business as usual not \"zero cost\"?",
+   "options": [
+    "Current arrangements carry their own costs and risks",
+    "It includes a new van",
+    "It is always the most expensive",
+    "The Green Book bans it"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-3",
+   "type": "mcq",
+   "prompt": "Which option just achieves the objectives and goes no further?",
+   "options": [
+    "Do minimum",
+    "Business as usual",
+    "More ambitious",
+    "Preferred way forward"
+   ],
+   "answer": 0
+  }
+ ]
+}

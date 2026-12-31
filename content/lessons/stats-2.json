@@ -1,0 +1,188 @@
+{
+ "id": "stats-2",
+ "section": "stats",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Centre and spread",
+ "resume": "choose mean or median for skewed bills, compute a sample standard deviation and read z-scores",
+ "cues": [
+  "Why is the median often the better \"typical bill\" for right-skewed data?",
+  "Why does the sample standard deviation divide by n − 1?",
+  "When can you use the 68–95–99.7 rule?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera wants a poster line: *\"A typical service at Pit Stop Dwarka costs about ₹___.\"* Across all 364 jobs in 2026, the mean bill is **₹2,194** and the median **₹1,320**. Which should she use?",
+   "options": [
+    "The mean, because it uses every bill",
+    "The median: only 103 of the 364 jobs cost more than the mean, so ₹2,194 is not typical",
+    "Neither, averages are meaningless",
+    "The highest bill, to be safe"
+   ],
+   "answer": 1,
+   "explain": "A few large repair and accident bills pull the mean up. The median is the middle bill and is not moved by how big the big ones are."
+  },
+  {
+   "type": "read",
+   "md": "### Bills by job type\nPit Stop Dwarka, all service jobs in 2026 (bill = labour_inr + parts_inr):\n\n| Job type | Jobs | Mean | Median |\n|---|---|---|---|\n| periodic | 226 | ₹1,193 | ₹1,215 |\n| repair | 86 | ₹4,322 | ₹4,235 |\n| accident | 29 | ₹5,424 | ₹5,670 |\n| warranty | 23 | ₹0 | ₹0 |\n| **All** | **364** | **₹2,194** | **₹1,320** |\n\n(Warranty jobs cost the customer nothing.)\n\n### Skew\nOpenStax: \"When the distribution is skewed to the right, the mean is often greater than the median.\" Most bills here are small and a long tail of big jobs stretches to the right, so the mean sits well above the median.\n\nNote the word **often**. von Hippel (2005) showed \"the rule fails in discrete distributions where the areas to the left and right of the median are not equal\", such as counts like services per bike per year. Check the numbers; don't assume."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which statement about right-skewed data is accurate?",
+   "options": [
+    "The mean is always above the median",
+    "The mean is often above the median, but the rule can fail, especially for counts",
+    "The median is always above the mean",
+    "Skew does not affect the mean"
+   ],
+   "answer": 1,
+   "explain": "OpenStax says \"often\"; von Hippel shows where it breaks."
+  },
+  {
+   "type": "read",
+   "md": "### Sample standard deviation\nThe standard deviation measures how far values typically sit from the mean. For a sample, OpenStax: \"the denominator is n - 1, that is the sample size MINUS 1\". Why? \"The sample variance is an estimate of the population variance\", and \"dividing by (n – 1) gives a better estimate of the population variance.\"\n\n`s = √( Σ(x − mean)² / (n − 1) )`\n\nYou almost always have a sample, such as one year of bills, and want to say something about bills in general."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for a sample standard deviation in order.",
+   "items": [
+    "Find the mean of the bills",
+    "Subtract the mean from each bill",
+    "Square each difference",
+    "Add the squares and divide by n − 1",
+    "Take the square root"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "The first four Dwarka jobs of 2026 (1 to 4 January) were all periodic services, with bills of **₹1,360**, **₹990**, **₹1,290** and **₹1,000**. Their mean is ₹1,160. What is their **sample standard deviation**, to the nearest rupee?",
+   "answer": 193,
+   "unit": "rupees",
+   "tolerance": 1,
+   "hint": "Differences: 200, −170, 130, −160. Square, add, divide by 3, take the root.",
+   "explain": "40,000 + 28,900 + 16,900 + 25,600 = 111,400. 111,400 / 3 = 37,133. √37,133 = **₹193**. Dividing by 4 instead would give ₹167, too small an estimate of the spread of all periodic bills."
+  },
+  {
+   "type": "read",
+   "md": "### The 68–95–99.7 rule and z-scores\nFor bell-shaped (normal) data, OpenStax: \"About 68% of the x values lie between –1σ and +1σ of the mean\", about 95% within 2σ, and about 99.7% within 3σ.\n\nA **z-score** says how many standard deviations a value sits from the mean: `z = (x − mean) / SD`.\n\nCheck the shape first, using Dwarka 2026:\n- **Periodic bills** (mean ₹1,193, SD ₹236) are roughly bell-shaped: 64% fall within 1 SD, 97% within 2 and all within 3. Close to the rule.\n- **All jobs** (mean ₹2,194, SD ₹1,999) are not: 77% fall within 1 SD and 91% within 2. The rule does not fit skewed data."
+  },
+  {
+   "type": "number",
+   "prompt": "The highest periodic bill at Dwarka in 2026 was **₹1,750**. Using mean ₹1,193 and SD ₹236, what is its z-score, to two decimal places?",
+   "answer": 2.36,
+   "unit": "standard deviations",
+   "tolerance": 0.02,
+   "hint": "(1,750 − 1,193) / 236.",
+   "explain": "557 / 236 = **2.36**. It is more than 2 SD above the mean. Only 4 of the 226 periodic bills sat above 2 SD (₹1,665): unusual, worth a look, but not impossible."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Meera two lines: the typical bill for the poster, and what counts as unusual for a periodic service.",
+   "answer": "One good answer:\n\n> **Poster:** \"A periodic service at Pit Stop Dwarka typically costs about ₹1,215\" (the 2026 median for periodic jobs; the all-jobs median is ₹1,320, but repairs and accidents are not what a poster reader expects).\n> **Unusual:** a periodic bill more than 2 SD from the mean, below about ₹721 or above about ₹1,665, is worth a second look.\n\nCheck yours: the median, the job type named, and a z-score rule used only on the bell-shaped periodic bills."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-2-c1",
+   "type": "mcq",
+   "prompt": "For right-skewed bills, the better \"typical\" value is usually…",
+   "options": [
+    "The median",
+    "The mean",
+    "The maximum",
+    "The standard deviation"
+   ],
+   "answer": 0,
+   "explain": "The mean is often pulled up by the long tail."
+  },
+  {
+   "id": "stats-2-c2",
+   "type": "mcq",
+   "prompt": "The sample standard deviation divides by…",
+   "options": [
+    "n − 1",
+    "n",
+    "n + 1",
+    "√n"
+   ],
+   "answer": 0,
+   "explain": "A better estimate of the population variance."
+  },
+  {
+   "id": "stats-2-c3",
+   "type": "mcq",
+   "prompt": "For bell-shaped data, about what share of values lie within 2 SD of the mean?",
+   "options": [
+    "95%",
+    "68%",
+    "99.7%",
+    "50%"
+   ],
+   "answer": 0,
+   "explain": "68% within 1, 95% within 2, 99.7% within 3."
+  },
+  {
+   "id": "stats-2-c4",
+   "type": "number",
+   "prompt": "Periodic bills: mean ₹1,193, SD ₹236. What is the z-score of a ₹957 bill?",
+   "answer": -1.0,
+   "unit": "standard deviations",
+   "tolerance": 0.05,
+   "explain": "(957 − 1,193) / 236 = **−1.0**."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants a typical bill for a poster, and the mean of ₹2,194 is above what most Dwarka customers pay. This lesson covers mean against median in right-skewed data (and why the rule holds often, not always), the sample standard deviation with n − 1, and the 68–95–99.7 rule and z-scores, used only where the data are bell-shaped.",
+  "mistakes": "- **Quoting the mean of skewed data as typical.** Use the median.\n- **Treating \"mean above median\" as a law.** It holds often, not always.\n- **Dividing by n for a sample.** Use n − 1.\n- **Mixing job types.** Summarise periodic, repair and accident separately.\n- **Using 68–95–99.7 on skewed data.** Check the shape first.",
+  "terms": [
+   [
+    "Median",
+    "The middle value when the data are sorted."
+   ],
+   [
+    "Right skew",
+    "A long tail of large values; the mean is often above the median."
+   ],
+   [
+    "Sample standard deviation",
+    "Typical distance from the mean, dividing by n − 1."
+   ],
+   [
+    "68–95–99.7 rule",
+    "For bell-shaped data, the share within 1, 2 and 3 SD of the mean."
+   ],
+   [
+    "z-score",
+    "How many SDs a value sits from the mean: (x − mean) / SD."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 2.6 Skewness and the Mean, Median, and Mode (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-6-skewness-and-the-mean-median-and-mode",
+    "use": "Mean is often greater than the median under right skew."
+   },
+   {
+    "title": "Mean, Median, and Skew: Correcting a Textbook Rule (2005)",
+    "by": "von Hippel, Journal of Statistics Education 13(2)",
+    "url": "https://jse.amstat.org/v13n2/vonhippel.html",
+    "use": "Where the textbook skew rule fails, for example discrete counts."
+   },
+   {
+    "title": "Introductory Statistics 2e, 2.7 Measures of the Spread of the Data (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+    "use": "Sample standard deviation divides by n − 1, and why."
+   },
+   {
+    "title": "Introductory Statistics 2e, 6.1 The Standard Normal Distribution (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution",
+    "use": "The 68–95–99.7 rule and z-scores."
+   }
+  ]
+ }
+}

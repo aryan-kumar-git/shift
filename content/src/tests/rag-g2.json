@@ -1,0 +1,96 @@
+{
+ "section": "rag",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "rag-4",
+   "type": "buckets",
+   "prompt": "Guaranteed by a citation feature, or still worth checking?",
+   "buckets": [
+    "Guaranteed",
+    "Still worth checking"
+   ],
+   "items": [
+    {
+     "text": "The passage exists in the provided documents",
+     "bucket": "Guaranteed"
+    },
+    {
+     "text": "The passage supports the claim",
+     "bucket": "Still worth checking"
+    },
+    {
+     "text": "The document is the current version",
+     "bucket": "Still worth checking"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-4",
+   "type": "number",
+   "prompt": "Of **40** checked citations, **34** support their claim. What percent is that?",
+   "answer": 85,
+   "unit": "%",
+   "tolerance": 0.2
+  },
+  {
+   "lesson": "rag-5",
+   "type": "order",
+   "prompt": "Put the update routine in order.",
+   "items": [
+    "Load the new version with its valid-from date",
+    "Expire or delete the old version",
+    "Re-sync and check counts",
+    "Run the golden-set questions",
+    "Announce the change"
+   ]
+  },
+  {
+   "lesson": "rag-5",
+   "type": "mcq",
+   "prompt": "A withdrawn policy is still being cited a month later. What was most likely missed?",
+   "options": [
+    "Deletion handling: the index never removed it",
+    "A bigger model",
+    "More overlap",
+    "A lower temperature"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-6",
+   "type": "mcq",
+   "prompt": "How should Saathi get a customer's own job details?",
+   "options": [
+    "Exact lookup by job number and the booking phone number",
+    "Search across all job notes",
+    "Ask the model to remember",
+    "Search, with a prompt rule not to reveal others"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-6",
+   "type": "buckets",
+   "prompt": "Customer-facing index, or keep out?",
+   "buckets": [
+    "Customer-facing index",
+    "Keep it out"
+   ],
+   "items": [
+    {
+     "text": "The published FAQ",
+     "bucket": "Customer-facing index"
+    },
+    {
+     "text": "Other customers' job notes",
+     "bucket": "Keep it out"
+    },
+    {
+     "text": "Internal complaint emails",
+     "bucket": "Keep it out"
+    }
+   ]
+  }
+ ]
+}

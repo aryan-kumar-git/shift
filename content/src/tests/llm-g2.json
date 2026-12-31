@@ -1,0 +1,82 @@
+{
+ "section": "llm",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "llm-4",
+   "type": "mcq",
+   "prompt": "Kavya wants to see which Diwali-season problems customers raise, across 1,200 messages, without reading them all. What should you use?",
+   "options": [
+    "Clustering on message embeddings, then read a few from each group",
+    "Keyword search for \"Diwali\"",
+    "A higher temperature",
+    "Counting tokens per message"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-5",
+   "type": "number",
+   "prompt": "Two-number example: message **(6, 8)** and FAQ answer **(8, 6)**, each of length 10. What is their cosine similarity? (Two decimal places.)",
+   "answer": 0.96,
+   "unit": "",
+   "tolerance": 0.005
+  },
+  {
+   "lesson": "llm-5",
+   "type": "mcq",
+   "prompt": "For *\"Can I get my bike insured here?\"*, the best FAQ match scores **0.28**. The threshold is **0.40**. What should Saathi do?",
+   "options": [
+    "Say it will check with the team and pass the question to Kavya",
+    "Answer from the closest FAQ anyway",
+    "Lower the threshold for insurance questions",
+    "Guess, since insurance is common"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-5",
+   "type": "order",
+   "prompt": "Put the retrieval steps in order.",
+   "items": [
+    "Turn the message into a vector",
+    "Score similarity against every FAQ answer",
+    "Keep the top-k",
+    "Drop matches below the threshold",
+    "Reply from what is left, or say \"I'll check\""
+   ]
+  },
+  {
+   "lesson": "llm-6",
+   "type": "buckets",
+   "prompt": "Which method should do the main work?",
+   "buckets": [
+    "Keyword (exact)",
+    "Embedding (meaning)",
+    "Hybrid"
+   ],
+   "items": [
+    {
+     "text": "Find job 5102",
+     "bucket": "Keyword (exact)"
+    },
+    {
+     "text": "Match \"bike start nahi ho rahi\" to the starting-problems FAQ",
+     "bucket": "Embedding (meaning)"
+    },
+    {
+     "text": "Find the price row for \"Volt X ka battery check\"",
+     "bucket": "Hybrid"
+    }
+   ]
+  },
+  {
+   "lesson": "llm-6",
+   "type": "number",
+   "prompt": "A candidate embedding model finds the right FAQ answer for **45** of **60** Hindi messages. What percent is that?",
+   "answer": 75,
+   "unit": "%",
+   "tolerance": 0.2
+  }
+ ]
+}

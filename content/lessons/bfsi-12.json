@@ -1,0 +1,216 @@
+{
+ "id": "bfsi-12",
+ "section": "bfsi",
+ "gear": 4,
+ "minutes": 12,
+ "title": "AI credit models and the sandbox",
+ "resume": "review an AI credit model as a BA for explainability, bias and data, and know where FREE-AI and the regulatory sandbox fit",
+ "cues": [
+  "What is FREE-AI, and is it a binding rule?",
+  "What three questions should a BA ask about an AI credit model?",
+  "What does \"theme neutral\" and \"on tap\" mean for RBI's sandbox?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Sahaj plans an AI model to approve repair loans in seconds. A rider is declined and asks Kavya at the counter why. Sahaj's team says *\"the model decided\"*. What should the requirements have covered?",
+   "options": [
+    "Nothing, models cannot explain themselves",
+    "Reasons the rider and staff can understand for each decision, a route to a human review, and checks that the model treats groups of riders fairly",
+    "A faster model",
+    "Hiding the decline from Saathi"
+   ],
+   "answer": 1,
+   "explain": "An unexplained decline loses the customer and leaves Pit Stop's staff with nothing to say. Explainability, review and fairness are requirements, not extras."
+  },
+  {
+   "type": "read",
+   "md": "### FREE-AI, as of December 2026\nIn August 2025 RBI published the **Report of the Committee to develop a Framework for Responsible and Ethical Enablement of Artificial Intelligence** (FREE-AI) in the financial sector. RBI's press release says **\"The Committee has developed 7 Sutras to serve as the foundational principles for AI adoption\"** and made **\"26 actionable recommendations under six strategic pillars\"**.\n\nIt is a **committee report**. RBI's Annual Report 2025–26 (May 2026) says **\"The Department is undertaking an assessment of the Committee's report and recommendations\"**. This course found no final RBI directions on AI as of December 2026.\n\n> Course guidance: treat FREE-AI as the direction of travel, read the report itself before quoting a recommendation, and check with Sahaj's compliance team what Sahaj has committed to."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun writes in the requirements: *\"FREE-AI requires us to do X.\"* What is the more accurate wording?",
+   "options": [
+    "\"RBI law requires X\"",
+    "\"The FREE-AI committee report (Aug 2025), which RBI is assessing, recommends X; compliance to confirm\"",
+    "\"X is optional, so skip it\"",
+    "\"NPCI requires X\""
+   ],
+   "answer": 1,
+   "explain": "Say what kind of document it is. A recommendation is not a rule; RBI is still assessing the report, so watch for any directions that follow."
+  },
+  {
+   "type": "read",
+   "md": "### Three questions for any AI credit model\nThe course's BA checklist, for a model the lender owns:\n1. **Explainability.** Can each decision be given with reasons a rider and Kavya can understand, such as \"income too irregular in the last three months\"? Is there a route to a human review?\n2. **Bias.** Are approval rates compared across groups of riders, for example delivery partners vs salaried riders, or by area, and are big gaps investigated?\n3. **Data.** What data goes in, with what consent, and is any of it a stand-in for something that should not drive the decision?\n\nThe credit decision is Sahaj's. Pit Stop's BA writes requirements for what riders see, and asks Sahaj for evidence on the rest."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which of the three questions does each review point belong to?",
+   "buckets": [
+    "Explainability",
+    "Bias",
+    "Data"
+   ],
+   "items": [
+    {
+     "text": "A declined rider is told the top two reasons",
+     "bucket": "Explainability"
+    },
+    {
+     "text": "Kavya can request a human review of a decline",
+     "bucket": "Explainability"
+    },
+    {
+     "text": "Approval rates compared for delivery partners and salaried riders",
+     "bucket": "Bias"
+    },
+    {
+     "text": "Approval rates compared across Delhi pin codes",
+     "bucket": "Bias"
+    },
+    {
+     "text": "Only AA statements the rider consented to are used",
+     "bucket": "Data"
+    },
+    {
+     "text": "Phone contact lists are never read",
+     "bucket": "Data"
+    }
+   ],
+   "explain": "Some points touch two questions; file each under the one it mainly tests."
+  },
+  {
+   "type": "number",
+   "prompt": "In a pilot, the model approved **120** of **200** salaried riders and **60** of **150** delivery partners. What is the gap in approval rates, in percentage points?",
+   "answer": 20,
+   "unit": "percentage points",
+   "tolerance": 0,
+   "hint": "120 ÷ 200 and 60 ÷ 150.",
+   "explain": "**20 points**: 120 ÷ 200 = 60% and 60 ÷ 150 = 40%, so 60 − 40 = 20. A gap is a question, not a verdict: the BA asks Sahaj whether it is explained by repayment capacity or by something the model should not be using."
+  },
+  {
+   "type": "read",
+   "md": "### The regulatory sandbox\nA **regulatory sandbox** lets a firm test a new product with real customers under the regulator's watch, within agreed limits. On 9 April 2025 RBI said **\"it is now proposed to make the Regulatory Sandbox 'Theme Neutral' and 'On Tap'\"**. Its Annual Report 2025–26 says **\"five cohorts have been completed as on March 31, 2026\"** and the sandbox **\"has now been expanded to accept 'Theme Neutral' applications for testing any product or service\"**.\n\nSo, as of December 2026, there is no waiting for a themed cohort. If Sahaj wanted to test a genuinely new credit product, it could apply when ready. Pit Stop has nothing new to test: it shows a standard loan from a regulated lender."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera asks: *\"Should we apply to RBI's sandbox for the repair loans?\"* What does the BA answer?",
+   "options": [
+    "Yes, every new loan product must go through it",
+    "No: repair loans on standard terms are ordinary lending by Sahaj under existing rules; the sandbox is for testing genuinely new products, and the applicant would be the innovating firm",
+    "Yes, but only in the next themed cohort",
+    "No, the sandbox closed in 2025"
+   ],
+   "answer": 1,
+   "explain": "The sandbox is on tap and theme neutral, but it is for testing innovation, not for running an ordinary product."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write three requirements Pit Stop should ask Sahaj to meet before its AI model decides repair loans offered through Saathi.",
+   "answer": "One good set:\n\n> **1. Reasons:** every decline sent to Saathi carries up to two plain-language reasons that Kavya can read out.\n> **2. Review:** a rider can ask for a human review of a decline, and Saathi shows how.\n> **3. Fairness report:** each month Sahaj shares approval rates for delivery partners and salaried riders, and explains any gap over an agreed threshold.\n\nCheck yours: something the rider sees, a human route, and evidence on fairness over time."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-12-c1",
+   "type": "mcq",
+   "prompt": "FREE-AI (Aug 2025) is…",
+   "options": [
+    "A committee report RBI is assessing",
+    "A binding RBI Master Direction",
+    "An NPCI circular",
+    "A DPDP Rule"
+   ],
+   "answer": 0,
+   "explain": "7 sutras and 26 recommendations under six pillars."
+  },
+  {
+   "id": "bfsi-12-c2",
+   "type": "number",
+   "prompt": "Approvals: 90 of 150 in group A, 45 of 100 in group B. Gap in percentage points?",
+   "answer": 15,
+   "unit": "percentage points",
+   "tolerance": 0,
+   "explain": "90 ÷ 150 = 60% and 45 ÷ 100 = 45%, so 60 − 45 = **15 points**."
+  },
+  {
+   "id": "bfsi-12-c3",
+   "type": "mcq",
+   "prompt": "RBI's regulatory sandbox is now…",
+   "options": [
+    "Theme neutral and on tap",
+    "Open only to banks",
+    "Closed",
+    "Limited to payments"
+   ],
+   "answer": 0,
+   "explain": "Proposed April 2025; five cohorts completed by 31 Mar 2026."
+  },
+  {
+   "id": "bfsi-12-c4",
+   "type": "mcq",
+   "prompt": "A declined rider is told \"income too irregular in the last three months\". That serves…",
+   "options": [
+    "Explainability",
+    "Bias testing",
+    "Data localisation",
+    "Co-lending"
+   ],
+   "answer": 0,
+   "explain": "Reasons a person can understand and act on."
+  }
+ ],
+ "study": {
+  "intro": "Sahaj plans an AI model to approve repair loans, and a declined rider asks Kavya why. This lesson covers RBI's FREE-AI committee report (7 sutras, 26 recommendations, still being assessed), a BA's three questions for any credit model (explainability, bias, data), and RBI's theme-neutral, on-tap regulatory sandbox.",
+  "mistakes": "- **\"The model decided.\"** Every decline needs reasons.\n- **Calling FREE-AI a rule.** It is a committee report RBI is assessing.\n- **No human route.** Riders must be able to ask for a review.\n- **Checking bias once.** Compare approval rates every month.\n- **Sandbox for ordinary loans.** It is for testing genuinely new products.",
+  "terms": [
+   [
+    "FREE-AI",
+    "RBI committee report (Aug 2025) on responsible and ethical AI in finance."
+   ],
+   [
+    "Explainability",
+    "Giving reasons for a model's decision that people can understand."
+   ],
+   [
+    "Bias check",
+    "Comparing outcomes, such as approval rates, across groups."
+   ],
+   [
+    "Regulatory sandbox",
+    "A supervised space to test new financial products with real customers."
+   ],
+   [
+    "On tap",
+    "Applications accepted at any time, not in fixed cohorts."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Report of the Committee to develop a Framework for Responsible and Ethical Enablement of AI (FREE-AI) (press release, 13 Aug 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61018",
+    "use": "FREE-AI committee report: 7 sutras, 26 recommendations under six pillars."
+   },
+   {
+    "title": "Annual Report 2025–26 (29 May 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1466",
+    "use": "RBI assessing the FREE-AI report; five sandbox cohorts completed; theme-neutral applications."
+   },
+   {
+    "title": "Statement on Developmental and Regulatory Policies (9 Apr 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60178",
+    "use": "Proposal to make the sandbox theme neutral and on tap, Apr 2025."
+   },
+   {
+    "title": "NBFCs – Account Aggregator Directions, 2025 (28 Nov 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12936",
+    "use": "Consent-based sharing of financial information, the data route this lesson assumes for the model."
+   }
+  ]
+ }
+}

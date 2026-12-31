@@ -1,0 +1,195 @@
+{
+ "id": "maths-2",
+ "section": "maths",
+ "gear": 1,
+ "title": "Percentage points, shares and conversion rates",
+ "minutes": 14,
+ "resume": "use percentage points, shares of total and conversion rates correctly in reports",
+ "cues": [
+  "What's the difference between a percentage point and a percent?",
+  "How do you calculate a share of total?",
+  "What is a conversion rate, and what goes on the bottom?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Website lead conversion went from **10%** to **12%**. The marketing head says conversion grew **2%**. The analyst says it grew **20%**. Who is right?",
+   "options": [
+    "The marketing head",
+    "The analyst",
+    "Both, if each says it precisely",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "**The analyst.** Conversion grew **20% in relative terms** (2 ÷ 10). The rise of 2 is in **percentage points** (12 − 10), so \"grew 2%\" on its own is wrong: say \"grew 2 percentage points\"."
+  },
+  {
+   "type": "read",
+   "md": "### Two ways to describe a change in a rate\n| Change from 10% to 12% | How to say it |\n|---|---|\n| Subtract the rates | **+2 percentage points** |\n| Percent change of the rate | **+20%** (2 ÷ 10) |\n\nUse **percentage points** when you subtract two percentages. Use **percent** for the relative change. In a report, give both if the audience might confuse them: \"conversion rose 2 percentage points, to 12%, a 20% improvement\"."
+  },
+  {
+   "type": "number",
+   "prompt": "The share of bikes sold on a loan went from **50%** to **55%**. What is the change in percentage points?",
+   "answer": 5,
+   "unit": "points",
+   "tolerance": 0.01,
+   "explain": "55 − 50 = **5 percentage points**."
+  },
+  {
+   "type": "number",
+   "prompt": "Same change, 50% to 55%, as a **relative percent** change?",
+   "answer": 10,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "5 ÷ 50 = 0.10, so **10%**."
+  },
+  {
+   "type": "read",
+   "md": "### Share of total and conversion rate\n> Share = part ÷ total × 100\n\nPit Stop Karol Bagh sold 240 of the group's 2,000 bikes: 240 ÷ 2,000 = **12% share**.\n\n> Conversion rate = converted ÷ started × 100\n\nIf 1,000 leads produce 150 sales, conversion is 150 ÷ 1,000 = **15%**. The bottom is always the group that *could* have converted."
+  },
+  {
+   "type": "number",
+   "prompt": "Pit Stop Pune sold **180** of the group's **2,400** bikes this month. What is its share, in %?",
+   "answer": 7.5,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "180 ÷ 2,400 = 0.075, so **7.5%**."
+  },
+  {
+   "type": "number",
+   "prompt": "WhatsApp brought **1,250** leads and **260** became sales. What is the conversion rate, in %?",
+   "answer": 20.8,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "260 ÷ 1,250 = 0.208, so **20.8%**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Referral leads convert at **45%** and walk-ins at **34%**. Which statement is correct?",
+   "options": [
+    "Referrals convert 11% better",
+    "Referrals convert 11 percentage points better, about 32% better in relative terms",
+    "Referrals convert 32 percentage points better",
+    "You can't compare the two"
+   ],
+   "answer": 1,
+   "explain": "45 − 34 = **11 percentage points**. Relative: 11 ÷ 34 = 0.32, about **32% better**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which word fills each blank correctly?",
+   "buckets": [
+    "percentage points",
+    "percent"
+   ],
+   "items": [
+    {
+     "text": "Interest rate moved from 8% to 9%: up 1 ___",
+     "bucket": "percentage points"
+    },
+    {
+     "text": "Sales grew from 400 to 500: up 25 ___",
+     "bucket": "percent"
+    },
+    {
+     "text": "Market share fell from 30% to 27%: down 3 ___",
+     "bucket": "percentage points"
+    },
+    {
+     "text": "Market share fell from 30% to 27%: down 10 ___",
+     "bucket": "percent"
+    },
+    {
+     "text": "Unemployment fell from 6% to 4.5%: down 1.5 ___",
+     "bucket": "percentage points"
+    }
+   ],
+   "explain": "Subtracting two percentages gives percentage points. A change relative to the starting value is a percent (3 ÷ 30 = 10%)."
+  }
+ ],
+ "cards": [
+  {
+   "id": "maths-2-c1",
+   "type": "number",
+   "prompt": "Conversion went from **8%** to **10%**. Change in percentage points?",
+   "answer": 2,
+   "unit": "points",
+   "tolerance": 0.01,
+   "explain": "10 − 8 = 2 points."
+  },
+  {
+   "id": "maths-2-c2",
+   "type": "number",
+   "prompt": "Conversion went from **8%** to **10%**. Relative change in %?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "2 ÷ 8 = 25%."
+  },
+  {
+   "id": "maths-2-c3",
+   "type": "number",
+   "prompt": "**45** out of **600** customers chose EVs. Share in %?",
+   "answer": 7.5,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "45 ÷ 600 = 7.5%."
+  },
+  {
+   "id": "maths-2-c4",
+   "type": "mcq",
+   "prompt": "\"Margin rose from 12% to 15%\" is a rise of:",
+   "options": [
+    "3%",
+    "3 percentage points, which is 25% in relative terms",
+    "25 percentage points",
+    "15%"
+   ],
+   "answer": 1,
+   "explain": "15 − 12 = 3 points; 3 ÷ 12 = 25% relative."
+  }
+ ],
+ "study": {
+  "intro": "Dashboards are full of rates: conversion, share, churn, click-through. The moment two rates are compared, people mix up *percent* and *percentage points*, and a 2-point gain gets reported as 2%. Product and analytics interviews check this on purpose, often inside an A/B test question.",
+  "mistakes": "- **Calling a point change a percent.** 10% to 12% is +2 percentage points and a 20% relative rise.\n- **The wrong denominator for conversion.** Divide by everyone who *could* have converted (all leads), not by another outcome group.\n- **Adding shares from different totals.** Shares only add up when they are parts of the same total.\n- **Comparing rates without the counts.** 50% of 4 leads is noise; always show the n behind a rate.",
+  "terms": [
+   [
+    "Percentage point (pp)",
+    "The plain difference between two percentages."
+   ],
+   [
+    "Relative change",
+    "Change divided by the starting rate, expressed as a percent."
+   ],
+   [
+    "Share",
+    "A part divided by the total it belongs to."
+   ],
+   [
+    "Conversion rate",
+    "Converted ÷ the group that started the funnel step."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Percentage points (Succeed with maths, Week 6, Section 3)",
+    "by": "The Open University, OpenLearn",
+    "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=115999&section=3",
+    "use": "The whole section, including the \"rates jump 2 per cent\" ambiguity."
+   },
+   {
+    "title": "Frequency, Frequency Tables, and Levels of Measurement (Introductory Statistics 2e, 1.3)",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement",
+    "use": "Relative frequency: a share is a relative frequency."
+   },
+   {
+    "title": "Analyzing categorical data",
+    "by": "Khan Academy",
+    "url": "https://www.khanacademy.org/math/statistics-probability/analyzing-categorical-data",
+    "use": "Two-way tables and conditional distributions: a conversion rate is a conditional share."
+   }
+  ]
+ }
+}

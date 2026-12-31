@@ -1,0 +1,205 @@
+{
+ "id": "eval-12",
+ "section": "eval",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Watching it live",
+ "resume": "design production monitoring for an AI assistant: sampled review, drift checks, alerts, an error budget and a switch-off",
+ "cues": [
+  "What three kinds of check watch an assistant after launch?",
+  "What is drift, and what causes it at Dwarka?",
+  "What does an error budget decide?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi is live at Dwarka and passed everything. Farah: *\"So we can stop testing now, right?\"* What do you say?",
+   "options": [
+    "Yes. It passed, so it will keep passing",
+    "No. Customers, prices, seasons and even the model change after launch, so checks keep running",
+    "Only test again if customers complain",
+    "Test again once a year"
+   ],
+   "answer": 1,
+   "explain": "An evaluation describes Saathi on the day it ran. NIST's AI risk framework expects AI systems to be monitored in production, because what goes in changes, and so can what comes out."
+  },
+  {
+   "type": "read",
+   "md": "### Three kinds of check after launch\nNIST's AI Risk Management Framework expects AI systems to be **monitored when in production**, with feedback channels for users and plans for post-deployment monitoring. Microsoft's observability guidance for generative AI describes the practical pieces:\n\n1. **Instant checks on every reply**, with alerts. For Saathi: the code check that holds any reply whose price doesn't match the list.\n2. **Continuous evaluation of a sample.** Microsoft describes quality evaluation of \"production traffic at a sampled rate\". For Saathi: 50 live chats a week, graded with the rubric by the tested judge, with Rakesh spot-checking.\n3. **Scheduled evaluation** on test datasets **to detect drift**. For Saathi: the full golden set rerun every month and after every change.\n\nAdd a **feedback route**. Kavya can flag a bad reply in one tap, and every flagged chat joins the golden set."
+  },
+  {
+   "type": "read",
+   "md": "### Drift\n**Drift** means the world moves away from what you tested. Google's MLOps guide talks about \"constantly evolving data profiles\", and NIST lists data, model and concept drift as reasons for corrective maintenance. At Dwarka, drift looks like:\n- **new kinds of message:** Diwali offers, insurance renewals, a new EV model;\n- **new facts:** a new price list in February;\n- **a new model:** the provider retires the version Saathi uses.\n\nEach one is a reason to rerun the golden set, and to add new real messages so the set keeps up."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which check should catch each problem first?",
+   "buckets": [
+    "Instant check",
+    "Weekly sample",
+    "Monthly golden-set rerun"
+   ],
+   "items": [
+    {
+     "text": "A reply quotes ₹1,299 for a Glide periodic service",
+     "bucket": "Instant check"
+    },
+    {
+     "text": "Replies have become curt and unfriendly since a prompt change",
+     "bucket": "Weekly sample"
+    },
+    {
+     "text": "Saathi has started missing a new kind of insurance question",
+     "bucket": "Weekly sample"
+    },
+    {
+     "text": "The new model version handles Hinglish status questions worse",
+     "bucket": "Monthly golden-set rerun"
+    },
+    {
+     "text": "The February price list broke three price answers",
+     "bucket": "Monthly golden-set rerun"
+    }
+   ],
+   "explain": "Anything code can check exactly is caught on the spot. Fuzzy problems like tone, and new kinds of question, show up in the weekly sample of real chats. Changes to the model, the prompt or the data get the full golden set before and after. A price-list change should trigger that rerun at once, not wait for the month."
+  },
+  {
+   "type": "read",
+   "md": "### An error budget and a switch\nGoogle's SRE book uses an **error budget**: a clear, objective measure of how much failure is allowed. While budget remains, changes go ahead. When it is used up, releases are halted until the service is back on target.\n\nFor Saathi, the budget comes from the blockers and targets:\n- **Wrong prices:** under 1% in the weekly sample, plus every one the code check caught.\n- **Unsupported claims:** at or below 2% of replies.\n\nIf a budget is exceeded two weeks running, freeze changes and fix that topic first.\n\nNIST also asks for a way to **supersede, disengage or deactivate** an AI system that behaves outside its intended use. For Saathi, that is one switch that sends after-hours messages back to the morning reply, and a named person allowed to use it: Kavya or Rakesh."
+  },
+  {
+   "type": "number",
+   "prompt": "This week's sample: **50** live chats, and **2** of them had an unsupported claim. What percent of replies is that?",
+   "answer": 4,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "2 ÷ 50.",
+   "explain": "2 ÷ 50 = **4%**, double the 2% budget. One week of 50 is a small sample, but last week was 3 of 50 (6%). Two weeks over budget means the rule applies: freeze changes and find the cause."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's monthly monitoring routine in order.",
+   "items": [
+    "Collect the month's flagged chats and the weekly sample results",
+    "Read the failures and group them by cause",
+    "Add new real messages, including the failures, to the golden set",
+    "Rerun the full golden set on the current version",
+    "Report the numbers against the budgets to Meera and Rakesh"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's monitoring plan in four lines: what runs on every reply, what runs weekly, what runs monthly, and who can switch it off.",
+   "answer": "One strong plan:\n1. **Every reply:** a code check holds any price that doesn't match the list and sends the chat to Kavya; Kavya can flag any reply in one tap.\n2. **Weekly:** 50 random live chats graded with the rubric by the tested judge, Rakesh spot-checks 10, and results are compared with the budgets.\n3. **Monthly, and after any change:** the full golden set rerun, with new real messages and every failure added.\n4. **Switch-off:** Kavya or Rakesh can send after-hours messages back to the morning reply at once; two weeks over a budget freezes changes until it's fixed.\n\nCheck yours: an instant check, a sampled check, a scheduled check, a named person and a written rule."
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-12-c1",
+   "type": "mcq",
+   "prompt": "Drift means…",
+   "options": [
+    "What the system sees or does moves away from what you tested",
+    "The model gets slower",
+    "Customers stop using it",
+    "The golden set gets bigger"
+   ],
+   "answer": 0,
+   "explain": "New kinds of message, new facts, or a new model version."
+  },
+  {
+   "id": "eval-12-c2",
+   "type": "mcq",
+   "prompt": "Which check catches a wrong price on the spot?",
+   "options": [
+    "An instant code check on every reply",
+    "The weekly sample",
+    "The monthly rerun",
+    "Customer complaints"
+   ],
+   "answer": 0,
+   "explain": "Anything exact is checked in code, every time."
+  },
+  {
+   "id": "eval-12-c3",
+   "type": "mcq",
+   "prompt": "What happens when an error budget is used up?",
+   "options": [
+    "Changes are frozen until the service is back on target",
+    "The budget is raised",
+    "Nothing until next quarter",
+    "The model is retrained automatically"
+   ],
+   "answer": 0,
+   "explain": "The budget turns \"how much failure is acceptable\" into a rule."
+  },
+  {
+   "id": "eval-12-c4",
+   "type": "number",
+   "prompt": "A weekly sample of **80** chats has **4** with an unsupported claim. Percent of replies?",
+   "answer": 5,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "4 ÷ 80 = **5%**."
+  }
+ ],
+ "study": {
+  "intro": "Launch day is when the real evaluation starts. Customers change, prices change, Diwali arrives, and the provider retires the model version. This lesson sets up how Saathi is watched live: an instant check on every reply, a weekly sample of real chats, a monthly rerun of the golden set, an error budget that freezes changes, and a switch that anyone responsible can use.",
+  "mistakes": "- **Stopping testing at launch.** An evaluation describes the day it ran.\n- **Watching only complaints.** Most bad replies never become complaints.\n- **No rerun after changes.** A new price list or model version needs the golden set at once.\n- **Budgets without consequences.** Write down what happens when one is exceeded.\n- **No switch-off.** Someone named must be able to turn it off immediately.",
+  "terms": [
+   [
+    "Production monitoring",
+    "Checking a live system continuously after launch."
+   ],
+   [
+    "Continuous evaluation",
+    "Grading a sample of live traffic on a regular schedule."
+   ],
+   [
+    "Drift",
+    "The inputs, facts or model moving away from what was tested."
+   ],
+   [
+    "Error budget",
+    "How much failure is allowed before changes are frozen."
+   ],
+   [
+    "Kill switch",
+    "A way to turn the AI feature off at once, with a named owner."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+    "by": "US National Institute of Standards and Technology (Jan 2023)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "MEASURE 2.4 and 3.3, and MANAGE 2.4 and 4.1: monitoring in production, user feedback, deactivation, and post-deployment plans."
+   },
+   {
+    "title": "Observability in generative AI",
+    "by": "Microsoft Learn, Microsoft Foundry",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+    "use": "Continuous evaluation of sampled production traffic, scheduled evaluation for drift, and alerts."
+   },
+   {
+    "title": "MLOps: Continuous delivery and automation pipelines in machine learning",
+    "by": "Google Cloud Architecture Center",
+    "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+    "use": "Evolving data profiles, and retraining on significant changes in the data."
+   },
+   {
+    "title": "Site Reliability Engineering, chapter 3: Embracing Risk",
+    "by": "Google (Marc Alvidrez)",
+    "url": "https://sre.google/sre-book/embracing-risk/",
+    "use": "The error budget, and halting releases when it is used up."
+   },
+   {
+    "title": "The Site Reliability Workbook: Example Error Budget Policy",
+    "by": "Google (Steven Thurgood)",
+    "url": "https://sre.google/workbook/error-budget-policy/",
+    "use": "An example policy: halt changes until the service is back within its objective."
+   }
+  ]
+ }
+}

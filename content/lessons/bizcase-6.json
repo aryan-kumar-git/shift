@@ -1,0 +1,172 @@
+{
+ "id": "bizcase-6",
+ "section": "bizcase",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Benefits that count",
+ "resume": "write benefits with an owner, a measure, a baseline, a target and a date, and track them in a benefits register",
+ "cues": [
+  "What five things does a benefit need?",
+  "When should the baseline be taken?",
+  "What is a benefits register?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's business case lists the benefit \"happier customers\". Six months after launch, Meera asks whether pick-up and drop delivered it. What can anyone say?",
+   "options": [
+    "Yes, obviously",
+    "Nothing useful: the benefit had no measure, no starting value, no target and no owner, so nobody can show it happened",
+    "No, obviously",
+    "Ask the riders"
+   ],
+   "answer": 1,
+   "explain": "A benefit you can't measure can't be shown, and one with no owner usually isn't chased."
+  },
+  {
+   "type": "read",
+   "md": "### Benefits management\nThe Infrastructure and Projects Authority's *Guide for Effective Benefits Management* (2017) uses the definition of benefits management as **the identification, definition, tracking, realisation and optimisation of benefits**. It says:\n- the current level of performance **is known as the baseline**, which **should be taken during project initiation**;\n- **realistic targets should be set for each benefit**: **without a target benefits realisation success is difficult to determine**;\n- **Benefits Owners** should be identified **who can take responsibility for ensuring the benefit is realised after delivery**.\n\nThe Treasury's 2026 business case guidance adds a **benefits register**, in which **each benefit should be assigned an owner who is responsible for its realisation**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which part of the benefit is each phrase?",
+   "buckets": [
+    "Measure",
+    "Baseline",
+    "Target"
+   ],
+   "items": [
+    {
+     "text": "Periodic services a month from customers who had stopped coming",
+     "bucket": "Measure"
+    },
+    {
+     "text": "Today: 0 such services, with about 30 customers a month lost",
+     "bucket": "Baseline"
+    },
+    {
+     "text": "At least 20 a month by the end of June",
+     "bucket": "Target"
+    },
+    {
+     "text": "Fleet bikes off the road: average 5 hours per service now",
+     "bucket": "Baseline"
+    }
+   ],
+   "explain": "Measure says what you count; baseline is today's value; target is the value and date you aim for."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Who is the best benefit owner for \"fleet bikes off the road under 3 hours per service by June\"?",
+   "options": [
+    "Arjun, who built the booking screen",
+    "Kavya, who runs the service floor and the riders, and can act if the number slips",
+    "The van supplier",
+    "Nobody, it will happen anyway"
+   ],
+   "answer": 1,
+   "explain": "The owner is the person who can make the benefit happen after delivery, not whoever built the tool."
+  },
+  {
+   "type": "number",
+   "prompt": "Baseline: fleet bikes are off the road **5** hours per service. Target: **3** hours. After three months the average is **4** hours. What percentage of the planned improvement has been achieved?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "Planned improvement 2 hours; achieved 1 hour.",
+   "explain": "**50%**. Tracking against baseline and target shows progress, and the owner decides what to change."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite \"happier customers\" as a benefit with all five parts.",
+   "answer": "One good rewrite:\n\n> **Benefit:** fewer customers lost because coming in takes too long.\n> **Measure:** periodic services a month from customers who had stopped coming.\n> **Baseline:** 0 a month today (about 30 customers a month stopped coming in October and November).\n> **Target:** at least 20 a month won back by 30 June.\n> **Owner:** Kavya.\n\nCheck yours: owner, measure, baseline, target and date, all present."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-6-c1",
+   "type": "mcq",
+   "prompt": "The baseline should be taken…",
+   "options": [
+    "During project initiation",
+    "After launch",
+    "Only if the target is missed",
+    "Never"
+   ],
+   "answer": 0,
+   "explain": "IPA benefits guide."
+  },
+  {
+   "id": "bizcase-6-c2",
+   "type": "mcq",
+   "prompt": "A benefit owner is…",
+   "options": [
+    "The person responsible for realising it after delivery",
+    "The developer",
+    "The supplier",
+    "The sponsor's assistant"
+   ],
+   "answer": 0,
+   "explain": "They can act on it."
+  },
+  {
+   "id": "bizcase-6-c3",
+   "type": "mcq",
+   "prompt": "Without a target, benefits realisation success is…",
+   "options": [
+    "Difficult to determine",
+    "Guaranteed",
+    "Irrelevant",
+    "Automatic"
+   ],
+   "answer": 0,
+   "explain": "IPA."
+  },
+  {
+   "id": "bizcase-6-c4",
+   "type": "number",
+   "prompt": "Baseline 40, target 100, now 70. Percent of planned improvement achieved?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "30 of 60 = **50%**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's business case promised \"happier customers\", and six months later nobody can say whether it happened. This lesson covers benefits management from the IPA's guide and the Treasury's 2026 guidance: every benefit needs a measure, a baseline taken at the start, a target with a date, and an owner, tracked in a benefits register.",
+  "mistakes": "- **Vague benefits.** Name the measure.\n- **No baseline.** Take it at the start.\n- **No target or date.** Success can't be judged.\n- **The builder as owner.** Pick who can act.\n- **Forgetting after launch.** Track in a register.",
+  "terms": [
+   [
+    "Benefits management",
+    "Identifying, defining, tracking, realising and optimising benefits."
+   ],
+   [
+    "Baseline",
+    "The current level of performance, taken at the start."
+   ],
+   [
+    "Benefit owner",
+    "The person responsible for realising a benefit after delivery."
+   ],
+   [
+    "Benefits register",
+    "A record of each benefit, how it will be monitored, its baseline and its owner."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Guide for Effective Benefits Management in Major Projects (2017)",
+    "by": "Infrastructure and Projects Authority (now part of NISTA, since April 2025); copy hosted by APM",
+    "url": "https://apm.org.uk/media/5csnk4oe/guideforeffectivebenefitsmanagementinmajorprojects.pdf",
+    "use": "Benefits management definition; baselines, targets, Benefits Owners and dates in the Benefits Realisation Plan."
+   },
+   {
+    "title": "Guidance on Developing Business Cases for Projects and Programmes 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf",
+    "use": "Benefits register; each benefit assigned an owner."
+   }
+  ]
+ }
+}

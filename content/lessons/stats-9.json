@@ -1,0 +1,249 @@
+{
+ "id": "stats-9",
+ "section": "stats",
+ "gear": 3,
+ "minutes": 14,
+ "title": "Choosing a test and many tests",
+ "resume": "choose between t, z and chi-square tests, run a chi-square test of independence, and guard against many tests with Bonferroni",
+ "cues": [
+  "Which test compares two means when the population SD is unknown?",
+  "How do you work out df for a chi-square test of independence?",
+  "What does Bonferroni do to α when you run m tests?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks whether lead source and conversion are related at Dwarka, across all four sources at once. Which test fits?",
+   "options": [
+    "A t-test on the mean bill",
+    "A chi-square test of independence on the source × converted table",
+    "A z-test for one mean",
+    "No test: compare the rates by eye"
+   ],
+   "answer": 1,
+   "explain": "Two categorical variables, source and converted or not: that is a test of independence."
+  },
+  {
+   "type": "read",
+   "md": "### Pick the test by the data\n| Question | Data | Test |\n|---|---|---|\n| Do two mean bills differ? | A number per job | t-test |\n| Do two conversion rates differ? | Yes or no per lead | z-test for proportions |\n| Are two categories related? | A count table | Chi-square test of independence |\n\nWhy t and not z for means? OpenStax (9.3): a z-test for a mean needs you to **\"know the value of the population standard deviation, which, in reality, is rarely known.\"** Current practice is to use the t-distribution **\"whenever s is used as an estimate for σ\"** (8.2). With a large sample, **\"a t-test will work even if the population is not approximately normally distributed.\"**\n\nFor proportions, OpenStax asks that **\"np and nq must both be greater than five\"**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which test for each Pit Stop question?",
+   "buckets": [
+    "t-test",
+    "z-test for proportions",
+    "Chi-square test of independence"
+   ],
+   "items": [
+    {
+     "text": "Is the mean periodic bill different in the two halves of 2026?",
+     "bucket": "t-test"
+    },
+    {
+     "text": "Do website leads convert at a lower rate than walk-in leads?",
+     "bucket": "z-test for proportions"
+    },
+    {
+     "text": "Is job type related to the bike model?",
+     "bucket": "Chi-square test of independence"
+    },
+    {
+     "text": "Do repair jobs take more hours at Dwarka than at Noida?",
+     "bucket": "t-test"
+    },
+    {
+     "text": "Is lead source related to whether a lead converts?",
+     "bucket": "Chi-square test of independence"
+    }
+   ],
+   "explain": "A number per unit: t. A yes-or-no rate in two groups: z for proportions. Two categories: chi-square."
+  },
+  {
+   "type": "read",
+   "md": "### Expected counts\nOpenStax (11.3): **\"A test of independence determines whether two factors are independent or not.\"** If source and conversion were independent, each cell would hold about **row total × column total ÷ grand total**.\n\nDwarka, 2026, source lower-cased (the same query as stats-8, all four sources):\n\n| Source | Leads | Converted | Expected converted | Not converted | Expected not converted |\n|---|---|---|---|---|---|\n| Walk-in | 267 | 95 | 78.18 | 172 | 188.82 |\n| Website | 172 | 19 | ? | 153 | 121.64 |\n| WhatsApp | 166 | 46 | 48.60 | 120 | 117.40 |\n| Referral | 61 | 35 | 17.86 | 26 | 43.14 |\n| Total | 666 | 195 | 195 | 471 | 471 |\n\n**\"The expected value for each cell needs to be at least five in order for you to use this test.\"** The smallest here is 17.86, so the test can be used."
+  },
+  {
+   "type": "number",
+   "prompt": "Fill the gap: the expected number of converted website leads if source and conversion were independent. Website had **172** leads; **195** of all **666** leads converted.",
+   "answer": 50.36,
+   "unit": "leads",
+   "tolerance": 0.1,
+   "hint": "Row total × column total ÷ grand total.",
+   "explain": "172 × 195 ÷ 666 = **50.36**. Only 19 website leads converted, far below the 50 expected."
+  },
+  {
+   "type": "number",
+   "prompt": "The table has **4** rows (sources) and **2** columns (converted, not converted). How many degrees of freedom does the chi-square test of independence have?",
+   "answer": 3,
+   "unit": "degrees of freedom",
+   "tolerance": 0,
+   "hint": "df = (rows − 1)(columns − 1).",
+   "explain": "(4 − 1)(2 − 1) = **3**."
+  },
+  {
+   "type": "read",
+   "md": "### The result\nAdd up (observed − expected)² ÷ expected over all eight cells: **χ² = 56.19, df = 3, p ≈ 4 × 10⁻¹²**. OpenStax: **\"The test of independence is always right-tailed.\"** Lead source and conversion are clearly related at Dwarka. Most of the χ² comes from website (fewer conversions than expected) and referral (more).\n\n### Many tests\nNow Arjun wants to compare every pair of sources: 6 tests. Run 20 independent tests at α = 0.05 when nothing is going on, and the chance that at least one comes up \"significant\" is 1 − 0.95²⁰ ≈ **64%**.\n\nThe ASA statement: **\"Conducting multiple analyses of the data and reporting only those with certain p-values (typically those passing a significance threshold) renders the reported p-values essentially uninterpretable.\"** OpenIntro adds: **\"It is inappropriate to examine all data by eye (informal testing) and only afterwards decide which parts to formally test.\"**\n\nThe simplest guard is **Bonferroni**. NIST calls it **\"a simple method that allows many comparison statements to be made\"**: with m tests, use α ÷ m for each. NIST: the overall confidence is then **\"at least\"** 1 − α, so the chance of any false alarm across all m tests is at most α. It is strict, so plan a few comparisons in advance."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun runs all **6** pairwise comparisons of the four sources and wants an overall α of **0.05**. What per-test α does Bonferroni give, as a decimal to four places?",
+   "answer": 0.0083,
+   "unit": "as a decimal",
+   "tolerance": 0.0001,
+   "hint": "α ÷ m.",
+   "explain": "0.05 ÷ 6 = **0.0083**. Each pair must have p below 0.0083 to count."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Two-proportion z-tests on the Dwarka pairs. Which pass the Bonferroni level of 0.0083?",
+   "buckets": [
+    "Passes",
+    "Does not pass"
+   ],
+   "items": [
+    {
+     "text": "Referral vs website, p < 0.000001",
+     "bucket": "Passes"
+    },
+    {
+     "text": "Walk-in vs website, p < 0.000001",
+     "bucket": "Passes"
+    },
+    {
+     "text": "Referral vs walk-in, p = 0.0017",
+     "bucket": "Passes"
+    },
+    {
+     "text": "WhatsApp vs website, p = 0.0001",
+     "bucket": "Passes"
+    },
+    {
+     "text": "Walk-in vs WhatsApp, p = 0.089",
+     "bucket": "Does not pass"
+    }
+   ],
+   "explain": "Five of the six pairs pass (referral vs WhatsApp, p = 0.00004, also passes). Walk-in vs WhatsApp does not pass even at 0.05 on its own."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun slices conversion by source, month and bike model, and finds: *\"WhatsApp converts better than walk-in for scooters in March, p = 0.03.\"* What do you tell him?",
+   "answer": "One good answer:\n\n> \"How many slices did you test? Four sources by 12 months by several models is hundreds of comparisons, so at α = 0.05 some will come up by chance. Picking the one that passed is what the ASA calls p-hacking, and it makes the p-value essentially uninterpretable. With Bonferroni across that many tests, 0.03 is nowhere near the bar. If March scooters matter, state that comparison in advance and test it on new data.\"\n\nCheck yours: count the tests, adjust α, and pre-state the next test."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-9-c1",
+   "type": "mcq",
+   "prompt": "Comparing two mean bills when the population SD is unknown: which test?",
+   "options": [
+    "t-test",
+    "z-test for a mean",
+    "Chi-square test of independence",
+    "No test"
+   ],
+   "answer": 0,
+   "explain": "Use t whenever s estimates σ."
+  },
+  {
+   "id": "stats-9-c2",
+   "type": "number",
+   "prompt": "A table with 3 rows and 4 columns. Degrees of freedom for a chi-square test of independence?",
+   "answer": 6,
+   "unit": "degrees of freedom",
+   "tolerance": 0,
+   "explain": "(3 − 1)(4 − 1) = **6**."
+  },
+  {
+   "id": "stats-9-c3",
+   "type": "number",
+   "prompt": "Bonferroni per-test α for 10 tests at an overall α of 0.05, as a decimal?",
+   "answer": 0.005,
+   "unit": "as a decimal",
+   "tolerance": 0.0001,
+   "explain": "0.05 ÷ 10 = **0.005**."
+  },
+  {
+   "id": "stats-9-c4",
+   "type": "mcq",
+   "prompt": "In a chi-square test of independence, each expected cell count must be at least…",
+   "options": [
+    "5",
+    "1",
+    "30",
+    "100"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 11.3."
+  }
+ ],
+ "study": {
+  "intro": "Kavya asks whether lead source and conversion are related at Dwarka. This lesson covers choosing between t, z and chi-square tests by data type, running a chi-square test of independence on the 2026 Dwarka leads (expected counts, df and the result), why many tests produce false alarms, p-hacking, and the Bonferroni correction.",
+  "mistakes": "- **A z-test for means with an estimated SD.** Use a t-test.\n- **Skipping the expected-count check.** Every cell needs at least 5.\n- **Wrong df.** Use (rows − 1)(columns − 1).\n- **Testing every slice.** Some will pass by chance.\n- **Reporting only the hits.** Report every test you ran.",
+  "terms": [
+   [
+    "t-test",
+    "Compares means when the SD is estimated from the sample."
+   ],
+   [
+    "z-test for proportions",
+    "Compares rates, with enough successes and failures."
+   ],
+   [
+    "Chi-square test of independence",
+    "Tests whether two categorical variables are related."
+   ],
+   [
+    "Degrees of freedom (df)",
+    "For a test of independence, (rows − 1)(columns − 1)."
+   ],
+   [
+    "p-hacking",
+    "Running many analyses and reporting only those that pass."
+   ],
+   [
+    "Bonferroni correction",
+    "Use α ÷ m for each of m tests."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 9.3 Probability Distribution Needed for Hypothesis Testing (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing",
+    "use": "Conditions for z and t tests; np and nq greater than five for proportions."
+   },
+   {
+    "title": "Introductory Statistics 2e, 8.2 A Single Population Mean using the Student t Distribution (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution",
+    "use": "Use the t-distribution whenever s estimates σ; df = n − 1."
+   },
+   {
+    "title": "Introductory Statistics 2e, 11.3 Test of Independence (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/11-3-test-of-independence",
+    "use": "Test of independence: expected counts, at least five per cell, df, right-tailed."
+   },
+   {
+    "title": "The ASA's Statement on p-Values: Context, Process, and Purpose, The American Statistician 70(2), 2016, DOI 10.1080/00031305.2016.1154108 (published PDF)",
+    "by": "Wasserstein & Lazar",
+    "url": "https://www.stat.berkeley.edu/%7Ealdous/Real_World/ASA_statement.pdf",
+    "use": "Principle 4: multiple analyses and p-hacking."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, Inference for comparing many means (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/inference-many-means",
+    "use": "Many comparisons raise the Type I error rate; do not choose tests after looking."
+   },
+   {
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods, 7.4.7.3 Bonferroni's method",
+    "by": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm",
+    "use": "Bonferroni's method for many comparisons."
+   }
+  ]
+ }
+}

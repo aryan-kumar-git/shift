@@ -1,0 +1,151 @@
+{
+ "id": "gov-6",
+ "section": "gov",
+ "gear": 2,
+ "minutes": 12,
+ "title": "A leak: two clocks start",
+ "resume": "tell the CERT-In and DPDP reporting duties apart when a chatbot leaks personal data, and plan the first hours",
+ "cues": [
+  "How fast must a cyber incident be reported to CERT-In?",
+  "What does the DPDP Act require after a personal data breach?",
+  "How long must logs be kept under the CERT-In directions?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "At 8 p.m. on Friday, Kavya notices Saathi showed one customer another customer's phone number and job notes. Arjun: *\"Let's look into it on Monday.\"* Why is that a problem?",
+   "options": [
+    "It isn't; it is the weekend",
+    "Indian rules set reporting clocks that start when the incident is noticed: CERT-In expects a report within 6 hours, and the DPDP Rules add their own duties",
+    "Only the EU needs reports",
+    "Because Monday is a holiday"
+   ],
+   "answer": 1,
+   "explain": "Reporting clocks start on noticing the incident, not on a working day."
+  },
+  {
+   "type": "read",
+   "md": "### Clock 1: CERT-In, in force now\nCERT-In's Directions of **28 April 2022**, in force since June 2022, say any service provider, intermediary, data centre, body corporate or government organisation must report listed cyber incidents to CERT-In **within 6 hours of noticing** them. The list includes **data breach** and **data leak**.\n\nThe same directions require logs to be kept for a **rolling 180 days**, within India. CERT-In's page still lists them as current."
+  },
+  {
+   "type": "read",
+   "md": "### Clock 2: the DPDP Board, from May 2027\nUnder the DPDP Rules 2025, after a **personal data breach** a Data Fiduciary must:\n- tell the **Data Protection Board** without delay, then send a detailed report **within 72 hours** of becoming aware (or longer if the Board allows it on request);\n- tell each **affected person** without delay: what happened, the likely impact, the steps taken, and who to contact.\n\nThese duties apply from **13 May 2027**. The two clocks are separate obligations: meeting one doesn't meet the other. Whether a given incident must be reported is a question for a lawyer; a BA's job is to make sure the plan, owners and contact details exist before it happens."
+  },
+  {
+   "type": "number",
+   "prompt": "The leak is noticed at **20:00 on Friday**. CERT-In's 6-hour window ends at what hour on Saturday, on the 24-hour clock?",
+   "answer": 2,
+   "unit": "o'clock on Saturday",
+   "tolerance": 0,
+   "hint": "20:00 + 6 hours.",
+   "explain": "20 + 6 = 26, which is **02:00** on Saturday. That is why the incident plan names who is on call at night."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Pit Stop's first steps after the leak in order.",
+   "items": [
+    "Switch off the feature that leaked the data",
+    "Record what happened, when it was noticed and which customers were affected",
+    "Call the named incident owner and the lawyer on the plan",
+    "Report to CERT-In within the 6-hour window if required",
+    "Tell affected customers what happened and what was done"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"let's look on Monday\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"The reporting clock started when Kavya saw it at 8, not on Monday: CERT-In expects a report within 6 hours, so by 2 a.m. if this counts as a data leak. Let's switch off the job-notes feature now, write down exactly what happened and who was affected, and call Meera and our lawyer tonight. From May 2027 the data protection rules add a 72-hour report to the Board and notices to the customers affected.\"\n\nCheck yours: the clock starts on noticing, contain first, record, escalate, and both regimes."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-6-c1",
+   "type": "number",
+   "prompt": "CERT-In's window for reporting a listed cyber incident is how many hours?",
+   "answer": 6,
+   "unit": "hours",
+   "tolerance": 0,
+   "explain": "From noticing it."
+  },
+  {
+   "id": "gov-6-c2",
+   "type": "number",
+   "prompt": "Under the DPDP Rules, a detailed breach report goes to the Board within how many hours?",
+   "answer": 72,
+   "unit": "hours",
+   "tolerance": 0,
+   "explain": "After an intimation without delay; from 13 May 2027."
+  },
+  {
+   "id": "gov-6-c3",
+   "type": "number",
+   "prompt": "CERT-In requires logs to be kept for a rolling period of how many days?",
+   "answer": 180,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "Within India."
+  },
+  {
+   "id": "gov-6-c4",
+   "type": "mcq",
+   "prompt": "Does reporting to CERT-In meet the DPDP duty to tell the Board?",
+   "options": [
+    "No, they are separate obligations",
+    "Yes, one report covers both",
+    "Only on weekends",
+    "Only for banks"
+   ],
+   "answer": 0,
+   "explain": "Two clocks."
+  }
+ ],
+ "study": {
+  "intro": "Saathi showed one customer another customer's phone number at 8 p.m. on a Friday, and Arjun wants to wait until Monday. This lesson sets out the two Indian reporting clocks: CERT-In's six-hour window, in force now, and the DPDP Board's 72-hour report from May 2027. It ends with what to do in the first hours.",
+  "mistakes": "- **Waiting for a working day.** The clock starts on noticing.\n- **Treating the two regimes as one.** They are separate.\n- **Fixing before recording.** Contain, then write down what happened.\n- **No night cover.** Name who is on call.\n- **Deciding the law alone.** Involve a lawyer early.",
+  "terms": [
+   [
+    "CERT-In",
+    "India's national computer emergency response team."
+   ],
+   [
+    "Personal data breach",
+    "Any unauthorised processing, or accidental disclosure, use, alteration, destruction or loss of access, that compromises the confidentiality, integrity or availability of personal data (section 2(u))."
+   ],
+   [
+    "Intimation",
+    "A first notice to the Board, followed by a detailed report."
+   ],
+   [
+    "Incident owner",
+    "The named person who leads the response."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Directions under Section 70B(6) of the IT Act, 2000 (28 Apr 2022)",
+    "by": "CERT-In",
+    "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+    "use": "Report listed incidents, including data breach and data leak, within 6 hours; keep logs for 180 days in India."
+   },
+   {
+    "title": "Directions by CERT-In under Section 70B, Information Technology Act 2000",
+    "by": "CERT-In (accessed 31 Dec 2026)",
+    "url": "https://www.cert-in.org.in/Directions70B.jsp",
+    "use": "The 2022 Directions are still the current Directions."
+   },
+   {
+    "title": "DPDP Rules, 2025 Notified (backgrounder, 17 Nov 2025)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+    "use": "Breach notices to affected people: what happened, the possible impact, the steps taken."
+   },
+   {
+    "title": "Insight Brief on DPDP Rules (2025)",
+    "by": "Data Security Council of India",
+    "url": "https://www.dsci.in/files/content/knowledge-centre/2025/Insight-Brief-on-DPDP-Rules.pdf",
+    "use": "Rule 7: a detailed report to the Board within 72 hours of becoming aware."
+   }
+  ]
+ }
+}

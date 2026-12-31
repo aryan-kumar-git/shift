@@ -1,0 +1,179 @@
+{
+ "id": "bfsi-11",
+ "section": "bfsi",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Account aggregators and alternative data",
+ "resume": "design an income check through an account aggregator, with FIPs, FIUs and a complete consent artefact",
+ "cues": [
+  "What are an FIP and an FIU in the account aggregator system?",
+  "What must a consent artefact state?",
+  "Can an account aggregator keep the financial data it carries?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Many riders asking for repair loans are delivery partners with no salary slip. Sahaj wants to see their income. Arjun suggests Saathi asks them to send six months of bank statement PDFs on WhatsApp. What is the better design?",
+   "options": [
+    "Ask for screenshots instead",
+    "Let the rider share statements from their bank to Sahaj through an account aggregator, with a consent that says what, why and for how long",
+    "Skip the income check",
+    "Ask the rider's employer by phone"
+   ],
+   "answer": 1,
+   "explain": "PDFs on WhatsApp are easy to fake and leave copies of sensitive data in a chat. An account aggregator moves the data from the bank to the lender with the customer's explicit consent."
+  },
+  {
+   "type": "read",
+   "md": "### Three roles\nAn **account aggregator (AA)** is an RBI-regulated NBFC that moves a customer's financial information, with consent, from one regulated entity to another. As of December 2026, RBI's scale-based rules place AAs in the **Base Layer** of NBFCs.\n- A **Financial Information Provider (FIP)** holds the data: RBI's definition begins **\"bank, banking company, non-banking financial company…\"**. Here, the rider's bank.\n- A **Financial Information User (FIU)** is **\"an entity registered with and regulated by any financial sector regulator\"** that receives it. Here, Sahaj.\n- The **AA** carries the data between them, and the data it accesses from FIPs may not reside with it.\n\nPit Stop is neither: it is not regulated by a financial sector regulator, so it cannot be the FIU. Saathi can only start the journey and hand over to Sahaj."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the account aggregator income check in order.",
+   "items": [
+    "Sahaj, as FIU, raises a consent request through an AA",
+    "The rider reviews the consent artefact in the AA's app and approves it",
+    "The AA requests the statements from the rider's bank, the FIP",
+    "The bank sends the data through the AA to Sahaj, without the AA keeping it",
+    "Sahaj uses the data for the income check until the consent expires"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### The consent artefact\nAs of December 2026, RBI's Account Aggregator Directions, 2025 (28 Nov 2025) require the **consent artefact** to state, in summary:\n- the **identity** of the customer;\n- the **type of information** to be shared;\n- the **purpose**;\n- the **recipients**;\n- the **address for notifications**;\n- the **creation and expiry dates**;\n- the AA's **signature**.\n\nFor a BA, each line is a field and an acceptance criterion. \"Purpose: repair-loan income check\" is specific; \"Purpose: any future use\" is not."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun's draft consent request says: *\"Data: all accounts, all history. Purpose: lending. Recipient: Sahaj and partners. Expiry: none.\"* Which fix matters most?",
+   "options": [
+    "Make the text bold",
+    "Narrow it: the account and months the income check needs, a specific purpose, named recipients, and an expiry date",
+    "Add more partners",
+    "Remove the purpose to keep it short"
+   ],
+   "answer": 1,
+   "explain": "The artefact exists to make the customer's permission specific. Vague scope and no expiry defeat it."
+  },
+  {
+   "type": "number",
+   "prompt": "A rider's statements via the AA show average monthly credits of **₹30,000** and an existing EMI of **₹4,000**. The new repair-loan EMI would be **₹2,200**. Sahaj's story policy caps total EMIs at 40% of average monthly credits. What percentage of credits would the rider's EMIs take, to one decimal place?",
+   "answer": 20.7,
+   "unit": "percent",
+   "tolerance": 0.1,
+   "hint": "(4,000 + 2,200) ÷ 30,000.",
+   "explain": "**20.7%**: (₹4,000 + ₹2,200) ÷ ₹30,000 × 100 = ₹6,200 ÷ ₹30,000 × 100 = 20.7%, well under the 40% story cap. The 40% is this course's illustrative policy, not an RBI rule; each lender sets its own."
+  },
+  {
+   "type": "read",
+   "md": "### The ecosystem, as of December 2026\nOn **5 Jun 2026** RBI decided **\"to recognise Sahamati Foundation as an SRO for the Account Aggregator Ecosystem\"**. Sahamati's homepage, read on 31 Dec 2026, shows:\n\n| Measure | Figure |\n|---|---|\n| Operational account aggregators | 17 |\n| Financial Information Providers | 176 |\n| Financial Information Users | 1076 |\n\nA headline there dated 2 Sep 2026 reads **\"Account Aggregator Crosses 500 Million Consents\"**. These figures move; date them whenever you quote them.\n\n> Course guidance: an AA statement is alternative data for thin-file riders, but how Sahaj weighs it in a credit decision is Sahaj's policy, not Pit Stop's."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the user story and two acceptance criteria for the income-check consent step.",
+   "answer": "One good version:\n\n> **Story:** As a rider applying for a repair loan, I want to share only the bank statements Sahaj needs, so that I get a decision without sending documents over chat.\n> **AC1:** Given Sahaj requests consent, when the AA shows the artefact, then it names Sahaj as the only recipient, the purpose \"repair-loan income check\", the account and months covered, and an expiry date.\n> **AC2:** Given the rider declines, when Saathi resumes, then it offers to continue without a loan and does not ask for PDFs instead.\n\nCheck yours: narrow scope, a named purpose and recipient, an expiry, and a respectful path for \"no\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-11-c1",
+   "type": "mcq",
+   "prompt": "In the AA system, the rider's bank is the…",
+   "options": [
+    "Financial Information Provider (FIP)",
+    "Financial Information User (FIU)",
+    "Self-regulatory organisation",
+    "Lending service provider"
+   ],
+   "answer": 0,
+   "explain": "The lender receiving the data is the FIU."
+  },
+  {
+   "id": "bfsi-11-c2",
+   "type": "mcq",
+   "prompt": "Which does a consent artefact NOT need to state?",
+   "options": [
+    "The customer's credit score",
+    "The purpose",
+    "The recipients",
+    "The expiry date"
+   ],
+   "answer": 0,
+   "explain": "It states identity, information type, purpose, recipients, notification address, dates and the AA's signature."
+  },
+  {
+   "id": "bfsi-11-c3",
+   "type": "number",
+   "prompt": "Operational account aggregators shown on Sahamati's homepage on 31 Dec 2026?",
+   "answer": 17,
+   "unit": "account aggregators",
+   "tolerance": 0,
+   "explain": "Date the figure when you quote it."
+  },
+  {
+   "id": "bfsi-11-c4",
+   "type": "mcq",
+   "prompt": "RBI recognised Sahamati as the AA ecosystem's SRO in…",
+   "options": [
+    "June 2026",
+    "August 2023",
+    "November 2025",
+    "It has not"
+   ],
+   "answer": 0,
+   "explain": "RBI press release, 5 Jun 2026."
+  }
+ ],
+ "study": {
+  "intro": "Many riders who want a repair loan have no salary slip, and Sahaj needs to see their income. This lesson covers account aggregators: the FIP that holds data, the FIU that receives it, the consent artefact and its fields, why the AA cannot keep the data, Sahamati as the SRO from June 2026, and the ecosystem's size as of December 2026.",
+  "mistakes": "- **PDFs on WhatsApp.** Use consented AA data instead.\n- **Vague purpose.** Name the purpose and recipient.\n- **No expiry.** Every consent needs an end date.\n- **Pit Stop as FIU.** Only a regulated entity can receive AA data.\n- **Undated figures.** AA numbers move; date them.",
+  "terms": [
+   [
+    "Account aggregator (AA)",
+    "An RBI-regulated NBFC that moves financial data between regulated entities with the customer's consent."
+   ],
+   [
+    "FIP",
+    "Financial Information Provider: the entity holding the data, such as a bank."
+   ],
+   [
+    "FIU",
+    "Financial Information User: the regulated entity receiving the data."
+   ],
+   [
+    "Consent artefact",
+    "The record of what data is shared, why, with whom and until when."
+   ],
+   [
+    "SRO",
+    "Self-regulatory organisation; Sahamati for the AA ecosystem."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "NBFCs – Account Aggregator Directions, 2025 (28 Nov 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12936",
+    "use": "FIP and FIU definitions; consent artefact contents; AA may not keep the data."
+   },
+   {
+    "title": "Sahamati: Account Aggregator ecosystem (homepage figures, read 31 Dec 2026)",
+    "by": "Sahamati Foundation",
+    "url": "https://sahamati.org.in/",
+    "use": "17 operational AAs, 176 FIPs, 1076 FIUs; 500 million consents headline."
+   },
+   {
+    "title": "Recognition of Sahamati Foundation as SRO for the Account Aggregator ecosystem (press release, 5 Jun 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62870",
+    "use": "Sahamati recognised as SRO for the AA ecosystem, 5 Jun 2026."
+   },
+   {
+    "title": "NBFCs – Registration, Exemptions and Framework for Scale Based Regulation Directions, 2025 (updated as on 1 Jul 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12965",
+    "use": "Account aggregators sit in the Base Layer of NBFCs."
+   }
+  ]
+ }
+}

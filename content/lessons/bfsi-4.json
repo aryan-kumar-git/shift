@@ -1,0 +1,205 @@
+{
+ "id": "bfsi-4",
+ "section": "bfsi",
+ "gear": 2,
+ "minutes": 12,
+ "title": "KYC and onboarding",
+ "resume": "map how a lender identifies a borrower: customer due diligence, officially valid documents, V-CIP, CKYCR and periodic KYC updating",
+ "cues": [
+  "Which documents count as officially valid documents?",
+  "What is V-CIP, and when does it help?",
+  "How often must KYC be refreshed for high, medium and low-risk customers?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya: *\"To speed up repair loans, Saathi could ask riders to send a photo of their Aadhaar card on WhatsApp and pass it to Sahaj.\"* What should the BA say?",
+   "options": [
+    "Good idea, it saves the rider a step",
+    "Saathi should send riders to Sahaj's app, where Sahaj, the lender, runs KYC itself; Saathi should not collect ID documents in chat",
+    "Only if the photo is clear",
+    "Pit Stop should do the KYC and keep the copies"
+   ],
+   "answer": 1,
+   "explain": "KYC is the lender's check. Pit Stop is Sahaj's lending service provider: its job is to hand the rider over, not to gather identity documents in a chat app."
+  },
+  {
+   "type": "read",
+   "md": "### Know your customer\nBefore Sahaj lends to a rider, it must know who the rider is. The checks are called **customer due diligence (CDD)**, and they rest on the **Prevention of Money Laundering Act (PMLA)**: FIU-IND notes that the Act and its Rules **\"came into force w.e.f. 1st July, 2005\"**.\n\nThe usual proof of identity is an **officially valid document (OVD)**. As of December 2026, RBI's KYC Directions for commercial banks define it as **\"the passport, the driving licence, proof of possession of Aadhaar number\"**, and the list also covers the Voter ID card, the NREGA job card and the NPR letter.\n\nPit Stop is Sahaj's **lending service provider (LSP)**: in RBI's definition, an agent of a regulated entity (RE) that carries out one or more of the RE's digital lending functions. In this project the KYC itself happens in Sahaj's app."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Is each item on RBI's list of officially valid documents?",
+   "buckets": [
+    "Officially valid document",
+    "Not an OVD"
+   ],
+   "items": [
+    {
+     "text": "Passport",
+     "bucket": "Officially valid document"
+    },
+    {
+     "text": "Driving licence",
+     "bucket": "Officially valid document"
+    },
+    {
+     "text": "Voter ID card",
+     "bucket": "Officially valid document"
+    },
+    {
+     "text": "A Pit Stop service invoice",
+     "bucket": "Not an OVD"
+    },
+    {
+     "text": "A screenshot of a UPI payment",
+     "bucket": "Not an OVD"
+    }
+   ],
+   "explain": "An OVD is a government-issued identity document on RBI's list. A bill from Pit Stop or a payment screenshot proves nothing about who the rider is."
+  },
+  {
+   "type": "read",
+   "md": "### Identifying someone over video\n**V-CIP** (video-based customer identification process) is, per the same bank KYC Directions, **\"an alternative method by which an authorised official of the bank conducts customer identification\"**, using facial recognition and a live, informed-consent based audio-visual interaction. A rider who cannot visit a branch can complete it from home. Note the spelling: V-CIP.\n\n### Sharing KYC records\nKYC records are shared through the **Central KYC Records Registry (CKYCR)**, an entity defined under the rules that go with the PMLA."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A rider wants a ₹30,000 repair loan but works long shifts and cannot reach any Sahaj office. Which RBI-recognised route lets Sahaj identify him without a visit?",
+   "options": [
+    "A selfie sent to Saathi",
+    "A phone call to Pit Stop's counter",
+    "V-CIP: a live, consent-based video identification by an authorised official",
+    "His Pit Stop service history"
+   ],
+   "answer": 2,
+   "explain": "V-CIP is RBI's alternative to in-person identification. A selfie in a chat is not."
+  },
+  {
+   "type": "read",
+   "md": "### Refreshing KYC by risk\nKYC is not one-off. Lenders class customers by risk, and the bank KYC Directions (as of December 2026) require **periodic updation**:\n- high risk: **\"at least once in every two years\"**;\n- medium risk: **\"once in every eight years\"**;\n- low risk: **\"once in every 10 years\"**.\n\n### Where the rules live now (as of December 2026)\nOn 28 November 2025 RBI consolidated its rulebook into Master Directions, one set per type of lender. For commercial banks, KYC now sits in the **Commercial Banks – Know Your Customer Directions, 2025**, which repealed the earlier KYC instructions for banks. Sahaj, as an NBFC, follows the parallel NBFC set.\n\n> Course guidance, not legal advice: this lesson quotes the bank version. Confirm with Sahaj's compliance team which Directions apply and which party does which check."
+  },
+  {
+   "type": "number",
+   "prompt": "Sahaj classes a rider as **medium risk** and completes his KYC in **March 2027**. Assume Sahaj's NBFC rules match the bank Directions. By which year, at the latest, is his next periodic update due?",
+   "answer": 2035,
+   "unit": "year",
+   "tolerance": 0,
+   "hint": "Medium risk: once in every eight years.",
+   "explain": "**2035**: 2027 plus eight years. If Sahaj later reclassifies him as high risk, the update comes much sooner: at least once in every two years."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun's requirements note cites \"RBI Master Direction – KYC, 2016\" as the current bank rule. What should the BA change?",
+   "options": [
+    "Nothing, it is still the current rule",
+    "Cite the Commercial Banks – Know Your Customer Directions, 2025, and check the NBFC set for Sahaj",
+    "Cite the DPDP Act instead",
+    "Remove all citations"
+   ],
+   "answer": 1,
+   "explain": "For banks, the 2025 KYC Directions repealed the earlier KYC instructions. Sahaj is an NBFC, so its own set applies."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the requirement for Saathi's hand-off to Sahaj when a rider asks for a repair loan.",
+   "answer": "One good answer:\n\n> **As a** rider who wants a repair loan, **I want** Saathi to send me to Sahaj's app to apply, **so that** my identity checks happen with the lender.\n> **Rule:** Saathi never asks for, or stores, photos of ID documents or Aadhaar numbers in chat. KYC, by an officially valid document or V-CIP, happens in Sahaj's app.\n> **Open question for Sahaj:** which KYC Directions apply, and what, if anything, Pit Stop as LSP must keep.\n\nCheck yours: who runs KYC (Sahaj), where (its app), and what Saathi must not collect."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-4-c1",
+   "type": "mcq",
+   "prompt": "V-CIP stands for…",
+   "options": [
+    "Video-based customer identification process",
+    "Verified customer identity proof kit",
+    "Virtual CKYC interface protocol",
+    "Video credit inspection process"
+   ],
+   "answer": 0,
+   "explain": "Spelled V-CIP, not V-CIPK."
+  },
+  {
+   "id": "bfsi-4-c2",
+   "type": "number",
+   "prompt": "At least how often, in years, must KYC be updated for a high-risk customer?",
+   "answer": 2,
+   "unit": "years",
+   "tolerance": 0,
+   "explain": "Bank KYC Directions, as of December 2026: high 2, medium 8, low 10."
+  },
+  {
+   "id": "bfsi-4-c3",
+   "type": "mcq",
+   "prompt": "Which is an officially valid document?",
+   "options": [
+    "Driving licence",
+    "A service invoice",
+    "A UPI payment screenshot",
+    "A gym membership card"
+   ],
+   "answer": 0,
+   "explain": "Also passport, Aadhaar proof, Voter ID, NREGA job card, NPR letter."
+  },
+  {
+   "id": "bfsi-4-c4",
+   "type": "mcq",
+   "prompt": "For commercial banks, KYC rules now sit in…",
+   "options": [
+    "The Know Your Customer Directions, 2025",
+    "Master Direction – KYC, 2016 only",
+    "The DPDP Rules, 2025",
+    "NPCI's UPI circular"
+   ],
+   "answer": 0,
+   "explain": "Part of RBI's November 2025 consolidation."
+  }
+ ],
+ "study": {
+  "intro": "Saathi will send riders to Sahaj Finance's app for repair loans, so the BA must know what Sahaj checks before it lends. This lesson covers customer due diligence, officially valid documents, video-based identification (V-CIP), the Central KYC Records Registry, and how often KYC is refreshed by risk, as of December 2026.",
+  "mistakes": "- **Collecting ID in chat.** Send riders to the lender's app.\n- **Writing \"V-CIPK\".** The term is V-CIP.\n- **Citing the 2016 KYC Master Direction.** For banks, cite the 2025 KYC Directions.\n- **One refresh rule for everyone.** It is 2, 8 or 10 years by risk.\n- **Assuming bank rules fit an NBFC.** Check Sahaj's own set.",
+  "terms": [
+   [
+    "Customer due diligence (CDD)",
+    "The checks a lender runs to identify and understand a customer."
+   ],
+   [
+    "Officially valid document (OVD)",
+    "An identity document on RBI's list, such as a passport or driving licence."
+   ],
+   [
+    "V-CIP",
+    "Video-based customer identification process, run live by an authorised official."
+   ],
+   [
+    "CKYCR",
+    "Central KYC Records Registry, through which KYC records are shared."
+   ],
+   [
+    "Periodic updation",
+    "Refreshing KYC at least every 2, 8 or 10 years for high, medium or low risk."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (28 Nov 2025, updated as on 27 Nov 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=13141",
+    "use": "OVD and V-CIP definitions, CKYCR, periodic updation every 2, 8 or 10 years, repeal of earlier bank KYC instructions."
+   },
+   {
+    "title": "Reserve Bank of India (Digital Lending) Directions, 2025 (8 May 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848",
+    "use": "LSP definition: an agent of a regulated entity carrying out its digital lending functions."
+   },
+   {
+    "title": "Obligations of Entities in Financial Sector under PMLA, Version 2.0 (undated brochure)",
+    "by": "Financial Intelligence Unit – India",
+    "url": "https://fiuindia.gov.in/pdfs/downloads/Brochures%20on%20FIU.pdf",
+    "use": "PMLA and its Rules in force from 1 July 2005."
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "id": "llm-9",
+ "section": "llm",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Versions, retirement and hosting",
+ "resume": "pin model versions, plan for a model's retirement, and weigh a hosted API against running an open-weight model yourself",
+ "cues": [
+  "Why pin a model version?",
+  "What do you do when a retirement notice arrives?",
+  "What do you gain and take on by running an open-weight model yourself?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "An email arrives from the provider: the model version Saathi uses **will be retired** in two months. Arjun: *\"We'll just switch to the newest one on the last day.\"* What is the risk?",
+   "options": [
+    "None. Newer models are always better at everything",
+    "A different model can behave differently on Saathi's messages, so switching untested could break blockers you passed",
+    "The provider will charge a penalty",
+    "The golden set will stop working"
+   ],
+   "answer": 1,
+   "explain": "A new model is a new system. It needs the same golden-set run and staged rollout as any other change (AI evaluation, gear 4)."
+  },
+  {
+   "type": "read",
+   "md": "### Pinned versions\nAnthropic's docs say every model ID is a **pinned snapshot**: the same ID gives the same model until it is retired. Use that:\n- set the exact version in Saathi's configuration, not a \"latest\" alias;\n- **log the version** with every reply, so a change in behaviour can be traced.\n\n### Retirement is planned for\nProviders retire old models. The notice differs:\n- Anthropic gives **at least 60 days'** notice for publicly released models, and advises testing with newer models **well before** the retirement date.\n- OpenAI gives **at least 6 months** for generally available models. Before switching production traffic, it says, compare **quality, latency and cost per successful task** on the same tasks.\n\nCost per successful task matters because a cheaper model that resolves fewer chats can cost more in the end."
+  },
+  {
+   "type": "number",
+   "prompt": "Two candidates on the golden set. **A:** ₹1.20 per chat, resolves 96% of chats without a person. **B:** ₹0.80 per chat, resolves 50%. What is B's cost **per resolved chat**, in rupees?",
+   "answer": 1.6,
+   "unit": "rupees",
+   "tolerance": 0.01,
+   "hint": "Cost per chat ÷ share of chats resolved.",
+   "explain": "₹0.80 ÷ 0.50 = **₹1.60**. A works out at ₹1.20 ÷ 0.96 = ₹1.25. The cheaper model per chat is the dearer one per result, and the unresolved half lands in Kavya's morning queue."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps after a retirement notice in order.",
+   "items": [
+    "Note the retirement date and the candidate replacements",
+    "Run the golden set on each candidate",
+    "Compare quality, speed and cost per successful task against the blockers and targets",
+    "Roll the chosen model out in stages, with the guardrails watched",
+    "Update the pinned version in the configuration and the log"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Hosted, or run it yourself\nSome models are released with **open weights**, so you can run them on your own machines or a cloud server you rent. The US NTIA's 2024 report notes this lets users run a model **without sharing data with the model's developer** or other third parties.\n\nThe UK Government's AI Playbook names the other side: with a privately hosted model you have complete control, but you are **responsible for keeping it secure and up to date**, for the infrastructure, and for the extra costs and specialist **ML operations skills** that takes.\n\nFor Saathi, the question is not which is better in general. It is:\n- how sensitive the data is (AI governance covers consent and what may leave Pit Stop);\n- whether Pit Stop has the people to run it;\n- whether the open-weight candidate passes the same golden set."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which option does each statement describe?",
+   "buckets": [
+    "Hosted API",
+    "Self-hosted open-weight model"
+   ],
+   "items": [
+    {
+     "text": "Messages never leave machines Pit Stop controls",
+     "bucket": "Self-hosted open-weight model"
+    },
+    {
+     "text": "The provider keeps the model secure and updated",
+     "bucket": "Hosted API"
+    },
+    {
+     "text": "Someone at Pit Stop needs ML operations skills",
+     "bucket": "Self-hosted open-weight model"
+    },
+    {
+     "text": "The version may be retired, with notice",
+     "bucket": "Hosted API"
+    },
+    {
+     "text": "Pit Stop pays for and maintains the servers",
+     "bucket": "Self-hosted open-weight model"
+    }
+   ],
+   "explain": "Self-hosting buys control over data and versions, and costs you the running of it. A hosted API buys you out of the running, and leaves you with the provider's terms and retirement schedule."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write a short note to Meera about the retirement notice: what happens, what you'll do, and by when.",
+   "answer": "One good note:\n\n> \"The model Saathi uses will be retired on [date], about two months from now. Next week I'll run our golden set on two replacement models and compare them on our blockers, speed and cost per resolved chat. The winner then goes through the same staged rollout as v3, staff first, then half of after-hours traffic, so customers see no change in quality. I'll have a recommendation to you within three weeks, well before the deadline.\"\n\nCheck yours: did you give the date, the test, the rollout and a deadline with slack?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-9-c1",
+   "type": "mcq",
+   "prompt": "Why set an exact model version instead of \"latest\"?",
+   "options": [
+    "So behaviour doesn't change under you without a test",
+    "Latest models are slower",
+    "Pinned versions are free",
+    "Aliases are not allowed"
+   ],
+   "answer": 0,
+   "explain": "And log the version with each reply."
+  },
+  {
+   "id": "llm-9-c2",
+   "type": "number",
+   "prompt": "A model costs ₹0.90 per chat and resolves 60% of chats. Cost per resolved chat, in rupees?",
+   "answer": 1.5,
+   "unit": "rupees",
+   "tolerance": 0.01,
+   "explain": "0.90 ÷ 0.60 = **₹1.50**."
+  },
+  {
+   "id": "llm-9-c3",
+   "type": "mcq",
+   "prompt": "A retirement notice arrives. First real step?",
+   "options": [
+    "Run the golden set on the candidate replacements",
+    "Switch on the last day",
+    "Ignore it until the deadline",
+    "Move to the biggest model"
+   ],
+   "answer": 0,
+   "explain": "Then compare, roll out in stages, and update the pin."
+  },
+  {
+   "id": "llm-9-c4",
+   "type": "mcq",
+   "prompt": "Running an open-weight model yourself mainly gives you…",
+   "options": [
+    "Control over data and versions, with the work of running it",
+    "Free accuracy",
+    "No need to evaluate it",
+    "Automatic updates"
+   ],
+   "answer": 0,
+   "explain": "You take on security, updates, infrastructure and skills."
+  }
+ ],
+ "study": {
+  "intro": "Models change under you: providers retire versions, sometimes with only two months' notice. This lesson covers pinning the exact version and logging it, the routine when a retirement notice arrives, comparing candidates by cost per successful task, and what you gain and take on by running an open-weight model on your own machines.",
+  "mistakes": "- **Using a \"latest\" alias in production.** Behaviour can change untested.\n- **Switching on the last day.** A new model needs the golden set and a staged rollout.\n- **Comparing price per chat only.** Compare cost per successful task.\n- **Assuming self-hosting is free or simple.** You take on security, updates and skills.\n- **Assuming hosted means no data questions.** Check what leaves Pit Stop, and on whose terms.",
+  "terms": [
+   [
+    "Pinned version",
+    "An exact model ID that doesn't change until it is retired."
+   ],
+   [
+    "Retirement (deprecation)",
+    "A provider ending a model version, after a notice period."
+   ],
+   [
+    "Cost per successful task",
+    "Cost per chat divided by the share of chats resolved."
+   ],
+   [
+    "Open-weight model",
+    "A model whose weights are published, so you can run it yourself."
+   ],
+   [
+    "Self-hosting",
+    "Running a model on machines you control."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Models overview",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "use": "Every model ID is a pinned snapshot."
+   },
+   {
+    "title": "Model deprecations",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "use": "At least 60 days' notice, and testing newer models well before retirement."
+   },
+   {
+    "title": "Deprecations",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "use": "At least 6 months for generally available models, and comparing quality, latency and cost per successful task."
+   },
+   {
+    "title": "Dual-Use Foundation Models with Widely Available Model Weights (Jul 2024)",
+    "by": "NTIA, US Department of Commerce",
+    "url": "https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report",
+    "use": "Open weights run locally, without sharing data with the developer."
+   },
+   {
+    "title": "Artificial Intelligence Playbook for the UK Government (Feb 2025)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "use": "Privately hosted models: control, and responsibility for security, updates, infrastructure and skills."
+   }
+  ]
+ }
+}

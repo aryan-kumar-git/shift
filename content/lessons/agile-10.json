@@ -1,0 +1,218 @@
+{
+ "id": "agile-10",
+ "section": "agile",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Agile in a regulated setting",
+ "resume": "run agile work through discovery, alpha, beta and live, and build compliance work into the backlog and Definition of Done from the first sprint",
+ "cues": [
+  "What are the four phases in the GOV.UK Service Manual?",
+  "Why should you not build in discovery?",
+  "Where does compliance work go in a Scrum team?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi stores riders' phone numbers and bike details, so DPDP consent and data rules apply. Arjun says: *\"Let's build the booking reminders first and do a compliance check in the last sprint before launch.\"* What is the better plan?",
+   "options": [
+    "Agree: compliance is a final gate",
+    "Put the consent work in the backlog as items Kavya orders, and the data rules in the Definition of Done, from the first sprint",
+    "Stop using Scrum, because regulated work needs a fixed plan",
+    "Leave compliance to Meera"
+   ],
+   "answer": 1,
+   "explain": "Rules apply to every increment, not just the last one. Found in the last sprint, a data problem means reworking everything already built."
+  },
+  {
+   "type": "read",
+   "md": "### Agile with approval points\nThe UK government's Service Manual covers **how to work in an agile way: principles, tools and governance**. It runs a digital service through four phases:\n- **Discovery.** \"Before you commit to building a service, you need to understand the problem that needs to be solved.\" It is plain: \"You should not start building your service in discovery.\" There is no set length, but **around 4 to 8 weeks is typical**.\n- **Alpha.** Try out different solutions to the problems found in discovery. \"Expect to throw away any code - and lots of the ideas you test - at the end of alpha.\" Alphas **tend to last between 6 and 8 weeks**.\n- **Beta.** Take your best idea from alpha and start building it for real, in **2 stages: private and public**.\n- **Live.** Support the service **in a sustainable way**, and keep making improvements.\n\n> This is UK central-government guidance, not an Indian rule. It is a useful model of agile work with approval points: the manual also has sections on governance and on getting approval to spend money."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the GOV.UK phases in order for Saathi's booking reminders.",
+   "items": [
+    "Discovery: talk to riders and Kavya about missed bookings, build nothing",
+    "Alpha: try two or three reminder prototypes and expect to throw them away",
+    "Beta: build the best one for real, for a few riders first, then everyone",
+    "Live: support the reminders and keep improving them"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "If Saathi's alpha runs to the upper end of the typical length in the Service Manual, how many of the team's **two-week** sprints is that?",
+   "answer": 4,
+   "unit": "sprints",
+   "tolerance": 0,
+   "hint": "Alphas tend to last between 6 and 8 weeks.",
+   "explain": "**4 sprints**: 8 weeks ÷ 2. Each sprint still ends with something to inspect, even if alpha code is thrown away."
+  },
+  {
+   "type": "read",
+   "md": "### Compliance is backlog work\nSaathi's data rules come from the DPDP section of this course. In a Scrum team they go in two places, from the start:\n- **The Product Backlog**, as items Kavya orders like any other: for example, the consent message before Saathi stores a number, or a way for a rider to ask for their details to be deleted.\n- **The Definition of Done**, which the 2020 Scrum Guide calls **\"a formal description of the state of the Increment when it meets the quality measures required for the product\"**. Rules that apply to every item belong here: no real phone numbers in test logs, and every new data field has a written purpose.\n\nIf compliance lives only in a review before launch, the team finds the problems when they cost most to fix. As the BA, you turn each rule into a backlog item or a Done line that someone can check."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For Saathi's data rules: a backlog item, a Definition of Done line, or an anti-pattern?",
+   "buckets": [
+    "Backlog item",
+    "Definition of Done",
+    "Anti-pattern"
+   ],
+   "items": [
+    {
+     "text": "Show the consent message before Saathi stores a rider's number",
+     "bucket": "Backlog item"
+    },
+    {
+     "text": "No real phone numbers appear in test logs",
+     "bucket": "Definition of Done"
+    },
+    {
+     "text": "Let a rider ask Saathi to delete their details",
+     "bucket": "Backlog item"
+    },
+    {
+     "text": "Every new data field has a written purpose",
+     "bucket": "Definition of Done"
+    },
+    {
+     "text": "One compliance review in the week before launch",
+     "bucket": "Anti-pattern"
+    }
+   ],
+   "explain": "A feature someone asks for is a backlog item. A rule every item must meet is a Done line. Saving it all for the end is the anti-pattern."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera asks: *\"Does following the GOV.UK Service Manual make Saathi compliant in India?\"* What is the honest answer?",
+   "options": [
+    "Yes, it is an international standard",
+    "No: it is UK government guidance on how to run agile work; Saathi still has to meet Indian law, such as the DPDP rules",
+    "Yes, if we finish all four phases",
+    "Only in beta"
+   ],
+   "answer": 1,
+   "explain": "Borrow the phases and the habit of gates. The law that applies is still Indian law."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write four Definition of Done lines for Saathi's booking reminders, including two for its data rules.",
+   "answer": "One good set:\n\n> 1. Reminder text agreed with Kavya and tested on the team's own test phones.\n> 2. A rider who has not given consent gets no reminder.\n> 3. No real phone numbers in test data or logs; every new field has a written purpose.\n> 4. Kavya has seen it working in the Sprint Review.\n\nCheck yours: each line can be checked as yes or no, and the data rules apply to every item, not just this one."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-10-c1",
+   "type": "mcq",
+   "prompt": "The GOV.UK Service Manual phases, in order, are…",
+   "options": [
+    "Discovery, alpha, beta, live",
+    "Alpha, beta, discovery, live",
+    "Plan, build, test, launch",
+    "Initiation, delivery, closure"
+   ],
+   "answer": 0,
+   "explain": "With a guide on retiring a service as well."
+  },
+  {
+   "id": "agile-10-c2",
+   "type": "number",
+   "prompt": "A discovery runs to the upper end of \"around 4 to 8 weeks\". How many two-week sprints?",
+   "answer": 4,
+   "unit": "sprints",
+   "tolerance": 0,
+   "explain": "8 ÷ 2 = **4**. And no building in discovery."
+  },
+  {
+   "id": "agile-10-c3",
+   "type": "mcq",
+   "prompt": "What does the Service Manual say to expect at the end of alpha?",
+   "options": [
+    "Throw away any code and many of the ideas tested",
+    "Launch to the public",
+    "Freeze the requirements",
+    "Sign the contract"
+   ],
+   "answer": 0,
+   "explain": "Alpha is for learning which solution works."
+  },
+  {
+   "id": "agile-10-c4",
+   "type": "mcq",
+   "prompt": "A rule every Saathi item must meet, such as \"no real phone numbers in test logs\", belongs in…",
+   "options": [
+    "The Definition of Done",
+    "A final review only",
+    "The Sprint Goal",
+    "The velocity chart"
+   ],
+   "answer": 0,
+   "explain": "Feature-sized compliance work goes in the backlog."
+  }
+ ],
+ "study": {
+  "intro": "Saathi stores riders' phone numbers and bike details, so data rules apply. This lesson covers the GOV.UK Service Manual's four phases (discovery, alpha, beta and live) as a model of agile work with approval points, and how to put compliance work into the Product Backlog and the Definition of Done from the first sprint, not leave it to the end.",
+  "mistakes": "- **Compliance at the end.** Put it in every sprint.\n- **Building in discovery.** Understand the problem first.\n- **Keeping alpha code.** Expect to throw it away.\n- **Rules nobody can check.** Write yes-or-no Done lines.\n- **UK guidance as Indian law.** Borrow the model; meet the DPDP rules.",
+  "terms": [
+   [
+    "Discovery",
+    "The phase for understanding the problem before building anything."
+   ],
+   [
+    "Alpha",
+    "The phase for trying out different solutions with prototypes."
+   ],
+   [
+    "Beta",
+    "The phase for building the best idea for real, private then public."
+   ],
+   [
+    "Live",
+    "Supporting the service sustainably and improving it."
+   ],
+   [
+    "Definition of Done",
+    "The formal quality bar every Increment must meet."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Agile delivery (GOV.UK Service Manual; republished April 2026)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery",
+    "use": "Agile delivery with principles, tools and governance; the four phases."
+   },
+   {
+    "title": "How the discovery phase works (GOV.UK Service Manual)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+    "use": "Understand the problem first; do not build; around 4 to 8 weeks."
+   },
+   {
+    "title": "How the alpha phase works (GOV.UK Service Manual)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+    "use": "Try solutions; expect to throw code away; 6 to 8 weeks."
+   },
+   {
+    "title": "How the beta phase works (GOV.UK Service Manual)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works",
+    "use": "Build for real, private then public."
+   },
+   {
+    "title": "How the live phase works (GOV.UK Service Manual)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works",
+    "use": "Support the service sustainably and keep improving it."
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "The Definition of Done as a formal description of the Increment's quality."
+   }
+  ]
+ }
+}

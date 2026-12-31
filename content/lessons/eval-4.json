@@ -1,0 +1,230 @@
+{
+ "id": "eval-4",
+ "section": "eval",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Start from real messages",
+ "resume": "build an AI evaluation set from real user messages, stratified and sized for the claims it must support",
+ "cues": [
+  "Why start a golden set from real messages rather than generated ones?",
+  "What is a stratified sample, and why oversample a rare group?",
+  "When you oversample, what must you do before reporting an overall rate?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera has a shortcut for testing Saathi: *\"Get the AI to write 500 test questions. Done by lunch.\"*\n\nKavya scrolls her phone: *\"Nobody writes like that. Look: 'bhaiya 4471 kab tak', with no hello and no full stop.\"* What should the test set be built from?",
+   "options": [
+    "Meera's 500 generated questions. 500 is plenty",
+    "Kavya's real messages, with generated ones added only to fill gaps the real ones don't cover",
+    "500 questions written carefully by hand",
+    "Nothing yet. Launch, then watch the complaints"
+   ],
+   "answer": 1,
+   "explain": "Real messages carry what customers actually send: Hinglish, typos, missing job numbers, two questions at once. Generated questions tend to be neat and complete, so Saathi passes them and then meets the real thing. Generated messages are useful for gaps, not as the base."
+  },
+  {
+   "type": "read",
+   "md": "### What a golden set is\nA **golden set** (also called an eval set or test set) is a fixed, versioned list of real inputs, each with its expected behaviour. Every change to Saathi is scored against it.\n\nAnthropic's guide puts the first rule plainly: design evals that **mirror your real-world task distribution**. OpenAI lists the places cases can come from: production data, historical data, expert-written cases and synthetic (generated) data. Use a mix that includes real messages.\n\n**Generated messages** fill gaps, like a kind of question that rarely arrives yet. Build them from real dimensions, for example *status question × no job number × Mr Bhatia writing in Hindi*. Generate the customer's message, never the expected answer.\n\n**Edge cases** need a place too. Anthropic lists four kinds:\n- irrelevant or missing input;\n- overly long input;\n- poor or harmful input;\n- cases where even people would disagree.\n\nAt Dwarka those look like \"service kab hogi\" with no model named, an essay-length complaint, abuse, and two questions in one message.\n\n> Remove names and phone numbers before anyone works on the set."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort these real Dwarka messages by kind.",
+   "buckets": [
+    "Job status",
+    "Booking",
+    "Price",
+    "Needs a person"
+   ],
+   "items": [
+    {
+     "text": "bhaiya 4471 kab tak",
+     "bucket": "Job status"
+    },
+    {
+     "text": "Is my Volt S ready? Dropped it this morning.",
+     "bucket": "Job status"
+    },
+    {
+     "text": "Kal subah 10 baje slot mil jayega?",
+     "bucket": "Booking"
+    },
+    {
+     "text": "Saturday ko Glide ki service book karni hai",
+     "bucket": "Booking"
+    },
+    {
+     "text": "Ridge 160 ki chain-sprocket kitne ki padegi?",
+     "bucket": "Price"
+    },
+    {
+     "text": "Brake lagane pe bike ek side kheench rahi hai",
+     "bucket": "Needs a person"
+    },
+    {
+     "text": "Pichle hafte ka bill galat hai, refund chahiye",
+     "bucket": "Needs a person"
+    }
+   ],
+   "explain": "The kinds are the groups you sample from. Notice the language: none of these looks like a tidy generated question, which is the point of starting from real messages. A brake that pulls to one side is a safety question, so it goes to a person even though it sounds like an ordinary service query."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya's WhatsApp export for **November 2026** has **1,200** customer messages:\n\n- job status: 480 (40%)\n- booking a slot: 264 (22%)\n- price questions: 240 (20%)\n- general questions: 120 (10%)\n- needs a person (safety, refund, complaint): 96 (8%)\n\nA plain random sample of **300** November messages keeps roughly the same mix. About how many of the 300 need a person?",
+   "answer": 24,
+   "unit": "messages",
+   "tolerance": 0.5,
+   "hint": "8% of 300.",
+   "explain": "300 × 8% = **24**. That is too few to judge handoffs: miss one and the result moves by 4 percentage points. The next screen shows the fix."
+  },
+  {
+   "type": "read",
+   "md": "### Sample by kind, size by claim\nA **stratified sample** divides the messages into groups (strata), here the kinds of message, and samples from each group.\n\nThe groups don't have to be sampled in proportion. Penn State's sampling course lists reliable estimates **for small groups** as one reason to stratify, and notes that proportional allocation is not always the best choice. So size each group for the claim it has to support:\n- **Price:** the under-1% claim needs about 300 price questions (the rule of three). November has only 240, so October goes in too.\n- **Needs a person:** take all of them, about 100 across the two months, not 24.\n- **The rest:** about 200 status, booking, general and edge-case messages.\n\nThat makes **600** messages.\n\n> Oversampling changes the mix. To report one overall rate, weight each group by its real share, as large health surveys like the CDC's NHANES do. Otherwise the rare group counts for too much."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The random sample gave only 24 messages that need a person. What is the best fix?",
+   "options": [
+    "Accept 24. A random sample is the fairest sample",
+    "Oversample: take every such message from November and October, about 100, and weight by real share when reporting an overall rate",
+    "Leave handoffs out of the evaluation",
+    "Generate 76 fake complaints to make up the numbers"
+   ],
+   "answer": 1,
+   "explain": "A random sample is fair to the mix, not to the rare group you most need to judge. There are real handoff messages available, so use them first. Generated ones could add variety later, but not as a substitute."
+  },
+  {
+   "type": "number",
+   "prompt": "The price claim needs about **300** price questions. November has **240**. How many more must come from October?",
+   "answer": 60,
+   "unit": "price questions",
+   "tolerance": 0.5,
+   "hint": "300 minus November's price questions.",
+   "explain": "300 − 240 = **60**. October has 230 price questions, so there is plenty to choose from. One month of real traffic isn't always enough for the claim you need to make."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's golden set plan in **three lines**: what goes in, how much of each, and one rule for using it.",
+   "answer": "One strong plan:\n1. **Price:** 300 real price questions from October and November, enough to test the under-1% claim.\n2. **Needs a person:** about 100 real safety, refund and complaint messages, all of them, plus about 200 status, booking, general and edge-case messages. 600 in total.\n3. **Rules:** names and phone numbers removed first; overall rates weighted by each kind's real share.\n\nCheck yours: real messages first, each group sized for its claim, the rare group oversampled, and personal details removed."
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-4-c1",
+   "type": "mcq",
+   "prompt": "What is a golden set?",
+   "options": [
+    "A fixed, versioned list of real inputs, each with its expected behaviour",
+    "The best replies the AI has ever given",
+    "A list of the customers who complain most",
+    "The model's training data"
+   ],
+   "answer": 0,
+   "explain": "Every change is scored against the same set."
+  },
+  {
+   "id": "eval-4-c2",
+   "type": "number",
+   "prompt": "A kind of message is **5%** of all messages. In a random sample of **200**, about how many will there be?",
+   "answer": 10,
+   "unit": "messages",
+   "tolerance": 0.5,
+   "explain": "200 × 5% = **10**. Often too few, so oversample it."
+  },
+  {
+   "id": "eval-4-c3",
+   "type": "mcq",
+   "prompt": "You oversampled a rare group. What must you do before reporting one overall rate?",
+   "options": [
+    "Weight each group by its real share",
+    "Nothing, a bigger sample is always better",
+    "Delete the extra cases",
+    "Report the rare group only"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the rare group counts for more than it should."
+  },
+  {
+   "id": "eval-4-c4",
+   "type": "mcq",
+   "prompt": "What is generated (synthetic) data good for in a golden set?",
+   "options": [
+    "Filling gaps, built from real dimensions, as inputs only",
+    "Replacing real messages entirely",
+    "Writing the expected answers",
+    "Making the score higher"
+   ],
+   "answer": 0,
+   "explain": "Generate the customer's message, never the expected answer."
+  }
+ ],
+ "study": {
+  "intro": "An evaluation is only as good as the messages it runs on. Test Saathi on neat, invented questions and it will pass, then meet \"bhaiya 4471 kab tak\" at 11 PM. This lesson builds Saathi's golden set from Kavya's real WhatsApp messages: which ones, how many of each kind, and why the rare, risky ones get extra.",
+  "mistakes": "- **Generating the whole set.** Generated messages are tidier than real ones.\n- **Random sampling only.** The rare, risky group ends up with too few cases to judge.\n- **One size for every group.** Size each group for the claim it supports.\n- **Forgetting to weight.** An oversampled group distorts the overall rate.\n- **Leaving names and phone numbers in.** Remove them before anyone works on the set.",
+  "terms": [
+   [
+    "Golden set",
+    "A fixed, versioned list of real inputs, each with its expected behaviour."
+   ],
+   [
+    "Stratified sample",
+    "Dividing cases into groups (strata) and sampling from each."
+   ],
+   [
+    "Oversampling",
+    "Taking more of a rare group than its share, so it can be judged reliably."
+   ],
+   [
+    "Weighting",
+    "Counting each group by its real share when combining results."
+   ],
+   [
+    "Edge case",
+    "An unusual input: missing details, very long, harmful, or genuinely ambiguous."
+   ],
+   [
+    "Synthetic data",
+    "Generated inputs that fill gaps in real data."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+    "use": "Eval design principles: mirror the real task distribution, the example edge cases, and volume."
+   },
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "Where eval data can come from, and including typical, edge and adversarial cases."
+   },
+   {
+    "title": "Introductory Statistics 2e, 1.2 Data, Sampling, and Variation in Data and Sampling",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling",
+    "use": "The definition of a stratified sample."
+   },
+   {
+    "title": "STAT 506, Lesson 6: Stratified Sampling",
+    "by": "Penn State Eberly College of Science",
+    "url": "https://online.stat.psu.edu/stat506/Lesson06",
+    "use": "Why proportional allocation is not always best, and weighting strata by their share."
+   },
+   {
+    "title": "NHANES Tutorials: Weighting Module",
+    "by": "US Centers for Disease Control and Prevention",
+    "url": "https://wwwn.cdc.gov/nchs/nhanes/tutorials/Weighting.aspx",
+    "use": "Why oversampled survey data needs weights to give unbiased overall estimates."
+   },
+   {
+    "title": "A Field Guide to Rapidly Improving AI Products (Mar 2025)",
+    "by": "Hamel Husain, practitioner",
+    "url": "https://hamel.dev/blog/posts/field-guide/",
+    "use": "Looking at real data, and generating synthetic inputs by feature, scenario and persona. A practitioner source."
+   }
+  ]
+ }
+}

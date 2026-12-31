@@ -1,0 +1,110 @@
+{
+ "id": "td-17",
+ "title": "The product-sense interview: Saathi bookings fell",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The case\nAn interviewer gives you this: *\"You are the product analyst for Saathi, a WhatsApp chatbot that takes bookings for Pit Stop Dwarka, a two-wheeler service centre in Delhi. In the week starting Monday 12 October 2026, Saathi bookings fell from about 100 a week to 70. Walk me through it.\"*\n\nWhat you can find out if you ask (the story's numbers):\n- Job cards in the workshop agree with Saathi's booking count.\n- **Returning** customers: about 60 bookings a week, before and after.\n- **New** customers: 40 a week before, 10 after.\n- On 11 October, Arjun changed a WhatsApp message template.\n- Walk-ins rose that week. FADA's festive window ran **11 Oct'26 – 21 Nov'26**.\n\nSequoia's data science team says metric changes are almost always due to **product changes, seasonal factors, competition, mix shift, and data quality**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "What should your first question to the interviewer be?",
+   "options": [
+    "\"Which competitor launched an offer?\"",
+    "\"Is the drop real? Does another source, such as job cards, show the same fall?\"",
+    "\"Can we redesign Saathi?\"",
+    "\"Was it raining?\""
+   ],
+   "answer": 1,
+   "explain": "Sequoia: **Investigate issues with data quality first, as they may be the easiest to identify.** Here the job cards agree, so the drop is real."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Returning customers held at about 60 a week; new customers fell from 40 to 10. What does that tell you, and what do you cut by next?",
+   "answer": "One strong answer:\n\n> \"The whole drop of 30 is in new customers, so whatever happened hit people booking for the first time. Next I'd cut new-customer chats by WhatsApp version and phone platform, and line the timing up against any release in the days before 12 October.\"\n\nCheck yours: you located the drop in one segment, then chose the next dimension. Amplitude's guide suggests segmenting by app version, because **New app releases can introduce bugs or behavioral changes**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You learn that the booking button stopped showing for users on an older WhatsApp version after Arjun's template change on 11 October. Why did only new customers fall?",
+   "options": [
+    "Returning customers stopped using WhatsApp",
+    "A plausible reason: returning customers mostly book by replying to their service reminder, a different message, while new customers on older versions got a price answer with no booking button and left; you would check this",
+    "New customers dislike festivals",
+    "The data must be wrong"
+   ],
+   "answer": 1,
+   "explain": "Offer an explanation as a hypothesis and say how you would check it, for example by looking at which message returning customers' bookings came from that week."
+  },
+  {
+   "type": "speak",
+   "prompt": "Answer the interviewer out loud: walk through how you would diagnose the drop in Saathi bookings, from first question to likely cause.",
+   "seconds": 120,
+   "rubric": [
+    "Defined the metric, the dates and the baseline",
+    "Checked the data was real before looking for causes",
+    "Asked about internal changes such as releases",
+    "Segmented by new and returning customers, then by version",
+    "Considered seasonal and external factors",
+    "Named a likely cause and how to confirm it"
+   ],
+   "model": "\"First I'd pin down the metric: completed Saathi bookings a week, about 100 before and 70 in the week of 12 October, compared with the weeks just before.\n\nThen I'd check the drop is real. If the job cards show the same fall, it isn't a logging bug.\n\nNext, internal changes: any release, price change or staff gap in the days before. I'd learn there was a message-template change on 11 October.\n\nThen I'd segment. Returning customers held at about 60 a week; new customers fell from 40 to 10. So it's a first-time-booker problem. Cutting new customers by WhatsApp version, the booking button isn't showing on an older version since the template change.\n\nI'd also look at the festive season, since walk-ins rose that week, but a seasonal shift wouldn't hit only new customers on one WhatsApp version.\n\nSo the likely cause is the template change. To confirm it, roll it back or fix it, and watch new-customer bookings recover.\""
+  },
+  {
+   "type": "mcq",
+   "prompt": "The interviewer pushes back: *\"It's the festive season. Walk-ins rose. Isn't that the whole story?\"* What is the best reply?",
+   "options": [
+    "\"Yes, it is the season.\"",
+    "\"The season may add noise, but it would not hit only new customers on one WhatsApp version. I'd still compare with a matching festive window, not last October.\"",
+    "\"Festivals never affect anything.\"",
+    "\"We should cancel the festive offer.\""
+   ],
+   "answer": 1,
+   "explain": "Festival dates move: FADA's 42-day window ran 22 Sep–2 Nov in 2025 but 11 Oct–21 Nov in 2026. Compare like with like."
+  },
+  {
+   "type": "speak",
+   "prompt": "The interviewer asks: *\"Good. What would you do now, and how would you stop this happening again?\"* Answer out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Proposed rolling back or fixing the template quickly",
+    "Said how recovery would be confirmed, in new-customer bookings",
+    "Suggested testing changes on older WhatsApp versions",
+    "Proposed an alert on bookings by segment",
+    "Mentioned reaching the customers who were lost",
+    "Kept it short and concrete"
+   ],
+   "model": "\"Today I'd ask Arjun to roll back the template or fix the button, and watch new-customer bookings over the next week. If they climb back towards 40, we have our cause.\n\nTo stop it recurring, every template change gets tested on older WhatsApp versions before it goes live, and we set an alert on bookings split by new and returning customers, so a fall in one segment shows up in days, not weeks.\n\nAnd I'd ask Kavya whether we can message the new customers who started a chat that week and didn't book.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Give Meera the whole case in two sentences.",
+   "answer": "One strong answer:\n\n> \"Saathi bookings fell from about 100 to 70 a week because the 11 October template change hid the booking button for new customers on an older WhatsApp version; returning customers were unaffected. Arjun is fixing it, we will confirm by watching new-customer bookings recover, and future template changes will be tested on older versions first.\"\n\nCheck yours: the cause, the segment it hit, the fix and how you will know it worked."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Analyzing Metric Changes (series introduction)",
+   "by": "Sequoia Data Science",
+   "url": "https://articles.sequoiacap.com/analyzing-metric-changes",
+   "use": "The usual causes of a metric change."
+  },
+  {
+   "title": "Analyzing Metric Changes Part VII: Action Plan",
+   "by": "Sequoia Data Science",
+   "url": "https://articles.sequoiacap.com/analyzing-metric-changes-part-vii-action-plan",
+   "use": "Check data quality first; segment by group; examine timing."
+  },
+  {
+   "title": "Debug metric spikes and dips (product documentation, updated 21 Oct 2026)",
+   "by": "Amplitude",
+   "url": "https://amplitude.com/docs/feature-experiment/troubleshooting/debug-metric-spikes-dips",
+   "use": "Segment by app version and platform."
+  },
+  {
+   "title": "42 Days Festive'26 Vehicle Retail Data (press release, 23 Nov 2026)",
+   "by": "FADA",
+   "url": "https://fada.in/images/press-release/16b03c447ab70cFADA_Press_Release_42%20Days%20Festive%20Vehicle%20Retail%20Data%202026_FINAL.pdf",
+   "use": "Festive window dates for 2025 and 2026."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "section": "product",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "product-10",
+   "type": "number",
+   "prompt": "Fixed costs **₹3,00,000** a month, contribution **₹600** a service. Break-even in services a month?",
+   "answer": 500,
+   "unit": "services a month",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-10",
+   "type": "mcq",
+   "prompt": "Revenue rose 10% at the same price, but profit fell. Parts costs rose ₹200 a service. What fell?",
+   "options": [
+    "Contribution margin per service",
+    "Fixed costs",
+    "Volume",
+    "The average bill"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-11",
+   "type": "buckets",
+   "prompt": "TAM, SAM or SOM?",
+   "buckets": [
+    "TAM",
+    "SAM",
+    "SOM"
+   ],
+   "items": [
+    {
+     "text": "All two-wheeler servicing in the city",
+     "bucket": "TAM"
+    },
+    {
+     "text": "Services near the site that Pit Stop can handle",
+     "bucket": "SAM"
+    },
+    {
+     "text": "The share Pit Stop can realistically win",
+     "bucket": "SOM"
+    }
+   ]
+  },
+  {
+   "lesson": "product-11",
+   "type": "number",
+   "prompt": "Assume SAM is **2,40,000** services a year and Pit Stop wins **5%**. SOM in services a month?",
+   "answer": 1000,
+   "unit": "services a month",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-11",
+   "type": "mcq",
+   "prompt": "SIAM's 2,17,05,974 two-wheeler sales in FY2025-26 count…",
+   "options": [
+    "Dispatches from factories to dealers",
+    "Registrations on Vahan",
+    "Bikes on the road",
+    "Services done"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-12",
+   "type": "mcq",
+   "prompt": "Which is not one of Porter's five forces?",
+   "options": [
+    "Government regulation",
+    "Threat of new entrants",
+    "Bargaining power of buyers",
+    "Threat of substitutes"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-12",
+   "type": "number",
+   "prompt": "CAC **₹800**; a rider brings **₹600** contribution a service, **2** services a year, for **2** years. LTV:CAC?",
+   "answer": 3,
+   "unit": "times",
+   "tolerance": 0.05
+  }
+ ]
+}

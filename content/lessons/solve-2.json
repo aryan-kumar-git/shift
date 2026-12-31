@@ -1,0 +1,170 @@
+{
+ "id": "solve-2",
+ "section": "solve",
+ "gear": 1,
+ "title": "MECE thinking and issue trees",
+ "minutes": 16,
+ "resume": "break problems into MECE issue trees",
+ "cues": [
+  "What does MECE stand for, and what does each half protect you from?",
+  "How do you build an issue tree from a formula?",
+  "How do you group a long list of ideas into MECE buckets?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A colleague splits \"Why did profit fall?\" into: **costs went up**, **revenue went down**, **marketing was weak**. What's wrong?",
+   "options": [
+    "\"Marketing was weak\" overlaps with revenue, so the branches aren't separate",
+    "Nothing, it's a good split",
+    "It needs more branches",
+    "It should start with marketing"
+   ],
+   "answer": 0,
+   "explain": "Weak marketing would show up *through* lower revenue, so it's counted twice. Profit = revenue − costs is a clean first split; marketing belongs further down the revenue branch."
+  },
+  {
+   "type": "read",
+   "md": "### MECE: mutually exclusive, collectively exhaustive\n- **Mutually exclusive:** no overlaps. Each item fits in exactly one branch.\n- **Collectively exhaustive:** no gaps. Together the branches cover everything.\n\n| Split of customers | MECE? |\n|---|---|\n| New vs returning | Yes |\n| Under 25, 25 to 40, over 40 | Yes |\n| Delhi customers vs loan customers | No: overlaps and gaps |"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Is each split of **customers** MECE?",
+   "buckets": [
+    "MECE",
+    "Not MECE"
+   ],
+   "items": [
+    {
+     "text": "New vs returning customers",
+     "bucket": "MECE"
+    },
+    {
+     "text": "Customers in Delhi vs customers who pay by loan",
+     "bucket": "Not MECE"
+    },
+    {
+     "text": "Age under 25, 25 to 40, over 40",
+     "bucket": "MECE"
+    },
+    {
+     "text": "Happy vs angry customers",
+     "bucket": "Not MECE"
+    },
+    {
+     "text": "Leads that converted vs leads that didn't",
+     "bucket": "MECE"
+    }
+   ],
+   "explain": "\"Happy vs angry\" has a gap (neutral customers). \"Delhi vs loan\" overlaps (a Delhi customer can pay by loan) and has gaps."
+  },
+  {
+   "type": "read",
+   "figure": "<svg viewBox=\"0 0 560 250\" role=\"img\" aria-label=\"Issue tree: sales equals leads times conversion\"><style>.n{fill:var(--panel);stroke:var(--tc);stroke-width:2}.t{font:500 14px Barlow,sans-serif;fill:var(--ink)}.l{stroke:var(--gate);stroke-width:2;fill:none}</style><rect class=\"n\" x=\"190\" y=\"8\" width=\"180\" height=\"38\" rx=\"8\"/><text class=\"t\" x=\"280\" y=\"32\" text-anchor=\"middle\">Why did sales fall?</text><path class=\"l\" d=\"M280 46V70H140V92M280 70H420V92\"/><rect class=\"n\" x=\"60\" y=\"92\" width=\"160\" height=\"36\" rx=\"8\"/><text class=\"t\" x=\"140\" y=\"115\" text-anchor=\"middle\">Fewer leads?</text><rect class=\"n\" x=\"340\" y=\"92\" width=\"160\" height=\"36\" rx=\"8\"/><text class=\"t\" x=\"420\" y=\"115\" text-anchor=\"middle\">Lower conversion?</text><path class=\"l\" d=\"M140 128V150H40V172M140 150H140V172M140 150H240V172M420 128V150H330V172M420 150H420V172M420 150H510V172\"/><text class=\"t\" x=\"40\" y=\"192\" text-anchor=\"middle\">Walk-in</text><text class=\"t\" x=\"140\" y=\"192\" text-anchor=\"middle\">Website</text><text class=\"t\" x=\"240\" y=\"192\" text-anchor=\"middle\">WhatsApp, referral</text><text class=\"t\" x=\"330\" y=\"192\" text-anchor=\"middle\">Price</text><text class=\"t\" x=\"420\" y=\"192\" text-anchor=\"middle\">Stock</text><text class=\"t\" x=\"510\" y=\"192\" text-anchor=\"middle\">Follow-up</text><text class=\"t\" x=\"280\" y=\"236\" text-anchor=\"middle\" style=\"fill:var(--muted)\">Sales = leads × conversion: each branch is a separate, testable question</text></svg>",
+   "md": "### An issue tree\nStart with the question, split it with a formula, then split each branch again until every end point is something you can check with data."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which belongs under **Lower conversion?** in the tree above?",
+   "options": [
+    "Fewer website visits",
+    "Bikes out of stock when customers come in",
+    "Fewer walk-ins",
+    "Fewer referrals"
+   ],
+   "answer": 1,
+   "explain": "Stock problems lose customers who already showed up, which is conversion. The others are about how many leads arrive."
+  },
+  {
+   "type": "ideas",
+   "prompt": "**Two-minute idea round.** Why might service customers **not come back** for their second service? List as many reasons as you can. Don't judge them yet.",
+   "seconds": 120,
+   "target": 8,
+   "converge": "Pick the one reason you'd **test first** and say why in one line."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Group your ideas from the last screen into **3 or 4 MECE buckets**. Write the bucket names and which ideas go where.",
+   "answer": "One MECE way to split it, by the customer's journey:\n- **Didn't remember:** no reminder, wrong phone number.\n- **Couldn't come:** inconvenient timing or location, no pickup service.\n- **Chose not to:** bad last experience, price too high.\n- **Went elsewhere:** a local mechanic was cheaper or closer.\n\nAny split is fine if nothing overlaps and nothing is left out."
+  }
+ ],
+ "cards": [
+  {
+   "id": "solve-2-c1",
+   "type": "mcq",
+   "prompt": "MECE stands for:",
+   "options": [
+    "Mutually exclusive, collectively exhaustive",
+    "Measurable, efficient, clear, exact",
+    "Most effective, cost efficient",
+    "Mutually exhaustive, collectively exclusive"
+   ],
+   "answer": 0,
+   "explain": "No overlaps, no gaps."
+  },
+  {
+   "id": "solve-2-c2",
+   "type": "mcq",
+   "prompt": "Which split of leads is **not** MECE?",
+   "options": [
+    "Converted vs not converted",
+    "Website vs referral vs walk-in vs WhatsApp (the only sources)",
+    "Hot leads vs leads from Delhi",
+    "Weekday vs weekend leads"
+   ],
+   "answer": 2,
+   "explain": "Hot leads and Delhi leads overlap and leave gaps."
+  },
+  {
+   "id": "solve-2-c3",
+   "type": "number",
+   "prompt": "Sales = leads × conversion. **2,000** leads at **15%** conversion gives how many sales?",
+   "answer": 300,
+   "tolerance": 0.5,
+   "explain": "2,000 × 0.15 = 300."
+  }
+ ],
+ "study": {
+  "intro": "MECE (mutually exclusive, collectively exhaustive) is how consultants and senior analysts structure any messy question so nothing overlaps and nothing is missed. An issue tree applies it: split the question into branches until every end point can be checked with data. It is the backbone of case interviews and of clear slide storylines.",
+  "mistakes": "- **Overlapping branches.** \"Delhi customers\" and \"loan customers\" overlap, so the same customer is counted twice.\n- **Gaps.** \"New vs loyal\" misses lapsed customers who return after a long gap.\n- **Going too deep too early.** Get the first split right (often a formula) before adding detail.\n- **Ending on vague leaves.** Each end point should be a question data can answer.",
+  "terms": [
+   [
+    "Mutually exclusive",
+    "No overlaps between branches."
+   ],
+   [
+    "Collectively exhaustive",
+    "No gaps: together the branches cover everything."
+   ],
+   [
+    "Issue tree",
+    "A question broken into MECE sub-questions, level by level."
+   ],
+   [
+    "Pyramid Principle",
+    "Start with the answer, then group supporting points beneath it (Barbara Minto, McKinsey)."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Minto Pyramid Principle: the concept",
+    "by": "Barbara Minto, the method’s originator",
+    "url": "https://www.barbaraminto.com/concept",
+    "use": "How to group ideas under a governing answer."
+   },
+   {
+    "title": "Interviewing: case interviews",
+    "by": "Harvard FAS Mignone Center for Career Success",
+    "url": "https://careerservices.fas.harvard.edu/resources/interviewing/#case",
+    "use": "Organise your thoughts and share your approach aloud."
+   },
+   {
+    "title": "Management Consulting and the Interview Process",
+    "by": "Yale Office of Career Strategy",
+    "url": "https://cdn.ocs.yale.edu/wp-content/uploads/sites/77/2021/07/Consulting-and-the-Interview-Process-Overview-4.pdf",
+    "use": "Pages 7 to 9: how a case is structured and worked through."
+   }
+  ]
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "id": "process-2",
+ "section": "process",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Swimlanes and hand-offs",
+ "resume": "draw a swimlane map with one lane per role or system and count the hand-offs where work waits or gets lost",
+ "cues": [
+  "What does each lane in a swimlane diagram represent?",
+  "Why do hand-offs matter?",
+  "Who made swimlane diagrams popular?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Customers complain that \"nobody knows where my bike is\". The service process map is one long column of boxes. What would show where the bike gets stuck?",
+   "options": [
+    "A bigger font",
+    "One lane per role, such as customer, desk and mechanic, so every hand-off between people is visible",
+    "Removing the arrows",
+    "A list of mechanics"
+   ],
+   "answer": 1,
+   "explain": "Problems often live between people, at the hand-offs. Lanes make them visible."
+  },
+  {
+   "type": "read",
+   "md": "### Lanes\nA **swimlane diagram** gives each role, team or system its own **lane**. Geary Rummler and Alan Brache made these cross-functional maps popular in *Improving Performance* (1990), a book about managing **\"the white space on the organization chart\"**: the gaps between departments.\n\nThe BPMN specification describes lanes as partitions often used for **internal roles, systems or departments**.\n\nEvery arrow that crosses from one lane to another is a **hand-off**: work, information or the bike itself changes hands. Hand-offs are where things wait, get misunderstood or get lost."
+  },
+  {
+   "type": "read",
+   "md": "### The as-is service process\n| Step | Lane |\n|---|---|\n| 1. Books a service | Customer |\n| 2. Confirms the slot | Desk |\n| 3. Opens a job card | Desk |\n| 4. Inspects the bike | Mechanic |\n| 5. Phones for approval of extra work | Desk |\n| 6. Approves the extra work | Customer |\n| 7. Repairs and tests | Mechanic |\n| 8. Prepares the invoice | Desk |\n| 9. Pays and collects | Customer |"
+  },
+  {
+   "type": "number",
+   "prompt": "In the table, a hand-off is each time the next step is in a different lane. How many hand-offs are there?",
+   "answer": 7,
+   "unit": "hand-offs",
+   "tolerance": 0,
+   "hint": "Steps 2 to 3 stay in Desk. Count the others.",
+   "explain": "**7 hand-offs**: 1→2, 3→4, 4→5, 5→6, 6→7, 7→8 and 8→9. Steps 4 to 6 bounce between three lanes for one approval, a good place to look first."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya suggests the mechanic sends the customer a WhatsApp photo and quote for extra work directly from the bay. What does that change on the map?",
+   "options": [
+    "Nothing",
+    "Step 5 moves to the Mechanic lane, removing one hand-off and the wait for the desk to phone",
+    "It adds a lane",
+    "It removes the customer"
+   ],
+   "answer": 1,
+   "explain": "Fewer hand-offs often means less waiting. Check the new step with the mechanics before proposing it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Add a lane for the booking app to the as-is map. Which steps move into it?",
+   "answer": "One good answer:\n\n> **Booking app lane:** step 2, \"confirms the slot\", moves from Desk to the app for online bookings, and a new step \"sends reminder\" appears before step 3.\n> **Effect:** one desk task removed, but a new hand-off from app to desk when the customer arrives.\n\nCheck yours: systems get lanes too, and moving a step can add as well as remove hand-offs."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-2-c1",
+   "type": "mcq",
+   "prompt": "Each lane in a swimlane diagram belongs to…",
+   "options": [
+    "A role, team, department or system",
+    "A time period",
+    "A customer segment",
+    "A cost"
+   ],
+   "answer": 0,
+   "explain": "So hand-offs show up as crossings."
+  },
+  {
+   "id": "process-2-c2",
+   "type": "mcq",
+   "prompt": "A hand-off on a swimlane map is…",
+   "options": [
+    "A flow crossing from one lane to another",
+    "The last step",
+    "A decision",
+    "A missing step"
+   ],
+   "answer": 0,
+   "explain": "Where work changes hands."
+  },
+  {
+   "id": "process-2-c3",
+   "type": "mcq",
+   "prompt": "Rummler and Brache wrote about managing…",
+   "options": [
+    "The white space on the organization chart",
+    "Software code",
+    "Marketing budgets",
+    "Factory robots"
+   ],
+   "answer": 0,
+   "explain": "Improving Performance (1990)."
+  },
+  {
+   "id": "process-2-c4",
+   "type": "number",
+   "prompt": "Lanes in order: Desk, Desk, Mechanic, Desk, Customer. How many hand-offs?",
+   "answer": 3,
+   "unit": "hand-offs",
+   "tolerance": 0,
+   "explain": "Desk→Mechanic, Mechanic→Desk, Desk→Customer: **3**."
+  }
+ ],
+ "study": {
+  "intro": "Customers keep asking where their bike is, and the process map is one long column of boxes. This lesson covers swimlane diagrams, which Rummler and Brache made popular, with one lane per role or system, and how counting hand-offs between lanes shows where work waits, gets misunderstood or is lost before the customer hears back.",
+  "mistakes": "- **One long column.** Give each role a lane.\n- **Forgetting systems.** Apps and tools get lanes too.\n- **Ignoring hand-offs.** That's where work waits.\n- **Lanes for individuals by name.** Use roles.\n- **Moving steps without asking.** Check with the people who do them.",
+  "terms": [
+   [
+    "Swimlane diagram",
+    "A process map with one lane per role, team or system."
+   ],
+   [
+    "Lane",
+    "A partition of a map for one role, system or department."
+   ],
+   [
+    "Hand-off",
+    "A point where work passes from one lane to another."
+   ],
+   [
+    "Cross-functional map",
+    "A process map that crosses departments."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Improving Performance: How to Manage the White Space on the Organization Chart (1st ed., 1990)",
+    "by": "Geary A. Rummler and Alan P. Brache, Jossey-Bass (library record)",
+    "url": "https://ci.nii.ac.jp/ncid/BA12041916?l=en",
+    "use": "Improving Performance: managing the white space on the organization chart."
+   },
+   {
+    "title": "Business Process Model and Notation (BPMN) 2.0.2",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+    "use": "Lanes used for internal roles, systems or departments."
+   }
+  ]
+ }
+}

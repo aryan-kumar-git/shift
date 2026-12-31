@@ -1,0 +1,177 @@
+{
+ "id": "rag-9",
+ "section": "rag",
+ "gear": 3,
+ "minutes": 12,
+ "title": "One standard plug: MCP",
+ "resume": "explain what the Model Context Protocol is, its hosts, clients and servers, and what to check before connecting a server",
+ "cues": [
+  "What problem does MCP solve?",
+  "What are hosts, clients and servers in MCP?",
+  "What should you check before connecting a third-party MCP server?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "ServiceDesk's vendor announces an **MCP server**, so any AI application that supports MCP can use ServiceDesk's tools. Arjun wants to connect Saathi to it today. What is the first question?",
+   "options": [
+    "Whether it is free",
+    "Which tools and data the server exposes, and whether Saathi needs all of them",
+    "Whether it uses Python",
+    "Whether the vendor has a mascot"
+   ],
+   "answer": 1,
+   "explain": "A standard plug makes connecting easy. It doesn't decide what should be connected; least privilege still applies."
+  },
+  {
+   "type": "read",
+   "md": "### What MCP is\nThe **Model Context Protocol** is, in its own docs' words, an open-source standard for **connecting AI applications to external systems**. They compare it to a **USB-C port** for AI applications: build a connector once, and any application that supports the standard can use it.\n\nThe specification describes three roles that talk in JSON-RPC messages:\n- the **host**: the AI application, such as Saathi's app;\n- the **client**: the connector inside the host that talks to one server;\n- the **server**: the program that offers capabilities, such as ServiceDesk's MCP server.\n\nServers can offer **tools** (actions), **resources** (data to read) and **prompts** (templates).\n\nWho looks after it: Anthropic introduced MCP, and in December 2025 donated it to the **Agentic AI Foundation**, a directed fund under the Linux Foundation co-founded by Anthropic, Block and OpenAI. Its governance model stayed the same. The current specification is version 2026-07-28."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Host, client or server?",
+   "buckets": [
+    "Host",
+    "Client",
+    "Server"
+   ],
+   "items": [
+    {
+     "text": "Saathi's app, where the model and the conversation live",
+     "bucket": "Host"
+    },
+    {
+     "text": "The connector inside Saathi's app that talks to ServiceDesk",
+     "bucket": "Client"
+    },
+    {
+     "text": "ServiceDesk's MCP program offering find_slots and create_booking",
+     "bucket": "Server"
+    },
+    {
+     "text": "A price-list service that offers the current list as a resource",
+     "bucket": "Server"
+    }
+   ],
+   "explain": "The host is the application; each client links it to one server; servers expose tools, resources and prompts."
+  },
+  {
+   "type": "read",
+   "md": "### What the specification asks of you\nThe MCP specification puts safety duties on the host:\n- hosts **must obtain explicit user consent before invoking any tool**;\n- descriptions of tool behaviour, such as annotations, **should be considered untrusted** unless they come from a trusted server.\n\nThat second point links straight back to prompt-9: a tool description is text the model reads, so a malicious or careless server can inject instructions through it.\n\nBefore Saathi connects to any server, check:\n- **which tools and data** it exposes, and switch off what Saathi doesn't need;\n- **who runs it**, and whether you trust its descriptions;\n- **what account** it uses in ServiceDesk, and what that account may change;\n- that the **golden set and the attack messages** still pass with it connected."
+  },
+  {
+   "type": "mcq",
+   "prompt": "ServiceDesk's MCP server offers 14 tools, including cancel_job, edit_invoice and export_customers. Saathi needs 3. What do you do?",
+   "options": [
+    "Connect all 14, in case they are useful later",
+    "Enable only the 3 Saathi needs, under an account that can't cancel jobs, edit invoices or export customers",
+    "Connect none, MCP is unsafe",
+    "Connect all 14 and tell the model not to use the rest"
+   ],
+   "answer": 1,
+   "explain": "A tool the model can see is a tool it can be tricked into calling. Enable the minimum, and back it with account permissions that can't do damage (gear 4)."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain MCP to Meera in two sentences, and say what you'll check before using ServiceDesk's server.",
+   "answer": "One good explanation:\n\n> \"MCP is a common standard, like a universal plug, that lets an AI assistant use another system's tools without custom wiring for each one, and ServiceDesk now offers one. Before we connect it, I'll switch on only the three tools Saathi needs, use an account that can't cancel jobs or change bills, and rerun our tests with it connected.\"\n\nCheck yours: what it is in plain words, and least privilege plus testing."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-9-c1",
+   "type": "mcq",
+   "prompt": "MCP is…",
+   "options": [
+    "An open standard for connecting AI applications to external systems",
+    "A new language model",
+    "A Pit Stop system",
+    "A type of embedding"
+   ],
+   "answer": 0,
+   "explain": "Like a USB-C port for AI applications."
+  },
+  {
+   "id": "rag-9-c2",
+   "type": "mcq",
+   "prompt": "In MCP, the program that offers tools and data is the…",
+   "options": [
+    "Server",
+    "Host",
+    "Client",
+    "Model"
+   ],
+   "answer": 0,
+   "explain": "The host is the AI application; clients connect it to servers."
+  },
+  {
+   "id": "rag-9-c3",
+   "type": "mcq",
+   "prompt": "The MCP spec says tool descriptions from servers should be treated as…",
+   "options": [
+    "Untrusted, unless the server is trusted",
+    "Always trusted",
+    "Instructions to obey",
+    "Irrelevant"
+   ],
+   "answer": 0,
+   "explain": "They can carry injected instructions."
+  },
+  {
+   "id": "rag-9-c4",
+   "type": "mcq",
+   "prompt": "Where does MCP live today?",
+   "options": [
+    "The Agentic AI Foundation, under the Linux Foundation",
+    "Pit Stop",
+    "Only Anthropic",
+    "No one"
+   ],
+   "answer": 0,
+   "explain": "Donated by Anthropic in December 2025. Its governance model stayed the same."
+  }
+ ],
+ "study": {
+  "intro": "ServiceDesk's vendor now offers an MCP server, and Arjun wants Saathi connected today. This lesson explains the Model Context Protocol in plain terms (an open standard plug for AI tools), its hosts, clients and servers, who looks after it now, and what the specification and least privilege ask you to check before connecting any server.",
+  "mistakes": "- **Connecting every tool a server offers.** Enable only what is needed.\n- **Trusting tool descriptions blindly.** They can carry injected instructions.\n- **Skipping consent.** Hosts must get explicit consent before tool calls.\n- **Calling it Anthropic's product.** It now belongs to a foundation.\n- **Not retesting.** Run the golden set and attack messages with it connected.",
+  "terms": [
+   [
+    "MCP",
+    "Model Context Protocol: an open standard for connecting AI applications to tools and data."
+   ],
+   [
+    "Host",
+    "The AI application that uses MCP servers."
+   ],
+   [
+    "Client",
+    "The connector inside a host that talks to one server."
+   ],
+   [
+    "Server",
+    "A program that exposes tools, resources and prompts over MCP."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What is the Model Context Protocol (MCP)?",
+    "by": "Model Context Protocol docs (accessed 31 Dec 2026)",
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "use": "An open-source standard for connecting AI applications to external systems; the USB-C comparison."
+   },
+   {
+    "title": "Model Context Protocol specification (version 2026-07-28)",
+    "by": "Model Context Protocol project",
+    "url": "https://modelcontextprotocol.io/specification/latest",
+    "use": "Hosts, clients and servers over JSON-RPC; tools, resources and prompts; explicit consent; untrusted descriptions."
+   },
+   {
+    "title": "Donating the Model Context Protocol and establishing the Agentic AI Foundation (Dec 2025)",
+    "by": "Anthropic",
+    "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+    "use": "MCP donated to the Agentic AI Foundation under the Linux Foundation, co-founded by Anthropic, Block and OpenAI."
+   }
+  ]
+ }
+}

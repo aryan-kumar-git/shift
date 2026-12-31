@@ -1,0 +1,87 @@
+{
+ "section": "eval",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "eval-4",
+   "type": "number",
+   "prompt": "Job-status questions are **40%** of Dwarka's WhatsApp messages. In a random sample of **400** messages, about how many are job-status questions?",
+   "answer": 160,
+   "unit": "messages",
+   "tolerance": 0.5
+  },
+  {
+   "lesson": "eval-4",
+   "type": "mcq",
+   "prompt": "The golden set has only 6 messages from Sprint 110 Cargo riders like Sameer asking for same-day service. Which use of generated messages is sound?",
+   "options": [
+    "Generate more same-day requests modelled on the real ones (rider, bike, urgency, Hinglish), and have Rakesh label them",
+    "Have a model write the expected answers for all 600 messages",
+    "Replace the real messages with generated ones, which are clearer",
+    "Generate messages until Saathi's score goes up"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-5",
+   "type": "mcq",
+   "prompt": "Arjun suggests copying the 150 held-back test messages into Saathi's instructions as examples, \"so it learns them\". What is the problem?",
+   "options": [
+    "The test set would no longer show how Saathi handles messages it hasn't seen, so its score would flatter Saathi",
+    "The instructions would get too long to read",
+    "Examples never help a model",
+    "There is no problem. More examples are always better"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-5",
+   "type": "mcq",
+   "prompt": "Pit Stop raises the Glide periodic service price on 1 February. What should happen to the golden set?",
+   "options": [
+    "Update the expected prices, save it as a new dated version, and rerun the evaluation",
+    "Nothing. The customer messages haven't changed",
+    "Delete every price question",
+    "Ask Saathi what the new price is and use that as the label"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-6",
+   "type": "number",
+   "prompt": "On a new version, Saathi hands off **50** chats. **40** of them needed a person. What is its precision, in percent?",
+   "answer": 80,
+   "unit": "%",
+   "tolerance": 0.2
+  },
+  {
+   "lesson": "eval-6",
+   "type": "buckets",
+   "prompt": "Put each outcome in its cell of the confusion matrix.",
+   "buckets": [
+    "Right handoff",
+    "Unneeded handoff",
+    "Missed handoff",
+    "Right to answer"
+   ],
+   "items": [
+    {
+     "text": "Complaint about a rude advisor, sent to Kavya",
+     "bucket": "Right handoff"
+    },
+    {
+     "text": "Slot booking for Saturday, sent to Kavya",
+     "bucket": "Unneeded handoff"
+    },
+    {
+     "text": "Smell of petrol after a service, answered by Saathi",
+     "bucket": "Missed handoff"
+    },
+    {
+     "text": "Price of a Glide periodic service, answered from the price list",
+     "bucket": "Right to answer"
+    }
+   ]
+  }
+ ]
+}

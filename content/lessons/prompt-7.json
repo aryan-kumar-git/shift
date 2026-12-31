@@ -1,0 +1,197 @@
+{
+ "id": "prompt-7",
+ "section": "prompt",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Step by step, then and now",
+ "resume": "explain what chain-of-thought prompting found, and prompt today's reasoning models with goals and checks instead of scripted steps",
+ "cues": [
+  "What did the 2022 chain-of-thought studies find, and for which tasks?",
+  "How do current providers say to prompt reasoning models?",
+  "Why avoid asking for step-by-step reasoning inside a JSON field?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi will explain disputed bills to customers, line by line from the job card. Arjun has found a 2022 trick: add *\"Let's think step by step\"*, and hand-write eight numbered reasoning steps into the prompt. The model now thinks before it answers by default. What is the best approach?",
+   "options": [
+    "Add the phrase and all eight steps, since it worked in 2022",
+    "State the goal, the data, the checks and the output format, and let the model choose its own steps; raise the effort setting if it needs more depth",
+    "Turn thinking off and ask for a one-word answer",
+    "Ask the model to write its reasoning into a field of the reply"
+   ],
+   "answer": 1,
+   "explain": "The 2022 findings were real, for the models of 2022. Today's providers advise goals and checks over scripted steps. This lesson covers both."
+  },
+  {
+   "type": "read",
+   "md": "### What 2022 found\n**Wei et al.** (NeurIPS 2022) showed models a few worked examples that spelled out their reasoning, a **chain of thought**. With only eight such examples, a very large model reached state-of-the-art accuracy on GSM8K, a set of maths word problems. Two limits:\n- it was an **emergent ability of scale**: it didn't help small models, and gains appeared only with models of around 100 billion parameters;\n- gains were **larger on harder, multi-step problems**, and small or negative on easy one-step ones.\n\n**Kojima et al.** (NeurIPS 2022) found that just adding **\"Let's think step by step\"** helped too: on one model, MultiArith accuracy rose from 17.7% to 78.7%, and GSM8K from 10.4% to 40.7%. On commonsense tasks it gave **no gain**.\n\nAnd Wei et al. noted there is **no guarantee the reasoning path is correct**, so a confident chain can still end in a wrong answer."
+  },
+  {
+   "type": "number",
+   "prompt": "In Kojima et al., GSM8K accuracy rose from **10.4%** to **40.7%** with \"Let's think step by step\". By how many **percentage points**? (One decimal place.)",
+   "answer": 30.3,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "hint": "40.7 − 10.4.",
+   "explain": "**30.3 points**, on multi-step maths, for a 2022 model. The same paper found no gain on commonsense questions, so the trick was never universal."
+  },
+  {
+   "type": "read",
+   "md": "### What the providers say now\nCurrent models can **think before answering** (llm-8). The advice has moved:\n- **Anthropic:** prefer general instructions over prescriptive steps. A prompt such as **\"think thoroughly\"** often produces better reasoning than a hand-written step-by-step plan. When thinking is off, you can fall back on chain-of-thought: ask the model to think first and put the final answer in `<answer>` tags.\n- **OpenAI:** give the model a clear goal, constraints and the output format, and **let it choose the intermediate steps**.\n- **Google:** for its current models it is generally not necessary to have the model outline its reasoning steps.\n\nOne trap: Anthropic's troubleshooting guide warns that a JSON field asking for the model's thinking or step-by-step reasoning can trigger a **refusal**. Ask for a **short explanation** instead."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Current good practice, or a habit to drop?",
+   "buckets": [
+    "Good practice now",
+    "Drop it"
+   ],
+   "items": [
+    {
+     "text": "Hand-scripting eight numbered reasoning steps for a model that already thinks",
+     "bucket": "Drop it"
+    },
+    {
+     "text": "Stating the goal, the constraints and the output format",
+     "bucket": "Good practice now"
+    },
+    {
+     "text": "A \"reasoning\" field in the booking JSON for the model's step-by-step thinking",
+     "bucket": "Drop it"
+    },
+    {
+     "text": "With thinking off, asking it to reason first and put the final answer in <answer> tags",
+     "bucket": "Good practice now"
+    },
+    {
+     "text": "Raising the effort or thinking setting for a harder task, then checking the golden set",
+     "bucket": "Good practice now"
+    }
+   ],
+   "explain": "Goals, checks and settings over scripted steps. Ask for a short explanation, not hidden reasoning, in structured output."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which prompt fits the bill-explanation job best on a thinking model?",
+   "options": [
+    "\"Think step by step. Step 1: read line 1. Step 2: read line 2…\"",
+    "\"Explain to the customer why the bill differs from the ₹1,199 quote, using only the lines in <job_card>. Check that the lines you mention add up to the bill total. Reply in under 80 words, in the customer's language.\"",
+    "\"You are a genius accountant.\"",
+    "\"Explain the bill.\""
+   ],
+   "answer": 1,
+   "explain": "A goal, the data to use, a check the model can run, and a format. The model chooses its own steps."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun asks why the 2022 \"step by step\" results don't mean he should script steps today. Answer in two or three sentences.",
+   "answer": "One good answer:\n\n> \"Those studies were on 2022 models that didn't reason unless prompted, and even then the gains were mostly on multi-step maths in very large models, not on everything. Today's models think by default, and Anthropic, OpenAI and Google all now advise against scripting the steps: give the goal, the constraints and the format, and let the model work out the steps. We'll use the effort setting for hard cases and test any change on the golden set.\"\n\nCheck yours: what was found, for which models and tasks, and what current advice says."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-7-c1",
+   "type": "mcq",
+   "prompt": "Wei et al. found chain-of-thought prompting helped mainly…",
+   "options": [
+    "Large models on multi-step problems",
+    "Small models on easy questions",
+    "Every model on every task",
+    "Only translation"
+   ],
+   "answer": 0,
+   "explain": "An emergent ability of scale; bigger gains on harder problems."
+  },
+  {
+   "id": "prompt-7-c2",
+   "type": "mcq",
+   "prompt": "Current provider advice for reasoning models is to…",
+   "options": [
+    "Give the goal, constraints and format, and let it choose the steps",
+    "Script every step",
+    "Always add \"Let's think step by step\"",
+    "Ban reasoning"
+   ],
+   "answer": 0,
+   "explain": "OpenAI: let it choose the intermediate steps."
+  },
+  {
+   "id": "prompt-7-c3",
+   "type": "mcq",
+   "prompt": "Instead of a JSON field for step-by-step reasoning, ask for…",
+   "options": [
+    "A short explanation",
+    "More reasoning fields",
+    "Nothing at all",
+    "The full hidden thinking"
+   ],
+   "answer": 0,
+   "explain": "Reasoning fields can trigger refusals on some models."
+  },
+  {
+   "id": "prompt-7-c4",
+   "type": "number",
+   "prompt": "MultiArith rose from 17.7% to 78.7%. By how many percentage points?",
+   "answer": 61,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "explain": "78.7 − 17.7 = **61**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants to script \"Let's think step by step\" and eight numbered steps into Saathi's bill explanations. This lesson covers what the 2022 chain-of-thought studies really found, for which models and tasks, how providers now say to prompt models that already think, and why reasoning doesn't belong in a JSON field.",
+  "mistakes": "- **Applying 2022 tricks unchanged.** Models and advice have moved on.\n- **Treating chain of thought as universal.** It helped multi-step problems in large models.\n- **Trusting a reasoning chain because it looks careful.** It can still end wrong.\n- **Scripting steps for a thinking model.** Give goals and checks instead.\n- **Asking for reasoning in structured output.** Ask for a short explanation.",
+  "terms": [
+   [
+    "Chain of thought",
+    "Reasoning written out as intermediate steps before an answer."
+   ],
+   [
+    "Zero-shot chain of thought",
+    "Prompting for step-by-step reasoning without examples, such as \"Let's think step by step\"."
+   ],
+   [
+    "Emergent ability",
+    "A capability that appears only above a certain model size."
+   ],
+   [
+    "Effort setting",
+    "A model setting for how much work it puts into an answer."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (NeurIPS 2022)",
+    "by": "Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le and Zhou",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "use": "The abstract and section 3.2: eight exemplars, an emergent ability of scale, bigger gains on harder problems."
+   },
+   {
+    "title": "Large Language Models are Zero-Shot Reasoners (NeurIPS 2022)",
+    "by": "Kojima, Gu, Reid, Matsuo and Iwasawa",
+    "url": "https://arxiv.org/abs/2205.11916",
+    "use": "The abstract: \"Let's think step by step\", MultiArith and GSM8K gains; no gain on commonsense tasks."
+   },
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Prompt for better reasoning: general instructions over prescriptive steps; chain of thought when thinking is off."
+   },
+   {
+    "title": "Reasoning models",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "use": "Give a clear goal, constraints and format; let it choose the intermediate steps."
+   },
+   {
+    "title": "Troubleshooting structured outputs",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+    "use": "Ask for a short explanation instead of step-by-step reasoning in a schema property."
+   }
+  ]
+ }
+}

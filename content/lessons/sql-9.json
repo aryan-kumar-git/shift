@@ -1,0 +1,198 @@
+{
+ "id": "sql-9",
+ "section": "sql",
+ "gear": 3,
+ "minutes": 14,
+ "title": "LAG, LEAD and month-on-month change",
+ "resume": "compare each month with the one before using LAG and LEAD, work out percent change without integer division, and smooth a trend with a moving average",
+ "cues": [
+  "What does LAG return on the first row?",
+  "Why write 100.0 and not 100 in a percent change?",
+  "Which rows does ROWS BETWEEN 2 PRECEDING AND CURRENT ROW cover?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop sold **179** bikes in September and **272** in October. What is the month-on-month change?",
+   "options": [
+    "About +52%",
+    "About +34%",
+    "+93%",
+    "+272%"
+   ],
+   "answer": 0,
+   "explain": "(272 − 179) ÷ 179 = 0.52, so about +52%. Divide by the earlier month. +34% divides by October, and +93 is the change in bikes, not a percentage."
+  },
+  {
+   "type": "read",
+   "md": "### LAG looks one row back\nThe SQLite docs: `lag(expr)` \"returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL.\" `LEAD` is the mirror image: the next row.\n```\nSELECT month, units,\n       LAG(units) OVER (ORDER BY month) AS prev_units\nFROM monthly;\n```\nThe ORDER BY inside OVER decides which row counts as \"previous\"."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **month**, **units** (number of sales) and **prev_units** (the month before's units) in **month order**.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n)\nSELECT month, units,\n       \nFROM monthly\nORDER BY month;",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n)\nSELECT month, units, LAG(units) OVER (ORDER BY month) AS prev_units FROM monthly ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "LAG(units) OVER (ORDER BY month) AS prev_units.",
+   "explain": "12 rows. January's prev_units is NULL because it is the first row. October shows 272 against 179."
+  },
+  {
+   "type": "read",
+   "md": "### Percent change, with 100.0\n```\nROUND(100.0 * (units - LAG(units) OVER (ORDER BY month))\n      / LAG(units) OVER (ORDER BY month), 1)\n```\nThe SQLite docs: \"Integer divide yields an integer result, truncated toward zero.\" Write `100` instead of `100.0` and October shows **51.0** instead of **52.0**; every month is cut toward zero.\n\nJanuary stays NULL: \"All operators generally evaluate to NULL when any operand is NULL\"."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **month**, **units** and **pct_change**: the percent change from the month before, **rounded to 1 decimal**, in **month order**.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n)\nSELECT month, units,\n       ROUND(  , 1) AS pct_change\nFROM monthly\nORDER BY month;",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n)\nSELECT month, units, ROUND(100.0 * (units - LAG(units) OVER (ORDER BY month)) / LAG(units) OVER (ORDER BY month), 1) AS pct_change FROM monthly ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "100.0 * (units - LAG(units) OVER (ORDER BY month)) / LAG(units) OVER (ORDER BY month).",
+   "explain": "October is +52.0% and December −21.5%; January is NULL. With 100 instead of 100.0 you would see 51.0 and −21.0."
+  },
+  {
+   "type": "sql",
+   "prompt": "Which months sold **fewer** bikes than the month before? Show **month**, **units** and **prev_units**, in month order.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n),\nwith_prev AS (\n  SELECT month, units,\n         LAG(units) OVER (ORDER BY month) AS prev_units\n  FROM monthly\n)\nSELECT month, units, prev_units\nFROM with_prev\nWHERE ",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n), with_prev AS (SELECT month, units, LAG(units) OVER (ORDER BY month) AS prev_units FROM monthly) SELECT month, units, prev_units FROM with_prev WHERE units < prev_units ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "WHERE units < prev_units ORDER BY month. The LAG has to sit in a CTE, because window functions are not allowed in WHERE.",
+   "explain": "Six months: February, April, July, August, November and December. January drops out: SQLite excludes rows where WHERE \"evaluates to either false or NULL\", and 156 < NULL is NULL."
+  },
+  {
+   "type": "read",
+   "md": "### A moving average needs a frame\n```\nAVG(revenue) OVER (ORDER BY month\n                   ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)\n```\nThe SQLite docs: with ROWS, boundaries \"are determined by counting individual rows relative to the current row\". So this averages the current month and the two rows before it. Near the start there are fewer rows: the boundary becomes \"the first row of the partition\", so January averages one month and February two.\n\n> LAG and ROWS count **rows**, not months. Tourer 300 sold at Pit Stop Ahmedabad in only five months, so on its October row LAG returns **April**. Check for missing months first."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **month**, **revenue** and **avg_3m**: the average revenue of that month and the two before it (January averages one month and February two), **rounded to a whole rupee** with ROUND( ), in month order.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue,\n       ROUND(AVG(revenue) OVER (  )) AS avg_3m\nFROM monthly\nORDER BY month;",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue, ROUND(AVG(revenue) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) AS avg_3m FROM monthly ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW).",
+   "explain": "December's 3-month average is ₹2,18,82,000. October's jump lifts the line more gently than the raw figure: ₹1,86,39,667 against ₹2,51,35,000."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of a month-on-month percent-change query in order.",
+   "items": [
+    "Group sales into one row per month in a CTE",
+    "Add LAG(units) OVER (ORDER BY month) as the previous month",
+    "Work out 100.0 * (units - prev) / prev",
+    "Round to 1 decimal and sort by month"
+   ],
+   "explain": "Group first, then look back, then divide, then tidy. Each step needs the one before."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera sees **+52%** in October and wants to plan next October's stock at double. What would you check before agreeing? Answer in three short points.",
+   "answer": "One strong answer:\n\n> 1. Revenue agrees: +48.2% in October, and the 3-month average rises more gently.\n> 2. It did not last: November fell 9.6% and December 21.5%, though both stayed above September.\n> 3. We have one year of data, so we cannot tell a yearly pattern from a one-off. I would want last year's October before planning on it.\n\nCheck yours: a second measure, what happened next, and how much history you have."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-9-c1",
+   "type": "mcq",
+   "prompt": "On the first row of its partition, LAG(x) returns…",
+   "options": [
+    "NULL",
+    "Zero",
+    "The current row's x",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "There is no previous row."
+  },
+  {
+   "id": "sql-9-c2",
+   "type": "number",
+   "prompt": "Revenue was ₹1,69,56,500 in September and ₹2,51,35,000 in October. Month-on-month change in %, to 1 decimal?",
+   "answer": 48.2,
+   "unit": "percent",
+   "tolerance": 0.1,
+   "explain": "8,178,500 ÷ 16,956,500 = 48.2%."
+  },
+  {
+   "id": "sql-9-c3",
+   "type": "mcq",
+   "prompt": "In SQLite, what does `100 * 93 / 179` give?",
+   "options": [
+    "51, with the decimals dropped",
+    "51.96",
+    "52",
+    "NULL"
+   ],
+   "answer": 0,
+   "explain": "Whole numbers divide to a whole number. Write 100.0."
+  },
+  {
+   "id": "sql-9-c4",
+   "type": "mcq",
+   "prompt": "On monthly rows, ROWS BETWEEN 2 PRECEDING AND CURRENT ROW averages…",
+   "options": [
+    "This month and the two rows before it",
+    "Only the two months before",
+    "Every month so far",
+    "The whole year"
+   ],
+   "answer": 0,
+   "explain": "Three rows, fewer at the start."
+  }
+ ],
+ "study": {
+  "intro": "Pit Stop sold 179 bikes in September and 272 in October, and Meera wants to know what that means. This lesson covers LAG and LEAD for the previous and next row, percent change with 100.0 so integer division does not cut the answer, months that fell, and a 3-month moving average with a ROWS frame, plus the missing-month trap.",
+  "mistakes": "- **Dividing by the wrong month.** Change ÷ the earlier month.\n- **Integer division.** `100 * a / b` drops decimals; write `100.0`.\n- **Filtering on LAG in WHERE.** Put the LAG in a CTE, then filter.\n- **Assuming LAG means last month.** It means the previous row; check for missing months.\n- **No PARTITION BY for per-dealer change.** Without it, one dealer's January compares with another dealer's December.",
+  "terms": [
+   [
+    "LAG(x)",
+    "The value of x on the previous row in the window order; NULL on the first row."
+   ],
+   [
+    "LEAD(x)",
+    "The value of x on the next row; NULL on the last row."
+   ],
+   [
+    "Month-on-month change",
+    "100.0 × (this month − last month) ÷ last month."
+   ],
+   [
+    "Frame",
+    "The rows an aggregate window function reads, such as ROWS BETWEEN 2 PRECEDING AND CURRENT ROW."
+   ],
+   [
+    "Moving average",
+    "The average over a sliding frame of rows, to smooth a trend."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Window Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/windowfunctions.html",
+    "use": "lag() and lead(), NULL on the first or last row; ROWS frames counted in rows; the frame start near the first row."
+   },
+   {
+    "title": "SQL Language Expressions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_expr.html",
+    "use": "\"Integer divide yields an integer result, truncated toward zero\"; operators with a NULL operand give NULL."
+   },
+   {
+    "title": "The SELECT Statement",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "WHERE keeps only rows that evaluate to true; false or NULL rows are excluded."
+   },
+   {
+    "title": "Swiggy Business Analyst Interview Questions & Experience Guide (candidate reports, secondary)",
+    "by": "Board Infinity discussion forum",
+    "url": "https://discuss.boardinfinity.com/t/swiggy-business-analyst-interview-questions-experience-guide/23579",
+    "use": "Candidates report \"Write a query for a rolling sum.\" in Swiggy business analyst rounds."
+   }
+  ]
+ }
+}

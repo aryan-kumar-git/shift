@@ -1,0 +1,166 @@
+{
+ "id": "gov-9",
+ "section": "gov",
+ "gear": 3,
+ "minutes": 12,
+ "title": "A card for Saathi",
+ "resume": "write a one-page model or system card covering intended use, out-of-scope uses, results by group, and caveats",
+ "cues": [
+  "What is a model card?",
+  "Name four sections of a model card.",
+  "Why does \"out-of-scope use\" matter?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A second Pit Stop branch wants to reuse Saathi for **insurance claim advice**. Nothing written down says what Saathi was built and tested for. What would have prevented the confusion?",
+   "options": [
+    "A bigger model",
+    "A short document stating Saathi's intended use, what it is not for, and how it was tested, including by group",
+    "A longer system prompt",
+    "More tools"
+   ],
+   "answer": 1,
+   "explain": "That document is a model card, or for a whole product, a system card."
+  },
+  {
+   "type": "read",
+   "md": "### Model cards\nMitchell and colleagues proposed **model cards** in 2019: short documents that go with a trained model, giving **benchmarked evaluation in a variety of conditions**, such as across different groups, and disclosing **the context the model is intended to be used in**.\n\nTheir sections:\n- **Model details**\n- **Intended use**: primary uses, primary users, and **out-of-scope** uses\n- **Factors**: the groups and conditions that matter\n- **Metrics** and **evaluation data**\n- **Training data**\n- **Quantitative analyses**: results by group and by combinations of groups\n- **Ethical considerations**\n- **Caveats and recommendations**\n\nSaathi uses another company's model, so Pit Stop writes a card for **its system**: the prompt, retrieval, tools and tests together."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which card section does each line belong in?",
+   "buckets": [
+    "Intended use",
+    "Out-of-scope",
+    "Quantitative analyses",
+    "Caveats"
+   ],
+   "items": [
+    {
+     "text": "Job status, prices and bookings for Pit Stop Dwarka customers",
+     "bucket": "Intended use"
+    },
+    {
+     "text": "Insurance claim advice and repair diagnosis",
+     "bucket": "Out-of-scope"
+    },
+    {
+     "text": "Correct answers: English 95%, Hindi 84%, Hinglish 88%",
+     "bucket": "Quantitative analyses"
+    },
+    {
+     "text": "Prices are only as current as the last indexed price list",
+     "bucket": "Caveats"
+    },
+    {
+     "text": "Safety handoff recall 92 of 100 on the golden set",
+     "bucket": "Quantitative analyses"
+    }
+   ],
+   "explain": "A good card makes misuse obvious and makes the gaps visible."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which line is most important for stopping the insurance-advice reuse?",
+   "options": [
+    "Model details",
+    "Out-of-scope uses: \"insurance claim advice\"",
+    "Training data",
+    "The model's release date"
+   ],
+   "answer": 1,
+   "explain": "Out-of-scope uses tell the next team, clearly, what it was not built or tested for."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the four most important lines of Saathi's card: intended use, out-of-scope, results by group, and one caveat.",
+   "answer": "One good set:\n\n> **Intended use:** answering Pit Stop Dwarka customers about job status, prices, free slots and bookings, in English, Hindi and Hinglish.\n> **Out of scope:** repair diagnosis, insurance or warranty decisions, payments, and any use at another branch without retesting.\n> **Results (golden set v3, Dec 2026):** correct answers 95% English, 84% Hindi, 88% Hinglish; safety handoff recall 92 of 100.\n> **Caveat:** prices are as current as the last indexed list; Hindi accuracy is below English and is being improved.\n\nCheck yours: specific, dated, broken down by group, and honest about gaps."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-9-c1",
+   "type": "mcq",
+   "prompt": "A model card is…",
+   "options": [
+    "A short document on a model's intended use and evaluation, including by group",
+    "A licence key",
+    "A training dataset",
+    "A price list"
+   ],
+   "answer": 0,
+   "explain": "Mitchell et al., 2019."
+  },
+  {
+   "id": "gov-9-c2",
+   "type": "mcq",
+   "prompt": "Which section tells the next team what the system was not built for?",
+   "options": [
+    "Out-of-scope uses",
+    "Model details",
+    "Training data",
+    "Metrics"
+   ],
+   "answer": 0,
+   "explain": "Part of intended use."
+  },
+  {
+   "id": "gov-9-c3",
+   "type": "mcq",
+   "prompt": "Model cards ask for quantitative results broken down by…",
+   "options": [
+    "Groups and combinations of groups",
+    "Day of the week",
+    "Server",
+    "Price"
+   ],
+   "answer": 0,
+   "explain": "Including intersectional results."
+  },
+  {
+   "id": "gov-9-c4",
+   "type": "mcq",
+   "prompt": "Saathi uses another company's model. Pit Stop should document…",
+   "options": [
+    "Its whole system: prompt, retrieval, tools and tests",
+    "Nothing; the model maker does it",
+    "Only the model name",
+    "Only the price"
+   ],
+   "answer": 0,
+   "explain": "A system card."
+  }
+ ],
+ "study": {
+  "intro": "A second branch wants to reuse Saathi for insurance advice, and nothing says what Saathi was built and tested for. This lesson covers model cards (Mitchell et al., 2019): their sections, why intended and out-of-scope uses and results broken down by group matter, and how Pit Stop writes a card for its whole system.",
+  "mistakes": "- **No out-of-scope list.** The next team will guess.\n- **Only the overall score.** Break it down by group.\n- **Undated results.** Say which test and when.\n- **Hiding the gaps.** Caveats build trust.\n- **Relying only on the model maker's card.** Document your own system.",
+  "terms": [
+   [
+    "Model card",
+    "A short document on a model's intended use, evaluation and limits."
+   ],
+   [
+    "System card",
+    "The same idea for a whole product built around a model."
+   ],
+   [
+    "Intended use",
+    "What the system was built and tested for."
+   ],
+   [
+    "Out-of-scope use",
+    "Uses it was not built or tested for."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Model Cards for Model Reporting (FAT* 2019)",
+    "by": "Mitchell et al.",
+    "url": "https://arxiv.org/abs/1810.03993",
+    "use": "Model cards: evaluation across groups, intended context of use, and the section list."
+   }
+  ]
+ }
+}

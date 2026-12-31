@@ -1,0 +1,69 @@
+{
+ "id": "td-09",
+ "title": "Should Saathi become an agent?",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The decision meeting\nArjun wants Saathi to become an agent. Meera has asked you for a recommendation. A good one covers:\n1. **The job:** which task needs flexible steps, and which don't.\n2. **The cost:** tokens, time and review effort.\n3. **The controls:** narrow tools, least-privilege accounts, approval for side effects.\n4. **The evidence:** repeated trials, pass^k against a bar agreed in advance.\n5. **The decision:** yes, no, or a bounded trial.\n\nInterviewers ask this too: *\"When would you not use an agent?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera: *\"Why can't we just tell the AI not to do anything risky?\"* Answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"Because instructions can be overridden: a planted message or a simple mistake can make the model try something we told it not to. So we make risky actions impossible instead: Saathi's account in ServiceDesk can't cancel or refund, and anything with money attached waits for Kavya to approve.\"\n\nCheck yours: why prompts aren't enough, and controls outside the model."
+  },
+  {
+   "type": "speak",
+   "prompt": "Give Meera your recommendation out loud: the job, the cost, the controls, the evidence and your decision.",
+   "seconds": 120,
+   "rubric": [
+    "Kept routine jobs on the fixed workflow",
+    "Named one job where an agent may earn its place",
+    "Stated the cost, about four times the tokens, as an estimate",
+    "Named controls: narrow tools, limited accounts, approval for side effects",
+    "Asked for repeated trials and pass^k against a bar set first",
+    "Ended with a clear, bounded decision"
+   ],
+   "model": "\"Most of what Saathi does, job status, prices, simple bookings, follows the same steps every time, so it stays as the fixed workflow we have. It's cheaper, faster and easy to test.\n\nThe one job where an agent could help is fleet planning: six bikes, different jobs, spread around the riders' shifts. The steps there depend on what each one finds.\n\nIt will cost more: Anthropic reports agents using about four times the tokens of a chat, so budget for that, plus slower replies.\n\nControls: three narrow tools, a ServiceDesk account that can book but can't cancel or refund, a step limit, and Kavya approves every plan before it's booked.\n\nEvidence: we run each of ten real fleet requests five times and grade the bookings it creates. If at least nine of the ten requests succeed on all five runs, we try it with two fleet customers for a month.\n\nSo: no to a fully autonomous Saathi, yes to a bounded trial for fleet planning.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Arjun: *\"Our test got 90% on the first try. Why do we need five runs each?\"* Answer him out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Explained that agents vary from run to run",
+    "Used the arithmetic: 90% three times is about 73%",
+    "Distinguished \"at least once\" from \"every time\"",
+    "Tied it to how customers use it",
+    "Offered a practical plan, not a refusal",
+    "No jargon without explaining it"
+   ],
+   "model": "\"Because the same agent can give a different answer each time you run it. 90% on one try sounds great, but a fleet customer will use it three or four times a month. If each run is 90%, the chance all three go right is 0.9 times 0.9 times 0.9, about 73%, so roughly one customer in four hits a bad plan. Five runs each tells us how often it works every time, which is what customers feel. It's an afternoon of testing, and then we know.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Building effective agents (Dec 2024)",
+   "by": "Erik S. and Barry Zhang, Anthropic Engineering",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "use": "Simplest solution first; agents trade latency and cost for performance; stopping conditions."
+  },
+  {
+   "title": "How we built our multi-agent research system (Jun 2025)",
+   "by": "Anthropic Engineering",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "use": "Agents used about 4× the tokens of chat in Anthropic's research work."
+  },
+  {
+   "title": "Excessive Agency (LLM06:2025; LLM03:2026)",
+   "by": "OWASP GenAI Security Project, Top 10 for LLM Applications",
+   "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+   "use": "Limit functionality, permissions and autonomy; authorise in downstream systems."
+  },
+  {
+   "title": "Demystifying evals for AI agents (Jan 2026)",
+   "by": "Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe, Anthropic Engineering",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "use": "Repeated trials and pass^k."
+  }
+ ]
+}

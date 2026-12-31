@@ -1,0 +1,185 @@
+{
+ "id": "gov-2",
+ "section": "gov",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Risk tiers in the EU AI Act",
+ "resume": "place an AI system in the EU AI Act's four risk tiers and state the key dates, including the 2026 changes",
+ "cues": [
+  "What are the EU AI Act's four risk tiers?",
+  "Which tier is a customer-service chatbot usually in?",
+  "What did the Digital Omnibus change?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "In an interview for a global company, you're asked: *\"Under the EU AI Act, is a customer-service chatbot high-risk?\"* What is the best short answer?",
+   "options": [
+    "Yes, all AI is high-risk",
+    "Usually not: it sits in the transparency tier, so people must be told they are talking to an AI. It becomes high-risk only if used for a listed high-risk purpose",
+    "No rules apply to chatbots",
+    "Chatbots are banned"
+   ],
+   "answer": 1,
+   "explain": "The Act sorts systems by use, not by technology. A service chatbot's main duty is disclosure."
+  },
+  {
+   "type": "read",
+   "md": "### Four tiers\nThe EU's AI Act (Regulation (EU) 2024/1689) sorts AI systems by risk. The European Commission describes four levels:\n- **Unacceptable risk**: practices that are a clear threat to people's safety, livelihoods and rights are **banned**. The Commission now lists nine.\n- **High risk**: uses that can pose serious risks to health, safety or fundamental rights, such as in hiring, credit or critical infrastructure. These carry the heaviest duties.\n- **Transparency risk**: for example, people must be made aware that they are interacting with a machine when they talk to a chatbot.\n- **Minimal or no risk**: such as spam filters and AI in video games.\n\nIt is an EU law. Saathi, used only by Delhi customers, falls outside its scope: it would apply only if Saathi were offered in the EU or its output used there. But global employers and clients use its tiers as a common language, and interviewers ask about them."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which tier is most likely?",
+   "buckets": [
+    "Banned",
+    "High risk",
+    "Transparency",
+    "Minimal"
+   ],
+   "items": [
+    {
+     "text": "An AI that scores job applicants for a workshop chain",
+     "bucket": "High risk"
+    },
+    {
+     "text": "Saathi answering customers about bookings",
+     "bucket": "Transparency"
+    },
+    {
+     "text": "A spam filter on the service inbox",
+     "bucket": "Minimal"
+    },
+    {
+     "text": "An AI system that uses manipulative or deceptive techniques to distort people's decisions in ways that cause them significant harm",
+     "bucket": "Banned"
+    },
+    {
+     "text": "AI that decides who gets a vehicle loan",
+     "bucket": "High risk"
+    }
+   ],
+   "explain": "Hiring and credit decisions are classic high-risk uses. A service chatbot's main duty is to say it is an AI."
+  },
+  {
+   "type": "read",
+   "md": "### The dates, as amended in 2026\nThe Act entered into force on **1 August 2024**. Bans applied from **2 February 2025**, rules for general-purpose AI models from **2 August 2025**, and most of the Act from **2 August 2026**, including the chatbot disclosure in Article 50.\n\nIn 2026 the EU adopted the **Digital Omnibus on AI** (Regulation (EU) 2026/1744, in force 27 July 2026). It moved the high-risk rules:\n- high-risk systems listed in Annex III (such as hiring and credit): from 2 August 2026 to **2 December 2027**;\n- high-risk AI in regulated products (Annex I): to **2 August 2028**.\n\nIt also added a new ban on \"nudification\" apps, from 2 December 2026. Dates in older articles may be out of date; check the consolidated text."
+  },
+  {
+   "type": "number",
+   "prompt": "The high-risk rules for Annex III systems moved from **2 August 2026** to **2 December 2027**. How many months later is that?",
+   "answer": 16,
+   "unit": "months",
+   "tolerance": 0,
+   "hint": "August 2026 to August 2027 is 12 months; then to December.",
+   "explain": "12 + 4 = **16 months**. A requirement written in 2025 that says \"by August 2026\" now needs checking."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Answer the interviewer in two or three sentences: is a customer-service chatbot high-risk under the EU AI Act?",
+   "answer": "One good answer:\n\n> \"Usually not. A service chatbot sits in the transparency tier: since 2 August 2026, people must be told they're talking to an AI at the latest at the first interaction. It would become high-risk only if it were used for a listed purpose such as deciding on credit or hiring, and those rules now apply from December 2027 after the 2026 Omnibus.\"\n\nCheck yours: the tier, the duty, the condition for high-risk, and a current date."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-2-c1",
+   "type": "mcq",
+   "prompt": "The EU AI Act's four risk levels are…",
+   "options": [
+    "Unacceptable, high, transparency, minimal",
+    "Low, medium, high, critical",
+    "Green, amber, red, black",
+    "Public, internal, secret, banned"
+   ],
+   "answer": 0,
+   "explain": "Unacceptable-risk practices are banned."
+  },
+  {
+   "id": "gov-2-c2",
+   "type": "mcq",
+   "prompt": "A customer-service chatbot is usually in which tier?",
+   "options": [
+    "Transparency",
+    "High risk",
+    "Banned",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "People must be told they are interacting with an AI."
+  },
+  {
+   "id": "gov-2-c3",
+   "type": "mcq",
+   "prompt": "After the 2026 Digital Omnibus, Annex III high-risk rules apply from…",
+   "options": [
+    "2 December 2027",
+    "2 August 2026",
+    "1 August 2024",
+    "2 February 2025"
+   ],
+   "answer": 0,
+   "explain": "Moved from 2 August 2026."
+  },
+  {
+   "id": "gov-2-c4",
+   "type": "mcq",
+   "prompt": "Which use is a classic high-risk example?",
+   "options": [
+    "Deciding who gets a loan",
+    "A spam filter",
+    "A video game",
+    "Booking a slot"
+   ],
+   "answer": 0,
+   "explain": "Credit decisions affect people's rights and livelihoods."
+  }
+ ],
+ "study": {
+  "intro": "An interviewer asks whether a customer-service chatbot counts as high-risk under the EU AI Act. This lesson sets out the Act's four risk tiers, where a service chatbot usually sits and what that tier requires, the key dates since 2024, and how the 2026 Digital Omnibus moved the high-risk rules to December 2027 and August 2028.",
+  "mistakes": "- **Treating all AI as high-risk.** Tiers depend on the use.\n- **Quoting old dates.** The Omnibus moved high-risk rules.\n- **Forgetting disclosure.** Chatbots must say they are AI.\n- **Thinking it is Indian law.** It is EU law, used as a common language.\n- **Ignoring purpose drift.** A chatbot used for credit decisions changes tier.",
+  "terms": [
+   [
+    "EU AI Act",
+    "Regulation (EU) 2024/1689, the EU's risk-based AI law."
+   ],
+   [
+    "High-risk AI",
+    "Uses that can seriously affect health, safety or fundamental rights."
+   ],
+   [
+    "Transparency tier",
+    "Systems whose main duty is telling people they are dealing with AI."
+   ],
+   [
+    "Digital Omnibus on AI",
+    "Regulation (EU) 2026/1744, which moved the high-risk dates."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "AI Act",
+    "by": "European Commission, Shaping Europe's digital future (accessed 31 Dec 2026)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "use": "The four risk levels; banned practices; chatbots must make people aware they are interacting with a machine."
+   },
+   {
+    "title": "Article 113: Entry into force and application (consolidated text as at 27 Jul 2026)",
+    "by": "European Commission, AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "use": "Application dates, including the amended high-risk dates."
+   },
+   {
+    "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)",
+    "by": "EFTA, EEA-Lex",
+    "url": "https://www.efta.int/eea-lex/32026R1744",
+    "use": "The Digital Omnibus on AI, Regulation (EU) 2026/1744."
+   },
+   {
+    "title": "Article 50: Transparency obligations (consolidated text as at 27 Jul 2026)",
+    "by": "European Commission, AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+    "use": "Chatbot disclosure, at the latest at the first interaction."
+   }
+  ]
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "id": "rag-4",
+ "section": "rag",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Show where it came from",
+ "resume": "design answers that cite their sources, say when the answer isn't there, and get checked against the cited passage",
+ "cues": [
+  "What does a citation let a person check?",
+  "What does a citation feature guarantee, and what doesn't it?",
+  "What should Saathi say when the documents don't hold the answer?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi tells a customer *\"Your battery is covered under warranty for 3 years.\"* The customer comes to the counter. Rakesh asks: *\"Where did it get 3 years?\"* Nobody can tell. What would have helped?",
+   "options": [
+    "A longer reply",
+    "The reply pointing to the exact warranty clause it used, so anyone can check it",
+    "A friendlier tone",
+    "A bigger model"
+   ],
+   "answer": 1,
+   "explain": "Without a pointer to the source, every claim has to be taken on trust. With one, a person can check it in seconds."
+  },
+  {
+   "type": "read",
+   "md": "### Grounding and citations\nGoogle defines **grounding** as connecting model output to verifiable sources of information, and notes it gives **auditability** through links to sources.\n\nProviders now build citations in:\n- **Anthropic** has a Citations feature: switch it on for each document, and the reply comes back with the **exact passages** that support each claim. Anthropic says citations are **guaranteed to contain valid pointers** to the documents provided, and that the feature is significantly more likely to cite the most relevant quotes than asking for citations in the prompt.\n- **OpenAI**'s file search tool (in the Responses API) returns `file_citation` annotations naming the file. Its older Assistants API was shut down in August 2026.\n\nA valid pointer is not the same as a correct claim. The pointer guarantees the passage **exists in your documents**. Whether it really **supports** the sentence is still worth checking, as Kavya does in her weekly sample."
+  },
+  {
+   "type": "read",
+   "md": "### Answer only from the documents, or say so\nAnthropic's guide to reducing hallucinations lists the habits that go with citations:\n- **allow \"I don't know\"**: explicitly give the model permission to admit uncertainty;\n- **restrict it to the documents**: use only the information provided, not general knowledge;\n- **verify with citations**: if it can't find a supporting quote, it must **retract** the claim;\n- for long documents (over about 20,000 tokens), extract word-for-word quotes first.\n\nAnd its caution: these techniques **significantly reduce** hallucinations, but **don't eliminate** them.\n\nOne design catch: Anthropic's citations **can't be combined with structured outputs** in the same request. Saathi's chain (prompt-8) already splits the booking extraction from the written answer, so each call uses what it needs."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya checks **50** cited warranty answers. In **46**, the cited passage really supports the claim. What percent is that?",
+   "answer": 92,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "46 ÷ 50.",
+   "explain": "**92%** supported. All 50 pointed at real passages, but in 4 the passage didn't say what the reply claimed. Those 4 join the golden set."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Guaranteed by a citation feature, or still worth checking?",
+   "buckets": [
+    "Guaranteed",
+    "Still worth checking"
+   ],
+   "items": [
+    {
+     "text": "The cited passage exists in the documents Saathi was given",
+     "bucket": "Guaranteed"
+    },
+    {
+     "text": "The passage actually supports the sentence",
+     "bucket": "Still worth checking"
+    },
+    {
+     "text": "The document itself is current, not last year's policy",
+     "bucket": "Still worth checking"
+    },
+    {
+     "text": "Every claim in the reply has a citation",
+     "bucket": "Still worth checking"
+    }
+   ],
+   "explain": "The feature fixes the pointer. Truth, freshness and coverage are for your checks: the weekly sample, the index routine (next lesson) and the golden set."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A customer asks whether the Volt X battery is covered for flood damage. The warranty policy doesn't mention floods. What should Saathi say?",
+   "options": [
+    "\"Yes, floods are covered,\" since batteries usually are",
+    "That the warranty policy doesn't cover this question, and that a person will confirm at the counter or by 10 AM",
+    "\"No, floods are never covered\"",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "No supporting passage means no claim. Saying the document doesn't answer it, and handing it on, is the honest reply from eval-7."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the instruction lines that make Saathi's warranty answers grounded.",
+   "answer": "One good set:\n\n> \"Answer warranty questions only from the documents in <warranty_policy>. Every factual sentence must be supported by a passage you cite. If no passage answers the question, say the policy doesn't cover it and that Kavya or Rakesh will confirm by 10 AM. Never use general knowledge about warranties, because Pit Stop's terms differ from other makers'.\"\n\nCheck yours: the source, the citation rule, the \"not there\" reply, and the reason."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-4-c1",
+   "type": "mcq",
+   "prompt": "Grounding means…",
+   "options": [
+    "Connecting output to verifiable sources",
+    "Using a smaller model",
+    "Lowering temperature",
+    "Training on your data"
+   ],
+   "answer": 0,
+   "explain": "Google's definition; it also gives auditability through links to sources."
+  },
+  {
+   "id": "rag-4-c2",
+   "type": "mcq",
+   "prompt": "A citation feature guarantees…",
+   "options": [
+    "The cited passage exists in the provided documents",
+    "The claim is true",
+    "The document is current",
+    "Every sentence is cited"
+   ],
+   "answer": 0,
+   "explain": "Valid pointers, not verified truth."
+  },
+  {
+   "id": "rag-4-c3",
+   "type": "mcq",
+   "prompt": "If Saathi can't find a supporting passage, it should…",
+   "options": [
+    "Retract the claim and say the documents don't cover it",
+    "Answer from general knowledge",
+    "Guess",
+    "Cite the closest passage anyway"
+   ],
+   "answer": 0,
+   "explain": "Verify with citations; retract if no quote."
+  },
+  {
+   "id": "rag-4-c4",
+   "type": "number",
+   "prompt": "27 of 30 checked citations support their claim. Percent?",
+   "answer": 90,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "27 ÷ 30 = **90%**."
+  }
+ ],
+ "study": {
+  "intro": "Saathi promised a 3-year battery warranty, and nobody could tell where it came from. This lesson covers grounding and citations: answers that point to the exact passage they used, what a citation feature guarantees (a real passage) and what it doesn't (that the passage supports the claim), and how Saathi says when the documents don't hold the answer.",
+  "mistakes": "- **Answers with no source.** They can't be checked.\n- **Trusting a citation's existence as proof.** Check it supports the claim.\n- **Answering from general knowledge.** Pit Stop's terms differ.\n- **No \"not in the documents\" reply.** The model fills the gap.\n- **Assuming hallucinations are gone.** They are reduced, not removed.",
+  "terms": [
+   [
+    "Grounding",
+    "Connecting model output to verifiable sources."
+   ],
+   [
+    "Citation",
+    "A pointer from a claim to the passage that supports it."
+   ],
+   [
+    "Supported claim",
+    "A sentence whose cited passage actually says it."
+   ],
+   [
+    "Retraction",
+    "Withdrawing a claim that no passage supports."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Grounding overview",
+    "by": "Google Cloud, Agent Platform docs (accessed 31 Dec 2026)",
+    "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview",
+    "use": "Grounding as connecting output to verifiable sources; auditability."
+   },
+   {
+    "title": "Citations",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+    "use": "Exact passages per claim; guaranteed valid pointers; better than prompt-based citations; not combinable with structured outputs."
+   },
+   {
+    "title": "File search",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+    "use": "File search in the Responses API with file_citation annotations; Assistants retired."
+   },
+   {
+    "title": "Reduce hallucinations",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+    "use": "Allow \"I don't know\"; restrict to documents; verify with citations and retract; reduces but doesn't eliminate."
+   }
+  ]
+ }
+}

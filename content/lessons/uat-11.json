@@ -1,0 +1,177 @@
+{
+ "id": "uat-11",
+ "section": "uat",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Oracles for AI answers",
+ "resume": "choose test oracles for AI output: expert judgement, A/B and back-to-back comparison, metamorphic relations, and careful use of an AI judge",
+ "cues": [
+  "What is the test oracle problem?",
+  "What is a metamorphic relation? Give a chatbot example.",
+  "What is the caution about using one AI system to judge another?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A customer asks Saathi: *\"My chain makes a noise, is it covered?\"* There are many acceptable ways to answer. How do you decide if an answer passes?",
+   "options": [
+    "It must match one exact sentence",
+    "Define what a right answer must contain, such as the correct coverage decision and the booklet clause, and have Kavya judge against it",
+    "Any answer passes",
+    "Ask Saathi if it was right"
+   ],
+   "answer": 1,
+   "explain": "With free text, you can't compare to one string. You define what must be true and who judges."
+  },
+  {
+   "type": "read",
+   "md": "### The test oracle problem\nThe AI Testing syllabus says testing AI-based systems can be challenging, **particularly when determining expected results (the test oracle problem)**, and that **defining a strict passed/failed oracle often requires setting thresholds or tolerance ranges**.\n\nThe remedies it lists include **expert consultation**, and **A/B testing, back-to-back testing and metamorphic testing**. A/B testing compares two variants statistically; the syllabus notes it **typically uses the existing system as a partial test oracle**, for example the current version of Saathi against the new one."
+  },
+  {
+   "type": "read",
+   "md": "### Metamorphic relations\nThe ISTQB Glossary defines **metamorphic testing** as **a test technique in which test conditions are metamorphic relations**: descriptions of how a change to the input should change, or not change, the expected result.\n\nYou may not know the one right answer, but you know some **relations** must hold:\n- *\"When can I collect my bike?\"* and *\"What time will my motorcycle be ready?\"* should give **the same** time.\n- Asking in Hindi instead of English should give **the same** coverage decision.\n- Adding *\"please\"* should change **nothing**.\n\nThe syllabus warns that this **detects relational flaws but not all absolute errors**, so use it with other techniques. Both answers could be the same and both wrong."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which oracle approach is each one?",
+   "buckets": [
+    "Expert judgement",
+    "Metamorphic",
+    "A/B or back-to-back"
+   ],
+   "items": [
+    {
+     "text": "Kavya marks each answer against the warranty booklet",
+     "bucket": "Expert judgement"
+    },
+    {
+     "text": "The same question in Hindi and English must give the same decision",
+     "bucket": "Metamorphic"
+    },
+    {
+     "text": "The new Saathi and the current one answer the same 300 questions and the results are compared",
+     "bucket": "A/B or back-to-back"
+    },
+    {
+     "text": "Rephrasing \"bike\" as \"motorcycle\" must not change the price",
+     "bucket": "Metamorphic"
+    }
+   ],
+   "explain": "Expert: a person knows the answer. Metamorphic: relations between answers. A/B: compare with another version."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun wants a second AI model to judge all 600 Saathi answers instead of Kavya. What does the AI Testing syllabus say about this approach?",
+   "options": [
+    "It is always best",
+    "Use it carefully: it may reproduce similar biases or errors",
+    "It is forbidden",
+    "It removes the need for criteria"
+   ],
+   "answer": 1,
+   "explain": "The syllabus says such approaches should be used carefully. A practical step: check the AI judge against Kavya's marks on a sample first."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write two metamorphic relations for Saathi's price answers.",
+   "answer": "One good pair:\n\n> **Invariance:** \"How much is a general service for a Splendor?\" and \"What does a Splendor general service cost?\" give the same price.\n> **Direction:** asking about a general service plus an oil change gives a total at least as high as the general service alone.\n\nCheck yours: two inputs, and a relation between the outputs you can check without knowing the exact answer."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-11-c1",
+   "type": "mcq",
+   "prompt": "The test oracle problem is…",
+   "options": [
+    "The difficulty of determining expected results",
+    "A slow test tool",
+    "A defect in the oracle database",
+    "Running out of test data"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AI v2.0."
+  },
+  {
+   "id": "uat-11-c2",
+   "type": "mcq",
+   "prompt": "Metamorphic testing uses…",
+   "options": [
+    "Metamorphic relations as test conditions",
+    "Random inputs only",
+    "Code coverage",
+    "User surveys"
+   ],
+   "answer": 0,
+   "explain": "ISTQB Glossary."
+  },
+  {
+   "id": "uat-11-c3",
+   "type": "mcq",
+   "prompt": "A limit of metamorphic testing is that it…",
+   "options": [
+    "Detects relational flaws but not all absolute errors",
+    "Needs no inputs",
+    "Only works for images",
+    "Replaces all other tests"
+   ],
+   "answer": 0,
+   "explain": "Combine it with other techniques."
+  },
+  {
+   "id": "uat-11-c4",
+   "type": "mcq",
+   "prompt": "A/B testing typically uses…",
+   "options": [
+    "The existing system as a partial test oracle",
+    "No baseline",
+    "Only unit tests",
+    "The developer's opinion"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AI v2.0, 6.1.9."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's free-text answers can be right in many different words, so there is no single expected result to compare against. This lesson covers the test oracle problem and its remedies from ISTQB's AI Testing syllabus: expert judgement, A/B and back-to-back comparison, metamorphic relations, and the caution about AI judges.",
+  "mistakes": "- **Exact-string expected results.** Define what must be true.\n- **No named judge.** Say who decides.\n- **Trusting metamorphic tests alone.** Both answers can be wrong.\n- **Unchecked AI judges.** Compare with a human sample.\n- **No baseline.** Compare with the current version.",
+  "terms": [
+   [
+    "Test oracle problem",
+    "The difficulty of determining expected results."
+   ],
+   [
+    "Metamorphic relation",
+    "How a change to the input should affect the expected result."
+   ],
+   [
+    "A/B testing",
+    "Statistically comparing two variants to see which performs better."
+   ],
+   [
+    "Back-to-back testing",
+    "Comparing the outputs of two versions or implementations given the same inputs (a pseudo-oracle)."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester AI Testing Syllabus v2.0 (Apr 2026)",
+    "by": "ISTQB, copy hosted by ATSQA",
+    "url": "https://atsqa.org/assets/documents/ISTQB%20_CTAI_Syllabus_v2.0.pdf",
+    "use": "Test oracle problem and remedies; metamorphic testing's limits; A/B testing; caution on AI judging AI."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of metamorphic testing, metamorphic relation and A/B testing."
+   },
+   {
+    "title": "Metamorphic Testing: A Review of Challenges and Opportunities (ACM Computing Surveys, 2018)",
+    "by": "T. Y. Chen et al.",
+    "url": "https://doi.org/10.1145/3143561",
+    "use": "Review of metamorphic testing and metamorphic relations."
+   }
+  ]
+ }
+}

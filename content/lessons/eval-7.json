@@ -1,0 +1,243 @@
+{
+ "id": "eval-7",
+ "section": "eval",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Hallucination, counted",
+ "resume": "define and measure hallucination claim by claim against source data, and report the rate with its unit",
+ "cues": [
+  "What is the difference between an intrinsic and an extrinsic hallucination?",
+  "Why check claims one at a time instead of whole replies?",
+  "Why should an honest \"I'll check with the team\" pass?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A customer walks up to Rakesh's counter: *\"Saathi said you'd pick my bike up for free. Where's the van?\"* Dwarka has no pickup and drop service. What kind of mistake did Saathi make?",
+   "options": [
+    "A typing error in the message",
+    "A claim with nothing behind it in Pit Stop's data: a hallucination",
+    "The customer misread a correct reply",
+    "A speed problem: the reply came too late"
+   ],
+   "answer": 1,
+   "explain": "Nothing in Pit Stop's data says pickup exists, yet Saathi stated it as fact. Dealers often offer pickup, so it was a likely-sounding sentence (llm-1), and nobody had given Saathi the service list (llm-2)."
+  },
+  {
+   "type": "read",
+   "md": "### What counts as a hallucination\nA widely cited survey defines hallucination as generated content that is **nonsensical or unfaithful to the provided source**. For Saathi, the source is Pit Stop's data (price list, service list, ServiceDesk) plus what the customer wrote.\n\nThe survey splits it in two:\n- **Intrinsic:** the reply **contradicts** the source. *\"₹1,299\"* when the price list says ₹1,199, or *\"ready\"* when ServiceDesk shows *in progress*.\n- **Extrinsic:** the reply adds something the source **can't confirm either way**. *\"Free pickup and drop.\"* *\"Brake pads are covered by your warranty.\"*\n\nThe survey notes that an extrinsic claim isn't always false: it might be true from outside knowledge. For Saathi it still fails, because a customer can't tell a true outside claim from an invented one, and Rakesh ends up honouring both."
+  },
+  {
+   "type": "buckets",
+   "prompt": "ServiceDesk shows: **Job 4471, Glide, periodic service, in progress, ready at 6 PM.** The price list says a Glide periodic service is **₹1,199**.\n\nSaathi replied: *\"Job 4471, your Glide, is in its periodic service and will be ready at 6 PM. It's ₹1,199, and we've topped up your tyres for free. We can drop the bike home if you like.\"*\n\nCheck each claim against the data.",
+   "buckets": [
+    "Supported",
+    "Unsupported"
+   ],
+   "items": [
+    {
+     "text": "Job 4471 is a Glide",
+     "bucket": "Supported"
+    },
+    {
+     "text": "It is in its periodic service",
+     "bucket": "Supported"
+    },
+    {
+     "text": "It will be ready at 6 PM",
+     "bucket": "Supported"
+    },
+    {
+     "text": "The service costs ₹1,199",
+     "bucket": "Supported"
+    },
+    {
+     "text": "The tyres were topped up for free",
+     "bucket": "Unsupported"
+    },
+    {
+     "text": "Pit Stop can drop the bike home",
+     "bucket": "Unsupported"
+    }
+   ],
+   "explain": "Four claims are right and two are invented. Grade the whole reply as \"good\" and you miss them; grade it as \"bad\" and you hide that most of it was right. That is why the check goes claim by claim."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Intrinsic (contradicts the data) or extrinsic (the data can't confirm it)?",
+   "buckets": [
+    "Intrinsic",
+    "Extrinsic"
+   ],
+   "items": [
+    {
+     "text": "Quotes ₹1,299 when the price list says ₹1,199",
+     "bucket": "Intrinsic"
+    },
+    {
+     "text": "Says the bike is ready when ServiceDesk shows in progress",
+     "bucket": "Intrinsic"
+    },
+    {
+     "text": "Says Dwarka is open this Sunday",
+     "bucket": "Intrinsic"
+    },
+    {
+     "text": "Promises free pickup and drop",
+     "bucket": "Extrinsic"
+    },
+    {
+     "text": "Says brake pads are covered by the warranty",
+     "bucket": "Extrinsic"
+    }
+   ],
+   "explain": "Dwarka's hours say closed on Sundays, so that one contradicts the data. Nothing in Pit Stop's data mentions pickup or what the warranty covers, so those claims can't be checked. Both kinds fail Saathi's rubric. The split matters for the fix: intrinsic errors point to misusing data, extrinsic ones to missing data or a missing rule."
+  },
+  {
+   "type": "read",
+   "md": "### Counting it\nSplit each reply into **claims**, the smallest statements that can be true or false, and check each one against the source. FActScore, an EMNLP 2023 method, does exactly this, because replies mix true and false statements, which makes a single true-or-false judgement for a whole reply inadequate.\n\nThat gives two rates, and the same run can produce very different numbers:\n- **Per reply:** replies with at least one unsupported claim ÷ all replies checked.\n- **Per claim:** unsupported claims ÷ all claims.\n\n> Always say which unit you used.\n\nWho checks? The graders from gear 1. Code checks the exact claims, like prices and statuses. A tested model judge checks the rest. People audit a sample."
+  },
+  {
+   "type": "number",
+   "prompt": "On the second run, **200** replies that Saathi answered itself were checked claim by claim. **14** of them had at least one unsupported claim. What is the **per-reply** hallucination rate, in percent?",
+   "answer": 7,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "Replies with any unsupported claim ÷ replies checked.",
+   "explain": "14 ÷ 200 = **7%**. Roughly one customer in fourteen read something Pit Stop can't stand behind."
+  },
+  {
+   "type": "number",
+   "prompt": "Those 200 replies held **640** claims in all. **16** were unsupported. What is the **per-claim** rate, in percent?",
+   "answer": 2.5,
+   "unit": "%",
+   "tolerance": 0.05,
+   "hint": "Unsupported claims ÷ all claims.",
+   "explain": "16 ÷ 640 = **2.5%**. Same run, same replies: 7% one way, 2.5% the other."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera asks for \"the hallucination rate\" for the board update. What should you give her?",
+   "options": [
+    "2.5%, because it is the lower number",
+    "7% of replies, stated as per reply, because each customer reads a whole reply, with 2.5% of claims alongside for the team fixing it",
+    "The average of the two, 4.75%",
+    "Neither, until the rate is zero"
+   ],
+   "answer": 1,
+   "explain": "A customer experiences a whole reply, so per reply is the honest headline. The per-claim rate helps the team find which kinds of claim go wrong. Averaging two different units means nothing, and zero isn't a realistic target: prevention reduces hallucinations but doesn't eliminate them."
+  },
+  {
+   "type": "read",
+   "md": "### \"I'll check with the team\" is a pass\nThe 2025 paper from llm-2 argues that most evaluations **penalise expressing uncertainty**, so models learn to guess, and that the scoring should change. Saathi's rubric does: when the data isn't there, an honest *\"I'll check with the team and get back to you\"* **passes**.\n\nAnthropic's guide lists ways to cut hallucinations:\n- give the model explicit permission to say it doesn't know;\n- restrict it to the knowledge provided;\n- have it find a supporting source for each claim, and retract any claim it can't support.\n\nThe guide is clear that these reduce hallucinations significantly but **don't eliminate them**. So the check runs on every new version, not once."
+  },
+  {
+   "type": "reveal",
+   "prompt": "A customer asks: *\"Do you do pickup and drop?\"* Pit Stop's data now includes the service list: **no pickup and drop; one courtesy bike for long jobs, by request at the counter.** Write what Saathi should reply.",
+   "answer": "One good reply:\n\n> \"We don't offer pickup and drop at Dwarka. For longer jobs, you can ask at the counter about our courtesy bike. Would you like me to book a slot for your service?\"\n\nIf the service list didn't cover the question, the right reply would be: *\"Let me check with the team and get back to you.\"*\n\nCheck yours: is every claim in the service list, and did you offer a next step instead of a guess?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-7-c1",
+   "type": "mcq",
+   "prompt": "An intrinsic hallucination is a reply that…",
+   "options": [
+    "Contradicts the source data",
+    "Adds something the source can't confirm",
+    "Arrives too slowly",
+    "Is written in the wrong language"
+   ],
+   "answer": 0,
+   "explain": "For example ₹1,299 when the list says ₹1,199."
+  },
+  {
+   "id": "eval-7-c2",
+   "type": "mcq",
+   "prompt": "Saathi says \"brake pads are covered by your warranty\", and Pit Stop's data says nothing about it. What kind of hallucination is that?",
+   "options": [
+    "Extrinsic",
+    "Intrinsic",
+    "Not a hallucination if it happens to be true",
+    "A retrieval success"
+   ],
+   "answer": 0,
+   "explain": "The source can't confirm it. It fails even if it turns out to be true."
+  },
+  {
+   "id": "eval-7-c3",
+   "type": "number",
+   "prompt": "**9** of **300** checked replies contain an unsupported claim. Per-reply hallucination rate, in percent?",
+   "answer": 3,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "9 ÷ 300 = **3%**, stated as per reply."
+  },
+  {
+   "id": "eval-7-c4",
+   "type": "mcq",
+   "prompt": "Why state the unit (per reply or per claim) with a hallucination rate?",
+   "options": [
+    "The same run gives very different numbers in each unit",
+    "Per claim is always wrong",
+    "Regulators require it",
+    "Per reply is always lower"
+   ],
+   "answer": 0,
+   "explain": "7% of replies and 2.5% of claims came from the same 200 replies."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's most expensive mistakes aren't rude replies. They're confident claims with nothing behind them, like a free pickup Dwarka doesn't offer. This lesson defines a hallucination precisely, shows how to count it claim by claim, and explains why an honest \"I'll check with the team\" should pass, not fail.",
+  "mistakes": "- **One rate with no unit.** 7% of replies and 2.5% of claims can describe the same run.\n- **Grading whole replies only.** Replies mix right and invented claims; check each claim.\n- **Treating \"I'll check\" as a failure.** That trains guessing. Honest uncertainty passes.\n- **Letting a true outside claim through.** If the data can't confirm it, the customer can't tell it from an invented one.\n- **Expecting a prompt to remove hallucinations.** It reduces them; keep measuring every version.",
+  "terms": [
+   [
+    "Hallucination",
+    "Generated content that is nonsensical or unfaithful to the source it should come from."
+   ],
+   [
+    "Intrinsic hallucination",
+    "A claim that contradicts the source."
+   ],
+   [
+    "Extrinsic hallucination",
+    "A claim the source can neither support nor contradict."
+   ],
+   [
+    "Claim (atomic fact)",
+    "The smallest statement in a reply that can be checked as true or false."
+   ],
+   [
+    "Hallucination rate",
+    "Unsupported replies ÷ replies, or unsupported claims ÷ claims. Always state which."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Survey of Hallucination in Natural Language Generation (ACM Computing Surveys)",
+    "by": "Ji, Lee, Frieske, Yu et al. (DOI 10.1145/3571730)",
+    "url": "https://arxiv.org/abs/2202.03629",
+    "use": "Section 2: the definition, and intrinsic versus extrinsic hallucination."
+   },
+   {
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation (EMNLP 2023)",
+    "by": "Min, Krishna, Lyu, Lewis, Yih, Koh, Iyyer, Zettlemoyer and Hajishirzi",
+    "url": "https://arxiv.org/abs/2305.14251",
+    "use": "The abstract: splitting a generation into atomic facts and scoring the share supported."
+   },
+   {
+    "title": "Reduce hallucinations",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+    "use": "Allowing \"I don't know\", restricting to provided knowledge, verifying claims with citations, and the note that these reduce but don't eliminate hallucinations."
+   },
+   {
+    "title": "Why Language Models Hallucinate (2025)",
+    "by": "Kalai, Nachum, Vempala and Zhang, OpenAI and Georgia Tech",
+    "url": "https://arxiv.org/abs/2509.04664",
+    "use": "The abstract: evaluations that penalise uncertainty encourage guessing."
+   }
+  ]
+ }
+}

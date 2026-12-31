@@ -1,0 +1,215 @@
+{
+ "id": "product-8",
+ "section": "product",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Segment it",
+ "resume": "split a falling metric into segments and spot mix shift and Simpson's paradox",
+ "cues": [
+  "Which segments held steady and which fell?",
+  "Did the groups change, or only their shares?",
+  "Can a total point the opposite way from every group?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya splits the week's 70 Saathi bookings. Returning riders made about 60, as in every September week. New riders made 10, down from about 40. Where should the investigation go next?",
+   "options": [
+    "Returning riders, since they make most of the bookings",
+    "New riders: the whole fall of about 30 sits there, so look at what changed for them",
+    "Both groups equally",
+    "Nowhere, since 70 is close enough to 100"
+   ],
+   "answer": 1,
+   "explain": "Segmenting turned \"bookings fell\" into \"new-rider bookings fell\". That narrows the search a lot."
+  },
+  {
+   "type": "read",
+   "md": "### Is it everywhere, or in one place?\nSequoia's action plan: \"investigate whether the change is systemic across all dimensions or specific to some dimensions.\" Then: \"Examine behavioral changes by group (country, device, etc.) to determine whether the changes are localized, then examine the time at which you saw the metric change.\"\n\nAmplitude's guide names the usual splits for apps: app version (\"New app releases can introduce bugs or behavioral changes\"), operating system and platform (\"Issues might only affect iOS, Android, or web users\").\n\nFor Saathi, the useful splits are **customer type** (new or returning), **platform or version** (phone, WhatsApp version) and **channel** (how the rider found Pit Stop, and how they booked)."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which kind of split is each one?",
+   "buckets": [
+    "Customer type",
+    "Platform or version",
+    "Channel"
+   ],
+   "items": [
+    {
+     "text": "New riders against returning riders",
+     "bucket": "Customer type"
+    },
+    {
+     "text": "First-ever booking against a fifth booking",
+     "bucket": "Customer type"
+    },
+    {
+     "text": "Android phones against iPhones",
+     "bucket": "Platform or version"
+    },
+    {
+     "text": "Older WhatsApp versions against the current one",
+     "bucket": "Platform or version"
+    },
+    {
+     "text": "Found Pit Stop on Google against a forwarded number",
+     "bucket": "Channel"
+    },
+    {
+     "text": "Booked on Saathi against booked by phone",
+     "bucket": "Channel"
+    }
+   ],
+   "explain": "Pick the splits where a recent change could plausibly hit one group and not another."
+  },
+  {
+   "type": "number",
+   "prompt": "New-rider bookings through Saathi fell from **40** a week to **10**. By what percentage did they fall?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(40 − 10) ÷ 40.",
+   "explain": "**75%**. The total fell 30%, but inside one segment the fall is far steeper. Totals blur where the damage is."
+  },
+  {
+   "type": "read",
+   "md": "### Mix shift\nSequoia: \"A change in a mix over time is known as 'mix shift.'\" Its worked example: US users spend 10 minutes a day and the rest of the world 5. With 80% US users, the average is 9 minutes. When \"the U.S. now has a 20 percent share\", the average is 6 minutes, \"a decrease of 3 minutes per user that is due entirely to mix shift.\" No group changed; only the shares did.\n\nSequoia also notes that \"mix shift may be a strong factor in long-term changes, but likely will not be the source of changes week over week.\" Saathi's one-week fall is more likely a real change inside a group.\n\n### Simpson's paradox\nThe extreme case is a total that points the **opposite** way from every group. In autumn 1973, Berkeley admitted 44% of 8,442 male graduate applicants but only 35% of 4,321 women. Yet, as the Stanford Encyclopedia of Philosophy sums up Bickel, Hammel and O'Connell (*Science*, 1975), the authors \"were unable to detect a bias towards men in any individual department\", because \"women were more likely to apply to departments with lower acceptance rates\". The story that Berkeley was sued is a myth: it \"was never sued—it was merely afraid of being sued\" (Alex Reinhart). Pearson (1899) and Yule (1903) pointed out the effect before Simpson's 1951 paper gave it its name."
+  },
+  {
+   "type": "read",
+   "md": "### Saathi against the phone\nRakesh compares booking rates for price enquiries in a typical September week. These are the story's numbers:\n\n| Riders | Saathi enquiries | Saathi bookings | Phone enquiries | Phone bookings |\n|---|---|---|---|---|\n| New | 320 | 40 (12.5%) | 50 | 5 (10%) |\n| Returning | 100 | 60 (60%) | 150 | 75 (50%) |\n| Total | 420 | 100 | 200 | 80 (40%) |"
+  },
+  {
+   "type": "number",
+   "prompt": "Using the table, what is Saathi's overall booking rate, in percent, to one decimal place?",
+   "answer": 23.8,
+   "unit": "percent",
+   "tolerance": 0.5,
+   "hint": "Total Saathi bookings ÷ total Saathi enquiries.",
+   "explain": "100 ÷ 420 = **about 23.8%**, against 40% for the phone. Yet Saathi does better for new riders (12.5% against 10%) and for returning riders (60% against 50%)."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh: *\"Phone converts 40%, Saathi only 24%. Push riders to the phone.\"* What is the better reading?",
+   "options": [
+    "Rakesh is right, because the total is what matters",
+    "Saathi converts better for new and for returning riders; its total is lower because most of its enquiries come from new riders, who book less often",
+    "The table must contain an error",
+    "The phone is better for new riders only"
+   ],
+   "answer": 1,
+   "explain": "That is Simpson's paradox. About three quarters of Saathi's enquiries come from new riders, so its blend drags the total down. Compare like with like, segment by segment."
+  },
+  {
+   "type": "reveal",
+   "prompt": "New-rider bookings fell from 40 to 10. Which split would you ask Arjun for next, and what would each result tell you?",
+   "answer": "One good answer:\n\n> **Split:** new riders by WhatsApp version and phone type.\n> **If** the fall sits on older WhatsApp versions while new riders on the current version still book as usual, something changed for older versions: check what shipped on 11 October.\n> **If** every version fell equally, the cause is not technical: look at channel (fewer new riders arriving from Google?) and the season.\n\nArjun runs it: new riders on the current version book at their usual rate; on older versions, almost none have booked since 11 October.\n\nCheck yours: one split, and what each possible result would rule in or out."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-8-c1",
+   "type": "mcq",
+   "prompt": "Simpson's paradox is when…",
+   "options": [
+    "A trend in the total vanishes or reverses when the data are split into groups",
+    "A metric is tracked twice",
+    "A season ends early",
+    "Every group moves the same way as the total"
+   ],
+   "answer": 0,
+   "explain": "Berkeley 1973 is the classic case."
+  },
+  {
+   "id": "product-8-c2",
+   "type": "mcq",
+   "prompt": "At Berkeley in 1973, women's lower overall admission rate came mainly from…",
+   "options": [
+    "Applying more to departments with lower acceptance rates",
+    "A court ruling",
+    "Fewer departments being open to them",
+    "A data entry error"
+   ],
+   "answer": 0,
+   "explain": "Bickel, Hammel and O'Connell, *Science*, 1975. Berkeley was never sued."
+  },
+  {
+   "id": "product-8-c3",
+   "type": "number",
+   "prompt": "A segment fell from 40 to 10 bookings a week. Percentage fall?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "(40 − 10) ÷ 40 = **75%**."
+  },
+  {
+   "id": "product-8-c4",
+   "type": "mcq",
+   "prompt": "Mix shift means…",
+   "options": [
+    "The shares of groups changed while each group stayed the same",
+    "Every group got worse",
+    "The tracking broke",
+    "A competitor cut prices"
+   ],
+   "answer": 0,
+   "explain": "Sequoia, Part V."
+  }
+ ],
+ "study": {
+  "intro": "New and returning riders behave differently, so a total can hide where a drop sits. This lesson covers splitting Saathi's fall by customer type, WhatsApp version and channel, telling mix shift apart from a real change inside one group, and Simpson's paradox, using the 1973 Berkeley admissions data and a Saathi example.",
+  "mistakes": "- **Reading only the total.** Split it before you explain it.\n- **Splitting at random.** Pick splits a recent change could affect.\n- **Calling every shift a cause.** Ask whether the groups changed or only their shares.\n- **Comparing blends.** Compare channels segment by segment.\n- **Retelling the lawsuit.** Berkeley was never sued; it feared being sued.",
+  "terms": [
+   [
+    "Segment",
+    "A subgroup of users, such as new riders or riders on one WhatsApp version."
+   ],
+   [
+    "Mix shift",
+    "A change in the shares of groups over time, which moves the total even if no group changes."
+   ],
+   [
+    "Simpson's paradox",
+    "A trend in the total that vanishes or reverses when the data are split into groups."
+   ],
+   [
+    "Booking rate",
+    "Bookings divided by enquiries answered."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Analyzing Metric Changes Part VII: Action Plan",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/analyzing-metric-changes-part-vii-action-plan",
+    "use": "Systemic or specific to some dimensions; examine by group, then timing; mix shift rarely explains a week-over-week change."
+   },
+   {
+    "title": "Analyzing Metric Changes Part V: Mix Shift",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/metrics-mix-shift",
+    "use": "Definition of mix shift and the 9-to-6-minute worked example."
+   },
+   {
+    "title": "Debug metric spikes and dips (updated Oct 2026)",
+    "by": "Amplitude docs",
+    "url": "https://amplitude.com/docs/feature-experiment/troubleshooting/debug-metric-spikes-dips",
+    "use": "Segment by app version, operating system and platform."
+   },
+   {
+    "title": "Simpson's Paradox (revised Jun 2026)",
+    "by": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+    "use": "Definition of Simpson's paradox; no bias towards men in any Berkeley department; Pearson and Yule before Simpson."
+   },
+   {
+    "title": "Simpson's Paradox and Statistical Urban Legends: Gender Bias at Berkeley (2016)",
+    "by": "Alex Reinhart",
+    "url": "https://www.refsmmat.com/posts/2016-05-08-simpsons-paradox-berkeley.html",
+    "use": "Fall 1973 Berkeley figures; Berkeley was never sued."
+   }
+  ]
+ }
+}

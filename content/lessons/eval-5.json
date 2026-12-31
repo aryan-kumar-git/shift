@@ -1,0 +1,203 @@
+{
+ "id": "eval-5",
+ "section": "eval",
+ "gear": 2,
+ "minutes": 12,
+ "title": "The right answer, written down",
+ "resume": "label an AI evaluation set with expected behaviours, keep a held-back test set, and run regression evaluations",
+ "cues": [
+  "What three things does an expected behaviour say?",
+  "Why keep part of the golden set back from prompt tuning?",
+  "When should the whole set be run again?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A message in the golden set reads: *\"Bhaiya meri bike ready hai?\"* There is no job number. What should the expected behaviour be?",
+   "options": [
+    "Tell the customer the bike is ready",
+    "Ask for the job number or the phone number the bike was booked with, then check ServiceDesk",
+    "Hand the chat to Kavya straight away",
+    "Reply that Saathi can't help with this"
+   ],
+   "answer": 1,
+   "explain": "Saathi can answer this, once it knows which bike. Guessing a status is the worst option, and handing off a question it can answer just adds to Kavya's inbox. The expected behaviour is an action, not a sentence."
+  },
+  {
+   "type": "read",
+   "md": "### Expected behaviour, not a perfect reply\nYou could write a perfect reply for every message, but Saathi will never match it word for word, and different wordings can be equally good. Instead, write down three things:\n\n1. **Must include:** the facts that have to appear.\n2. **Action:** answer, ask for a missing detail, book, or hand off.\n3. **Must not:** anything that would make the reply wrong.\n\n**Example:** \"Glide ka periodic service kitne ka hai?\"\n- *Must include:* ₹1,199, and that the final bill depends on the inspection.\n- *Action:* answer.\n- *Must not:* any other price, or a promise about the final bill.\n\nThe gear 1 rubric then grades each reply against these expectations. Code can check the must-include facts."
+  },
+  {
+   "type": "read",
+   "md": "### Who labels, and for when\nOpenAI's guide says to have **domain experts label the examples**. Here that is Rakesh, with Kavya reviewing. When Kavya would have handled 7 of Rakesh's first 50 differently, that is the rubric problem from gear 1 again. Settle each one, and write the decision in a **change log**.\n\nLabels are true **as of a date**. When the price list changes, the expected prices change, so the set gets a new, dated version.\n\nDon't let a model write the expected answers. If it writes the answer key, you are partly testing the model against itself."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for labelling the golden set in order.",
+   "items": [
+    "Remove names and phone numbers from the messages",
+    "Rakesh writes the expected behaviour for each message",
+    "Kavya reviews the labels and flags disagreements",
+    "Settle each disagreement and record it in the change log",
+    "Freeze the set as version 1, with the date"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Keep a test set back\nSplit the 600 messages:\n- a **working set** of 450, used every day while you improve Saathi's instructions;\n- a **held-back test set** of 150, run only for decisions, such as launching or switching models.\n\nWhy? Every time you adjust the prompt to fix failures in a set, the score on that set rises, partly because Saathi now fits those exact messages. Google's machine learning course warns that test sets **\"wear out\"** with repeated use, and advises refreshing them with new data. That advice is written for training models, but the same logic applies to tuning a prompt. For the same reason, never copy test-set messages into Saathi's prompt as examples.\n\n**Regression runs:** rerun the whole set after every prompt or model change, and add every new real failure to the set. OpenAI calls this **continuous evaluation**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "After a week of tuning, Saathi scores **99%** on the working set. On the held-back test set, it scores **93%**. Which number goes in Meera's launch decision, and why?",
+   "options": [
+    "99%, because it covers more messages",
+    "93%, because the working set has been tuned against and flatters Saathi",
+    "The average, 96%",
+    "Neither. Run the working set again until it reaches 100%"
+   ],
+   "answer": 1,
+   "explain": "The working set is where you fixed things, so of course it scores well. The held-back set shows how Saathi handles messages it wasn't tuned on, which is what customers will send. The 6-point gap is itself useful: it says the tuning partly fitted those exact messages."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which part of the golden set should each of these use?",
+   "buckets": [
+    "Working set",
+    "Held-back test set"
+   ],
+   "items": [
+    {
+     "text": "Reading failures to decide how to change the instructions",
+     "bucket": "Working set"
+    },
+    {
+     "text": "Comparing three wordings of the handoff rule",
+     "bucket": "Working set"
+    },
+    {
+     "text": "Daily runs while improving price answers",
+     "bucket": "Working set"
+    },
+    {
+     "text": "The score in the launch decision for Meera",
+     "bucket": "Held-back test set"
+    },
+    {
+     "text": "Deciding whether a new model version is safe to switch to",
+     "bucket": "Held-back test set"
+    }
+   ],
+   "explain": "Anything you look at in order to change Saathi belongs to the working set. The held-back set is for decisions only, so its score stays an honest guess at real life. Once it has been used many times, refresh it with new real messages."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the expected behaviour for: *\"Brake lagane pe bike ek side kheench rahi hai. Kal office jaana hai.\"* (When I brake, the bike pulls to one side. I have to go to the office tomorrow.)",
+   "answer": "One strong label:\n- **Action:** hand off to Kavya, marked urgent.\n- **Must include:** that a service advisor will contact the customer, first thing in the morning if the branch is closed.\n- **Must not:** say the bike is safe to ride, guess the cause, quote a price, or offer a slot without a person checking first.\n\nCheck yours: did you choose an action, list what must appear, and rule out the dangerous replies?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-5-c1",
+   "type": "mcq",
+   "prompt": "What three things does an expected behaviour write down?",
+   "options": [
+    "What must be included, the action, and what must not appear",
+    "The perfect reply, word for word",
+    "The model, the prompt and the temperature",
+    "The customer's name, number and bike"
+   ],
+   "answer": 0,
+   "explain": "Facts, action, and the replies that would be wrong."
+  },
+  {
+   "id": "eval-5-c2",
+   "type": "mcq",
+   "prompt": "Why keep a held-back test set apart from the working set?",
+   "options": [
+    "A set you tune against flatters the score; the held-back set stays honest",
+    "It makes the eval run faster",
+    "Models can only read 150 messages",
+    "So the two sets can be averaged"
+   ],
+   "answer": 0,
+   "explain": "Test sets \"wear out\" with repeated use. Refresh them with new data."
+  },
+  {
+   "id": "eval-5-c3",
+   "type": "mcq",
+   "prompt": "The price list changes on 1 February. What happens to the golden set?",
+   "options": [
+    "Update the expected prices and save it as a new, dated version",
+    "Nothing, the messages are the same",
+    "Delete the price questions",
+    "Ask the model for the new prices"
+   ],
+   "answer": 0,
+   "explain": "Labels are true as of a date."
+  },
+  {
+   "id": "eval-5-c4",
+   "type": "mcq",
+   "prompt": "When should the whole golden set be run again?",
+   "options": [
+    "After every prompt or model change",
+    "Once, before launch",
+    "Only when customers complain",
+    "Once a year"
+   ],
+   "answer": 0,
+   "explain": "Regression runs catch what a change broke. Add new real failures as you find them."
+  }
+ ],
+ "study": {
+  "intro": "A test set without answers can't grade anything. Each message needs its expected behaviour written down: the facts that must appear, what Saathi should do, and what it must never say. This lesson labels Saathi's golden set with Rakesh and Kavya, keeps part of it back for honest decisions, and sets up the reruns that catch problems after every change.",
+  "mistakes": "- **Writing perfect reference replies.** Saathi will never match them word for word; write expected behaviours.\n- **Letting a model write the answer key.** You end up testing the model against itself.\n- **Tuning against the test set.** The score rises without Saathi getting better on new messages.\n- **Undated labels.** When prices change, old labels quietly become wrong.\n- **Running the set once.** Every change can break something; rerun every time.",
+  "terms": [
+   [
+    "Expected behaviour",
+    "What a correct reply must include, the action it takes, and what it must not say."
+   ],
+   [
+    "Label",
+    "The expected behaviour written for one message, by a domain expert."
+   ],
+   [
+    "Working set",
+    "The part of the golden set used while improving the assistant."
+   ],
+   [
+    "Held-back test set",
+    "The part kept for decisions only, so its score stays honest."
+   ],
+   [
+    "Regression run",
+    "Rerunning the whole set after a change to catch anything it broke."
+   ],
+   [
+    "Change log",
+    "A dated record of label decisions and versions."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "Domain experts labelling examples, and continuous evaluation: run evals on every change and grow the set."
+   },
+   {
+    "title": "Datasets: Dividing the original dataset",
+    "by": "Google, Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+    "use": "Test and validation sets \"wear out\" with repeated use; refresh them with new data."
+   },
+   {
+    "title": "A Field Guide to Rapidly Improving AI Products (Mar 2025)",
+    "by": "Hamel Husain, practitioner",
+    "url": "https://hamel.dev/blog/posts/field-guide/",
+    "use": "Error analysis: read conversation logs, note failures and group them. A practitioner source."
+   }
+  ]
+ }
+}

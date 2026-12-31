@@ -1,0 +1,112 @@
+{
+ "section": "agile",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "agile-4",
+   "type": "mcq",
+   "prompt": "In the 2020 Scrum Guide, Product Backlog refinement is…",
+   "options": [
+    "An ongoing activity of breaking down and adding detail to items",
+    "A required event with a fixed timebox",
+    "The Scrum Master's job",
+    "Done once before the first Sprint"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-4",
+   "type": "mcq",
+   "prompt": "Is a Definition of Ready one of the Scrum Guide's commitments?",
+   "options": [
+    "No: the commitments are the Product Goal, the Sprint Goal and the Definition of Done",
+    "Yes, it replaced the Sprint Goal",
+    "Yes, for the Product Backlog",
+    "Only for AI features"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-4",
+   "type": "buckets",
+   "prompt": "Which INVEST letter does each story break?",
+   "buckets": [
+    "Small",
+    "Testable"
+   ],
+   "items": [
+    {
+     "text": "Every Saathi message in Hindi, all at once",
+     "bucket": "Small"
+    },
+    {
+     "text": "Saathi should feel friendly",
+     "bucket": "Testable"
+    }
+   ]
+  },
+  {
+   "lesson": "agile-5",
+   "type": "buckets",
+   "prompt": "Which splitting pattern is each cut?",
+   "buckets": [
+    "Workflow steps",
+    "Break out a spike"
+   ],
+   "items": [
+    {
+     "text": "Send \"bike received\" first and \"ready\" later",
+     "bucket": "Workflow steps"
+    },
+    {
+     "text": "Spend two days finding out whether the job-card system can trigger a message",
+     "bucket": "Break out a spike"
+    }
+   ]
+  },
+  {
+   "lesson": "agile-5",
+   "type": "mcq",
+   "prompt": "In a story map, the backbone is…",
+   "options": [
+    "The user's activities in narrative order, left to right",
+    "The technical architecture",
+    "The list of Developers",
+    "The release dates"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-6",
+   "type": "number",
+   "prompt": "Cost of delay **18**, job size **6**. What is the WSJF?",
+   "answer": 3,
+   "unit": "WSJF score",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-6",
+   "type": "mcq",
+   "prompt": "MoSCoW's \"no more than 60% Must\" is a share of…",
+   "options": [
+    "Effort",
+    "The number of items",
+    "The budget in rupees",
+    "Stakeholders"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-6",
+   "type": "mcq",
+   "prompt": "Hindi replies that riders don't expect but enjoy are, in Kano's terms…",
+   "options": [
+    "Attractive quality",
+    "Must-be quality",
+    "One-dimensional quality",
+    "A defect"
+   ],
+   "answer": 0
+  }
+ ]
+}

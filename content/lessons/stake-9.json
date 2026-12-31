@@ -1,0 +1,228 @@
+{
+ "id": "stake-9",
+ "section": "stake",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Reaching a decision",
+ "resume": "agree a decision rule before the discussion, use dot voting as input rather than the decision, and write the decision down",
+ "cues": [
+  "Why agree the decision rule before the discussion?",
+  "Name three common decision rules.",
+  "What does dot voting show, and what does it not do?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The group dot-votes on which services Saathi should price first. General service gets 7 dots, oil change 5. Rakesh says, *\"So that's decided.\"* Kavya says, *\"I thought Meera was deciding.\"* What went wrong?",
+   "options": [
+    "Nothing; the dots decide",
+    "Too few dots",
+    "Nobody agreed beforehand how the decision would be made, so the group does not know whether the vote counts",
+    "The vote should have been by email"
+   ],
+   "answer": 2,
+   "explain": "Agree the decision rule before the discussion. Then everyone knows whether a vote decides or only informs the person who decides."
+  },
+  {
+   "type": "read",
+   "md": "### Decision rules\nA guide from Wageningen's Centre for Development Innovation, drawing on Kaner (2014): **\"A decision rule is a mechanism to know for sure when you have made a decision.\"** Scrum.org lists five common rules: **\"unanimous agreement, majority vote, person-in-charge decides after discussion, person-in-charge decides without discussion, and delegation\"**.\n\n- **Unanimity.** Kaner: **\"To reach unanimity, everyone must agree. This means each person has a veto.\"** Many groups that practise consensus set a lower bar: Kaner notes one foundation using \"unanimity minus one\" and some Green Party chapters using 80%.\n- **Majority vote.** Quick, but once the majority agrees, the minority's views stop counting.\n- **Person-in-charge decides after discussion.** Everyone is heard, then one person decides and owns it.\n- **Person-in-charge decides without discussion.** Fast, but the Wageningen guide says it leaves people **\"merely passively involved\"**.\n- **Delegation.** The group hands the decision to a person or a smaller group.\n\nFor Saathi's launch scope, the rule is: **Meera decides after hearing everyone.** Say it at the start of the workshop."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which decision rule is each of these?",
+   "buckets": [
+    "Unanimous agreement",
+    "Majority vote",
+    "Decides after discussion",
+    "Decides without discussion",
+    "Delegation"
+   ],
+   "items": [
+    {
+     "text": "Nothing goes ahead unless every person in the room agrees",
+     "bucket": "Unanimous agreement"
+    },
+    {
+     "text": "Hands up; the option with more hands wins",
+     "bucket": "Majority vote"
+    },
+    {
+     "text": "Meera hears everyone out, then chooses the launch services",
+     "bucket": "Decides after discussion"
+    },
+    {
+     "text": "Meera announces the launch services without asking anyone",
+     "bucket": "Decides without discussion"
+    },
+    {
+     "text": "Meera asks Rakesh and Kavya to settle the price wording between them by Friday",
+     "bucket": "Delegation"
+    }
+   ],
+   "explain": "Each rule is fine in the right place. What matters is that the group knows which one is in use before it starts."
+  },
+  {
+   "type": "number",
+   "prompt": "Suppose Pit Stop used an 80% rule, as some Green Party chapters do. There are **10** people in the room. How many must agree for a decision?",
+   "answer": 8,
+   "unit": "people",
+   "tolerance": 0,
+   "hint": "80% of 10.",
+   "explain": "**8** of 10. Two people can disagree and the decision still stands. Under unanimity, any one person could block it."
+  },
+  {
+   "type": "read",
+   "md": "### Dot voting\nNN/g describes dot voting as **\"an activity in which each individual in a group is given a number of tokens (\"dots\")\"** to place on the options they prefer. NN/g presents it as a quick way to prioritise and narrow down options. It also names its weaknesses (paraphrased from NN/g):\n- **Persuaded voting**: one person campaigns out loud for their option, expecting others to follow.\n- **Split voting**: the votes split evenly between the top two options.\n- **Group voting** (often called group think): people vote where everyone else already has.\n- **The HIPPO effect** (the highest-paid person's opinion): people defer to the most senior voice.\n\nNN/g's fixes: **vote quietly**, with no lobbying; **write your choices down privately first**; let **junior people vote first** and senior people last; and **revote on the top options** (usually two to four).\n\nHere the rule is that Meera decides after discussion, so the dots are **input to her decision, not the decision itself**. Kaner makes the same point about polling a group: **\"this process is not a vote; it's just a poll.\"**"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera places her dots first, on oil change. Within a minute most of the staff have put theirs there too. Which problem is this?",
+   "options": [
+    "The HIPPO effect",
+    "Split voting",
+    "The groan zone",
+    "The parking lot"
+   ],
+   "answer": 0,
+   "explain": "Staff follow the most senior person in the room. Next time, everyone writes their choice privately first, the staff place dots before Meera, and Meera goes last."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for reaching the launch-scope decision in order.",
+   "items": [
+    "State the decision rule: Meera decides after discussion",
+    "Hear every option and concern",
+    "Everyone writes their choices privately, then dot-votes",
+    "Revote on the top three services",
+    "Meera decides and says why",
+    "Write the decision down and send it the same day"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Write the decision down\nA decision only in people's heads turns into three different memories by Monday. Before people leave, write a short decision record and read it out:\n- **What was decided**, in one sentence;\n- **The rule used and who decided**;\n- **Why**, in a line or two;\n- **Actions**, each with an owner and a date. GDS: **\"Agreeing actions in the room is a great way to make sure things happen after the workshop.\"**\n- **What is still open**, with an owner.\n\nSend it to everyone who attended, and to anyone affected who was not there, the same day."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the decision record for the Saathi launch-scope workshop. The exact-or-range question is still open.",
+   "answer": "One good record:\n\n> **Decided:** at launch, Saathi gives price answers for general service, oil change and brake pads only.\n> **Rule:** Meera decided after discussion, on Saturday.\n> **Why:** these three make up most price questions on WhatsApp, and each already has a list price from Rakesh.\n> **Actions:** Rakesh sends the current prices for the three services to Arjun by Wednesday; Arjun builds a test version by next Saturday.\n> **Open:** exact price or a range such as \"₹1,200 to ₹1,800, final after inspection\". Delegated to Rakesh and Kavya, joint proposal to Meera by Friday.\n\nCheck yours: the decision, the rule and who decided, the reason, owners with dates, and the open question with an owner."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-9-c1",
+   "type": "mcq",
+   "prompt": "When should the group agree its decision rule?",
+   "options": [
+    "Before the discussion starts",
+    "After the vote",
+    "At the next meeting",
+    "Only if people disagree"
+   ],
+   "answer": 0,
+   "explain": "Then everyone knows whether a vote decides or informs."
+  },
+  {
+   "id": "stake-9-c2",
+   "type": "mcq",
+   "prompt": "Under unanimity…",
+   "options": [
+    "Each person has a veto",
+    "The majority wins",
+    "The boss decides",
+    "A coin is tossed"
+   ],
+   "answer": 0,
+   "explain": "Kaner, ch. 23."
+  },
+  {
+   "id": "stake-9-c3",
+   "type": "mcq",
+   "prompt": "The rule is \"Meera decides after discussion\". The dots are…",
+   "options": [
+    "Input to her decision, not the decision itself",
+    "A binding vote",
+    "A way to avoid discussion",
+    "A replacement for the decision rule"
+   ],
+   "answer": 0,
+   "explain": "The rule agreed at the start says who decides."
+  },
+  {
+   "id": "stake-9-c4",
+   "type": "mcq",
+   "prompt": "To reduce the HIPPO effect in dot voting…",
+   "options": [
+    "Write choices privately and let junior people vote first",
+    "Let the boss vote first",
+    "Vote by show of hands",
+    "Give the boss more dots"
+   ],
+   "answer": 0,
+   "explain": "NN/g's fixes."
+  }
+ ],
+ "study": {
+  "intro": "The group dot-voted on Saathi's launch services, and nobody knew whether the vote decided anything. This lesson covers decision rules from unanimity to majority vote to the person in charge deciding after discussion, why you agree the rule first, dot voting and its weaknesses as NN/g describes them, and writing the decision down.",
+  "mistakes": "- **No rule agreed.** State the decision rule before discussion.\n- **Dots as the decision.** Treat them as input.\n- **Boss votes first.** Write privately; senior people go last.\n- **Unanimity by default.** Each person then has a veto.\n- **Nothing written.** Record the decision, owners and open points the same day.",
+  "terms": [
+   [
+    "Decision rule",
+    "An agreed way to know for sure when a decision has been made."
+   ],
+   [
+    "Unanimity",
+    "Everyone must agree, so each person has a veto."
+   ],
+   [
+    "Person-in-charge decides after discussion",
+    "Everyone is heard, then one named person decides."
+   ],
+   [
+    "Dot voting",
+    "Each person places a few tokens on the options they prefer."
+   ],
+   [
+    "HIPPO effect",
+    "People follow the most senior person's vote."
+   ],
+   [
+    "Decision record",
+    "A short written note of what was decided, by whom, why, and the actions."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "MSP Guide, Tool 52: Set decision rules (secondary, after Kaner 2014)",
+    "by": "Wageningen Centre for Development Innovation",
+    "url": "https://mspguide.org/wp-content/uploads/2022/03/52msp_tools_set_decision_rules_52.pdf",
+    "use": "Definition of a decision rule; majority and person-in-charge without discussion."
+   },
+   {
+    "title": "Common Decision Rules",
+    "by": "Scrum.org",
+    "url": "https://www.scrum.org/node/71677",
+    "use": "Five common decision rules, including person-in-charge decides after discussion."
+   },
+   {
+    "title": "Facilitator's Guide to Participatory Decision-Making, 3rd ed. (2014), ch. 23 \"Striving for Unanimity\"",
+    "by": "Sam Kaner and others (Jossey-Bass/Wiley)",
+    "url": "https://www.sog.unc.edu/sites/www.sog.unc.edu/files/course_materials/Chapter%2023-Striving_for_Unanimity.pdf",
+    "use": "Unanimity means each person has a veto (p. 334); consensus thresholds such as 80%; a poll is not a vote."
+   },
+   {
+    "title": "Dot Voting (2019, last reviewed Aug 2026)",
+    "by": "Gibbons, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/dot-voting/",
+    "use": "Dot voting, its weaknesses and the HIPPO effect; quiet voting, private choices, junior people first, revoting on the top options."
+   },
+   {
+    "title": "Ten tips for getting the best from workshops (2017)",
+    "by": "Sally Creasey, Government Digital Service",
+    "url": "https://gds.blog.gov.uk/2017/12/18/ten-tips-for-getting-the-best-from-workshops/",
+    "use": "Agreeing actions in the room."
+   }
+  ]
+ }
+}

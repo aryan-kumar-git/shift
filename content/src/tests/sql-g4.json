@@ -1,0 +1,90 @@
+{
+ "section": "sql",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "sql-10",
+   "type": "sql",
+   "prompt": "Find the **second-highest parts_inr** on any service job. Return **one row** with one value; ties at the top must not fool your query.",
+   "starter": "",
+   "solution": "SELECT MAX(parts_inr) FROM service_jobs WHERE parts_inr < (SELECT MAX(parts_inr) FROM service_jobs);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-10",
+   "type": "sql",
+   "prompt": "How many **dealers** have **more than 300 service jobs** in total? Return one number.",
+   "starter": "",
+   "solution": "SELECT COUNT(*) FROM (SELECT dealer_id FROM service_jobs GROUP BY dealer_id HAVING COUNT(*) > 300);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-10",
+   "type": "sql",
+   "prompt": "For each **job_type**, show **job_type** and **avg_hours** (average hours, rounded to 2 decimals), leaving jobs with no hours out of the average.",
+   "starter": "",
+   "solution": "SELECT job_type, ROUND(AVG(hours), 2) AS avg_hours FROM service_jobs GROUP BY job_type;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-10",
+   "type": "mcq",
+   "prompt": "Which gives a precise gap in days between two date columns in SQLite?",
+   "options": [
+    "julianday(later_date) - julianday(earlier_date)",
+    "later_date - earlier_date",
+    "COUNT(later_date)",
+    "LAG(later_date)"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "sql-11",
+   "type": "mcq",
+   "prompt": "One dealer has many service jobs. Which table is the child, holding the foreign key?",
+   "options": [
+    "service_jobs, through its dealer_id column",
+    "dealers, through a list of job IDs",
+    "models",
+    "Neither; it needs a third table"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "sql-11",
+   "type": "mcq",
+   "prompt": "A designer adds the dealer's city to every row of sales. Which rule does that break?",
+   "options": [
+    "Third normal form: city depends on the dealer, not on the sale",
+    "Every table needs a primary key",
+    "Foreign keys must be text",
+    "Tables may not have more than seven columns"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "sql-12",
+   "type": "sql",
+   "prompt": "Show **before_join** (rows in leads) and **after_join** (rows in leads joined to dealers on dealer_id), in that order, in one row.",
+   "starter": "",
+   "solution": "SELECT (SELECT COUNT(*) FROM leads) AS before_join, (SELECT COUNT(*) FROM leads l JOIN dealers d ON d.dealer_id = l.dealer_id) AS after_join;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-12",
+   "type": "mcq",
+   "prompt": "You need revenue and service-job counts per dealer in one report. What avoids fan-out?",
+   "options": [
+    "Aggregate sales and service_jobs separately by dealer, then join the totals",
+    "Join sales to service_jobs on dealer_id, then SUM",
+    "Use SELECT DISTINCT on the joined rows",
+    "Add LIMIT 12"
+   ],
+   "answer": 0,
+   "shuffle": true
+  }
+ ]
+}

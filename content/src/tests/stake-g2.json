@@ -1,0 +1,96 @@
+{
+ "section": "stake",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "stake-4",
+   "type": "buckets",
+   "prompt": "Which technique fits?",
+   "buckets": [
+    "Observation",
+    "Document analysis"
+   ],
+   "items": [
+    {
+     "text": "How Pooja answers price calls at the desk",
+     "bucket": "Observation"
+    },
+    {
+     "text": "Which services the price list covers",
+     "bucket": "Document analysis"
+    }
+   ]
+  },
+  {
+   "lesson": "stake-4",
+   "type": "mcq",
+   "prompt": "IIBA calls the output of elicitation…",
+   "options": [
+    "Unconfirmed elicited information",
+    "Approved requirements",
+    "A business case",
+    "A RACI"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-5",
+   "type": "mcq",
+   "prompt": "Which question is best for learning what a customer did?",
+   "options": [
+    "Tell me about the last time you booked a service",
+    "Would you book on WhatsApp?",
+    "Don't you prefer WhatsApp?",
+    "Do you like the app?"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-5",
+   "type": "buckets",
+   "prompt": "Open or leading?",
+   "buckets": [
+    "Open",
+    "Leading"
+   ],
+   "items": [
+    {
+     "text": "What happened at your last pick-up?",
+     "bucket": "Open"
+    },
+    {
+     "text": "Why is our price list so confusing?",
+     "bucket": "Leading"
+    }
+   ]
+  },
+  {
+   "lesson": "stake-5",
+   "type": "number",
+   "prompt": "In a **40**-minute interview you spoke for **10** minutes. For what percentage of the time did the stakeholder speak?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stake-6",
+   "type": "mcq",
+   "prompt": "What is the main criticism of five whys?",
+   "options": [
+    "A single chain simplifies complex problems",
+    "It takes too many meetings",
+    "It needs a facilitator",
+    "It only works at Toyota"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-6",
+   "type": "number",
+   "prompt": "Of the **12** complaints, **2** were old prices and **1** was the wrong model. What percentage were not about extra parts after inspection?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0
+  }
+ ]
+}

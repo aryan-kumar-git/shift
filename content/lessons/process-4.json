@@ -1,0 +1,181 @@
+{
+ "id": "process-4",
+ "section": "process",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Events, tasks and flows",
+ "resume": "read and draw the core BPMN 2.0 elements: start, intermediate and end events, tasks, sub-processes and sequence flow",
+ "cues": [
+  "What are BPMN's three kinds of flow object?",
+  "How do start, intermediate and end events differ?",
+  "When do you use a sub-process instead of a task?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun drew the service process with rectangles, ovals and arrows of his own invention. The new developer reads it differently. What would help?",
+   "options": [
+    "More colours",
+    "A shared notation with defined symbols, such as BPMN, so everyone reads the same shape the same way",
+    "Fewer arrows",
+    "A longer legend for each diagram"
+   ],
+   "answer": 1,
+   "explain": "A standard notation means a diagram means the same thing to the business, the BA and the developer."
+  },
+  {
+   "type": "read",
+   "md": "### BPMN\n**BPMN** (Business Process Model and Notation) is the Object Management Group's standard. Version **2.0.2** (2014) is current; the same notation is the international standard **ISO/IEC 19510:2013**, which matches version 2.0.1 and was reconfirmed in 2022. The symbols are stable.\n\nThe spec has three **flow objects**:\n- **Events**: something that happens, drawn as **circles**;\n- **Activities**: work that is done, drawn as **rounded rectangles**;\n- **Gateways**: points where paths split or join, drawn as **diamonds**.\n\n**Sequence flow**, a **solid arrow**, shows the **order in which activities are performed**."
+  },
+  {
+   "type": "read",
+   "md": "### Events and activities\n- A **start event** shows where a process starts and has **no incoming sequence flow**: a circle with a single thin line.\n- An **intermediate event** happens **after the process has started**, such as a timer or a message arriving: a circle with a thin double line.\n- An **end event** shows where a path ends and has **no outgoing sequence flow**: a circle with a single thick line.\n\nA **task** is an **atomic** activity, not broken down further: \"Open job card\". A **sub-process** is a process inside another, which can be **collapsed** to hide its detail: \"Repair and test\", with its own map behind it."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which BPMN element fits each part of the service process?",
+   "buckets": [
+    "Event",
+    "Task",
+    "Sub-process"
+   ],
+   "items": [
+    {
+     "text": "Customer books a service (the trigger)",
+     "bucket": "Event"
+    },
+    {
+     "text": "Open job card",
+     "bucket": "Task"
+    },
+    {
+     "text": "Repair and test, with 12 steps of its own",
+     "bucket": "Sub-process"
+    },
+    {
+     "text": "2 hours pass with no reply from the customer",
+     "bucket": "Event"
+    },
+    {
+     "text": "Print invoice",
+     "bucket": "Task"
+    }
+   ],
+   "explain": "Events happen; tasks are single pieces of work; sub-processes hide a map of their own."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun's diagram has a start event with a solid arrow pointing into it from \"Customer complains\". What is wrong?",
+   "options": [
+    "Nothing",
+    "A start event has no incoming sequence flow. If a complaint starts it, the complaint is the trigger of the start event itself",
+    "It should be a square",
+    "Start events must be red"
+   ],
+   "answer": 1,
+   "explain": "Name the start event by its trigger: \"Complaint received\"."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the first four elements of the service process in BPMN terms.",
+   "answer": "One good answer:\n\n> 1. **Start event:** \"Service booked\".\n> 2. **Task:** \"Confirm slot\".\n> 3. **Intermediate timer event:** \"Day of the booking\".\n> 4. **Task:** \"Receive bike and open job card\".\n\nCheck yours: a named trigger as the start event, verb-noun task names, and waits shown as intermediate events."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-4-c1",
+   "type": "mcq",
+   "prompt": "BPMN's three flow objects are…",
+   "options": [
+    "Events, activities and gateways",
+    "Pools, lanes and arrows",
+    "Tasks, data and notes",
+    "Start, middle and end"
+   ],
+   "answer": 0,
+   "explain": "BPMN 2.0.2, 7.3."
+  },
+  {
+   "id": "process-4-c2",
+   "type": "mcq",
+   "prompt": "A start event has…",
+   "options": [
+    "No incoming sequence flow",
+    "No outgoing sequence flow",
+    "Two incoming flows",
+    "A thick border"
+   ],
+   "answer": 0,
+   "explain": "End events have no outgoing flow."
+  },
+  {
+   "id": "process-4-c3",
+   "type": "mcq",
+   "prompt": "A task in BPMN is…",
+   "options": [
+    "An atomic activity not broken down further",
+    "A decision point",
+    "A participant",
+    "An event"
+   ],
+   "answer": 0,
+   "explain": "A sub-process has its own detail."
+  },
+  {
+   "id": "process-4-c4",
+   "type": "mcq",
+   "prompt": "The current OMG version of BPMN is…",
+   "options": [
+    "2.0.2",
+    "1.2",
+    "3.0",
+    "2.1"
+   ],
+   "answer": 0,
+   "explain": "Also ISO/IEC 19510:2013, matching 2.0.1."
+  }
+ ],
+ "study": {
+  "intro": "Arjun drew the service process with his own shapes and the new developer misread it. This lesson covers BPMN 2.0.2, the OMG standard also published as ISO/IEC 19510, and its core elements: start, intermediate and end events, tasks, sub-processes and sequence flow, so that everyone reads a diagram the same way.",
+  "mistakes": "- **Home-made symbols.** Use the standard.\n- **Arrows into a start event.** Name the trigger instead.\n- **Vague task names.** Use verb and noun.\n- **Every step as a task.** Collapse detail into sub-processes.\n- **Waits drawn as tasks.** Use intermediate events.",
+  "terms": [
+   [
+    "BPMN",
+    "Business Process Model and Notation, the OMG process diagram standard."
+   ],
+   [
+    "Event",
+    "Something that happens, drawn as a circle."
+   ],
+   [
+    "Task",
+    "An atomic activity, drawn as a rounded rectangle."
+   ],
+   [
+    "Sequence flow",
+    "A solid arrow showing the order of activities."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Business Process Model and Notation (BPMN) 2.0.2",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+    "use": "Flow objects, events, tasks, sub-processes and sequence flow."
+   },
+   {
+    "title": "About the BPMN specification, version 2.0.2",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/BPMN/2.0.2/About-BPMN",
+    "use": "Version 2.0.2, formal, January 2014."
+   },
+   {
+    "title": "ISO/IEC 19510:2013 Business Process Model and Notation",
+    "by": "ISO/IEC",
+    "url": "https://committee.iso.org/standard/62652.html",
+    "use": "ISO/IEC 19510:2013, identical to BPMN 2.0.1, confirmed in 2022."
+   }
+  ]
+ }
+}

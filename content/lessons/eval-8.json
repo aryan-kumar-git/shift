@@ -1,0 +1,214 @@
+{
+ "id": "eval-8",
+ "section": "eval",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Grounded in Pit Stop's data",
+ "resume": "diagnose grounded-assistant errors as retrieval or generation failures, using faithfulness and context measures",
+ "cues": [
+  "What are the two steps of a grounded (RAG) assistant, and how can each fail?",
+  "What does faithfulness measure, and what can't it catch?",
+  "Why must every reply log the data it fetched?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The second run had **10** wrong price answers. Arjun Nair from IT: *\"The model is bad. Let's switch to another one.\"* What should you do first?",
+   "options": [
+    "Switch the model, as Arjun says",
+    "Pull the logs: for each wrong answer, what data was fetched, and what did the reply say?",
+    "Add \"always give the correct price\" to the instructions",
+    "Raise the temperature so it considers more options"
+   ],
+   "answer": 1,
+   "explain": "Saathi looks data up and then writes from it. A wrong answer could come from either step, and switching models only touches the second. The logs tell you which step failed."
+  },
+  {
+   "type": "read",
+   "md": "### Two steps, two ways to fail\nSaathi is a **grounded** assistant. It answers in two steps, the pattern called retrieval-augmented generation (RAG) back in llm-2:\n1. **Retrieval:** fetch the relevant data, such as the price-list row or the ServiceDesk record.\n2. **Generation:** write the reply from that data.\n\nSo every wrong answer is one of two failures:\n- **Retrieval failure:** it fetched the wrong thing, an old version, or nothing at all.\n- **Generation failure:** it had the right data and misused it, for example by rounding, adding something, or mixing two rows.\n\n> Log what was fetched with every reply. Without it, you can't tell the two apart, and you will fix the wrong step."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Here are six of the wrong answers from the logs. Retrieval failure or generation failure?",
+   "buckets": [
+    "Retrieval failure",
+    "Generation failure"
+   ],
+   "items": [
+    {
+     "text": "Glide question; the Glide Max row was fetched",
+     "bucket": "Retrieval failure"
+    },
+    {
+     "text": "Last year's price list was fetched",
+     "bucket": "Retrieval failure"
+    },
+    {
+     "text": "Nothing was fetched, because the customer wrote \"scooty\"",
+     "bucket": "Retrieval failure"
+    },
+    {
+     "text": "The right Glide row (₹1,199) was fetched, and the reply said \"about ₹1,200\"",
+     "bucket": "Generation failure"
+    },
+    {
+     "text": "The right row was fetched, and the reply added a ₹99 \"service charge\" that isn't in it",
+     "bucket": "Generation failure"
+    },
+    {
+     "text": "The right job record was fetched, and the reply said \"ready\" when it shows \"in progress\"",
+     "bucket": "Generation failure"
+    }
+   ],
+   "explain": "Ask one question each time: did the fetched data contain the right answer? If not, retrieval failed, whatever the model then did. If it did, the model misused it. \"Scooty\" is a common word for a scooter that the lookup didn't recognise."
+  },
+  {
+   "type": "read",
+   "md": "### Measuring each step\nThe RAGAS paper (EACL 2024) proposes three measures for grounded assistants:\n- **Faithfulness:** can the reply's claims be inferred from the fetched context? It is scored as supported claims ÷ all claims, the same idea as eval-7, but checked against what was **fetched**.\n- **Answer relevance:** does the reply address the actual question?\n- **Context relevance:** is the fetched context focused on what was asked?\n\nThe current RAGAS documentation splits the retrieval side in two:\n- **context precision:** are the relevant pieces ranked first?\n- **context recall:** was everything needed fetched? This one needs a reference answer, and the golden set's labels from eval-5 provide it.\n\n> A reply can be perfectly **faithful** to the **wrong row**. Faithfulness alone can't catch retrieval failures, so measure both steps."
+  },
+  {
+   "type": "number",
+   "prompt": "Of the **10** wrong price answers, **6** were retrieval failures. What percent of the failures were retrieval failures?",
+   "answer": 60,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "Retrieval failures ÷ all wrong answers.",
+   "explain": "6 ÷ 10 = **60%**. Switching the model, as Arjun suggested, would have touched at most the other 4."
+  },
+  {
+   "type": "mcq",
+   "prompt": "For a Glide question, Saathi fetched the **Glide Max** row. What is the right fix?",
+   "options": [
+    "Tell the model to read the price list more carefully",
+    "Fix the lookup: match the exact model name, ask \"Glide or Glide Max?\" when it's unclear, then rerun the price questions",
+    "Switch to a bigger model",
+    "Take Glide Max off the price list"
+   ],
+   "answer": 1,
+   "explain": "The model wrote faithfully from the row it was given. The row was wrong, so the fix belongs in retrieval: exact matching, a clarifying question when the model name is ambiguous, and a rerun of the price questions in the golden set."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for tracing a wrong answer in order.",
+   "items": [
+    "Find the reply in the logs, with the data fetched for it",
+    "Check whether the fetched data held the right answer",
+    "Call it a retrieval failure if not, a generation failure if so",
+    "Apply the fix for that step",
+    "Rerun the golden set and compare with the last run"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's *\"The model is bad. Let's switch.\"* in two or three sentences.",
+   "answer": "One good reply:\n\n> \"I checked the logs. Six of the ten wrong prices were our lookup fetching the wrong row or an old price list, so a new model would have given the same wrong answers. I'll fix the lookup and add an exact-price check in code for the other four, then rerun the price questions, and if the model is still the weak step after that, we test an alternative on the golden set.\"\n\nCheck yours: did you use the evidence, separate the two causes, and leave the model question open to a fair test?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-8-c1",
+   "type": "mcq",
+   "prompt": "A grounded assistant fetched the right data and still gave a wrong answer. What kind of failure is that?",
+   "options": [
+    "Generation failure",
+    "Retrieval failure",
+    "Latency failure",
+    "Not a failure"
+   ],
+   "answer": 0,
+   "explain": "The data held the answer; the model misused it."
+  },
+  {
+   "id": "eval-8-c2",
+   "type": "mcq",
+   "prompt": "Faithfulness (RAGAS) measures…",
+   "options": [
+    "Whether the reply's claims can be inferred from the fetched context",
+    "Whether the right data was fetched",
+    "How fast the reply arrives",
+    "Whether the customer was happy"
+   ],
+   "answer": 0,
+   "explain": "Supported claims ÷ all claims, against what was fetched."
+  },
+  {
+   "id": "eval-8-c3",
+   "type": "mcq",
+   "prompt": "Why must every reply log the data that was fetched for it?",
+   "options": [
+    "Without it you can't tell retrieval failures from generation failures",
+    "It makes replies faster",
+    "The model needs it to learn",
+    "It lowers the price per chat"
+   ],
+   "answer": 0,
+   "explain": "Different causes need different fixes."
+  },
+  {
+   "id": "eval-8-c4",
+   "type": "number",
+   "prompt": "**8** wrong answers: **2** retrieval failures and the rest generation failures. What percent were generation failures?",
+   "answer": 75,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "6 ÷ 8 = **75%**."
+  }
+ ],
+ "study": {
+  "intro": "When a grounded assistant gives a wrong answer, \"the model is bad\" is a guess. Either it fetched the wrong data or it misused the right data, and the fixes are completely different. This lesson splits Saathi's wrong prices into those two causes, names the measures for each step, and shows why every reply must log what it fetched.",
+  "mistakes": "- **Blaming the model first.** Check what was fetched before changing anything.\n- **Not logging fetched data.** Then retrieval and generation failures look the same.\n- **Measuring only final answers.** Score retrieval and generation separately.\n- **Switching models to fix a lookup.** A new model reads the same wrong row.\n- **Treating faithful as correct.** A reply can be faithful to the wrong row.",
+  "terms": [
+   [
+    "Retrieval",
+    "Fetching the data a reply needs, such as a price-list row or a job record."
+   ],
+   [
+    "Generation",
+    "Writing the reply from the fetched data."
+   ],
+   [
+    "Retrieval failure",
+    "The wrong data, an old version, or nothing was fetched."
+   ],
+   [
+    "Generation failure",
+    "The right data was fetched and then misused."
+   ],
+   [
+    "Faithfulness",
+    "Share of a reply's claims supported by the fetched context."
+   ],
+   [
+    "Context precision / recall",
+    "Whether relevant data is ranked first, and whether everything needed was fetched."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation (EACL 2024)",
+    "by": "Es, James, Espinosa-Anke and Schockaert",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "use": "Section 3: faithfulness, answer relevance and context relevance, and how faithfulness is scored."
+   },
+   {
+    "title": "Context Precision",
+    "by": "RAGAS documentation",
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+    "use": "The current definition of context precision."
+   },
+   {
+    "title": "Context Recall",
+    "by": "RAGAS documentation",
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+    "use": "The current definition of context recall, and why it needs a reference."
+   },
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)",
+    "by": "Lewis et al., Facebook AI Research and UCL",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "use": "The original retrieval-augmented generation paper, for what \"grounded\" means."
+   }
+  ]
+ }
+}

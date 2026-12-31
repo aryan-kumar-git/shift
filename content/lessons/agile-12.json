@@ -1,0 +1,211 @@
+{
+ "id": "agile-12",
+ "section": "agile",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Reading agile claims critically",
+ "resume": "question agile survey figures before repeating them, and choose an agile BA certification on what it really requires",
+ "cues": [
+  "Who answered the 18th State of Agile survey?",
+  "What did Bertrand Meyer say about the CHAOS findings?",
+  "Which certification needs no renewal, and which renews every two years?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A tool vendor's slide tells Meera: *\"84% of organisations now use AI in agile delivery.\"* She asks if Pit Stop is falling behind. What should you check first?",
+   "options": [
+    "Nothing, the slide is clear",
+    "Who answered the survey, how many, who published it, and what exactly was measured",
+    "Whether the slide has a logo",
+    "Whether 84% is higher than last year"
+   ],
+   "answer": 1,
+   "explain": "A percentage means little until you know whose answers it counts."
+  },
+  {
+   "type": "read",
+   "md": "### Ask who answered\nThe 18th State of Agile Report (Digital.ai, October 2025) is the latest edition at the time of writing. IT Brief reported its sample as **\"nearly 350 participants-primarily Agile coaches and consultants\"** **\"from organisations with over 20,000 employees\"**, and AI adoption at **84%** of surveyed organisations. News reports of the survey disagree on the figure for the year before, so quote only the 84%.\n\nBefore you repeat a number like this, ask:\n1. **Who answered?** Here, people whose job is agile, in very large firms.\n2. **How many?** About 350.\n3. **Who published it?** A company that sells agile planning tools.\n4. **What was measured?** What respondents reported, not what teams were seen to do.\n5. **Can you see the data?** Neither the report's home page nor the news reports give a sampling frame or a margin of error."
+  },
+  {
+   "type": "number",
+   "prompt": "If exactly **350** people answered and **84%** reported AI adoption, how many respondents is that?",
+   "answer": 294,
+   "unit": "respondents",
+   "tolerance": 1,
+   "hint": "0.84 × 350.",
+   "explain": "**About 294 people**, mostly coaches and consultants in very large firms. That is the evidence behind the headline."
+  },
+  {
+   "type": "buckets",
+   "prompt": "A fair way to use the evidence, or an overclaim?",
+   "buckets": [
+    "Fair use",
+    "Overclaim"
+   ],
+   "items": [
+    {
+     "text": "In a 2025 vendor survey of about 350 people, mostly agile coaches, 84% reported AI adoption",
+     "bucket": "Fair use"
+    },
+    {
+     "text": "84% of Indian service businesses use AI in their sprints",
+     "bucket": "Overclaim"
+    },
+    {
+     "text": "AI adoption in agile rose from 64% to 84% in a year",
+     "bucket": "Overclaim"
+    },
+    {
+     "text": "The CHAOS data is not public, so treat its failure rates with care",
+     "bucket": "Fair use"
+    },
+    {
+     "text": "Standish has proved that most IT projects fail",
+     "bucket": "Overclaim"
+    }
+   ],
+   "explain": "Say who was asked and what they said. Do not stretch it to people who were not asked, or quote a figure the outlets disagree on."
+  },
+  {
+   "type": "read",
+   "md": "### The CHAOS numbers\nThe Standish Group's CHAOS reports are often quoted for how many IT projects fail. Be careful with them. A 2010 paper in IEEE Software by Eveleens and Verhoef applied Standish's definitions to their own data on 1,211 projects and found the definitions \"misleading, one-sided\", producing \"meaningless figures\", and Bertrand Meyer wrote in 2013: \"The Chaos findings are not replicated by other studies, and the data is not available to the public.\"\n\nUse surveys like these to start a conversation, not to prove a point to Meera."
+  },
+  {
+   "type": "read",
+   "md": "### Certifications for agile BA work\n| Credential | From | What its official page says |\n|---|---|---|\n| AAC (Agile Analysis Certification) | IIBA | Aligned with the Agile Extension to the BABOK Guide; 85 multiple-choice, scenario-based questions in two hours; no minimum experience required; 20 CDUs each year to keep it |\n| PSPO I | Scrum.org | 80 questions in 60 minutes, 85% to pass; lifetime, with no annual renewal fee; a course is strongly recommended, not required |\n| CSPO | Scrum Alliance | Renews every two years, with a fee and SEUs; check its page for how it is earned |\n\nScrum.org now also lists a separate **PSPO-AI Essentials**. Prices change often, so check them on the day. None of these replaces a portfolio: a worked backlog and story map for something like Saathi shows more."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You have no agile job yet and want a credential built on IIBA's Agile Extension. Which fits?",
+   "options": [
+    "IIBA-AAC: aligned with the Agile Extension, with no minimum experience required",
+    "PSPO I, because it is renewed every two years",
+    "CSPO, because it is a lifetime certificate",
+    "None exists"
+   ],
+   "answer": 0,
+   "explain": "PSPO I is the lifetime one; CSPO renews every two years. AAC is the one aligned with the Agile Extension."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera forwards the vendor slide: *\"84% use AI in agile.\"* Reply to her in two or three sentences.",
+   "answer": "One good reply:\n\n> \"That figure comes from a 2025 survey run by an agile tool company, answered by about 350 people, mostly agile coaches in firms with over 20,000 staff. It tells us AI is common in big companies' agile teams, not whether it suits a service centre our size. Our own 8-week quote pilot, with its stop rule, will tell us more.\"\n\nCheck yours: who answered, who published it, and what you will do instead of relying on it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-12-c1",
+   "type": "mcq",
+   "prompt": "The 18th State of Agile sample was mostly…",
+   "options": [
+    "Agile coaches and consultants in very large firms",
+    "A random sample of all companies",
+    "Small Indian businesses",
+    "Government auditors"
+   ],
+   "answer": 0,
+   "explain": "Nearly 350 participants, as IT Brief reported."
+  },
+  {
+   "id": "agile-12-c2",
+   "type": "number",
+   "prompt": "70% of 350 respondents. How many people?",
+   "answer": 245,
+   "unit": "respondents",
+   "tolerance": 1,
+   "explain": "0.7 × 350 = **245**."
+  },
+  {
+   "id": "agile-12-c3",
+   "type": "mcq",
+   "prompt": "Bertrand Meyer's concern about the CHAOS findings was that…",
+   "options": [
+    "They are not replicated and the data is not public",
+    "They are too recent",
+    "They only cover India",
+    "They are free"
+   ],
+   "answer": 0,
+   "explain": "Use them to start a conversation, not to prove a point."
+  },
+  {
+   "id": "agile-12-c4",
+   "type": "mcq",
+   "prompt": "Which credential is a lifetime certification with no annual renewal fee?",
+   "options": [
+    "PSPO I",
+    "CSPO",
+    "IIBA-AAC",
+    "All three"
+   ],
+   "answer": 0,
+   "explain": "CSPO renews every two years; AAC needs 20 CDUs a year."
+  }
+ ],
+ "study": {
+  "intro": "A vendor slide tells Meera that 84% of organisations use AI in agile. This lesson covers reading such claims: who answered the 18th State of Agile survey and who published it, why the Standish CHAOS figures need care, and what the IIBA-AAC, PSPO I and CSPO credentials actually require, so you can quote evidence honestly.",
+  "mistakes": "- **Quoting the headline.** Ask who answered first.\n- **Stretching the sample.** Coaches at big firms are not everyone.\n- **Quoting disputed figures.** Use only what sources agree on.\n- **CHAOS as proof.** Its data is not public.\n- **Badges over evidence.** A worked backlog shows more.",
+  "terms": [
+   [
+    "Sample",
+    "The people who actually answered a survey."
+   ],
+   [
+    "Self-selected",
+    "Respondents who chose to take part, rather than being picked at random."
+   ],
+   [
+    "Margin of error",
+    "How far a survey figure might be from the true value."
+   ],
+   [
+    "IIBA-AAC",
+    "IIBA's Agile Analysis Certification, aligned with the Agile Extension."
+   ],
+   [
+    "PSPO I",
+    "Scrum.org's Product Owner assessment, a lifetime certification."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "AI-driven software delivery reshapes agile practices worldwide (on the 18th State of Agile Report, 30 Oct 2025)",
+    "by": "IT Brief",
+    "url": "https://itbrief.com.au/story/ai-driven-software-delivery-reshapes-agile-practices-worldwide",
+    "use": "Nearly 350 participants, mostly coaches and consultants, at firms over 20,000 staff; 84% AI adoption."
+   },
+   {
+    "title": "The Rise and Fall of the Chaos Report Figures (IEEE Software 27(1), 2010)",
+    "by": "J. Laurenz Eveleens and Chris Verhoef",
+    "url": "https://www.cs.vu.nl/~x/chaos/chaos.pdf",
+    "use": "Standish definitions applied to 1,211 projects: \"misleading, one-sided\", \"meaningless figures\"."
+   },
+   {
+    "title": "Apocalypse no, part 2 (2013)",
+    "by": "Bertrand Meyer",
+    "url": "https://bertrandmeyer.com/2013/05/16/apocalypse-no-part-2/",
+    "use": "CHAOS findings not replicated; data not public."
+   },
+   {
+    "title": "Agile Analysis Certification (IIBA-AAC)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/business-analysis-certifications/agile-analysis/",
+    "use": "Aligned with the Agile Extension; 85 questions in two hours; no minimum experience; 20 CDUs a year."
+   },
+   {
+    "title": "Professional Scrum Product Owner I (PSPO I)",
+    "by": "Scrum.org",
+    "url": "https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification",
+    "use": "80 questions, 60 minutes, 85% to pass; lifetime; PSPO-AI Essentials listed."
+   },
+   {
+    "title": "Renewing your certifications",
+    "by": "Scrum Alliance",
+    "url": "https://www.scrumalliance.org/get-certified/renewing-certifications",
+    "use": "Two-year renewal cycle with a fee and SEUs."
+   }
+  ]
+ }
+}

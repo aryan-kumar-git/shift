@@ -1,0 +1,185 @@
+{
+ "id": "gov-7",
+ "section": "gov",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Break the results down",
+ "resume": "disaggregate evaluation results by group, such as language, and explain why an average can hide a gap",
+ "cues": [
+  "Why can an overall accuracy figure hide a problem?",
+  "Which groups matter for Saathi?",
+  "What did IndicGenBench find about Indian languages?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's golden set shows **91%** of answers correct overall. Arjun: *\"Great, it works for everyone.\"* What should you check first?",
+   "options": [
+    "Nothing, 91% is good",
+    "The same score broken down by language and customer type: an average can hide a group that does much worse",
+    "Whether the font is readable",
+    "The model's size"
+   ],
+   "answer": 1,
+   "explain": "Averages hide gaps. Break the results down before you call it fair."
+  },
+  {
+   "type": "read",
+   "md": "### Disaggregate\nNIST's AI RMF says accuracy measurements may include **disaggregation of results for different data segments**, and asks that fairness and bias are evaluated and the results documented. Its generative AI profile names **performance disparities between sub-groups or languages** as part of harmful bias.\n\nThe model-cards paper (Mitchell et al., 2019) goes further: report evaluation results **broken down by group**, and by combinations of groups.\n\nFor Saathi, the obvious groups are **language** (English, Hindi, Hinglish), **customer type** (individual, fleet) and **channel**. You choose groups where a gap would hurt people."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's golden set by language: English **95** of 100 correct, Hindi **84** of 100, Hinglish **88** of 100. How many percentage points behind English is Hindi?",
+   "answer": 11,
+   "unit": "percentage points",
+   "tolerance": 0,
+   "hint": "95 − 84.",
+   "explain": "**11 points**. The overall figure looked fine; Hindi-speaking customers were getting noticeably worse answers."
+  },
+  {
+   "type": "read",
+   "md": "### The research shows the same\n**IndicGenBench** (Singh et al., ACL 2024) tested large models on 29 Indian languages. It found a **significant performance gap in all languages compared to English**. On one question-answering task (XQuAD-In), the best model, PaLM-2-L, scored **83.7** in English but averaged **69.3** across the task's 12 Indian languages. Across tasks, scores fell further for languages with fewer online resources.\n\nThese were 2023–24 models, so treat the numbers as a 2024 finding, not today's. The lesson holds: **test in the languages your customers use**, not only in English."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Is each a useful group to break Saathi's results down by?",
+   "buckets": [
+    "Useful group",
+    "Not useful"
+   ],
+   "items": [
+    {
+     "text": "Language of the message",
+     "bucket": "Useful group"
+    },
+    {
+     "text": "Individual or fleet customer",
+     "bucket": "Useful group"
+    },
+    {
+     "text": "Whether the message arrived on an even or odd minute",
+     "bucket": "Not useful"
+    },
+    {
+     "text": "Safety messages versus routine ones",
+     "bucket": "Useful group"
+    },
+    {
+     "text": "The colour of the customer's bike",
+     "bucket": "Not useful"
+    }
+   ],
+   "explain": "Pick groups where a gap would mean some people get worse service or less safety."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"it works for everyone\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Overall it's 91%, but split by language it's 95% in English and 84% in Hindi, so Hindi-speaking customers are getting noticeably worse answers. Research on Indian languages finds the same kind of gap. Let's add 100 more Hindi messages to the golden set, fix the worst failures, and track each language separately from now on.\"\n\nCheck yours: the breakdown, why it matters, and a fix you can measure."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-7-c1",
+   "type": "mcq",
+   "prompt": "Why break evaluation results down by group?",
+   "options": [
+    "An average can hide a group that does much worse",
+    "To make the report longer",
+    "Because the model asks",
+    "To reduce cost"
+   ],
+   "answer": 0,
+   "explain": "NIST calls it disaggregation."
+  },
+  {
+   "id": "gov-7-c2",
+   "type": "number",
+   "prompt": "English 92%, Tamil 81%. Gap in percentage points?",
+   "answer": 11,
+   "unit": "percentage points",
+   "tolerance": 0,
+   "explain": "92 − 81 = **11**."
+  },
+  {
+   "id": "gov-7-c3",
+   "type": "mcq",
+   "prompt": "IndicGenBench (2024) found that, compared with English, models on Indian languages…",
+   "options": [
+    "Showed a significant gap in all languages",
+    "Did better",
+    "Did the same",
+    "Were not tested"
+   ],
+   "answer": 0,
+   "explain": "Larger for lower-resourced languages."
+  },
+  {
+   "id": "gov-7-c4",
+   "type": "mcq",
+   "prompt": "NIST lists performance gaps between languages under which generative AI risk?",
+   "options": [
+    "Harmful bias or homogenisation",
+    "Environmental impacts",
+    "Intellectual property",
+    "Value chain"
+   ],
+   "answer": 0,
+   "explain": "NIST AI 600-1."
+  }
+ ],
+ "study": {
+  "intro": "Saathi scores 91% overall, and Arjun says that means it works for everyone. This lesson shows why averages hide gaps, how NIST and the model-cards paper ask you to break results down by group, what IndicGenBench found about large models on Indian languages, and how to choose the groups that matter for Saathi.",
+  "mistakes": "- **Trusting the average.** Break it down.\n- **Testing only in English.** Test the languages customers use.\n- **Too few examples per group.** Small groups give noisy numbers.\n- **Random groupings.** Choose groups where a gap would hurt.\n- **Old benchmark numbers as today's.** Date them.",
+  "terms": [
+   [
+    "Disaggregation",
+    "Breaking results down by group instead of reporting one average."
+   ],
+   [
+    "Performance gap",
+    "The difference in a metric between two groups."
+   ],
+   [
+    "Low-resource language",
+    "A language with relatively little text online for models to learn from."
+   ],
+   [
+    "Intersectional analysis",
+    "Looking at combinations of groups, such as Hindi fleet customers."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "Disaggregation of results for different data segments; MEASURE 2.11 on fairness and bias."
+   },
+   {
+    "title": "AI RMF: Generative Artificial Intelligence Profile (NIST AI 600-1, Jul 2024)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+    "use": "Performance disparities between sub-groups or languages under harmful bias."
+   },
+   {
+    "title": "Model Cards for Model Reporting (FAT* 2019)",
+    "by": "Mitchell et al.",
+    "url": "https://arxiv.org/abs/1810.03993",
+    "use": "Results broken down by group and by combinations of groups."
+   },
+   {
+    "title": "IndicGenBench: A Multilingual Benchmark to Evaluate Generation Capabilities of LLMs on Indic Languages (ACL 2024)",
+    "by": "Singh et al., Google Research India",
+    "url": "https://arxiv.org/abs/2404.16816",
+    "use": "A significant gap in all Indian languages compared with English; 83.7 against 69.3 on one task."
+   },
+   {
+    "title": "MILU: A Multi-task Indic Language Understanding Benchmark (arXiv preprint)",
+    "by": "Verma et al., AI4Bharat and IBM Research",
+    "url": "https://arxiv.org/abs/2411.02538",
+    "use": "Models do better in high-resource languages than low-resource ones."
+   }
+  ]
+ }
+}

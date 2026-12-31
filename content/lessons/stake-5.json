@@ -1,0 +1,229 @@
+{
+ "id": "stake-5",
+ "section": "stake",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Questions that get the truth",
+ "resume": "ask open, non-leading questions about specific past events instead of opinions about the future",
+ "cues": [
+  "What is the difference between an open and a closed question?",
+  "What makes a question leading?",
+  "Why ask about the last time, not what someone would do?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun asks 20 customers: *\"Would you use Saathi to check prices before you come in?\"* Seventeen say yes. What does that tell you?",
+   "options": [
+    "That 17 in 20 customers will use it",
+    "Very little: it asks people to predict their own future behaviour, which they do poorly",
+    "That Saathi should launch tomorrow",
+    "That customers dislike the price list"
+   ],
+   "answer": 1,
+   "explain": "Saying yes costs nothing. What people did last time is better evidence than what they say they would do."
+  },
+  {
+   "type": "read",
+   "md": "### Open, closed and leading\nNielsen Norman Group:\n- **\"Open-ended questions allow participants to give a free-form text answer.\"**\n- **\"Closed questions (or closed-ended questions) restrict participants to one of a limited set of possible answers.\"** They **\"should be used sparingly in qualitative research.\"**\n- A question is **leading** if it **\"includes or implies the desired answer to the question in the phrasing of the question itself.\"** NN/g's example: *\"Why did you have difficulty with the navigation?\"* It assumes there was difficulty.\n\nOpen questions get stories. Closed questions pin down facts once you have the story. Leading questions put your answer into their mouth."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Open, closed or leading? If a question is leading, put it under Leading even if it is also closed.",
+   "buckets": [
+    "Open",
+    "Closed",
+    "Leading"
+   ],
+   "items": [
+    {
+     "text": "Tell me about the last time your bill was different from the quote",
+     "bucket": "Open"
+    },
+    {
+     "text": "Was your last service in the past month?",
+     "bucket": "Closed"
+    },
+    {
+     "text": "Don't you think exact prices would be better?",
+     "bucket": "Leading"
+    },
+    {
+     "text": "Why is the current price list so confusing?",
+     "bucket": "Leading"
+    },
+    {
+     "text": "What happened when you collected your Activa last time?",
+     "bucket": "Open"
+    },
+    {
+     "text": "Did anyone give you a quote before the service?",
+     "bucket": "Closed"
+    }
+   ],
+   "explain": "The two leading questions carry the answer inside them: that exact prices are better, and that the list is confusing."
+  },
+  {
+   "type": "read",
+   "md": "### Ask about the past, not the future\nJakob Nielsen (NN/g, 2001): **\"Watch what people actually do.\"** **\"Do not believe what people say they do.\"** **\"Definitely don't believe what people predict they may do in the future.\"**\n\nNN/g's *User Interviews 101*: **\"Jog the memory by asking about specific events rather than about general processes.\"** Its suggested prompt is **\"Tell me about the last time you [did something].\"** It also warns: **\"If the interviewer asks many leading questions, the validity of the data will be compromised.\"**\n\nRob Fitzpatrick's *The Mom Test* (2013) has three rules:\n1. Talk about their life instead of your idea.\n2. Ask about specifics in the past instead of generics or opinions about the future.\n3. Talk less and listen more.\n\nSteve Portigal's *Interviewing Users* (2nd ed., 2023) gives a whole chapter to \"The Intricacies of Asking Questions\"."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which question to Kavya will tell you most about why she wants a price range?",
+   "options": [
+    "Would a price range work better for customers?",
+    "Walk me through the last general service where the final bill came out higher than the first price",
+    "Do you agree that exact prices cause complaints?",
+    "How do you usually handle prices?"
+   ],
+   "answer": 1,
+   "explain": "It asks about one real, recent event. The others ask for a prediction, lead her to an answer, or invite a tidy general account."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite this question to Rakesh so it is open, not leading, and about a real past event: *\"Don't you think Saathi should quote exact prices?\"*",
+   "answer": "One good rewrite:\n\n> \"Tell me about the last time a customer asked you for a price over the phone. What did you tell them, and what happened when they came to pay?\"\n\nCheck yours: no answer hidden in the question, no \"would you\", and one specific occasion."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite this question to Mr Sethi, the fleet manager: *\"Would you mind if Saathi gave a range instead of a fixed price?\"*",
+   "answer": "One good rewrite:\n\n> \"Think about the last time one of your scooters came back with a bill higher than you expected. What happened, and what did you do about it?\"\n\nThen follow up with closed questions to pin down facts: \"Which month was that?\", \"Who approved the extra parts?\" Check yours: a real past event first, details after."
+  },
+  {
+   "type": "number",
+   "prompt": "Your recording of a **30**-minute interview with Pooja shows you spoke for **18** minutes. For what percentage of the time did Pooja speak?",
+   "answer": 40,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "30 − 18 = 12 minutes. 12 ÷ 30 × 100.",
+   "explain": "**40%**. You did most of the talking. *The Mom Test*: talk less and listen more. NN/g also warns against interrupting or rushing people."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A customer tells you: *\"I always check the price on WhatsApp before I come in.\"* What do you do with this?",
+   "options": [
+    "Write it down as a fact about all customers",
+    "Check it against behaviour: how many of last month's WhatsApp chats asked for a price before a booking",
+    "Ignore it",
+    "Ask \"So you'd love Saathi, right?\""
+   ],
+   "answer": 1,
+   "explain": "Nielsen: do not believe what people say they do. Look at what the chat records show they did."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-5-c1",
+   "type": "mcq",
+   "prompt": "A leading question…",
+   "options": [
+    "Includes or implies the desired answer",
+    "Has a yes or no answer",
+    "Is asked first",
+    "Is asked by the manager"
+   ],
+   "answer": 0,
+   "explain": "NN/g, Leading Questions."
+  },
+  {
+   "id": "stake-5-c2",
+   "type": "mcq",
+   "prompt": "Closed questions in qualitative research should be used…",
+   "options": [
+    "Sparingly",
+    "For every question",
+    "Never",
+    "Only at the start"
+   ],
+   "answer": 0,
+   "explain": "They pin down facts after the story."
+  },
+  {
+   "id": "stake-5-c3",
+   "type": "mcq",
+   "prompt": "The Mom Test's second rule: ask about…",
+   "options": [
+    "Specifics in the past",
+    "Opinions about the future",
+    "Your idea",
+    "What friends think"
+   ],
+   "answer": 0,
+   "explain": "Instead of generics or opinions about the future."
+  },
+  {
+   "id": "stake-5-c4",
+   "type": "mcq",
+   "prompt": "NN/g's suggested interview prompt begins…",
+   "options": [
+    "\"Tell me about the last time you…\"",
+    "\"Would you ever…\"",
+    "\"Don't you agree…\"",
+    "\"How do you usually…\""
+   ],
+   "answer": 0,
+   "explain": "Specific events jog the memory."
+  }
+ ],
+ "study": {
+  "intro": "Arjun asked customers whether they would use Saathi, and almost everyone said yes. This lesson covers open and closed questions, how leading questions put your answer into their mouth, and why you should ask about specific past events rather than predictions (NN/g, The Mom Test), with practice rewriting weak questions for Rakesh and Mr Sethi.",
+  "mistakes": "- **Asking \"would you\".** People predict their own behaviour poorly.\n- **Leading the witness.** Keep your answer out of the question.\n- **Starting with closed questions.** Get the story first, then the facts.\n- **Asking about \"usually\".** Ask about the last time.\n- **Talking too much.** Ask, then listen.",
+  "terms": [
+   [
+    "Open question",
+    "A question that allows a free-form answer."
+   ],
+   [
+    "Closed question",
+    "A question limited to a set of possible answers."
+   ],
+   [
+    "Leading question",
+    "A question that includes or implies the answer you want."
+   ],
+   [
+    "The Mom Test",
+    "Fitzpatrick's three rules for questions \"that even your mom can't lie to you about\"."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Open-Ended vs. Closed Questions in User Research (2024)",
+    "by": "Maria Rosala, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/open-ended-questions/",
+    "use": "Definitions of open and closed questions; use closed questions sparingly."
+   },
+   {
+    "title": "Avoid Leading Questions to Get Better Insights from Participants (2017)",
+    "by": "Amy Schade, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/leading-questions/",
+    "use": "Definition and example of a leading question."
+   },
+   {
+    "title": "User Interviews 101 (2023, reviewed 2026)",
+    "by": "Maria Rosala and Kara Pernice, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/user-interviews/",
+    "use": "Ask about specific events; \"Tell me about the last time\"; leading questions harm validity; do not interrupt."
+   },
+   {
+    "title": "First Rule of Usability? Don't Listen to Users (2001)",
+    "by": "Jakob Nielsen, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/",
+    "use": "Watch what people do; don't believe predictions of future behaviour."
+   },
+   {
+    "title": "The Mom Test (2013), p. 17",
+    "by": "Rob Fitzpatrick",
+    "url": "https://www.momtestbook.com/",
+    "use": "The three rules of The Mom Test."
+   },
+   {
+    "title": "Interviewing Users, 2nd edition (2023)",
+    "by": "Steve Portigal",
+    "url": "https://portigal.com/Books/interviewing-users-2/",
+    "use": "Chapter 6, \"The Intricacies of Asking Questions\"."
+   }
+  ]
+ }
+}

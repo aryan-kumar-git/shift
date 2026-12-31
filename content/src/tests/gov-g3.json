@@ -1,0 +1,97 @@
+{
+ "section": "gov",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "gov-7",
+   "type": "number",
+   "prompt": "English **94%** correct, Hindi **86%**. How many percentage points is the gap?",
+   "answer": 8,
+   "unit": "percentage points",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-7",
+   "type": "mcq",
+   "prompt": "Overall accuracy is 91%. What should you do before calling it fair?",
+   "options": [
+    "Break the results down by language and customer group",
+    "Nothing",
+    "Retrain the model",
+    "Shorten the prompt"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-8",
+   "type": "buckets",
+   "prompt": "Does the disclosure meet \"clear, at the first interaction\"?",
+   "buckets": [
+    "Meets it",
+    "Falls short"
+   ],
+   "items": [
+    {
+     "text": "First message says it is an AI assistant and how to reach a person",
+     "bucket": "Meets it"
+    },
+    {
+     "text": "\"AI\" mentioned only in the terms",
+     "bucket": "Falls short"
+    },
+    {
+     "text": "A label that appears after several messages",
+     "bucket": "Falls short"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-8",
+   "type": "mcq",
+   "prompt": "A customer asks, \"Are you a person?\" The right reply is…",
+   "options": [
+    "\"No, I'm an AI assistant. I can connect you to the team.\"",
+    "\"Yes.\"",
+    "\"I'm here to help.\"",
+    "No reply"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-9",
+   "type": "buckets",
+   "prompt": "Which card section?",
+   "buckets": [
+    "Intended use",
+    "Out-of-scope",
+    "Caveats"
+   ],
+   "items": [
+    {
+     "text": "Booking help for one branch's customers",
+     "bucket": "Intended use"
+    },
+    {
+     "text": "Insurance claim advice",
+     "bucket": "Out-of-scope"
+    },
+    {
+     "text": "Prices only as current as the last indexed list",
+     "bucket": "Caveats"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-9",
+   "type": "mcq",
+   "prompt": "Who proposed model cards, and when?",
+   "options": [
+    "Mitchell and colleagues, 2019",
+    "NIST, 2023",
+    "The EU, 2024",
+    "OWASP, 2025"
+   ],
+   "answer": 0
+  }
+ ]
+}

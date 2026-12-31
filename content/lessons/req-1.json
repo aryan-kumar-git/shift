@@ -1,0 +1,179 @@
+{
+ "id": "req-1",
+ "section": "req",
+ "gear": 1,
+ "minutes": 12,
+ "title": "A story with a reason",
+ "resume": "write user stories in the role, goal and benefit form, and use card, conversation and confirmation to make them buildable",
+ "cues": [
+  "What are the three parts of the Connextra story template?",
+  "What are Ron Jeffries' three Cs?",
+  "Why does the \"so that\" part matter?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's backlog item reads: *\"Add a WhatsApp button.\"* Kavya asks what it is for, and nobody knows. What is missing?",
+   "options": [
+    "A deadline",
+    "Who it is for and why they need it: without the reason, nobody can tell whether a button is even the right answer",
+    "A colour for the button",
+    "Nothing; it is clear"
+   ],
+   "answer": 1,
+   "explain": "A requirement without a reason can't be judged, simplified or tested against the real need."
+  },
+  {
+   "type": "read",
+   "md": "### The template\nThe best-known user story format came from a team at the UK company **Connextra** in 2001. Agile Alliance calls it the \"role-feature-reason\" format:\n\n> As a **[type of user]**, I want **[goal]**, so that **[benefit]**.\n\nFor Pit Stop:\n\n> As a **customer waiting for my bike**, I want **to get a WhatsApp message when the job is ready**, so that **I don't have to keep calling the desk**.\n\nThe \"so that\" is the part people skip, and the most useful one. It tells the team what success looks like and leaves room for a better solution than the one first asked for."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Is each a well-formed user story?",
+   "buckets": [
+    "Good story",
+    "Needs work"
+   ],
+   "items": [
+    {
+     "text": "As a fleet manager, I want one weekly invoice for all my bikes, so that I can pay once and reconcile easily",
+     "bucket": "Good story"
+    },
+    {
+     "text": "Add a database index on job_status",
+     "bucket": "Needs work"
+    },
+    {
+     "text": "As a user, I want the system to be good",
+     "bucket": "Needs work"
+    },
+    {
+     "text": "As a service advisor, I want to see the bike's last three job cards when it arrives, so that I can spot repeat faults",
+     "bucket": "Good story"
+    },
+    {
+     "text": "As a customer, I want a WhatsApp button",
+     "bucket": "Needs work"
+    }
+   ],
+   "explain": "A real role, a goal they care about, and a reason. Technical tasks and vague wishes are not stories."
+  },
+  {
+   "type": "read",
+   "md": "### Card, conversation, confirmation\nIn 2001 Ron Jeffries described three critical aspects of a story:\n- **Card**: a token representing the requirement, with just enough text to identify it and remind everyone what the story is;\n- **Conversation**: largely spoken, supplemented by documents, and the best supplements are **examples**;\n- **Confirmation**: the **acceptance test**, how you'll know it's done.\n\nThe card does not hold the whole requirement, only enough to remind everyone what the story is; the detail comes from the conversation. A BA's job is to run that conversation and write down the confirmation."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the life of the \"job ready\" story in order.",
+   "items": [
+    "Kavya says customers keep calling to ask if bikes are ready",
+    "You write the card: customer, message when ready, fewer calls",
+    "Kavya, Arjun and you talk through examples: ready, delayed, parts awaited",
+    "You write the confirmation: the tests that show it works",
+    "Arjun builds it and the tests are run"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite \"Add a WhatsApp button\" as a user story with a clear benefit.",
+   "answer": "One good story:\n\n> \"As a customer who has dropped off a bike, I want a WhatsApp message when my job is ready or delayed, so that I know when to come without calling the desk.\"\n\nCheck yours: a specific user, a goal in their words, and a benefit you can measure, such as fewer \"is it ready?\" calls."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-1-c1",
+   "type": "mcq",
+   "prompt": "The Connextra template is…",
+   "options": [
+    "As a [user], I want [goal], so that [benefit]",
+    "Given, when, then",
+    "Must, should, could, won't",
+    "Plan, do, check, act"
+   ],
+   "answer": 0,
+   "explain": "Role, feature, reason."
+  },
+  {
+   "id": "req-1-c2",
+   "type": "mcq",
+   "prompt": "Ron Jeffries' three Cs are card, conversation and…",
+   "options": [
+    "Confirmation",
+    "Code",
+    "Cost",
+    "Completion"
+   ],
+   "answer": 0,
+   "explain": "Confirmation is the acceptance test."
+  },
+  {
+   "id": "req-1-c3",
+   "type": "mcq",
+   "prompt": "Why does \"so that\" matter?",
+   "options": [
+    "It states the benefit, so the team can judge the solution",
+    "It sets the deadline",
+    "It names the developer",
+    "It is optional decoration"
+   ],
+   "answer": 0,
+   "explain": "It leaves room for a better answer."
+  },
+  {
+   "id": "req-1-c4",
+   "type": "mcq",
+   "prompt": "Which is a user story, not a task?",
+   "options": [
+    "As a fleet manager, I want one weekly invoice, so that I pay once",
+    "Add an index to the jobs table",
+    "Upgrade the server",
+    "Refactor the login code"
+   ],
+   "answer": 0,
+   "explain": "Stories describe value to a user."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's backlog item says only \"Add a WhatsApp button\", and nobody knows what it is for. This lesson covers the Connextra user story template (role, goal and benefit), why the benefit matters most, and Ron Jeffries' card, conversation and confirmation, which turn a short story into something a team can build and test.",
+  "mistakes": "- **Skipping \"so that\".** The benefit is the point.\n- **\"As a user\".** Name the real role.\n- **Solutions as stories.** Describe the need, not the button.\n- **Tasks dressed as stories.** Technical work isn't a story.\n- **Card as full spec.** It is a promise of a conversation.",
+  "terms": [
+   [
+    "User story",
+    "A short description of a need from a user's point of view, with its benefit."
+   ],
+   [
+    "Connextra template",
+    "As a [user], I want [goal], so that [benefit]."
+   ],
+   [
+    "Three Cs",
+    "Card, conversation, confirmation (Ron Jeffries, 2001)."
+   ],
+   [
+    "Confirmation",
+    "The acceptance test that shows a story is done."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "User Story Template",
+    "by": "Agile Alliance glossary (accessed 31 Dec 2026)",
+    "url": "https://agilealliance.org/glossary/user-story",
+    "use": "The role-feature-reason format, invented at Connextra in 2001."
+   },
+   {
+    "title": "User Stories: What They Are, How to Write Them, and Examples",
+    "by": "Mountain Goat Software (updated Jul 2026)",
+    "url": "https://www.mountaingoatsoftware.com/agile/user-stories",
+    "use": "The template and Ron Jeffries' three words."
+   },
+   {
+    "title": "Essential XP: Card, Conversation, Confirmation (Aug 2001)",
+    "by": "Ron Jeffries",
+    "url": "https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/",
+    "use": "Card, conversation and confirmation; examples as the best supplements; confirmation is the acceptance test."
+   }
+  ]
+ }
+}

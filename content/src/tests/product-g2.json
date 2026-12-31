@@ -1,0 +1,77 @@
+{
+ "section": "product",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "product-4",
+   "type": "mcq",
+   "prompt": "Which is the best primary metric for \"your bike is ready\" messages?",
+   "options": [
+    "Share of bikes collected within 2 hours of being ready",
+    "Messages sent per day",
+    "Repeat bookings within 6 months",
+    "Total WhatsApp conversations"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-4",
+   "type": "number",
+   "prompt": "Saathi sends **6,000** messages and **18** riders opt out. Opt-outs per 1,000 messages?",
+   "answer": 3,
+   "unit": "opt-outs per 1,000 messages",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-5",
+   "type": "buckets",
+   "prompt": "Leading or lagging?",
+   "buckets": [
+    "Leading",
+    "Lagging"
+   ],
+   "items": [
+    {
+     "text": "Message read rate this week",
+     "bucket": "Leading"
+    },
+    {
+     "text": "Repeat bookings within 6 months",
+     "bucket": "Lagging"
+    }
+   ]
+  },
+  {
+   "lesson": "product-5",
+   "type": "number",
+   "prompt": "A cohort of **200** riders; **70** book another service within 4 months. Retention in percent?",
+   "answer": 35,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-6",
+   "type": "mcq",
+   "prompt": "Who wrote \"When a measure becomes a target, it ceases to be a good measure\"?",
+   "options": [
+    "Marilyn Strathern, in 1997",
+    "Charles Goodhart, in 1975",
+    "Eric Ries, in 2010",
+    "Ron Kohavi, in 2020"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-6",
+   "type": "mcq",
+   "prompt": "Which counter-metric exposes \"ready\" messages sent before bikes are ready?",
+   "options": [
+    "Riders who arrive to find their bike not ready",
+    "Messages sent per day",
+    "Message read rate",
+    "Monthly revenue"
+   ],
+   "answer": 0
+  }
+ ]
+}

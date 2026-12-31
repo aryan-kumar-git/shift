@@ -1,0 +1,187 @@
+{
+ "id": "process-7",
+ "section": "process",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Seeing waste",
+ "resume": "sort process steps into value-added, necessary non-value-added and waste, using Ohno's seven wastes",
+ "cues": [
+  "What is muda?",
+  "Name Ohno's seven wastes.",
+  "What is \"necessary non-value-added\" work?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A bike spends 5 hours at Pit Stop. The mechanic works on it for 40 minutes. Where did the other 4 hours 20 minutes go?",
+   "options": [
+    "Into value for the customer",
+    "Mostly into waiting, moving and re-checking: work the customer would not pay for",
+    "Into the invoice",
+    "It doesn't matter"
+   ],
+   "answer": 1,
+   "explain": "In most processes the waiting is far bigger than the work. That is where improvement usually is."
+  },
+  {
+   "type": "read",
+   "md": "### Muda\nThe Lean Enterprise Institute's lexicon defines **muda** (waste) as **any activity that consumes resources without creating value for the customer**. Toyota's production system aims to eliminate waste (muda), inconsistency (mura) and unreasonable requirements (muri).\n\n**Taiichi Ohno** of Toyota named **seven wastes**:\n1. **Overproduction**: making more, or earlier, than needed.\n2. **Waiting**.\n3. **Conveyance**: moving things around.\n4. **Processing**: more work than the customer needs.\n5. **Inventory**: piles of parts or work.\n6. **Motion**: people walking and reaching.\n7. **Correction**: defects and rework.\n\nMany lean teams add an eighth, **unused human potential**. Ohno himself listed seven."
+  },
+  {
+   "type": "read",
+   "md": "### Three kinds of step\nLEI splits an operator's work three ways, and BAs apply the same split to process steps:\n- **Value-creating**: what the customer pays for, such as changing the brake pads.\n- **Incidental work**: needed to do the job but creates no value for the customer, such as the safety test ride or a mandatory form. LEI's waste entry calls this kind of activity \"type one muda\": it **creates no value but is unavoidable with current technologies**. Often called **necessary non-value-added**.\n- **Waste**: creates no value and **can be eliminated** (LEI's \"type two muda\"), such as the bike waiting in a queue or the mechanic walking to the store for a part."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort the steps of a Pit Stop service.",
+   "buckets": [
+    "Value-added",
+    "Necessary non-value-added",
+    "Waste"
+   ],
+   "items": [
+    {
+     "text": "Replacing the worn chain",
+     "bucket": "Value-added"
+    },
+    {
+     "text": "The bike waits 90 minutes for a free bay",
+     "bucket": "Waste"
+    },
+    {
+     "text": "Safety test ride after brake work",
+     "bucket": "Necessary non-value-added"
+    },
+    {
+     "text": "Mechanic walks to the store three times for parts",
+     "bucket": "Waste"
+    },
+    {
+     "text": "Re-doing an oil change because the wrong grade was used",
+     "bucket": "Waste"
+    }
+   ],
+   "explain": "Value-added changes the bike the way the customer wants. Necessary work stays for now. The rest is waste."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh orders 200 oil filters because they were on offer. They fill a shelf for eight months. Which waste is it?",
+   "options": [
+    "Motion",
+    "Inventory",
+    "Correction",
+    "Waiting"
+   ],
+   "answer": 1,
+   "explain": "Over-buying creates it. Stock ties up money and space, and hides problems, like a filter model nobody uses any more."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Name one waste you saw in the as-is service map and one way to remove it.",
+   "answer": "One good answer:\n\n> **Waste:** motion. The mechanic walks to the store for each part, three or four times per job.\n> **Removal:** the desk picks the parts for the next day's booked jobs the evening before and puts a labelled tray at each bay.\n\nCheck yours: a named waste from the seven, seen in the real process, and a specific change."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-7-c1",
+   "type": "mcq",
+   "prompt": "Muda is…",
+   "options": [
+    "Any activity that consumes resources without creating value for the customer",
+    "Unevenness in workload",
+    "Overburden on people",
+    "A type of diagram"
+   ],
+   "answer": 0,
+   "explain": "Mura is unevenness; muri is overburden."
+  },
+  {
+   "id": "process-7-c2",
+   "type": "mcq",
+   "prompt": "Which is one of Ohno's seven wastes?",
+   "options": [
+    "Waiting",
+    "Training",
+    "Testing",
+    "Planning"
+   ],
+   "answer": 0,
+   "explain": "With overproduction, conveyance, processing, inventory, motion and correction."
+  },
+  {
+   "id": "process-7-c3",
+   "type": "mcq",
+   "prompt": "Necessary non-value-added work is…",
+   "options": [
+    "Work with no customer value that can't be removed yet",
+    "Work customers pay for",
+    "Pure waste",
+    "Optional work"
+   ],
+   "answer": 0,
+   "explain": "LEI's \"type one muda\"."
+  },
+  {
+   "id": "process-7-c4",
+   "type": "mcq",
+   "prompt": "\"Unused human potential\" as an eighth waste was…",
+   "options": [
+    "Added by later lean writers",
+    "Ohno's original first waste",
+    "Defined in BPMN",
+    "Invented by ISO"
+   ],
+   "answer": 0,
+   "explain": "Ohno listed seven."
+  }
+ ],
+ "study": {
+  "intro": "A bike is at Pit Stop for five hours but worked on for forty minutes. This lesson covers muda as the Lean Enterprise Institute defines it, Taiichi Ohno's seven wastes (and the commonly added eighth), and how to sort every step into value-added, necessary non-value-added and pure waste that can be removed now.",
+  "mistakes": "- **Looking only at the work.** Look at the waiting.\n- **Calling necessary steps waste.** Some must stay for now.\n- **Calling everything value.** Ask what the customer pays for.\n- **Crediting Ohno with eight.** He listed seven.\n- **Stock as safety.** Inventory hides problems.",
+  "terms": [
+   [
+    "Muda",
+    "Any activity that consumes resources without creating value for the customer."
+   ],
+   [
+    "Value-added",
+    "Work that changes the product the way the customer wants."
+   ],
+   [
+    "Necessary non-value-added",
+    "Work with no customer value that can't be removed yet."
+   ],
+   [
+    "Seven wastes",
+    "Overproduction, waiting, conveyance, processing, inventory, motion, correction."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Understanding Lean Thinking and Practice Fundamentals (entries from the Lean Lexicon, 5th ed.)",
+    "by": "Lean Enterprise Institute",
+    "url": "https://info.lean.org/hubfs/ebook%20files/ebook_Understanding_Lean_Thinking_final.pdf",
+    "use": "Definition of muda, Ohno's seven wastes, and value-creating, incidental and waste work."
+   },
+   {
+    "title": "Toyota Production System: Beyond Large-Scale Production (1988)",
+    "by": "Taiichi Ohno (Google Books record)",
+    "url": "https://books.google.co.in/books/about/Toyota_Production_System.html?id=7_-67SshOy8C",
+    "use": "Ohno's account of the Toyota Production System and the elimination of waste."
+   },
+   {
+    "title": "Toyota Production System",
+    "by": "Toyota Motor Corporation",
+    "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/",
+    "use": "Eliminating waste, inconsistencies and unreasonable requirements."
+   },
+   {
+    "title": "Lean and Six Sigma, Appendix C: glossary",
+    "by": "US Environmental Protection Agency",
+    "url": "https://www.epa.gov/node/174049",
+    "use": "Definition of non-value added."
+   }
+  ]
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "prompt-8",
+ "section": "prompt",
+ "gear": 3,
+ "minutes": 12,
+ "title": "One job per prompt",
+ "resume": "split a complex AI task into a chain of simpler prompts and code steps that can each be inspected and tested",
+ "cues": [
+  "What is prompt chaining?",
+  "When is a chain worth its extra calls?",
+  "What is the self-correction pattern?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "One giant prompt now labels the message, pulls out booking details, writes the reply and summarises it for Kavya. A booking goes wrong. Which part failed?",
+   "options": [
+    "The labelling",
+    "You can't easily tell, because it all happened in one call with no output in between to inspect",
+    "The summary",
+    "The customer"
+   ],
+   "answer": 1,
+   "explain": "When one call does four jobs, a failure in any of them looks the same. Splitting the work lets you see, log and test each step."
+  },
+  {
+   "type": "read",
+   "md": "### Prompt chaining\nAnthropic's \"Building effective agents\" (2024) defines **prompt chaining**: a task is broken into a sequence of steps, and **each call processes the output of the previous one**. It fits tasks that split cleanly into fixed subtasks, and the trade is deliberate: more **latency** for **higher accuracy**, because each call has an easier job.\n\nGoogle's Vertex AI guide says smaller prompts improve **controllability, debugging and accuracy**, and its prompting guide suggests one prompt per instruction instead of many instructions in one prompt.\n\nAnthropic's current guide adds a nuance: today's models handle most multi-step reasoning internally, so explicit chaining is mainly useful when you need to **inspect intermediate outputs** or **enforce a fixed pipeline**. For a booking system, you need both.\n\nSteps in a chain needn't all be model calls. The checks from gear 2 are plain code."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's booking chain in order.",
+   "items": [
+    "A model call labels the message (an enum: status, booking, price, general, person)",
+    "For bookings, a second call extracts the fields with a schema",
+    "Code validates the fields and checks the slot in ServiceDesk",
+    "The reply is filled from a template, or a model writes the wording around the checked facts",
+    "Each step's input and output is logged"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Each model call in the chain takes about **2.5 s**, and the code checks take **0.5 s**. A booking uses **3** model calls. How long does the chain take, in seconds?",
+   "answer": 8,
+   "unit": "s",
+   "tolerance": 0.05,
+   "hint": "3 × 2.5 + 0.5.",
+   "explain": "7.5 + 0.5 = **8 s**, well inside the 60-second target. One giant call might take 4 s, so the chain doubles the time, and buys a step you can inspect at every stage."
+  },
+  {
+   "type": "read",
+   "md": "### Self-correction\nAnthropic calls **self-correction** the most common chaining pattern:\n1. generate a draft;\n2. have the model review it against stated criteria;\n3. refine it based on the review.\n\nEach step is a separate call, so you can **log, evaluate or branch** at any point. For Saathi, it fits the summaries Kavya reads each morning: draft the summary, check it against her checklist (job number, problem, what the customer wants, any safety words), then fix what is missing."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Split it into a chain, or keep it as one prompt?",
+   "buckets": [
+    "Chain it",
+    "One prompt is fine"
+   ],
+   "items": [
+    {
+     "text": "Label every message, then extract booking fields only for bookings",
+     "bucket": "Chain it"
+    },
+    {
+     "text": "Rewrite one reply in a warmer tone",
+     "bucket": "One prompt is fine"
+    },
+    {
+     "text": "Draft a complaint summary, check it against Kavya's checklist, then fix it",
+     "bucket": "Chain it"
+    },
+    {
+     "text": "Translate a short reply into Hindi",
+     "bucket": "One prompt is fine"
+    },
+    {
+     "text": "Extract a booking, validate it in ServiceDesk, then confirm to the customer",
+     "bucket": "Chain it"
+    }
+   ],
+   "explain": "Chain when the steps are distinct and you need to see or check what happens between them. A single, simple transformation doesn't need the extra calls or the extra wait."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain to Rakesh, in two sentences, why Saathi now makes several small calls instead of one.",
+   "answer": "One good explanation:\n\n> \"Each step now does one job: sort the message, pull out the booking details, check them against ServiceDesk, then reply, so when something goes wrong we can see exactly which step did it and fix just that. It adds a few seconds per booking, which is still far inside our one-minute target.\"\n\nCheck yours: one job per step, the debugging gain, and the time cost."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-8-c1",
+   "type": "mcq",
+   "prompt": "Prompt chaining means…",
+   "options": [
+    "A sequence of calls, each processing the previous output",
+    "One very long prompt",
+    "Asking the same question twice",
+    "Linking two models' training"
+   ],
+   "answer": 0,
+   "explain": "Anthropic, Building effective agents."
+  },
+  {
+   "id": "prompt-8-c2",
+   "type": "mcq",
+   "prompt": "Chaining trades…",
+   "options": [
+    "More latency for higher accuracy and inspectability",
+    "Accuracy for speed",
+    "Cost for nothing",
+    "Tokens for temperature"
+   ],
+   "answer": 0,
+   "explain": "Each call has an easier job."
+  },
+  {
+   "id": "prompt-8-c3",
+   "type": "mcq",
+   "prompt": "The self-correction pattern is…",
+   "options": [
+    "Draft, review against criteria, refine",
+    "Draft only",
+    "Ask the customer to correct it",
+    "Retry until it changes"
+   ],
+   "answer": 0,
+   "explain": "Each step a separate call you can log."
+  },
+  {
+   "id": "prompt-8-c4",
+   "type": "number",
+   "prompt": "4 calls of 2 s each plus 1 s of code. Total seconds?",
+   "answer": 9,
+   "unit": "s",
+   "tolerance": 0.05,
+   "explain": "4 × 2 + 1 = **9 s**."
+  }
+ ],
+ "study": {
+  "intro": "One giant prompt was labelling, extracting, replying and summarising at once, so when a booking went wrong no one could tell which part failed. This lesson covers prompt chaining: one job per step, code checks between steps, the latency it costs, the self-correction pattern, and when a single prompt is still the right choice.",
+  "mistakes": "- **One prompt doing many jobs.** Failures can't be traced.\n- **Chaining everything.** Simple transformations don't need it.\n- **Forgetting the time cost.** Each call adds wait; check the target.\n- **Not logging between steps.** Inspectability is the point.\n- **Only model calls in the chain.** Code checks are steps too.",
+  "terms": [
+   [
+    "Prompt chaining",
+    "Splitting a task into a sequence of calls, each using the previous output."
+   ],
+   [
+    "Pipeline",
+    "A fixed sequence of steps that every request follows."
+   ],
+   [
+    "Self-correction",
+    "Drafting, reviewing against criteria, then refining, as separate calls."
+   ],
+   [
+    "Intermediate output",
+    "What one step hands to the next, which you can log and check."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Building effective agents (Dec 2024)",
+    "by": "Erik S. and Barry Zhang, Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "use": "Prompt chaining: each call processes the previous output; when it fits; latency for accuracy."
+   },
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Chain complex prompts: inspect intermediate outputs, enforce a pipeline; the self-correction pattern."
+   },
+   {
+    "title": "Break down complex tasks into simpler prompts",
+    "by": "Google Cloud, Vertex AI docs (accessed 31 Dec 2026)",
+    "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/break-down-prompts",
+    "use": "Smaller prompts improve controllability, debugging and accuracy; chain prompts."
+   },
+   {
+    "title": "Prompt design strategies",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
+    "use": "One prompt per instruction."
+   }
+  ]
+ }
+}

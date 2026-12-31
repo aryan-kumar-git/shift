@@ -1,0 +1,78 @@
+{
+ "section": "stats",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "stats-1",
+   "type": "number",
+   "prompt": "Dwarka 2026: **19** of **172** website leads converted. What is P(converted | website), as a percentage to one decimal place?",
+   "answer": 11.0,
+   "unit": "percent",
+   "tolerance": 0.5
+  },
+  {
+   "lesson": "stats-1",
+   "type": "mcq",
+   "prompt": "A lead has exactly one source. \"Walk-in\" and \"website\" for the same lead are…",
+   "options": [
+    "Mutually exclusive",
+    "Independent",
+    "Complements of each other",
+    "Conditional"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-1",
+   "type": "mcq",
+   "prompt": "A check flags 15% of good parts and 75% of worn ones, and only 3% of parts are worn. Most flagged parts are…",
+   "options": [
+    "Good, because good parts are far more common",
+    "Worn, because the check catches 75%",
+    "Half and half",
+    "Impossible to say"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-2",
+   "type": "mcq",
+   "prompt": "All Dwarka jobs in 2026: mean ₹2,194, median ₹1,320. The best one-number \"typical bill\" is…",
+   "options": [
+    "The median",
+    "The mean",
+    "The average of the two",
+    "The standard deviation"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-2",
+   "type": "number",
+   "prompt": "Periodic bills: mean ₹1,193, SD ₹236. What is the z-score of a ₹1,665 bill?",
+   "answer": 2.0,
+   "unit": "standard deviations",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "stats-3",
+   "type": "number",
+   "prompt": "Periodic jobs: Q1 = ₹1,000, Q3 = ₹1,370. What is the upper inner fence (Q3 + 1.5 × IQR), in rupees?",
+   "answer": 1925,
+   "unit": "rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stats-3",
+   "type": "mcq",
+   "prompt": "The 1.5 × IQR rule flags a ₹7,230 repair bill. What do you do first?",
+   "options": [
+    "Find out why it is there before considering removing it",
+    "Delete it",
+    "Replace it with the median",
+    "Double the fence"
+   ],
+   "answer": 0
+  }
+ ]
+}

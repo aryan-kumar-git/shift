@@ -1,0 +1,108 @@
+{
+ "section": "req",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "req-1",
+   "type": "buckets",
+   "prompt": "Good story, or needs work?",
+   "buckets": [
+    "Good story",
+    "Needs work"
+   ],
+   "items": [
+    {
+     "text": "As a fleet manager, I want one monthly invoice, so that I pay once",
+     "bucket": "Good story"
+    },
+    {
+     "text": "Add a WhatsApp button",
+     "bucket": "Needs work"
+    },
+    {
+     "text": "As a user, I want it to be nice",
+     "bucket": "Needs work"
+    }
+   ]
+  },
+  {
+   "lesson": "req-1",
+   "type": "mcq",
+   "prompt": "In card, conversation, confirmation, the confirmation is…",
+   "options": [
+    "The acceptance test",
+    "The index card",
+    "The sprint review",
+    "The invoice"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-2",
+   "type": "buckets",
+   "prompt": "Which INVEST letter is broken?",
+   "buckets": [
+    "Small",
+    "Testable",
+    "Valuable"
+   ],
+   "items": [
+    {
+     "text": "\"Make it fast.\"",
+     "bucket": "Testable"
+    },
+    {
+     "text": "\"Build the whole app.\"",
+     "bucket": "Small"
+    },
+    {
+     "text": "\"Rename a database column.\"",
+     "bucket": "Valuable"
+    }
+   ]
+  },
+  {
+   "lesson": "req-2",
+   "type": "mcq",
+   "prompt": "Which is the best split of a big story?",
+   "options": [
+    "Slices a customer can use alone",
+    "Database, then screens",
+    "By developer",
+    "By week"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-3",
+   "type": "order",
+   "prompt": "Put the scenario in Gherkin order.",
+   "items": [
+    "Scenario: Ready message",
+    "Given a job is in progress",
+    "And the customer opted in",
+    "When the job is marked ready",
+    "Then the customer gets a message"
+   ]
+  },
+  {
+   "lesson": "req-3",
+   "type": "buckets",
+   "prompt": "Acceptance criterion or Definition of Done?",
+   "buckets": [
+    "Acceptance criterion",
+    "Definition of Done"
+   ],
+   "items": [
+    {
+     "text": "Opted-out customers get no message",
+     "bucket": "Acceptance criterion"
+    },
+    {
+     "text": "Code is peer-reviewed",
+     "bucket": "Definition of Done"
+    }
+   ]
+  }
+ ]
+}

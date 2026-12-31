@@ -1,0 +1,215 @@
+{
+ "id": "stats-8",
+ "section": "stats",
+ "gear": 3,
+ "minutes": 13,
+ "title": "What a p-value is and is not",
+ "resume": "read a p-value correctly, apply the ASA's six principles, and separate statistical from practical significance",
+ "cues": [
+  "What does a p-value measure?",
+  "Name two things a p-value does not measure.",
+  "Is the 2019 \"World Beyond p < 0.05\" editorial ASA policy?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "At Dwarka in 2026, walk-in leads converted at 35.6% and WhatsApp leads at 27.7%. A test of the difference gives p = 0.09. Arjun says: *\"So there's a 9% chance the difference is just luck.\"* Is he right?",
+   "options": [
+    "Yes, that is what a p-value means",
+    "No: if both sources truly converted at the same rate, a gap at least this big would turn up about 9% of the time; p is not the chance that the result is luck",
+    "No: p is the size of the gap, 9 points",
+    "Yes, so there is a 91% chance WhatsApp is worse"
+   ],
+   "answer": 1,
+   "explain": "A p-value assumes H0 and asks how surprising the data are. It says nothing directly about the chance that H0 is true."
+  },
+  {
+   "type": "read",
+   "md": "### The definition\nThe American Statistical Association's 2016 statement:\n\n> \"Informally, a p-value is the probability under a specified statistical model that a statistical summary of the data (e.g., the sample mean difference between two compared groups) would be equal to or more extreme than its observed value.\"\n\nThe Dwarka leads, with source lower-cased because the data has both \"Whatsapp\" and \"whatsapp\":\n\n```sql\nSELECT LOWER(source) AS source, COUNT(*) AS leads, SUM(converted) AS converted\nFROM leads\nWHERE dealer_id = 2\nGROUP BY LOWER(source);\n```\n\n| Source | Leads | Converted | Rate |\n|---|---|---|---|\n| Walk-in | 267 | 95 | 35.6% |\n| WhatsApp | 166 | 46 | 27.7% |\n\nA two-proportion z-test (two-sided) gives **z = 1.70, p = 0.089**. If walk-in and WhatsApp truly converted at the same rate, a gap of 7.9 points or more would appear in about 9% of samples like this one."
+  },
+  {
+   "type": "read",
+   "md": "### The ASA's six principles\nLearn these word for word (Wasserstein & Lazar, 2016):\n1. **\"P-values can indicate how incompatible the data are with a specified statistical model.\"**\n2. **\"P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone.\"**\n3. **\"Scientific conclusions and business or policy decisions should not be based only on whether a p-value passes a specific threshold.\"**\n4. **\"Proper inference requires full reporting and transparency\"**\n5. **\"A p-value, or statistical significance, does not measure the size of an effect or the importance of a result.\"**\n6. **\"By itself, a p-value does not provide a good measure of evidence regarding a model or hypothesis.\"**\n\nPrinciple 2 is the one Arjun broke."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does the ASA statement support each reading?",
+   "buckets": [
+    "Supported",
+    "Not supported"
+   ],
+   "items": [
+    {
+     "text": "p = 0.09 says the data are only mildly incompatible with equal conversion rates",
+     "bucket": "Supported"
+    },
+    {
+     "text": "p = 0.09 means a 9% chance that H0 is true",
+     "bucket": "Not supported"
+    },
+    {
+     "text": "A tiny p-value proves the gap is large",
+     "bucket": "Not supported"
+    },
+    {
+     "text": "We report every comparison we ran, not only the ones with small p-values",
+     "bucket": "Supported"
+    },
+    {
+     "text": "It passed 0.05, so we roll it out without looking at the cost",
+     "bucket": "Not supported"
+    }
+   ],
+   "explain": "Principles 1 and 4 support the first and fourth. The others break principles 2, 5 and 3."
+  },
+  {
+   "type": "number",
+   "prompt": "Principle 5 says p does not measure the size of an effect, so report the effect too. Walk-in converted **95 of 267** leads and WhatsApp **46 of 166**. What is the gap in conversion rate, in percentage points, to one decimal place?",
+   "answer": 7.9,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "hint": "Work out each rate as a percentage, then subtract.",
+   "explain": "35.6% − 27.7% = **7.9 points**. That gap, with its uncertainty, is what Kavya needs for a budget decision, not p alone."
+  },
+  {
+   "type": "read",
+   "md": "### Statistical is not practical\nThe ASA statement, under principle 5: **\"Statistical significance is not equivalent to scientific, human, or economic significance.\"** And: **\"Any effect, no matter how tiny, can produce a small p-value if the sample size or measurement precision is high enough, and large effects may produce unimpressive p-values if the sample size is small or measurements are imprecise.\"**\n\nSo with millions of Saathi chats, a 0.1-point lift in bookings can have p < 0.001 and still not pay for the change. And Dwarka's 7.9-point gap, from only 433 leads, has p = 0.09: weak evidence, not proof of no gap.\n\nThe 2021 ASA task force agrees: p-values are **\"not necessarily as measures of practical significance\"**. Decide in advance what size of effect would be worth acting on."
+  },
+  {
+   "type": "read",
+   "md": "### 2019 and 2021\nIn 2019 three statisticians, two of them the authors of the 2016 statement, wrote an editorial in *The American Statistician*, **\"Moving to a World Beyond \"p < 0.05\"\"**. It said **\"it is time to stop using the term \"statistically significant\" entirely\"**, asked for exact p-values (**\"e.g., p = 0.08\"**) rather than a ban on them, and summed up: **\"Accept uncertainty. Be thoughtful, open, and modest.\"**\n\nTwo things followed:\n- The editorial now carries a disclaimer that it reflects the editors' own views and is not an endorsed ASA position (reported by Deborah Mayo; the publisher page could not be checked).\n- A 2021 **ASA President's Task Force** was set up because the editorial **\"might be mistakenly interpreted as official ASA policy\"**. It said p-values and significance testing, **\"properly applied and interpreted, are important tools that should not be abandoned\"**.\n\nA 2026 *Significance* article reviews the ten years since the statement; there has been no newer ASA statement since the task force."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which statement about the 2019 editorial is accurate?",
+   "options": [
+    "It is official ASA policy and bans p-values",
+    "It is three editors' own view: drop \"statistically significant\", report exact p-values; a 2021 ASA task force said p-values should not be abandoned",
+    "It was withdrawn and replaced by the 2016 statement",
+    "It says p < 0.05 is the only threshold to use"
+   ],
+   "answer": 1,
+   "explain": "Quote it as the authors' view, and pair it with the 2021 task force statement."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite Arjun's sentence for Meera so it is correct and useful.",
+   "answer": "One good version:\n\n> \"In 2026, walk-in leads at Dwarka converted at 35.6% and WhatsApp leads at 27.7%, a gap of 7.9 points. If the two sources truly converted at the same rate, a gap at least this big would turn up about 9% of the time (p = 0.09). That is weak evidence of a real gap, not proof there is none. Before we move budget, we should agree how big a gap would matter and collect more leads.\"\n\nCheck yours: the effect size, the exact p-value read under H0, and no \"chance it was luck\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-8-c1",
+   "type": "mcq",
+   "prompt": "A p-value is the probability, under a specified model, of…",
+   "options": [
+    "A summary of the data at least as extreme as the one observed",
+    "H0 being true",
+    "The result being due to chance alone",
+    "Ha being true"
+   ],
+   "answer": 0,
+   "explain": "ASA 2016 definition."
+  },
+  {
+   "id": "stats-8-c2",
+   "type": "mcq",
+   "prompt": "According to the ASA, a p-value can indicate…",
+   "options": [
+    "How incompatible the data are with a specified statistical model",
+    "The probability the hypothesis is true",
+    "The size of the effect",
+    "The importance of the result"
+   ],
+   "answer": 0,
+   "explain": "Principle 1. The others are what principles 2 and 5 rule out."
+  },
+  {
+   "id": "stats-8-c3",
+   "type": "mcq",
+   "prompt": "The 2019 \"World Beyond p < 0.05\" editorial is…",
+   "options": [
+    "The authors' own view, not ASA policy",
+    "Official ASA policy",
+    "A ban on calculating p-values",
+    "The 2016 statement renamed"
+   ],
+   "answer": 0,
+   "explain": "The 2021 ASA task force said p-values should not be abandoned."
+  },
+  {
+   "id": "stats-8-c4",
+   "type": "number",
+   "prompt": "How many principles are in the ASA's 2016 statement on p-values?",
+   "answer": 6,
+   "unit": "principles",
+   "tolerance": 0,
+   "explain": "Six, from incompatibility with a model to \"by itself\" not a good measure of evidence."
+  }
+ ],
+ "study": {
+  "intro": "Arjun reads p = 0.09 for the walk-in and WhatsApp gap at Dwarka as a 9% chance it was luck. This lesson covers the ASA's 2016 definition of a p-value and its six principles, the 2019 editorial and why it is not ASA policy, the 2021 task force reply, and why statistical significance is not the same as an effect worth acting on.",
+  "mistakes": "- **\"p is the chance it was luck\".** p assumes H0 is true.\n- **Reporting p without the effect.** Give the gap and its uncertainty.\n- **Treating p < 0.05 as the decision.** Weigh cost and size too.\n- **Reading p = 0.09 as \"no effect\".** Absence is not shown.\n- **Calling the 2019 editorial ASA policy.** It is the authors' view.",
+  "terms": [
+   [
+    "p-value",
+    "The probability, under a specified model, of a result at least as extreme as the one observed."
+   ],
+   [
+    "Statistical significance",
+    "A p-value below a chosen threshold; not a measure of size or importance."
+   ],
+   [
+    "Practical significance",
+    "An effect large enough to be worth acting on."
+   ],
+   [
+    "Effect size",
+    "How big the difference is, such as 7.9 percentage points."
+   ],
+   [
+    "ASA statement (2016)",
+    "Six principles on using and reading p-values."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The ASA's Statement on p-Values: Context, Process, and Purpose, The American Statistician 70(2), 2016, DOI 10.1080/00031305.2016.1154108 (published PDF)",
+    "by": "Wasserstein & Lazar",
+    "url": "https://www.stat.berkeley.edu/%7Ealdous/Real_World/ASA_statement.pdf",
+    "use": "The p-value definition, the six principles, and statistical vs practical significance."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, Hypothesis testing with randomization (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/foundations-randomization",
+    "use": "Textbook p-value definition, consistent with the ASA one."
+   },
+   {
+    "title": "Moving to a World Beyond \"p < 0.05\", The American Statistician 73(sup1), 2019, DOI 10.1080/00031305.2019.1583913 (published PDF)",
+    "by": "Wasserstein, Schirm & Lazar",
+    "url": "https://sites.pitt.edu/~bertsch/Moving%20to%20a%20World%20Beyond%20p%200%2005.pdf",
+    "use": "Stop saying \"statistically significant\", report exact p-values, ATOM."
+   },
+   {
+    "title": "The ASA President's Task Force Statement on Statistical Significance and Replicability, Annals of Applied Statistics 15(3), 2021, DOI 10.1214/21-AOAS1501 (PDF copy)",
+    "by": "Benjamini et al.",
+    "url": "https://www.stat.cmu.edu/~brian/valerie/617-2022/617-2021/0%20-%20pvalues/p-values-ASA.pdf",
+    "use": "P-values, properly applied and interpreted, should not be abandoned; not measures of practical significance."
+   },
+   {
+    "title": "Too little, too late? The \"don't say significance\" editorial gets a disclaimer (2022) (secondary)",
+    "by": "Deborah Mayo, Error Statistics blog",
+    "url": "https://errorstatistics.com/2022/06/15/too-little-too-late-the-dont-say-significance-editorial-gets-a-disclaimer/",
+    "use": "Reports the disclaimer that the 2019 editorial is not an endorsed ASA position."
+   },
+   {
+    "title": "The ASA p-value statement 10 years on, Significance 23(2), 2026",
+    "by": "Robert Matthews",
+    "url": "https://errorstatistics.com/wp-content/uploads/2026/03/matthews-2026-p-values-significance-article.pdf",
+    "use": "Ten-year review; the 2021 statement addressed concerns the 2019 editorial might be seen as ASA policy."
+   }
+  ]
+ }
+}

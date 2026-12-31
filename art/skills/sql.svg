@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+<rect class="i-plate" x="4" y="4" width="88" height="88" rx="22" fill="#E0ECF6"/>
+<g id="sql-pipes" stroke="#222831" stroke-width="2.5" stroke-linejoin="round" class="i-line">
+<path class="i-acc" fill="#2479BD" d="M10 26h40v16H10zM10 56h40v16H10z"/>
+<path class="i-acc" fill="#2479BD" d="M50 22h16v54H50z"/>
+<path class="i-acc" fill="#2479BD" d="M66 41h16v16H66z"/>
+</g>
+<g id="sql-shading" class="i-shade" fill="#15466E">
+<path d="M11.25 36h37.5v4.75h-37.5zM11.25 66h37.5v4.75h-37.5zM61 23.25h3.75v51.5H61zM67.25 51h13.5v4.75H67.25z"/>
+</g>
+<g id="sql-highlights" class="i-hi i-detail" fill="#FFFFFF" opacity=".55">
+<path d="M14 29.5h20v3H14zM14 59.5h20v3H14zM53.5 26h3v12h-3z"/>
+</g>
+<g id="sql-flanges" stroke="#222831" stroke-width="2.5" stroke-linejoin="round" class="i-line">
+<path class="i-shade" fill="#15466E" d="M44 23h6v22h-6zM44 53h6v22h-6zM78 37h6v24h-6z"/>
+</g>
+<g id="sql-bolts" class="i-detail i-plate" fill="#E0ECF6">
+<circle cx="47" cy="27" r="1.5"/><circle cx="47" cy="41" r="1.5"/><circle cx="47" cy="57" r="1.5"/><circle cx="47" cy="71" r="1.5"/><circle cx="81" cy="41" r="1.5"/><circle cx="81" cy="57" r="1.5"/>
+</g>
+<g id="sql-valve" stroke="#222831" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="i-line">
+<path class="i-shade" fill="#15466E" d="M55.5 12h5v10h-5z"/>
+<circle class="i-acc" fill="#2479BD" cx="58" cy="12" r="8"/>
+<path fill="none" d="M58 4v16M50 12h16"/>
+</g>
+<g id="sql-flow" class="i-acc" fill="#2479BD" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<path class="i-line" d="M76 64c0 0 -5 6.5 -5 10a5 5 0 0 0 10 0c0-3.5-5-10-5-10z"/>
+</g>
+</svg>

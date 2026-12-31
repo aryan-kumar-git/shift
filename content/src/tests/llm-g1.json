@@ -1,0 +1,90 @@
+{
+ "section": "llm",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "llm-1",
+   "type": "number",
+   "prompt": "Pit Stop Pune wants a Saathi too. It expects **2,000** chats a month, each using **2,500** input tokens and **400** output tokens. At **$2** per million input tokens and **$10** per million output tokens, what is the monthly cost in dollars?",
+   "answer": 18,
+   "unit": "$ a month",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "llm-1",
+   "type": "mcq",
+   "prompt": "Saathi tells a customer: *\"Your Ridge 200 needs new chain sprockets at 18,000 km.\"* It sounds precise. On its own, what does the precision tell you about whether it is right?",
+   "options": [
+    "Nothing: likely-sounding text can be specific and wrong",
+    "It is probably right, because models only give numbers they know",
+    "It is right if the model was trained recently",
+    "It is wrong, because models can't do numbers"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-2",
+   "type": "buckets",
+   "prompt": "Sort these messages by where Saathi's answer must come from.",
+   "buckets": [
+    "Training is enough",
+    "Must be given",
+    "Hand to a person"
+   ],
+   "items": [
+    {
+     "text": "What is a disc brake?",
+     "bucket": "Training is enough"
+    },
+    {
+     "text": "Kal subah ka slot milega kya?",
+     "bucket": "Must be given"
+    },
+    {
+     "text": "What is Dwarka's festive price for an oil change?",
+     "bucket": "Must be given"
+    },
+    {
+     "text": "My Volt S battery looks swollen. Can I keep riding?",
+     "bucket": "Hand to a person"
+    }
+   ]
+  },
+  {
+   "lesson": "llm-2",
+   "type": "mcq",
+   "prompt": "Saathi quoted **₹900** for a Volt X service, but nobody gave it an EV price list. What is the best fix?",
+   "options": [
+    "Add the EV price list to what Saathi is given, and a rule to say \"I'll check\" and hand over when a price isn't in the list",
+    "Tell it to be more careful with EV prices",
+    "Raise the temperature so it considers more options",
+    "Remove EVs from the WhatsApp number"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-3",
+   "type": "mcq",
+   "prompt": "Which Saathi task is the best fit for a **higher** temperature?",
+   "options": [
+    "Drafting several wordings for a Diwali service reminder for Kavya to choose from",
+    "Telling a customer their job is ready",
+    "Extracting a phone number into the booking form",
+    "Quoting the price of a periodic service"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-3",
+   "type": "order",
+   "prompt": "Saathi must tell a customer the price of a brake-pad change. Put the steps in order.",
+   "items": [
+    "Identify the model and the job from the message, asking if unclear",
+    "Fetch the price from the price list",
+    "Put that exact price into the reply",
+    "Say the final bill depends on the inspection",
+    "Review a sample of price replies each week"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "bizcase-11",
+ "section": "bizcase",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Ranges, switching values and optimism bias",
+ "resume": "show uncertainty with a central estimate and range, find the switching value, and correct for optimism bias",
+ "cues": [
+  "What is a switching value?",
+  "What is optimism bias?",
+  "What are the three steps of reference class forecasting?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's case says AI drafting will be used for 600 quotes a month. Meera asks: *\"And if it's only 200?\"* What should the case already show?",
+   "options": [
+    "Nothing, 600 is the plan",
+    "How the result changes if key numbers are lower, and the point at which the case stops paying",
+    "A bigger number",
+    "A new model"
+   ],
+   "answer": 1,
+   "explain": "A single number hides the risk. Show the range and where it breaks."
+  },
+  {
+   "type": "read",
+   "md": "### Ranges and switching values\nThe Green Book (2026) suggests **a central estimate and a range around that estimate**: the most likely value, and **the lowest and highest values that an impact might reasonably take**. **Scenario analysis** looks at the proposal under a range of plausible futures.\n\n**Sensitivity analysis tests how changes in key assumptions might affect the results**, and a **switching value** is **the value that a key variable would need to change to such that an option stops representing value for money**. Practitioners should, at a minimum, run sensitivity analysis and calculate switching values for the preferred option."
+  },
+  {
+   "type": "number",
+   "prompt": "Each AI-drafted quote saves an advisor **5** minutes, worth **25** rupees. The feature's monthly running costs are about **7,500** rupees; treat them as fixed here, since token costs at this volume are a small share. Below how many quotes a month does it stop paying for itself?",
+   "answer": 300,
+   "unit": "quotes a month",
+   "tolerance": 0,
+   "hint": "7,500 ÷ 25.",
+   "explain": "**300 quotes a month** is the switching value. The central estimate is 600, so usage could halve before the case fails. If the switching value were 550, the case would be fragile."
+  },
+  {
+   "type": "read",
+   "md": "### Optimism bias\nThe Green Book defines **optimism bias** as **the demonstrated systematic tendency for practitioners to be over-optimistic about key assumptions**, and says to adjust for it **at the outset** by **increasing estimated costs and timeframes, and decreasing estimated benefits**, ideally from the organisation's own track record.\n\nIts supplementary guidance gives generic upper bounds for **equipment and development** projects, which include software: an upper bound of **200%** on capital costs and **54%** on works duration, to use if you have no track record of your own, reduced as risks are managed.\n\n**Reference class forecasting**, as Bent Flyvbjerg applies it to projects, takes the \"outside view\" in three steps: identify **a relevant reference class of past, similar projects**; establish **a probability distribution** for it; and compare your project with that distribution."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Flyvbjerg and Budzier studied 1,471 IT projects. The average cost overrun was 27%, but they found something more worrying. What?",
+   "options": [
+    "All projects came in under budget",
+    "A \"fat tail\": about one in six projects was a \"black swan\", with an average cost overrun of around 200%",
+    "Overruns only happen in government",
+    "IT projects never overrun schedules"
+   ],
+   "answer": 1,
+   "explain": "Averages hide the tail. A case should ask what happens if this is one of the bad ones."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Apply a reference-class check to Arjun's \"2 weeks to connect the job card system\" estimate.",
+   "answer": "One good answer:\n\n> **Reference class:** the last four integrations Pit Stop or Arjun did (booking app, WhatsApp, payments, accounts).\n> **Their record:** planned 2, 3, 2 and 4 weeks; took 4, 5, 3 and 9.\n> **Adjusted estimate:** plan for about 4 to 5 weeks, and show the case still works if it takes 9.\n\nCheck yours: past similar projects, their actual outcomes, and an adjusted estimate."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-11-c1",
+   "type": "mcq",
+   "prompt": "A switching value is…",
+   "options": [
+    "The value a key variable must reach for the option to stop being value for money",
+    "The discount rate",
+    "The cheapest option",
+    "A supplier change"
+   ],
+   "answer": 0,
+   "explain": "Green Book 2026."
+  },
+  {
+   "id": "bizcase-11-c2",
+   "type": "number",
+   "prompt": "Benefit 40 rupees per use, fixed cost 10,000 rupees a month. Switching value in uses a month?",
+   "answer": 250,
+   "unit": "uses a month",
+   "tolerance": 0,
+   "explain": "10,000 ÷ 40 = **250**."
+  },
+  {
+   "id": "bizcase-11-c3",
+   "type": "mcq",
+   "prompt": "To correct for optimism bias, the Green Book says to…",
+   "options": [
+    "Increase costs and timeframes and decrease benefits",
+    "Increase benefits",
+    "Ignore it",
+    "Use a higher discount rate only"
+   ],
+   "answer": 0,
+   "explain": "At the outset."
+  },
+  {
+   "id": "bizcase-11-c4",
+   "type": "mcq",
+   "prompt": "Reference class forecasting starts by…",
+   "options": [
+    "Identifying a class of past, similar projects",
+    "Asking the team for its best guess",
+    "Picking the lowest estimate",
+    "Adding 10%"
+   ],
+   "answer": 0,
+   "explain": "Flyvbjerg (2006)."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's case assumes 600 AI-drafted quotes a month, and Meera asks what happens at 200. This lesson covers the Green Book's central estimate and range, sensitivity analysis and switching values, optimism bias and its upper-bound adjustments for software, and Flyvbjerg's reference class forecasting method.",
+  "mistakes": "- **One number only.** Show a range.\n- **No switching value.** Find where it breaks.\n- **Trusting the team's estimate.** Check past projects.\n- **Only the average overrun.** Look at the tail.\n- **Adjusting at the end.** Correct for bias up front.",
+  "terms": [
+   [
+    "Central estimate",
+    "The most likely value of an impact."
+   ],
+   [
+    "Switching value",
+    "The value at which an option stops being value for money."
+   ],
+   [
+    "Optimism bias",
+    "The systematic tendency to be over-optimistic in appraisal."
+   ],
+   [
+    "Reference class forecasting",
+    "Estimating from the outcomes of similar past projects."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "Central estimate and range; scenario and sensitivity analysis; switching values; optimism bias."
+   },
+   {
+    "title": "Supplementary Green Book Guidance: Optimism Bias",
+    "by": "HM Treasury (based on Mott MacDonald, 2002)",
+    "url": "https://www.gov.uk/government/publications/green-book-supplementary-guidance-optimism-bias",
+    "use": "Generic optimism bias upper bounds for equipment and development projects."
+   },
+   {
+    "title": "From Nobel Prize to Project Management: Getting Risks Right (Project Management Journal, 2006)",
+    "by": "Bent Flyvbjerg",
+    "url": "https://arxiv.org/abs/1302.3642",
+    "use": "Reference class forecasting in three steps."
+   },
+   {
+    "title": "Why Your IT Project May Be Riskier Than You Think (Harvard Business Review, 2011)",
+    "by": "Bent Flyvbjerg and Alexander Budzier",
+    "url": "https://arxiv.org/abs/1304.0265",
+    "use": "1,471 IT projects: 27% average overrun and a fat tail of black swans."
+   }
+  ]
+ }
+}

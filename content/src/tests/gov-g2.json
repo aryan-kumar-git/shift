@@ -1,0 +1,82 @@
+{
+ "section": "gov",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "gov-4",
+   "type": "buckets",
+   "prompt": "Which DPDP role?",
+   "buckets": [
+    "Data Fiduciary",
+    "Data Principal",
+    "Data Processor"
+   ],
+   "items": [
+    {
+     "text": "The service centre that decides how chat data is used",
+     "bucket": "Data Fiduciary"
+    },
+    {
+     "text": "The customer",
+     "bucket": "Data Principal"
+    },
+    {
+     "text": "The vendor hosting chats on the centre's behalf",
+     "bucket": "Data Processor"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-4",
+   "type": "mcq",
+   "prompt": "Which consent design meets the DPDP Act?",
+   "options": [
+    "An unticked box for a specific purpose, after a clear notice",
+    "A pre-ticked box",
+    "Consent assumed from using the chat",
+    "Service refused without marketing consent"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-5",
+   "type": "number",
+   "prompt": "Most DPDP obligations start **18 months** after the Rules of **13 November 2025**. In which month of 2027 is that? (Give the month number.)",
+   "answer": 5,
+   "unit": "month of 2027",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-5",
+   "type": "mcq",
+   "prompt": "After 13 May 2027, a 17-year-old books a service through the chatbot. What is needed under DPDP?",
+   "options": [
+    "Verifiable consent from a parent or guardian",
+    "Nothing",
+    "Only the teenager's consent",
+    "A police check"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-6",
+   "type": "number",
+   "prompt": "A data leak is noticed at **22:00**. CERT-In's 6-hour window ends at what hour the next day (24-hour clock)?",
+   "answer": 4,
+   "unit": "o'clock",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-6",
+   "type": "mcq",
+   "prompt": "Which statement about the two reporting clocks is right?",
+   "options": [
+    "CERT-In (6 hours) and the DPDP Board (72-hour report) are separate duties",
+    "One report covers both",
+    "Neither applies to chatbots",
+    "Both start on Monday"
+   ],
+   "answer": 0
+  }
+ ]
+}

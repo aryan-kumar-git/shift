@@ -1,0 +1,167 @@
+{
+ "id": "uat-3",
+ "section": "uat",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Rules and states",
+ "resume": "test business rules with decision tables and workflows with state transition testing, including invalid transitions",
+ "cues": [
+  "When is a decision table the right technique?",
+  "What does a column in a decision table represent?",
+  "Why test invalid state transitions?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The discount rule: *\"Fleet customers get 10% off. Customers with an annual plan get 5% off. Fleet customers with a plan get 12%.\"* What is the clearest way to test every combination?",
+   "options": [
+    "Test one fleet customer",
+    "Lay the rule out as a decision table: each combination of conditions in a column, with the expected discount",
+    "Ask the developer",
+    "Test only the 12% case"
+   ],
+   "answer": 1,
+   "explain": "Combinations are where rules break. A table makes every one visible."
+  },
+  {
+   "type": "read",
+   "md": "### Decision tables\nThe ISTQB syllabus calls decision tables **an effective way of recording complex logic, such as business rules**. Conditions go in rows; each **column** is one combination of conditions with its resulting action. The coverage items are the columns with **feasible** combinations, and building the table **helps find gaps or contradictions in the requirements**.\n\n| Fleet? | Plan? | Discount |\n|---|---|---|\n| Yes | Yes | 12% |\n| Yes | No | 10% |\n| No | Yes | 5% |\n| No | No | 0% |\n\nWith two yes/no conditions there are 2 × 2 = 4 columns."
+  },
+  {
+   "type": "number",
+   "prompt": "The rule gains a third yes/no condition: *\"first service\"*. How many columns does the full decision table have?",
+   "answer": 8,
+   "unit": "columns",
+   "tolerance": 0,
+   "hint": "2 × 2 × 2.",
+   "explain": "**8 columns**. Building it will show whether anyone has said what a fleet customer's first service with a plan gets: a gap to take back to Meera."
+  },
+  {
+   "type": "read",
+   "md": "### State transitions\nA booking moves through **states**: Requested, Confirmed, In service, Ready, Collected, with Cancelled possible early on. **State transition testing** tests the moves between them. The syllabus notes that a **state table** shows invalid transitions explicitly, as empty cells, and that **valid transitions coverage** is the most widely used criterion.\n\nInvalid transitions matter too. Can a Collected booking be cancelled? Can a Requested booking jump straight to Ready? Those are the bugs customers find."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Valid or invalid transition for a booking?",
+   "buckets": [
+    "Valid",
+    "Invalid"
+   ],
+   "items": [
+    {
+     "text": "Requested to Confirmed",
+     "bucket": "Valid"
+    },
+    {
+     "text": "Confirmed to Cancelled",
+     "bucket": "Valid"
+    },
+    {
+     "text": "Collected to Cancelled",
+     "bucket": "Invalid"
+    },
+    {
+     "text": "Requested to Ready",
+     "bucket": "Invalid"
+    },
+    {
+     "text": "In service to Ready",
+     "bucket": "Valid"
+    }
+   ],
+   "explain": "Test that valid moves work and invalid ones are refused, with a clear message."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the test for one invalid transition: a customer tries to cancel a Collected booking.",
+   "answer": "One good test:\n\n> **Precondition:** booking B-2207 is Collected.\n> **Action:** the customer taps Cancel in the app.\n> **Expected:** the cancel option is not shown, or the app refuses with \"This visit is complete. Contact the desk for help.\"; the booking stays Collected; no refund is triggered.\n\nCheck yours: the starting state, the forbidden move, and that nothing changes."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-3-c1",
+   "type": "mcq",
+   "prompt": "Decision tables suit…",
+   "options": [
+    "Complex business rules with combinations",
+    "Screen colours",
+    "Load testing",
+    "Spelling"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CTFL."
+  },
+  {
+   "id": "uat-3-c2",
+   "type": "number",
+   "prompt": "Four yes/no conditions. How many columns in the full table?",
+   "answer": 16,
+   "unit": "columns",
+   "tolerance": 0,
+   "explain": "2 × 2 × 2 × 2 = **16**."
+  },
+  {
+   "id": "uat-3-c3",
+   "type": "mcq",
+   "prompt": "In a state table, invalid transitions show as…",
+   "options": [
+    "Empty cells",
+    "Red rows",
+    "Hidden columns",
+    "Bold text"
+   ],
+   "answer": 0,
+   "explain": "That's why state tables help find them."
+  },
+  {
+   "id": "uat-3-c4",
+   "type": "mcq",
+   "prompt": "The most widely used state transition coverage is…",
+   "options": [
+    "Valid transitions coverage",
+    "All states only",
+    "Random paths",
+    "No coverage"
+   ],
+   "answer": 0,
+   "explain": "Then add invalid tries."
+  }
+ ],
+ "study": {
+  "intro": "Pit Stop's discount rule combines fleet and annual-plan conditions, and bookings move through several states. This lesson shows how to test business rules with decision tables (one column per combination, which also exposes gaps in the rule) and workflows with state transition testing, including the invalid moves customers will try.",
+  "mistakes": "- **Testing one combination.** Lay them all out.\n- **Ignoring gaps the table shows.** Take them back to the owner.\n- **Only happy-path transitions.** Try the invalid ones.\n- **No expected message.** Say what the user sees on refusal.\n- **Forgetting side effects.** Check nothing else changed.",
+  "terms": [
+   [
+    "Decision table",
+    "A table of condition combinations and their resulting actions."
+   ],
+   [
+    "State transition",
+    "A move from one state to another, triggered by an event."
+   ],
+   [
+    "State table",
+    "A grid of states and events that shows invalid transitions as empty cells."
+   ],
+   [
+    "Valid transitions coverage",
+    "Testing every allowed move at least once."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Decision tables for business rules, gaps and contradictions; state tables and valid transitions coverage."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of decision table testing and state transition testing."
+   }
+  ]
+ }
+}

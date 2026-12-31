@@ -1,0 +1,217 @@
+{
+ "id": "sql-4",
+ "section": "sql",
+ "gear": 2,
+ "minutes": 14,
+ "title": "INNER and LEFT JOIN",
+ "resume": "join tables on a shared key, keep unmatched rows with LEFT JOIN, and spot rows that multiply",
+ "cues": [
+  "What does the ON clause of a join do?",
+  "Why does a filter on the right table belong in ON, not WHERE, in a LEFT JOIN?",
+  "Table A has m rows and B has n: what are the fewest and most rows an INNER or LEFT JOIN can return?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Last lesson's top-3 report showed dealer **IDs**, and your manager wants dealer **names**. Names live in `dealers`, sales in `sales`. Which query puts each dealer's name next to each sale?",
+   "options": [
+    "SELECT name, price_paid FROM sales, dealers;",
+    "SELECT d.name, s.price_paid FROM sales s JOIN dealers d ON s.dealer_id = d.dealer_id;",
+    "SELECT name FROM dealers WHERE sales;",
+    "SELECT d.name, s.price_paid FROM sales s JOIN dealers d ON s.sale_id = d.dealer_id;"
+   ],
+   "answer": 1,
+   "explain": "The join must match on the column both tables share, `dealer_id`. Without ON, every sale pairs with every dealer; matching `sale_id` to `dealer_id` pairs unrelated rows."
+  },
+  {
+   "type": "read",
+   "md": "### Joining two tables\n```\nSELECT d.name, s.sale_date, s.price_paid\nFROM sales s\nJOIN dealers d ON s.dealer_id = d.dealer_id;\n```\n- `sales s` and `dealers d` give each table a short **alias**, so `d.name` means \"name from dealers\".\n- **ON** names the **join key**: the column the two tables share, here `dealer_id`.\n- SQLite's documentation explains that a join starts from every combination of rows (the **cartesian product**); the ON expression \"is evaluated for each row of the cartesian product as a boolean expression. Only rows for which the expression evaluates to true are included\".\n- `JOIN` and `INNER JOIN` mean the same thing. A row with no match on the other side is left out."
+  },
+  {
+   "type": "sql",
+   "prompt": "Top **3** dealers by revenue, with **names** this time: show **name** and **revenue** (SUM of price_paid), biggest first.",
+   "starter": "SELECT d.name, SUM(s.price_paid) AS revenue\nFROM sales s\nJOIN dealers d ON ",
+   "solution": "SELECT d.name, SUM(s.price_paid) AS revenue FROM sales s JOIN dealers d ON s.dealer_id = d.dealer_id GROUP BY d.name ORDER BY revenue DESC LIMIT 3;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Finish ON with s.dealer_id = d.dealer_id, then GROUP BY d.name, ORDER BY revenue DESC, LIMIT 3.",
+   "explain": "Chennai (₹2,31,76,000), Ahmedabad (₹2,28,03,500) and Lucknow (₹2,25,73,500)."
+  },
+  {
+   "type": "sql",
+   "prompt": "Units sold per **segment**: join `sales` to `models`, and show **segment** and the number of sales as **units**, most first.",
+   "starter": "",
+   "solution": "SELECT m.segment, COUNT(*) AS units FROM sales s JOIN models m ON s.model_id = m.model_id GROUP BY m.segment ORDER BY units DESC;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "The shared column is model_id. Group by m.segment.",
+   "explain": "Commuter 1,010, scooter 620, premium 311, EV 224. Segment lives only in `models`, so the join is what makes this report possible."
+  },
+  {
+   "type": "read",
+   "md": "### LEFT JOIN keeps every row on the left\nFor a LEFT JOIN, SQLite's rule is that \"an extra row is added to the output for each row in the original left-hand input dataset that does not match any row in the right-hand dataset\", with NULL in the right table's columns. Two traps:\n1. **Filter the right table in ON, not WHERE.** The NULL rows \"are added after ON clause processing but before WHERE clause processing\", so `WHERE s.model_id = 7` throws them away again and the LEFT JOIN behaves like an INNER JOIN.\n2. **Count a right-table column.** `COUNT(*)` counts the NULL row as 1. `COUNT(s.sale_id)` counts only real matches, because count(X) counts \"the number of times that X is not NULL in a group\".\n```\nSELECT d.name, COUNT(s.sale_id) AS cash_sales\nFROM dealers d\nLEFT JOIN sales s\n  ON s.dealer_id = d.dealer_id\n AND s.payment = 'cash'\nGROUP BY d.name;\n```"
+  },
+  {
+   "type": "sql",
+   "prompt": "List **every** dealer's **name** and its number of **Tourer 300** sales (model_id **7**) in **February 2026** (`sale_date BETWEEN '2026-02-01' AND '2026-02-28'`) as **tourer_sales**. Dealers with none must show **0**.",
+   "starter": "SELECT d.name, COUNT(s.sale_id) AS tourer_sales\nFROM dealers d\nLEFT JOIN sales s\n  ON s.dealer_id = d.dealer_id\n AND \nGROUP BY d.name;",
+   "solution": "SELECT d.name, COUNT(s.sale_id) AS tourer_sales FROM dealers d LEFT JOIN sales s ON s.dealer_id = d.dealer_id AND s.model_id = 7 AND s.sale_date BETWEEN '2026-02-01' AND '2026-02-28' GROUP BY d.name;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Put both filters after AND in the ON clause: s.model_id = 7 AND s.sale_date BETWEEN ...",
+   "explain": "All 12 dealers, five of them with 0 (Karol Bagh, Dwarka, Noida, Kolkata, Lucknow); Hyderabad sold 2. Move the filters to WHERE and only 7 rows come back; use COUNT(*) and the five zeros turn into 1s."
+  },
+  {
+   "type": "sql",
+   "prompt": "Now only the **names** of dealers that sold **no** Tourer 300 in February 2026.",
+   "starter": "",
+   "solution": "SELECT d.name FROM dealers d LEFT JOIN sales s ON s.dealer_id = d.dealer_id AND s.model_id = 7 AND s.sale_date BETWEEN '2026-02-01' AND '2026-02-28' WHERE s.sale_id IS NULL;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Keep the LEFT JOIN with its filters in ON, then add WHERE s.sale_id IS NULL.",
+   "explain": "Five dealers: Karol Bagh, Dwarka, Noida, Kolkata and Lucknow. Checking a right-table column for NULL after a LEFT JOIN is the standard way to find rows with no match."
+  },
+  {
+   "type": "buckets",
+   "prompt": "`dealers LEFT JOIN sales`, with the Tourer 300 and February filters in the ON clause. Which rows would an INNER JOIN with the same ON clause also return?",
+   "buckets": [
+    "Both INNER and LEFT JOIN",
+    "Only LEFT JOIN"
+   ],
+   "items": [
+    {
+     "text": "Pit Stop Hyderabad with its two February Tourer 300 sales",
+     "bucket": "Both INNER and LEFT JOIN"
+    },
+    {
+     "text": "Pit Stop Kolkata, which sold no Tourer 300 in February",
+     "bucket": "Only LEFT JOIN"
+    },
+    {
+     "text": "Pit Stop Pune with its one February Tourer 300 sale",
+     "bucket": "Both INNER and LEFT JOIN"
+    },
+    {
+     "text": "Pit Stop Noida, with NULL in every sales column",
+     "bucket": "Only LEFT JOIN"
+    }
+   ],
+   "explain": "An INNER JOIN keeps only pairs that meet the ON condition. A LEFT JOIN also adds one NULL-filled row for each left row that matched nothing."
+  },
+  {
+   "type": "number",
+   "prompt": "Rows multiply when the key repeats on both sides. Gurugram has **127** sales and **202** service jobs. Ravi runs `SELECT COUNT(*) FROM sales s JOIN service_jobs j ON s.dealer_id = j.dealer_id WHERE s.dealer_id = 3;`. How many rows does the join produce?",
+   "answer": 25654,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "Every Gurugram sale matches every Gurugram job.",
+   "explain": "**25,654 rows** (127 × 202). `dealer_id` repeats in both tables, so each sale pairs with each job, and `SUM(s.price_paid)` on this join would be 202 times too big. Total each table first, then join the totals."
+  },
+  {
+   "type": "reveal",
+   "prompt": "A question reported from Swiggy business analyst interviews: *\"Types of Joins in SQL, minimum and maximum number of rows possible from these joins.\"* Table A has **m** rows and table B has **n** rows (both at least 1). Answer for INNER and LEFT JOIN.",
+   "answer": "One good answer:\n\n> **INNER JOIN:** minimum **0** (no pair meets the ON condition); maximum **m × n** (every pair does, as with `ON 1 = 1`).\n> **LEFT JOIN:** minimum **m** (every row of A appears at least once, with NULLs if it matched nothing); maximum **m × n**.\n> **On Pit Stop:** `dealers LEFT JOIN sales ON s.dealer_id = d.dealer_id` returns 2,165 rows, one per sale, because each sale has exactly one dealer and every dealer has sales.\n\nCheck yours: a minimum and a maximum for each join, with the reason: joins start from the cartesian product, and a LEFT JOIN adds back left rows that match nothing."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-4-c1",
+   "type": "mcq",
+   "prompt": "In `dealers LEFT JOIN sales`, a dealer with no matching sale appears…",
+   "options": [
+    "Once, with NULL in the sales columns",
+    "Not at all",
+    "Twice",
+    "With 0 in the sales columns"
+   ],
+   "answer": 0,
+   "explain": "SQLite adds an extra NULL-filled row for each unmatched left row."
+  },
+  {
+   "id": "sql-4-c2",
+   "type": "mcq",
+   "prompt": "In a LEFT JOIN, a filter on the right-hand table belongs in…",
+   "options": [
+    "The ON clause",
+    "The WHERE clause",
+    "The GROUP BY clause",
+    "The ORDER BY clause"
+   ],
+   "answer": 0,
+   "explain": "In WHERE it removes the NULL rows and the join acts like an INNER JOIN."
+  },
+  {
+   "id": "sql-4-c3",
+   "type": "number",
+   "prompt": "Table A has 5 rows and table B has 4. What is the most rows `A INNER JOIN B` can return?",
+   "answer": 20,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": "5 × 4 = 20, when every pair meets the ON condition."
+  },
+  {
+   "id": "sql-4-c4",
+   "type": "mcq",
+   "prompt": "After `dealers LEFT JOIN sales`, which counts only real matches per dealer?",
+   "options": [
+    "COUNT(s.sale_id)",
+    "COUNT(*)",
+    "COUNT(d.name)",
+    "SUM(d.dealer_id)"
+   ],
+   "answer": 0,
+   "explain": "count(X) skips NULLs, so unmatched dealers show 0."
+  }
+ ],
+ "study": {
+  "intro": "Your top-3 report showed dealer IDs and the manager wants names. This lesson covers joining tables on a shared key, how INNER JOIN drops rows with no match, how LEFT JOIN keeps them with NULLs, why right-table filters belong in ON, why rows multiply when keys repeat, and the row-count question reported from Swiggy interviews.",
+  "mistakes": "- **Joining on the wrong column.** Match the key both tables share, such as `dealer_id`.\n- **Right-table filters in WHERE after a LEFT JOIN.** They remove the NULL rows; put them in ON.\n- **COUNT(*) after a LEFT JOIN.** It counts the NULL row as 1; count a right-table column.\n- **Summing after a fan-out.** When the key repeats on both sides, totals inflate; aggregate first, then join.\n- **Assuming a join keeps every row.** INNER JOIN drops unmatched rows; check row counts before and after.",
+  "terms": [
+   [
+    "Join key",
+    "The column two tables share, used in ON to match rows."
+   ],
+   [
+    "INNER JOIN",
+    "Keeps only pairs of rows that meet the ON condition."
+   ],
+   [
+    "LEFT JOIN",
+    "Keeps every left-table row; unmatched ones get NULL in the right table's columns."
+   ],
+   [
+    "Cartesian product",
+    "Every combination of rows from two tables: m × n rows."
+   ],
+   [
+    "Fan-out",
+    "Rows multiplying because the join key repeats on both sides."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "SELECT",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "Section 2.1 on how joins start from the cartesian product and how LEFT JOIN adds unmatched rows; 2.3 on ON versus WHERE in outer joins."
+   },
+   {
+    "title": "Built-in Aggregate Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "use": "count(X) counts only non-NULL values; count(*) counts every row."
+   },
+   {
+    "title": "Table Expressions (7.2)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+    "use": "Section 7.2.1.1: a LEFT OUTER JOIN \"always has at least one row for each row in T1\"; restrictions in ON versus WHERE."
+   },
+   {
+    "title": "Swiggy Business Analyst Interview Questions & Experience Guide (forum reports, secondary)",
+    "by": "Board Infinity discussion forum",
+    "url": "https://discuss.boardinfinity.com/t/swiggy-business-analyst-interview-questions-experience-guide/23579",
+    "use": "Interview reports listing the question on join types and their minimum and maximum row counts."
+   }
+  ]
+ }
+}

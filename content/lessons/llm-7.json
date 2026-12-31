@@ -1,0 +1,196 @@
+{
+ "id": "llm-7",
+ "section": "llm",
+ "gear": 3,
+ "minutes": 12,
+ "title": "The smallest model that passes",
+ "resume": "compare model tiers on capability, speed and cost, and choose the smallest model that passes your evaluation",
+ "cues": [
+  "What three things trade off between model tiers?",
+  "How do you decide which tier is good enough?",
+  "What should you try before moving to a bigger model?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun: *\"Let's just use the biggest model the provider sells. Then we never have to worry about quality.\"* What is wrong with that plan?",
+   "options": [
+    "Nothing. The biggest model is always the right choice",
+    "Bigger models usually cost more and reply more slowly, and you don't know it is needed until you test the smaller ones",
+    "Big models can't read Hindi",
+    "Big models are not allowed for customer service"
+   ],
+   "answer": 1,
+   "explain": "Bigger is usually more capable, but it costs more per token and is often slower. Whether Saathi needs that capability is a question the golden set can answer."
+  },
+  {
+   "type": "read",
+   "md": "### Three things that trade off\nProviders sell models in tiers. Anthropic's guide to choosing a model names the three things you balance: **capabilities, speed and cost**. Across one provider's current line-up, the price per token differs by about **80 times** from the cheapest model to the most expensive, and the fastest models are the smallest ones.\n\nSo the question is never \"which model is best?\" It is \"which model is **good enough for this job**, at a speed and price we can live with?\"\n\nThe sources agree on the method:\n- AWS's Well-Architected guidance: test with a smaller model first, and **gradually increase** size and capability until an acceptable model is found.\n- OpenAI's model selection guide: keep the **lightest setting that meets your quality bar**.\n- Anthropic describes two starting points: start **capability-first** with a highly capable model and optimise for efficiency, or start **efficiency-first** and upgrade only if necessary. Either way, the evaluation decides.\n\n> **Good enough means it passes your blockers and targets** from AI evaluation, on your own golden set."
+  },
+  {
+   "type": "read",
+   "md": "### Saathi's three candidates\nYou run the golden set on three tiers from one provider.\n\n- **Small:** 6 wrong prices in 300 (2%). 95% of first replies within 22 s.\n- **Medium:** 0 wrong prices in 300. 2% of replies with an unsupported claim. 95% within 52 s.\n- **Large:** 0 wrong prices in 300. 1.3% with an unsupported claim. 95% within **75 s**.\n\nExample prices per million tokens, round numbers in the range of real price lists on 31 Dec 2026 (check the live list before you budget):\n- **Small:** $0.50 input, $2.50 output\n- **Medium** (what Saathi uses now): $2 input, $10 output\n- **Large:** $8 input, $40 output\n\nEach chat uses about 3,000 input tokens and 500 output tokens, and Dwarka has about 1,200 chats a month. At the medium price that is **$13.20 a month**, as in llm-1."
+  },
+  {
+   "type": "number",
+   "prompt": "What would the **large** model cost Saathi a month? 1,200 chats, each with 3,000 input and 500 output tokens, at $8 and $40 per million.",
+   "answer": 52.8,
+   "unit": "dollars a month",
+   "tolerance": 0.05,
+   "hint": "Input: 1,200 × 3,000 = 3.6 million tokens. Output: 1,200 × 500 = 0.6 million tokens. Multiply each by its price per million.",
+   "explain": "Input 3.6 × $8 = $28.80. Output 0.6 × $40 = $24.00. Total **$52.80**, four times the medium model, for a 0.7-point gain on unsupported claims."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which model should Saathi use, and why?",
+   "options": [
+    "Small, because it is the cheapest and fastest",
+    "Medium: it passes the price blocker and every target; small fails the blocker, and large misses the speed target at four times the cost",
+    "Large, because it has the fewest unsupported claims",
+    "Whichever the vendor recommends"
+   ],
+   "answer": 1,
+   "explain": "Small fails a blocker (wrong prices must be under 1%), so it is out however cheap it is. Large is slower than the 60-second target and costs four times as much. Medium is the smallest model that passes everything."
+  },
+  {
+   "type": "read",
+   "md": "### Before you move up a tier\nMoving up a tier is not the only lever. Anthropic's guide notes that **tuning effort often works better than switching models**: many models have a setting for how much work they put into an answer. Clearer instructions, better retrieval (gear 2) and a code check on prices are cheaper still.\n\nAnd different jobs can use different models. Sorting a message into status, booking, price or \"needs a person\" is a simpler job than writing a careful reply to an upset customer. Run the same test **per job**: each job gets the smallest model that passes its own bar."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Small Saathi failed on these. Which lever should you try **first**?",
+   "buckets": [
+    "Fix the data or code",
+    "Change the instructions or effort",
+    "Test a bigger model"
+   ],
+   "items": [
+    {
+     "text": "It quoted last year's Glide price",
+     "bucket": "Fix the data or code"
+    },
+    {
+     "text": "Its replies run to five paragraphs",
+     "bucket": "Change the instructions or effort"
+    },
+    {
+     "text": "After clear instructions and a higher effort setting, it still misreads long, angry complaints",
+     "bucket": "Test a bigger model"
+    },
+    {
+     "text": "It rounds ₹1,199 to ₹1,200",
+     "bucket": "Fix the data or code"
+    },
+    {
+     "text": "It answers in English when the customer wrote in Hindi",
+     "bucket": "Change the instructions or effort"
+    }
+   ],
+   "explain": "Wrong or rounded prices are a data and code problem (eval-8), and no model fixes a stale price list. Length and language are instructions. Only when the cheaper levers have been tried and the test still fails is a bigger model the answer."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"just use the biggest model\" in two or three sentences, using the results.",
+   "answer": "One good reply:\n\n> \"We tested all three on the golden set. The small model gets 2% of prices wrong, so it fails our blocker, and the large one is slower than our 60-second target and would cost about $53 a month instead of $13. The medium model passes everything, so we use it, and we retest when the provider releases new models or our needs change.\"\n\nCheck yours: did you use the test results, name the blocker or target each tier failed, and mention cost?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-7-c1",
+   "type": "mcq",
+   "prompt": "Which three things trade off between model tiers?",
+   "options": [
+    "Capability, speed and cost",
+    "Language, tone and length",
+    "Temperature, top-k and threshold",
+    "Training data, cutoff and tokens"
+   ],
+   "answer": 0,
+   "explain": "Anthropic's guide names capabilities, speed and cost."
+  },
+  {
+   "id": "llm-7-c2",
+   "type": "mcq",
+   "prompt": "The right model tier is…",
+   "options": [
+    "The smallest one that passes your blockers and targets",
+    "Always the biggest",
+    "Always the cheapest",
+    "The one at the top of a leaderboard"
+   ],
+   "answer": 0,
+   "explain": "Test smaller first and move up only if needed."
+  },
+  {
+   "id": "llm-7-c3",
+   "type": "number",
+   "prompt": "A model costs $1 per million input and $5 per million output tokens. 1,200 chats, each 3,000 in and 500 out. Monthly cost in dollars?",
+   "answer": 6.6,
+   "unit": "dollars a month",
+   "tolerance": 0.05,
+   "explain": "3.6 × $1 = $3.60, plus 0.6 × $5 = $3.00. **$6.60**."
+  },
+  {
+   "id": "llm-7-c4",
+   "type": "mcq",
+   "prompt": "A small model quotes an old price. What do you try first?",
+   "options": [
+    "Fix the price data it is given",
+    "Move to a bigger model",
+    "Raise the temperature",
+    "Remove prices from replies"
+   ],
+   "answer": 0,
+   "explain": "No model fixes a stale price list."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants the biggest model so quality is never a worry. But tiers trade capability against speed and cost, and Saathi's golden set can show which tier is good enough. This lesson compares three tiers on real results, costs each one, and sets the rule: the smallest model that passes, after the cheaper levers have been tried.",
+  "mistakes": "- **Buying the biggest model by default.** It can cost several times more and reply more slowly.\n- **Buying the cheapest without testing.** A model that fails a blocker is out at any price.\n- **Reaching for a bigger model to fix bad data.** Fix prices and retrieval first.\n- **One model for every job.** Sorting messages and writing careful replies can have different bars.\n- **Choosing once.** Retest when models or needs change.",
+  "terms": [
+   [
+    "Model tier",
+    "A provider's range of models, from small, fast and cheap to large, slower and more capable."
+   ],
+   [
+    "Right-sizing",
+    "Choosing the smallest model that meets the quality bar."
+   ],
+   [
+    "Effort setting",
+    "A model setting for how much work it puts into an answer, a cheaper lever than switching models."
+   ],
+   [
+    "Quality bar",
+    "The blockers and targets a model must pass on your own evaluation."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Choosing the right model",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+    "use": "Capabilities, speed and cost; the two starting points; tuning effort before switching models."
+   },
+   {
+    "title": "Models overview",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "use": "The comparison table: relative latency and the price range across tiers."
+   },
+   {
+    "title": "GENCOST01-BP01 Right-size model selection (Generative AI Lens)",
+    "by": "AWS Well-Architected Framework",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html",
+    "use": "Test with a smaller model first and gradually increase size until an acceptable model is selected."
+   },
+   {
+    "title": "Model selection",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/model-selection",
+    "use": "Keep the lightest setting that meets your quality bar."
+   }
+  ]
+ }
+}

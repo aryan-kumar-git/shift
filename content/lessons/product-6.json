@@ -1,0 +1,215 @@
+{
+ "id": "product-6",
+ "section": "product",
+ "gear": 2,
+ "minutes": 12,
+ "title": "When the measure becomes the target",
+ "resume": "quote Goodhart and Strathern correctly, spot how a target can be gamed, and pair every target with a counter-metric",
+ "cues": [
+  "Who wrote \"When a measure becomes a target, it ceases to be a good measure\"?",
+  "What did Goodhart himself warn about?",
+  "What is a counter-metric for?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera offers the front desk a bonus if 80% of bikes are collected within 2 hours of the \"ready\" message. A month later the figure is 85%, but several riders say they arrived and had to wait for their bike. What most likely happened?",
+   "options": [
+    "Riders simply got quicker",
+    "The desk began sending \"ready\" before bikes were truly ready, so riders came sooner and the number rose while service got worse",
+    "The bonus had no effect",
+    "Saathi stopped sending messages"
+   ],
+   "answer": 1,
+   "explain": "The clock starts when the message goes out. Send it early and the number improves without anything getting better for the rider."
+  },
+  {
+   "type": "read",
+   "md": "### Goodhart, then Strathern\nThe economist Charles Goodhart made his point about UK monetary policy, in a paper presented at a conference in monetary economics in Sydney in July 1975 and published by the Reserve Bank of Australia in 1976. His wording, as quoted in secondary sources (we could not open his original paper):\n> \"Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\"\n\nThe line everyone quotes is not his. It is the anthropologist **Marilyn Strathern**, writing in 1997 about university audits:\n> \"When a measure becomes a target, it ceases to be a good measure.\"\n\nShe credits the name to Hoskin: \"Hoskin describes this as 'Goodhart's law'\". Her own example: \"The more a 2.1 examination performance becomes an expectation, the poorer it becomes as a discriminator of individual performances.\""
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which attribution is correct?",
+   "options": [
+    "Goodhart wrote \"When a measure becomes a target, it ceases to be a good measure\" in 1975",
+    "Ries wrote it in The Lean Startup",
+    "Strathern wrote that sentence in 1997; Goodhart's 1975 point was that a statistical regularity tends to collapse once it is used for control",
+    "Kohavi, Tang and Xu wrote it in 2020"
+   ],
+   "answer": 2,
+   "explain": "Quote Goodhart in his own words, and give Strathern credit for the popular version."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Target: 80% of bikes collected within 2 hours of the \"ready\" message. Gaming the number, or a real improvement?",
+   "buckets": [
+    "Gaming the number",
+    "Real improvement"
+   ],
+   "items": [
+    {
+     "text": "Sending \"ready\" before the final check is done",
+     "bucket": "Gaming the number"
+    },
+    {
+     "text": "Messaging only riders who have said they are nearby",
+     "bucket": "Gaming the number"
+    },
+    {
+     "text": "Marking a bike collected when the rider has only phoned",
+     "bucket": "Gaming the number"
+    },
+    {
+     "text": "Sending the message the moment the final check passes",
+     "bucket": "Real improvement"
+    },
+    {
+     "text": "Adding the bill amount and a UPI link so riders can pay and leave quickly",
+     "bucket": "Real improvement"
+    }
+   ],
+   "explain": "Gaming moves the number without helping the rider. A real improvement helps the rider and moves the number as a result."
+  },
+  {
+   "type": "read",
+   "md": "### Counter-metrics\nPractitioners pair each target with a **counter-metric**: a number that would get worse if the target were being gamed. It is shorthand, not a term from Kohavi, Tang and Xu, who call the wider idea guardrail metrics.\n\nFor the 2-hour target:\n- **Riders who arrive to find their bike not ready**, per 100 collections. Catches early \"ready\" messages.\n- **Bikes ready but never messaged**. Catches messaging only the riders who are close by.\n- The guardrails from product-4: opt-outs and \"is my bike ready?\" calls.\n\nReview the target and its counter-metric together, at the same meeting."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which counter-metric best catches \"ready\" messages sent too early?",
+   "options": [
+    "Messages sent per day",
+    "Message read rate",
+    "Total bookings this month",
+    "Riders who arrive to find their bike not ready, per 100 collections"
+   ],
+   "answer": 3,
+   "explain": "If messages go out early, more riders arrive to wait. That number rises exactly when the target is being gamed."
+  },
+  {
+   "type": "number",
+   "prompt": "In October, **600** bikes were collected and **90** riders arrived to find their bike not ready. How many is that per 100 collections?",
+   "answer": 15,
+   "unit": "riders per 100 collections",
+   "tolerance": 0,
+   "hint": "Divide by 600, then multiply by 100.",
+   "explain": "90 ÷ 600 × 100 = **15**. If that was 3 before the bonus, the 85% is not the win it looks like."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for setting a target safely in order.",
+   "items": [
+    "Agree the outcome the number stands for",
+    "Ask how someone could hit the number without the outcome",
+    "Add a counter-metric that would expose it",
+    "Set the target, a limit on the counter-metric and a review date",
+    "Review both numbers together"
+   ],
+   "explain": "Think about gaming before the bonus is announced, not after."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: *\"Your status-update metric jumped after a bonus was introduced. How do you check the jump is real?\"*",
+   "answer": "One good answer:\n\n> **Expect gaming first:** when a measure becomes a target it stops being a good measure, so ask how the desk could raise it without helping riders.\n> **Check the counter-metrics:** riders arriving to a bike not ready, bikes never messaged, opt-outs and \"is it ready?\" calls.\n> **Check the timestamps:** time from the final check to the message. Then fix the incentive, for example by paying on the counter-metric too.\n\nCheck yours: a suspicion of gaming, the counter-metrics, and a look at the raw records."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-6-c1",
+   "type": "mcq",
+   "prompt": "\"When a measure becomes a target, it ceases to be a good measure\" is the wording of…",
+   "options": [
+    "Marilyn Strathern (1997)",
+    "Charles Goodhart (1975)",
+    "Eric Ries (2011)",
+    "Dave McClure (2007)"
+   ],
+   "answer": 0,
+   "explain": "She credits the name \"Goodhart's law\" to Hoskin."
+  },
+  {
+   "id": "product-6-c2",
+   "type": "mcq",
+   "prompt": "Goodhart warned that any observed statistical regularity will tend to…",
+   "options": [
+    "Collapse once pressure is placed upon it for control purposes",
+    "Rise steadily over time",
+    "Make a good target",
+    "Stay stable under pressure"
+   ],
+   "answer": 0,
+   "explain": "His 1975 point, about monetary control."
+  },
+  {
+   "id": "product-6-c3",
+   "type": "mcq",
+   "prompt": "A counter-metric is…",
+   "options": [
+    "A number that would get worse if the target were being gamed",
+    "The primary metric",
+    "A vanity metric",
+    "The bonus amount"
+   ],
+   "answer": 0,
+   "explain": "Review it alongside the target."
+  },
+  {
+   "id": "product-6-c4",
+   "type": "number",
+   "prompt": "500 collections; 40 riders found their bike not ready. How many per 100 collections?",
+   "answer": 8,
+   "unit": "riders per 100 collections",
+   "tolerance": 0,
+   "explain": "40 ÷ 500 × 100 = **8**."
+  }
+ ],
+ "study": {
+  "intro": "Meera puts a bonus on bikes collected within 2 hours, and the number jumps while riders wait at the desk. This lesson covers Goodhart's 1975 warning in his own words, Strathern's 1997 phrasing that everyone quotes, how a status-update target can be gamed, and how a counter-metric reviewed alongside it exposes the gaming.",
+  "mistakes": "- **Quoting Strathern as Goodhart.** Give each their own words.\n- **A target with no counter-metric.** Ask how it could be gamed.\n- **Trusting a sudden jump.** Check the raw records.\n- **Rewarding one number only.** Pay on the counter-metric too.\n- **Reviewing numbers apart.** Look at target and counter-metric together.",
+  "terms": [
+   [
+    "Goodhart's law",
+    "Pressure to control a measure breaks its link with what it measured."
+   ],
+   [
+    "Strathern's phrasing",
+    "\"When a measure becomes a target, it ceases to be a good measure\" (1997)."
+   ],
+   [
+    "Gaming",
+    "Moving a number without improving the outcome it stands for."
+   ],
+   [
+    "Counter-metric",
+    "A number that would get worse if a target were being gamed."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "\"Improving ratings\": audit in the British University system, European Review 5(3), 1997 (PDF)",
+    "by": "Marilyn Strathern",
+    "url": "https://gwern.net/doc/statistics/decision/1997-strathern.pdf",
+    "use": "The 1997 wording, the 2.1 example, and the credit to Hoskin (p. 308)."
+   },
+   {
+    "title": "Goodhart's law (secondary)",
+    "by": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+    "use": "Goodhart's own wording and its citation; his original text was not checked."
+   },
+   {
+    "title": "Conference volumes: bibliography",
+    "by": "Reserve Bank of Australia",
+    "url": "https://www.rba.gov.au/publications/rdp/1990/9013/conference-volumes.html",
+    "use": "Goodhart's paper in Papers in Monetary Economics Vol. I (1976), revised from the Sydney conference of July 1975."
+   },
+   {
+    "title": "Trustworthy Online Controlled Experiments, Chapter 1 (free PDF)",
+    "by": "Ron Kohavi, Diane Tang and Ya Xu",
+    "url": "https://experimentguide.com/wp-content/uploads/TrustworthyOnlineControlledExperiments_PracticalGuideToABTesting_Chapter1.pdf",
+    "use": "Guardrail metrics, the book's term for what must not get worse."
+   }
+  ]
+ }
+}

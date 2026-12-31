@@ -1,0 +1,216 @@
+{
+ "id": "eval-11",
+ "section": "eval",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Small, then bigger",
+ "resume": "plan a staged rollout and an online test for an AI feature, with a main metric and guardrail metrics",
+ "cues": [
+  "Why can a good test-set score still fail with real customers?",
+  "What is a canary release?",
+  "What is a guardrail metric?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi v3 passed its launch criteria. Meera: *\"Great. Switch it on for all 12 dealerships on Monday, in time for Diwali.\"* What is the risk?",
+   "options": [
+    "None. It passed the test set",
+    "Real traffic always differs from a test set. If something breaks, it breaks for every dealer at the busiest time of year",
+    "The other dealers will be jealous",
+    "Saathi will get slower with more dealers"
+   ],
+   "answer": 1,
+   "explain": "The golden set is Dwarka's messages from two months. Other dealers, Diwali offers and new customers will bring messages it never saw. Start where you can watch closely, and where a problem stays small."
+  },
+  {
+   "type": "read",
+   "md": "### A test set is not real life\nGoogle's *Rules of Machine Learning* separates how a model does on test data from how it does on **live** data, because they differ. Kohavi, Tang and Xu, three experimentation leaders from large tech companies, start their book with a hard truth: organisations are **poor at assessing the value of ideas**, and controlled experiments are the most reliable way to evaluate a change.\n\nSo launch in stages. Google's SRE Workbook defines **canarying** as \"a partial and time-limited deployment of a change in a service and its evaluation\". A small share gets the new version, you compare it with everyone else, and you widen it only if it holds up. The workbook notes that canarying is effectively an A/B test.\n\nGoogle's MLOps guide says the same for models: a new model usually goes through A/B testing or online experiments before it is promoted."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's rollout stages in order.",
+   "items": [
+    "Pit Stop staff message Saathi for a week, as if they were customers",
+    "Half of Dwarka's after-hours customers get Saathi for two weeks; the other half get the usual morning reply",
+    "Compare the two halves on the main metric and the guardrail metrics",
+    "If it holds up, all of Dwarka's after-hours messages",
+    "Then two more dealers, then the rest, one group at a time"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### One main metric, and guardrails\nAn online test needs a **main metric**, the thing the change is meant to improve. For Saathi, that is the share of after-hours customers whose question is resolved without waiting until morning.\n\nIt also needs **guardrail metrics**. Microsoft's experimentation team defines them as measures of \"aspects of the product that we don't want to degrade but won't necessarily improve\". For Saathi:\n- complaints per 100 chats;\n- wrong prices caught by the code check;\n- Kavya's morning handoff queue;\n- reply time.\n\nThe same team recommends **automatic shutdown** for experiments that significantly degrade the product. For Saathi, that means switching straight back to the morning reply if a guardrail breaks."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Main metric or guardrail metric for the Saathi test?",
+   "buckets": [
+    "Main metric",
+    "Guardrail metric"
+   ],
+   "items": [
+    {
+     "text": "After-hours questions resolved without waiting until morning",
+     "bucket": "Main metric"
+    },
+    {
+     "text": "Complaints per 100 chats",
+     "bucket": "Guardrail metric"
+    },
+    {
+     "text": "Wrong prices caught by the code check",
+     "bucket": "Guardrail metric"
+    },
+    {
+     "text": "Size of Kavya's morning handoff queue",
+     "bucket": "Guardrail metric"
+    },
+    {
+     "text": "Share of first replies within 60 seconds",
+     "bucket": "Guardrail metric"
+    }
+   ],
+   "explain": "Saathi exists to stop customers waiting until morning, so that is what must improve. The guardrails are the things that must not get worse in the process. Speed is a guardrail here: it is already good, and it must stay good."
+  },
+  {
+   "type": "number",
+   "prompt": "After two weeks, the half **without** Saathi had **4** complaints in **400** after-hours chats. The half **with** Saathi had **10** complaints in **400**. By how many **percentage points** is the complaint rate higher with Saathi?",
+   "answer": 1.5,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "hint": "Work out each rate, then subtract.",
+   "explain": "Without Saathi: 4 ÷ 400 = 1.0%. With Saathi: 10 ÷ 400 = 2.5%. The difference is **1.5 percentage points**: complaints went up by more than half again on the same kind of chats."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The main metric improved a lot, but the complaints guardrail got worse (1.0% to 2.5%). What do you do?",
+   "options": [
+    "Roll out to all dealers. The main metric is what matters",
+    "Pause the widening, read all 10 complaints to find the cause, fix it, and test again before going further",
+    "Stop measuring complaints",
+    "Average the two metrics into one score"
+   ],
+   "answer": 1,
+   "explain": "A guardrail exists so a win on one number can't hide harm on another. Ten complaints are few enough to read one by one. If they share a cause, such as Saathi promising slots that ServiceDesk later rejects, fix that and rerun the test."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the rollout plan for Meera in four lines: the stages, the main metric, the guardrails, and the rule for stopping.",
+   "answer": "One strong plan:\n1. **Stages:** a staff-only week, then half of Dwarka's after-hours customers for two weeks, then all of Dwarka, then two more dealers, then the rest.\n2. **Main metric:** after-hours questions resolved without waiting until morning.\n3. **Guardrails:** complaints per 100 chats, wrong prices caught, Kavya's morning queue, and reply time.\n4. **Stop rule:** if any guardrail is clearly worse than in the other half, switch Dwarka back to morning replies the same day, read the cases, and fix before widening.\n\nCheck yours: is each stage small enough to watch, and is the stop rule written down before the test starts?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-11-c1",
+   "type": "mcq",
+   "prompt": "A canary release is…",
+   "options": [
+    "A partial, time-limited rollout to a small share, evaluated before widening",
+    "A release to everyone at once",
+    "A test on synthetic data",
+    "A model with a yellow logo"
+   ],
+   "answer": 0,
+   "explain": "Google's SRE Workbook calls it effectively an A/B test."
+  },
+  {
+   "id": "eval-11-c2",
+   "type": "mcq",
+   "prompt": "A guardrail metric is…",
+   "options": [
+    "Something that must not get worse, even if it isn't meant to improve",
+    "The main thing the change should improve",
+    "A metric used only offline",
+    "A limit on tokens"
+   ],
+   "answer": 0,
+   "explain": "Examples: complaints, crash rate, reply time."
+  },
+  {
+   "id": "eval-11-c3",
+   "type": "number",
+   "prompt": "Control: **6** complaints in **500** chats. Test: **9** in **500**. Difference, in percentage points?",
+   "answer": 0.6,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "explain": "1.2% versus 1.8%: **0.6** points."
+  },
+  {
+   "id": "eval-11-c4",
+   "type": "mcq",
+   "prompt": "Why can a good golden-set score still fail live?",
+   "options": [
+    "Live traffic brings messages, seasons and users the set never saw",
+    "Golden sets are always wrong",
+    "Models forget after launch",
+    "Live chats are graded more strictly"
+   ],
+   "answer": 0,
+   "explain": "Offline and online performance differ; test online, in stages."
+  }
+ ],
+ "study": {
+  "intro": "Passing the test set earns Saathi a small, watched start, not a launch at every dealer. Real customers, Diwali offers and other branches will bring messages the golden set never saw. This lesson plans the rollout in stages, picks the one metric that must improve and the guardrails that must not get worse, and writes the stop rule before anything goes live.",
+  "mistakes": "- **Launching everywhere at once.** If it breaks, it breaks for everyone at the busiest time.\n- **No comparison group.** Without the other half, you can't tell Saathi's effect from Diwali's.\n- **Watching only the main metric.** Guardrails catch the harm a win can hide.\n- **Writing the stop rule after trouble starts.** Agree it before the test.\n- **Mixing up percent and percentage points.** 1.0% to 2.5% is +1.5 points, or +150%.",
+  "terms": [
+   [
+    "Offline evaluation",
+    "Testing on a fixed set, such as the golden set."
+   ],
+   [
+    "Online evaluation",
+    "Measuring with real users on live traffic."
+   ],
+   [
+    "Canary release",
+    "A partial, time-limited rollout, evaluated before widening."
+   ],
+   [
+    "A/B test",
+    "Randomly splitting users between versions and comparing outcomes."
+   ],
+   [
+    "Main metric",
+    "The one result the change is meant to improve."
+   ],
+   [
+    "Guardrail metric",
+    "A result that must not get worse."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+    "by": "Martin Zinkevich, Google",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "use": "Rule 37 on test versus live performance."
+   },
+   {
+    "title": "Trustworthy Online Controlled Experiments, chapter 1 (free excerpt)",
+    "by": "Kohavi, Tang and Xu, Cambridge University Press (2020)",
+    "url": "https://assets.cambridge.org/97811087/24265/excerpt/9781108724265_excerpt.pdf",
+    "use": "Chapter 1: organisations are poor at assessing ideas; controlled experiments are the most reliable test."
+   },
+   {
+    "title": "The Site Reliability Workbook, chapter 16: Canarying Releases",
+    "by": "Google (Warner and Davidovič)",
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "use": "The definition of canarying, and canarying as an A/B test."
+   },
+   {
+    "title": "MLOps: Continuous delivery and automation pipelines in machine learning",
+    "by": "Google Cloud Architecture Center",
+    "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+    "use": "Online validation and A/B testing before a model is promoted."
+   },
+   {
+    "title": "Patterns of Trustworthy Experimentation: During-Experiment Stage (2021)",
+    "by": "Machmouchi, Gupta and Zhang, Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/",
+    "use": "Guardrail metrics, and automatic shutdown of harmful experiments."
+   }
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "section": "rag",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "rag-7",
+   "type": "order",
+   "prompt": "Put the tool-calling flow in order.",
+   "items": [
+    "The app sends the message with tool definitions",
+    "The model replies with a tool call and arguments",
+    "The app's code checks and runs it",
+    "The code returns the result",
+    "The model replies to the customer"
+   ]
+  },
+  {
+   "lesson": "rag-7",
+   "type": "mcq",
+   "prompt": "Which tool name and parameter are clearest?",
+   "options": [
+    "servicedesk_get_job_status(job_number)",
+    "get(id)",
+    "tool1(x)",
+    "data(user)"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-8",
+   "type": "buckets",
+   "prompt": "Fixed workflow, or agent worth testing?",
+   "buckets": [
+    "Fixed workflow",
+    "Agent may be worth testing"
+   ],
+   "items": [
+    {
+     "text": "Tell a customer the opening hours",
+     "bucket": "Fixed workflow"
+    },
+    {
+     "text": "Untangle clashing bookings across several systems",
+     "bucket": "Agent may be worth testing"
+    },
+    {
+     "text": "Book a slot the customer has chosen",
+     "bucket": "Fixed workflow"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-8",
+   "type": "number",
+   "prompt": "Chats cost about **₹1** each, **1,500** a month. An agent design uses about **4** times the tokens. Monthly token cost in rupees?",
+   "answer": 6000,
+   "unit": "rupees a month",
+   "tolerance": 0
+  },
+  {
+   "lesson": "rag-9",
+   "type": "buckets",
+   "prompt": "Host, client or server?",
+   "buckets": [
+    "Host",
+    "Client",
+    "Server"
+   ],
+   "items": [
+    {
+     "text": "The AI application",
+     "bucket": "Host"
+    },
+    {
+     "text": "The program exposing tools",
+     "bucket": "Server"
+    },
+    {
+     "text": "The connector linking the two",
+     "bucket": "Client"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-9",
+   "type": "mcq",
+   "prompt": "A third-party MCP server offers 20 tools. Saathi needs 2. What do you do?",
+   "options": [
+    "Enable only the 2, under an account with minimal permissions, then retest",
+    "Enable all 20",
+    "Enable all and tell the model to ignore 18",
+    "Copy its tool descriptions into the prompt"
+   ],
+   "answer": 0
+  }
+ ]
+}

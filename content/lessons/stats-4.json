@@ -1,0 +1,200 @@
+{
+ "id": "stats-4",
+ "section": "stats",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Samples and bias",
+ "resume": "tell a population from a sample, name the sampling method, and spot a biased sample before trusting it",
+ "cues": [
+  "What is the difference between a population and a sample?",
+  "How does a stratified sample differ from a cluster sample?",
+  "Why does a bigger sample not fix a biased one?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya wants to know what share of Pit Stop Dwarka's leads turn into sales. Arjun already has the 2026 website leads in a spreadsheet: 172 leads, 19 converted, so **11.0%**. What is the problem with reporting 11.0% for all leads?",
+   "options": [
+    "Nothing: 172 leads is plenty",
+    "Website leads may convert differently from walk-ins, WhatsApp and referrals, so they are not a fair picture of all leads",
+    "The answer should be rounded to 10%",
+    "A sample must have exactly 30 leads"
+   ],
+   "answer": 1,
+   "explain": "The question is about all leads, and only one kind was looked at. How the sample was chosen matters before how big it is."
+  },
+  {
+   "type": "read",
+   "md": "### Population and sample\nThe **population** is everything you want a conclusion about: every lead Pit Stop Dwarka gets, or every rider Saathi could ever chat with. A **sample** is the slice you actually look at. A number worked out from a sample, such as a conversion rate, is a **statistic**, and it stands in for the population's value.\n\nDwarka's 2026 leads from the course database (source lower-cased, so \"Whatsapp\" and \"whatsapp\" count as one):\n\n| Source | Leads | Converted | Rate |\n|---|---|---|---|\n| Walk-in | 267 | 95 | 35.6% |\n| Website | 172 | 19 | 11.0% |\n| WhatsApp | 166 | 46 | 27.7% |\n| Referral | 61 | 35 | 57.4% |\n| All | 666 | 195 | 29.3% |\n\nArjun's 11.0% is a true fact about website leads. As an estimate for all leads it is off by more than 18 points."
+  },
+  {
+   "type": "read",
+   "md": "### Five ways to pick a sample\nOpenStax *Introductory Statistics 2e* (1.2) describes these:\n- **Simple random**: \"each sample of the same size has an equal chance of being selected.\"\n- **Stratified**: \"divide the population into groups called strata and then take a proportionate number from each stratum.\"\n- **Cluster**: \"divide the population into clusters (groups) and then randomly select some of the clusters.\"\n- **Systematic**: \"randomly select a starting point and take every nth piece of data from a listing of the population.\"\n- **Convenience**: \"Convenience sampling involves using results that are readily available.\"\n\nThe first four use chance to decide who is in. Convenience does not, and Arjun's spreadsheet of website leads is a convenience sample."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Name the sampling method in each plan.",
+   "buckets": [
+    "Simple random",
+    "Stratified",
+    "Cluster",
+    "Systematic",
+    "Convenience"
+   ],
+   "items": [
+    {
+     "text": "Number all 666 leads and let a random number generator pick 60",
+     "bucket": "Simple random"
+    },
+    {
+     "text": "Take 40% of the sample from walk-ins, 26% from website, 25% from WhatsApp and 9% from referrals, picked at random within each",
+     "bucket": "Stratified"
+    },
+    {
+     "text": "Pick 5 days of 2026 at random and take every job card from those days",
+     "bucket": "Cluster"
+    },
+    {
+     "text": "Start at a random job card between 1 and 10, then take every 10th card after it",
+     "bucket": "Systematic"
+    },
+    {
+     "text": "Read the 20 Saathi chats that came in this morning",
+     "bucket": "Convenience"
+    }
+   ],
+   "explain": "Stratified samples from every group; cluster takes whole groups chosen at random; systematic steps through a list from a random start."
+  },
+  {
+   "type": "number",
+   "prompt": "You want a proportionate stratified sample of **100** of Dwarka's **666** leads, stratified by source. Walk-ins are **267** of the 666. How many walk-in leads go in the sample?",
+   "answer": 40,
+   "unit": "leads",
+   "tolerance": 1,
+   "hint": "267 ÷ 666 × 100.",
+   "explain": "**40 leads** (267 ÷ 666 × 100 = 40.1). The same sum gives about 26 website, 25 WhatsApp and 9 referral leads, so every source shows up in its true share."
+  },
+  {
+   "type": "read",
+   "md": "### Sampling bias\nOpenStax calls a sample biased if \"some members of the population are not as likely to be chosen as others\".\n\nSay Kavya sends a satisfaction survey through Saathi. Only riders who use WhatsApp can receive it. The 267 walk-in leads, 40% of all Dwarka leads, are much less likely to be asked, and they may feel quite differently.\n\n> A bigger sample does not fix bias. Arjun used **every** 2026 website lead, all 172, and still got 11.0% against 29.3% for all leads. More data from the wrong place only makes the wrong answer more precise."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya's Saathi survey gets **1,000** replies. Arjun says: *\"1,000 is a big sample, so it speaks for all Dwarka customers.\"* What is the best reply?",
+   "options": [
+    "He is right: any sample above 30 is fine",
+    "Size doesn't fix who was left out: customers who never use WhatsApp had little chance to be asked",
+    "Cut it to 100 replies to remove the bias",
+    "Only the average rating matters, not who replied"
+   ],
+   "answer": 1,
+   "explain": "The sample is large and biased at the same time. Ask how it was chosen before you ask how big it is."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya wants the average 2026 bill at Dwarka, but someone has to pull paper job cards and there is time for only **40**. Dwarka had 364 jobs: 226 periodic, 86 repair, 29 accident and 23 warranty. Plan the sample.",
+   "answer": "One good plan: a **stratified** sample by job type, picked at random within each type.\n\n| Job type | Jobs | Share of 40 |\n|---|---|---|\n| Periodic | 226 | 25 |\n| Repair | 86 | 9 |\n| Accident | 29 | 3 |\n| Warranty | 23 | 3 |\n\n(226 ÷ 364 × 40 = 24.8, and so on, rounded to add up to 40.) A simple random sample of 40 from all 364 cards is also fine. What to avoid: the cards nearest the counter, or one month only. Both are convenience samples."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-4-c1",
+   "type": "mcq",
+   "prompt": "Taking every 10th job card after a random start is…",
+   "options": [
+    "Systematic sampling",
+    "Cluster sampling",
+    "Stratified sampling",
+    "Convenience sampling"
+   ],
+   "answer": 0,
+   "explain": "A random start, then every nth item on the list."
+  },
+  {
+   "id": "stats-4-c2",
+   "type": "mcq",
+   "prompt": "A sample is biased when…",
+   "options": [
+    "Some members of the population are less likely to be chosen than others",
+    "It has fewer than 30 members",
+    "Its average differs from last year's",
+    "It was drawn by computer"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 1.2."
+  },
+  {
+   "id": "stats-4-c3",
+   "type": "number",
+   "prompt": "A proportionate stratified sample of 100 from Dwarka's 666 leads. Referrals are 61 of them. How many referral leads go in?",
+   "answer": 9,
+   "unit": "leads",
+   "tolerance": 1,
+   "explain": "61 ÷ 666 × 100 = 9.2, so **9**."
+  },
+  {
+   "id": "stats-4-c4",
+   "type": "mcq",
+   "prompt": "Doubling the size of a biased sample…",
+   "options": [
+    "Leaves the bias in place",
+    "Removes the bias",
+    "Removes it once you pass 30",
+    "Turns it into a random sample"
+   ],
+   "answer": 0,
+   "explain": "It makes the biased estimate more precise, not less biased."
+  }
+ ],
+ "study": {
+  "intro": "Arjun estimated Dwarka's lead conversion from website leads alone and got 11.0% against 29.3% for all 666 leads. This lesson covers population and sample, the five sampling methods in OpenStax (simple random, stratified, cluster, systematic and convenience), what makes a sample biased, and why a bigger biased sample is still biased.",
+  "mistakes": "- **Using the data you happen to have.** That is a convenience sample.\n- **Trusting size over method.** A big biased sample stays biased.\n- **Surveying one channel.** WhatsApp-only surveys miss walk-ins.\n- **Mixing up stratified and cluster.** Stratified samples every group; cluster takes whole groups.\n- **Strata out of proportion.** Match each group's real share.",
+  "terms": [
+   [
+    "Population",
+    "Everything you want a conclusion about."
+   ],
+   [
+    "Sample",
+    "The part of the population you actually look at."
+   ],
+   [
+    "Stratified sample",
+    "A proportionate random pick from each group (stratum)."
+   ],
+   [
+    "Cluster sample",
+    "Whole groups chosen at random, with every member of each."
+   ],
+   [
+    "Convenience sample",
+    "Whatever data is readily available; not random."
+   ],
+   [
+    "Sampling bias",
+    "Some members are less likely to be chosen than others."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 1.2 Data, Sampling, and Variation in Data and Sampling (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling",
+    "use": "Simple random, stratified, cluster, systematic and convenience sampling; the definition of a biased sample."
+   },
+   {
+    "title": "Introductory Statistics 2e, 7.1 The Central Limit Theorem for Sample Means (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages",
+    "use": "The standard error shrinks as the sample grows: more precision, which says nothing about bias."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, ch. 13 Inference with mathematical models (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/foundations-mathematical",
+    "use": "The proportion methods later in this gear list independent observations as a condition."
+   }
+  ]
+ }
+}

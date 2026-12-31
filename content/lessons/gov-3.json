@@ -1,0 +1,180 @@
+{
+ "id": "gov-3",
+ "section": "gov",
+ "gear": 1,
+ "minutes": 12,
+ "title": "India's approach: guidelines, not a new law",
+ "resume": "explain India's AI governance guidelines, their seven principles, the laws that already apply, and the bodies set up in 2026",
+ "cues": [
+  "Does India have a dedicated AI law?",
+  "Name three of the seven sutras.",
+  "Which existing laws apply to an AI chatbot in India?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun: *\"India has no AI law, so we can do what we like with Saathi.\"* What is wrong with that?",
+   "options": [
+    "Nothing, there are no rules",
+    "India chose not to pass a new AI law for now, but existing laws still apply: the IT Act now, and the data protection Act's main duties from May 2027",
+    "India banned chatbots",
+    "Only EU law applies in India"
+   ],
+   "answer": 1,
+   "explain": "No new AI law is not the same as no law."
+  },
+  {
+   "type": "read",
+   "md": "### The India AI Governance Guidelines\nMeitY released the **India AI Governance Guidelines** on 5 November 2025, under the IndiaAI Mission. They contain seven guiding principles, called **sutras**, recommendations across six pillars, an action plan and practical guidelines for industry, developers and regulators. At the launch, the Principal Scientific Adviser summed up their spirit as **\"Do No Harm\"**.\n\nThe seven sutras:\n1. Trust is the Foundation\n2. People First\n3. Innovation over Restraint\n4. Fairness and Equity\n5. Accountability\n6. Understandable by Design\n7. Safety, Resilience and Sustainability"
+  },
+  {
+   "type": "read",
+   "md": "### Existing laws, not a new one\nIn a December 2025 reply to the Rajya Sabha, the government said the guidelines state that **a new horizontal AI law is not required at this stage**. They rely on existing laws: the **Information Technology Act**, the **Digital Personal Data Protection Act** and sector-specific regulations, with **sectoral regulators** responsible for enforcement. The long-term plan leaves room for new laws as risks emerge: \"not now\" is not \"never\".\n\nThe guidelines proposed new institutions. In April 2026 MeitY set up the **AI Governance and Economic Group (AIGEG)**, an inter-ministerial body for AI governance policy, advised by a **Technology and Policy Expert Committee (TPEC)**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which sutra does each Saathi practice reflect most closely?",
+   "buckets": [
+    "People First",
+    "Fairness and Equity",
+    "Accountability",
+    "Understandable by Design"
+   ],
+   "items": [
+    {
+     "text": "Any customer can reach a person at any point in the chat",
+     "bucket": "People First"
+    },
+    {
+     "text": "Checking Hindi answers are as accurate as English ones",
+     "bucket": "Fairness and Equity"
+    },
+    {
+     "text": "Kavya is named as the owner of safety handoffs",
+     "bucket": "Accountability"
+    },
+    {
+     "text": "Every price answer shows which price list it came from",
+     "bucket": "Understandable by Design"
+    }
+   ],
+   "explain": "The sutras are broad; the value is in tying each one to something you can show."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which statement about India's position at the end of 2026 is accurate?",
+   "options": [
+    "India passed a horizontal AI Act in 2026",
+    "India relies on existing laws and sector regulators, guided by the 2025 guidelines, and set up the AIGEG in April 2026",
+    "India adopted the EU AI Act",
+    "India has no bodies working on AI governance"
+   ],
+   "answer": 1,
+   "explain": "Guidelines plus existing law, with new coordinating bodies."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"no AI law, so anything goes\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"India decided not to write a new AI law for now, but the laws we already have still apply: the data protection Act will cover every customer's name and number Saathi handles once its main duties start on 13 May 2027, and the IT Act already covers security incidents. The government's guidelines also expect people-first, fair and accountable systems, so let's build to that, because it's where the rules are heading.\"\n\nCheck yours: existing laws, a concrete example, and the guidelines."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-3-c1",
+   "type": "mcq",
+   "prompt": "India's 2025 guidelines say a new horizontal AI law is…",
+   "options": [
+    "Not required at this stage",
+    "Already passed",
+    "Required by 2026",
+    "Banned"
+   ],
+   "answer": 0,
+   "explain": "They rely on existing laws."
+  },
+  {
+   "id": "gov-3-c2",
+   "type": "number",
+   "prompt": "How many sutras are in the India AI Governance Guidelines?",
+   "answer": 7,
+   "unit": "sutras",
+   "tolerance": 0,
+   "explain": "Starting with \"Trust is the Foundation\"."
+  },
+  {
+   "id": "gov-3-c3",
+   "type": "mcq",
+   "prompt": "Which laws do the guidelines rely on?",
+   "options": [
+    "The IT Act, the DPDP Act and sector rules",
+    "The EU AI Act",
+    "None",
+    "Only company policies"
+   ],
+   "answer": 0,
+   "explain": "Enforced by sectoral regulators."
+  },
+  {
+   "id": "gov-3-c4",
+   "type": "mcq",
+   "prompt": "In April 2026 MeitY set up…",
+   "options": [
+    "The AI Governance and Economic Group (AIGEG)",
+    "An AI court",
+    "A ban on chatbots",
+    "A national AI licence"
+   ],
+   "answer": 0,
+   "explain": "Advised by the Technology and Policy Expert Committee."
+  }
+ ],
+ "study": {
+  "intro": "Arjun thinks no AI law in India means anything goes for Saathi. This lesson covers the India AI Governance Guidelines of November 2025 and their seven sutras, the government's position that existing laws such as the IT Act and DPDP Act apply instead of a new AI law, and the AIGEG body set up in April 2026.",
+  "mistakes": "- **Reading \"no new law\" as \"no law\".** Existing laws apply.\n- **Calling \"Do No Harm\" a sutra.** It was a summary at the launch.\n- **Treating guidelines as optional theory.** Build to them.\n- **Forgetting sector regulators.** They enforce within their remit.\n- **Thinking it is final.** The plan allows new laws later.",
+  "terms": [
+   [
+    "India AI Governance Guidelines",
+    "MeitY's November 2025 framework for safe and trusted AI."
+   ],
+   [
+    "Sutras",
+    "The guidelines' seven guiding principles."
+   ],
+   [
+    "AIGEG",
+    "AI Governance and Economic Group, set up by MeitY in April 2026."
+   ],
+   [
+    "TPEC",
+    "Technology and Policy Expert Committee, which advises the AIGEG."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "MeitY unveils India AI Governance Guidelines under IndiaAI Mission (5 Nov 2025)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://negd.gov.in/wp-content/uploads/2025/11/Press-Release_Press-Information-Bureau3.pdf",
+    "use": "Release on 5 November 2025; components; \"Do No Harm\"; existing legislation wherever possible."
+   },
+   {
+    "title": "India AI Governance Guidelines: Enabling Safe and Trusted AI Innovation (backgrounder, 15 Feb 2026)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026215790801.pdf",
+    "use": "The seven sutras; proposed institutions; long-term plan."
+   },
+   {
+    "title": "India AI Governance Guidelines do not allow unrestricted deployment of high-risk AI systems (19 Dec 2025)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://negd.gov.in/wp-content/uploads/2025/12/Press-Release_Press-Information-Bureau3-6.pdf",
+    "use": "No new horizontal AI law at this stage; reliance on the IT Act, DPDP Act and sector regulators."
+   },
+   {
+    "title": "Government constitutes AI Governance and Economic Group (AIGEG) (16 Apr 2026)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2252739",
+    "use": "AIGEG constituted in April 2026."
+   }
+  ]
+ }
+}

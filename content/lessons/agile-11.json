@@ -1,0 +1,218 @@
+{
+ "id": "agile-11",
+ "section": "agile",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Agile for AI features",
+ "resume": "plan AI features as timeboxed experiments, separate what you can estimate from what needs a spike, and put an evaluation check in the Definition of Done",
+ "cues": [
+  "What is a spike, and how does it end?",
+  "What are Google's first two rules of machine learning?",
+  "What would an evaluation line in Saathi's Definition of Done say?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks Arjun: *\"How many points is the AI repair quote feature?\"* Nobody yet knows how good the model's drafts are on Pit Stop's job cards. What is the best next step?",
+   "options": [
+    "Guess 40 points and commit to it",
+    "Run a short, timeboxed spike to test draft quality on past job cards, then size the rest",
+    "Refuse to estimate AI work at all",
+    "Build the whole feature, then measure"
+   ],
+   "answer": 1,
+   "explain": "You can size what you understand. A spike buys the knowledge to size the rest."
+  },
+  {
+   "type": "read",
+   "md": "### Treat AI work as experiments\nYou can size a screen. You cannot size \"make the drafts good enough\" until you know how good the model is on Pit Stop's jobs. So run a **spike**: a short, timeboxed piece of work to learn something, ending in a decision. Humanizing Work's guide lists **Break Out a Spike** as the ninth of its nine story-splitting patterns. (The Scrum Guide does not define spikes.)\n\nGoogle's Rules of Machine Learning start the same way:\n- **Rule #1: Don't be afraid to launch a product without machine learning.**\n- **Rule #2: First, design and implement metrics.**\n\nCRISP-DM, the data mining method in IBM's guide, warns that its phases are not a strict sequence: **most projects move back and forth between phases as necessary.**"
+  },
+  {
+   "type": "buckets",
+   "prompt": "For the AI repair quote feature: estimate now, or spike first?",
+   "buckets": [
+    "Estimate now",
+    "Spike first"
+   ],
+   "items": [
+    {
+     "text": "Show each draft on the advisor's screen with approve and change buttons",
+     "bucket": "Estimate now"
+    },
+    {
+     "text": "Get drafts good enough that advisors change fewer than 3 in 10",
+     "bucket": "Spike first"
+    },
+    {
+     "text": "Store each draft against its job card",
+     "bucket": "Estimate now"
+    },
+    {
+     "text": "Make the Hindi quote message sound natural to riders",
+     "bucket": "Spike first"
+    },
+    {
+     "text": "Build the test set of past quotes with Rakesh",
+     "bucket": "Estimate now"
+    }
+   ],
+   "explain": "Ordinary software around the model can be sized. How well the model performs is the unknown a spike answers."
+  },
+  {
+   "type": "read",
+   "md": "### Evaluation belongs in Done\nNo standard says \"put evaluation in the Definition of Done\". This course recommends it, because an AI feature can pass every normal test and still give wrong answers. CRISP-DM says to **define benchmarks for evaluating success** and to **provide specific numbers**; its evaluation phase checks results against the business success criteria, with **key decision makers** involved. For Saathi, that is Meera and Kavya.\n\nA Done line for Saathi's Hindi replies might read:\n> Answers the agreed test set of 50 rider questions in Hindi, with at least 90% judged correct against the agreed answers, and every price matches Rakesh's list.\n\nThe Scrum Guide Expansion Pack, an optional companion to the Scrum Guide, makes a related point in its AI page: \"investing in automated testing, refactoring, and a stricter Definition of Output Done to keep quality constant even as velocity increases.\""
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's Definition of Done says Hindi replies must be at least **90%** correct on the **50**-question test set. What is the smallest number of correct answers that passes?",
+   "answer": 45,
+   "unit": "answers",
+   "tolerance": 0,
+   "hint": "90% of 50.",
+   "explain": "**45 of 50.** Write the bar as a number before the sprint, so nobody argues about it after."
+  },
+  {
+   "type": "mcq",
+   "prompt": "At the end of the sprint, Saathi answers **47 of 50** Hindi test questions correctly, but one reply quotes a price that is not on Rakesh's list. Is the item Done?",
+   "options": [
+    "Yes: 94% clears the 90% bar",
+    "Not Done: the Done line also says every price must match Rakesh's list",
+    "Yes, if Kavya likes it",
+    "Done, but only for Hindi riders"
+   ],
+   "answer": 1,
+   "explain": "Every part of a Done line must hold. A wrong price is the error Saathi must never make."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for one AI feature in order.",
+   "items": [
+    "Agree the success measure and the test set with Kavya",
+    "Timebox a spike on the hardest unknown",
+    "Decide: build, change approach or stop",
+    "Build the thinnest version that works end to end",
+    "Run the test set before calling it Done"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Mid-pilot, a newer model is released. Farhan wants to switch to it straight away. What fits the Expansion Pack's advice?",
+   "options": [
+    "Switch today, since newer is better",
+    "Plan to evaluate it first, for example by piloting it for a sprint against the same test set, then decide",
+    "Never change models",
+    "Let each developer pick a model"
+   ],
+   "answer": 1,
+   "explain": "Its AI page says: \"If a new, more powerful model is released, have a plan to evaluate it (e.g., have one team pilot it for a Sprint and report back).\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the spike for AI repair quote drafts: the question, the timebox, what it produces, and the decision it feeds.",
+   "answer": "One good spike:\n\n> **Question:** on 50 past job cards, how often would an advisor need to change the AI draft?\n> **Timebox:** three days, Arjun and Neha.\n> **Produces:** the change rate, the most common errors, and a rough size for the build.\n> **Decision:** Kavya decides to build, change the approach (for example, templates first) or stop.\n\nCheck yours: one question, a fixed timebox, a measurable result, and a named decision."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-11-c1",
+   "type": "mcq",
+   "prompt": "A spike is…",
+   "options": [
+    "A timeboxed piece of work to learn something, ending in a decision",
+    "A sudden rise in velocity",
+    "A Scrum Guide event",
+    "A bug fix"
+   ],
+   "answer": 0,
+   "explain": "Humanizing Work's ninth splitting pattern."
+  },
+  {
+   "id": "agile-11-c2",
+   "type": "mcq",
+   "prompt": "Google's Rule #2 of machine learning is…",
+   "options": [
+    "First, design and implement metrics",
+    "Use the biggest model",
+    "Launch without testing",
+    "Hire data scientists first"
+   ],
+   "answer": 0,
+   "explain": "Rule #1: don't be afraid to launch without machine learning."
+  },
+  {
+   "id": "agile-11-c3",
+   "type": "number",
+   "prompt": "The Done bar is at least 80% correct on a 40-question test set. Smallest passing number?",
+   "answer": 32,
+   "unit": "answers",
+   "tolerance": 0,
+   "explain": "80% of 40 = **32**."
+  },
+  {
+   "id": "agile-11-c4",
+   "type": "mcq",
+   "prompt": "Which part of an AI feature usually needs a spike before it can be sized?",
+   "options": [
+    "How good the model's output will be",
+    "The approve button",
+    "Saving a record",
+    "The report layout"
+   ],
+   "answer": 0,
+   "explain": "The software around the model can be sized as usual."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants a size for AI repair quotes before anyone knows how good the drafts are. This lesson covers planning AI work as timeboxed experiments, splitting what you can estimate from what needs a spike, Google's first rules of machine learning, and why this course puts an evaluation check, such as Saathi's Hindi test set, in the Definition of Done.",
+  "mistakes": "- **Sizing the unknown.** Spike first, then estimate.\n- **Open-ended spikes.** Timebox them and end with a decision.\n- **No metric up front.** Agree the measure before building.\n- **Done without evaluation.** Put the test set in the Done line.\n- **Switching models on a hunch.** Evaluate the new one first.",
+  "terms": [
+   [
+    "Spike",
+    "A timeboxed piece of work to learn something, ending in a decision."
+   ],
+   [
+    "Test set",
+    "A fixed set of questions with agreed answers, used to check an AI feature."
+   ],
+   [
+    "Evaluation",
+    "Checking results against agreed success criteria."
+   ],
+   [
+    "Benchmark",
+    "A specific number that counts as success."
+   ],
+   [
+    "CRISP-DM",
+    "A six-phase data mining method whose phases are not a strict sequence."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Humanizing Work Guide to Splitting User Stories",
+    "by": "Richard Lawrence and Peter Green (Humanizing Work)",
+    "url": "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
+    "use": "Break Out a Spike as the ninth splitting pattern."
+   },
+   {
+    "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+    "by": "Martin Zinkevich (Google for Developers)",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "use": "Rules #1 and #2: launching without ML, and metrics first."
+   },
+   {
+    "title": "IBM SPSS Modeler CRISP-DM Guide (PDF)",
+    "by": "IBM",
+    "url": "https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/17.0FP1/en/ModelerCRISPDM.pdf",
+    "use": "Phases not strict; benchmarks with specific numbers; evaluation with decision makers."
+   },
+   {
+    "title": "AI and Scrum (Scrum Guide Expansion Pack v2026.1; optional companion, not the Scrum Guide)",
+    "by": "Ralph Jocham and Jeff Sutherland",
+    "url": "https://scrumexpansion.org/ai-and-scrum/",
+    "use": "Stricter Definition of Output Done; evaluate a new model for a Sprint (optional companion)."
+   }
+  ]
+ }
+}

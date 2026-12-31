@@ -1,0 +1,80 @@
+{
+ "section": "prompt",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "prompt-4",
+   "type": "mcq",
+   "prompt": "Which option guarantees that Saathi's reply matches the booking schema (apart from rare failures, refusals and cut-offs)?",
+   "options": [
+    "Structured outputs with a JSON Schema",
+    "\"Reply only in JSON\" in the prompt",
+    "JSON mode",
+    "A lower temperature"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-4",
+   "type": "buckets",
+   "prompt": "Guaranteed by a strict schema, or still your job?",
+   "buckets": [
+    "The schema guarantees it",
+    "Still your job"
+   ],
+   "items": [
+    {
+     "text": "The intent is one of the five allowed labels",
+     "bucket": "The schema guarantees it"
+    },
+    {
+     "text": "The date is a real calendar date",
+     "bucket": "Still your job"
+    },
+    {
+     "text": "The job number belongs to this customer",
+     "bucket": "Still your job"
+    }
+   ]
+  },
+  {
+   "lesson": "prompt-5",
+   "type": "order",
+   "prompt": "Put the checks in order.",
+   "items": [
+    "Check the stop reason",
+    "Parse and check the schema",
+    "Check the business rules",
+    "Book, or ask or pass to a person"
+   ]
+  },
+  {
+   "lesson": "prompt-5",
+   "type": "number",
+   "prompt": "The business rules stop **18** of **600** schema-valid bookings. What percent is that?",
+   "answer": 3,
+   "unit": "%",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "prompt-6",
+   "type": "mcq",
+   "prompt": "*\"Glide ki service karwani hai\"* gives no date or time. What should the extraction return for preferred_date and preferred_time?",
+   "options": [
+    "null for both, so the app asks a follow-up",
+    "Tomorrow at 10 AM",
+    "Today's date",
+    "Leave the fields out"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-6",
+   "type": "number",
+   "prompt": "Of **200** booking messages, **70** give no time. What percent is that?",
+   "answer": 35,
+   "unit": "%",
+   "tolerance": 0.2
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "id": "prompt-1",
+ "section": "prompt",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Instructions a new hire could follow",
+ "resume": "write clear, specific system instructions with context and reasons, and use roles for tone rather than accuracy",
+ "cues": [
+  "What test tells you a prompt is clear enough?",
+  "Why give the reason behind an instruction?",
+  "What does a role in the system prompt change, and what doesn't it change?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's first system prompt is one line: *\"You are a helpful, friendly assistant for Pit Stop Motors. Answer customer questions.\"* Kavya reads a night of replies: some run to 200 words, Hindi messages get English answers, and one promises a free wash. What is the real problem?",
+   "options": [
+    "The model is too small",
+    "The prompt gives none of the context a new advisor would get on day one: who the customers are, what Saathi may do, what goes to a person, and how to reply",
+    "The prompt should be in Hindi",
+    "Friendly is the wrong tone"
+   ],
+   "answer": 1,
+   "explain": "The model filled every gap with a guess. A prompt is a briefing, and this one briefs nothing."
+  },
+  {
+   "type": "read",
+   "md": "### Brief it like a new colleague\nAnthropic's prompting guide puts it this way: think of the model as **a brilliant but new employee who lacks context on your norms and workflows**. The more precisely you explain what you want, the better the result. Google's guide agrees: clear and specific instructions are an effective and efficient way to shape what a model does.\n\nAnthropic's **key test**: show your prompt to a colleague with minimal context on the task and ask them to follow it. If they would be confused, the model will be too.\n\n**Give the reason.** Anthropic notes that explaining *why* an instruction matters helps the model aim better, and that it can generalise from the explanation. Compare:\n- \"Keep replies short.\"\n- \"Keep replies under 60 words, because customers read them on a phone, often late at night, and long replies get skipped.\"\n\nThe second tells Saathi what \"short\" means, and why, so it can handle cases the rule didn't list."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Would a new advisor know exactly what to do from each line?",
+   "buckets": [
+    "Clear enough",
+    "Too vague"
+   ],
+   "items": [
+    {
+     "text": "\"Be helpful.\"",
+     "bucket": "Too vague"
+    },
+    {
+     "text": "\"Reply in the language the customer wrote in: Hindi, English or Hinglish.\"",
+     "bucket": "Clear enough"
+    },
+    {
+     "text": "\"Handle complaints appropriately.\"",
+     "bucket": "Too vague"
+    },
+    {
+     "text": "\"Pass any message about brakes, smoke, accidents, refunds or complaints to Kavya, and tell the customer a person will reply by 10 AM.\"",
+     "bucket": "Clear enough"
+    },
+    {
+     "text": "\"Don't say anything wrong.\"",
+     "bucket": "Too vague"
+    }
+   ],
+   "explain": "A clear line names the action and the boundary. \"Appropriately\" and \"helpful\" leave the model to guess what Pit Stop means, which is exactly what went wrong."
+  },
+  {
+   "type": "read",
+   "md": "### The system prompt, and roles\nThe **system prompt** (OpenAI calls it developer instructions) holds the standing rules for every chat. OpenAI's docs say these instructions **take priority over user messages**. Google suggests putting role, essential constraints and output format there or at the start of the prompt.\n\nA **role** is a line like \"You are Saathi, the WhatsApp assistant for Pit Stop Dwarka's service desk.\" Anthropic says a role **focuses the model's behaviour and tone**, and even one sentence makes a difference.\n\nBut a role is not a skill upgrade. A peer-reviewed 2024 study tested 162 roles on 2,410 factual questions across four model families and found that **adding personas in system prompts does not improve performance**. Where a persona helped, the effect could be **largely random**.\n\n> Use a role to set voice and focus. Get accuracy from data, rules and checks."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun: *\"Let's open the prompt with 'You are the world's best motorcycle mechanic'. Then its repair answers will be more accurate.\"* What do you say?",
+   "options": [
+    "Good idea, roles make models smarter",
+    "A role can set tone, but research found personas don't reliably improve accuracy. Accurate answers come from the right data, clear rules and checks, and repair advice goes to a person anyway",
+    "Use \"best mechanic in India\" instead",
+    "Roles are not allowed in system prompts"
+   ],
+   "answer": 1,
+   "explain": "The Zheng et al. study found no reliable accuracy gain from personas. For Saathi, a repair diagnosis is a handoff, not a role-play."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which instruction gives Saathi the reason as well as the rule?",
+   "options": [
+    "\"Never give ready times.\"",
+    "\"Give ready times only from ServiceDesk's ready-time field, because a wrong promise brings an angry customer to Rakesh's counter.\"",
+    "\"Be careful with times.\"",
+    "\"Times: no.\""
+   ],
+   "answer": 1,
+   "explain": "It says what to do, where the fact comes from, and why, so Saathi can apply the same caution to dates or delivery estimates it wasn't told about."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the first four lines of Saathi's new system prompt: who it is, who it serves, its main job, and one rule with its reason.",
+   "answer": "One good opening:\n\n> \"You are Saathi, the WhatsApp assistant for Pit Stop Dwarka's service desk in Delhi.\n> You reply to customers who own Pit Stop two-wheelers, often late in the evening, in Hindi, English or Hinglish.\n> Your job is to answer service questions from the data you are given: job status, slots and price-list prices.\n> Pass anything about safety, refunds or complaints to Kavya and say a person will reply by 10 AM, because those need a human decision.\"\n\nCheck yours with the colleague test: could Kavya's new trainee follow it without asking you anything?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-1-c1",
+   "type": "mcq",
+   "prompt": "Anthropic's key test for a prompt is…",
+   "options": [
+    "Could a colleague with minimal context follow it?",
+    "Is it under 100 words?",
+    "Does it start with a role?",
+    "Is it written in capitals?"
+   ],
+   "answer": 0,
+   "explain": "If they'd be confused, the model will be too."
+  },
+  {
+   "id": "prompt-1-c2",
+   "type": "mcq",
+   "prompt": "Why add the reason behind an instruction?",
+   "options": [
+    "The model can generalise from it to cases you didn't list",
+    "It makes the prompt longer",
+    "Models ignore rules without reasons",
+    "It is required by the API"
+   ],
+   "answer": 0,
+   "explain": "Anthropic: it gives the model more information about your goals."
+  },
+  {
+   "id": "prompt-1-c3",
+   "type": "mcq",
+   "prompt": "A persona such as \"You are an expert\" in a system prompt reliably…",
+   "options": [
+    "Sets tone and focus, but doesn't reliably improve accuracy",
+    "Improves factual accuracy",
+    "Removes hallucinations",
+    "Does nothing at all"
+   ],
+   "answer": 0,
+   "explain": "Zheng et al., 2024: no reliable gain on factual questions."
+  },
+  {
+   "id": "prompt-1-c4",
+   "type": "mcq",
+   "prompt": "Standing rules for every chat belong in…",
+   "options": [
+    "The system prompt (developer instructions)",
+    "Each customer message",
+    "The temperature setting",
+    "The model's training data"
+   ],
+   "answer": 0,
+   "explain": "They take priority over user messages."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's one-line prompt left every decision to guesswork: reply length, language, what to promise. This lesson shows how to brief a model like a capable new hire: specific instructions, the reason behind each rule, and the colleague test. It also covers what the system prompt is for, and why a role sets tone but doesn't make answers more accurate.",
+  "mistakes": "- **Writing a one-line prompt.** The model fills the gaps with guesses.\n- **Vague words.** \"Appropriately\" and \"helpful\" mean nothing to a new hire.\n- **Rules without reasons.** Reasons let the model handle cases you didn't list.\n- **Expecting a role to add expertise.** It shapes tone, not accuracy.\n- **Skipping the colleague test.** If a person would be confused, so will the model.",
+  "terms": [
+   [
+    "System prompt",
+    "Standing instructions sent with every chat; also called developer instructions."
+   ],
+   [
+    "Role prompt",
+    "A line telling the model who it is, to set its tone and focus."
+   ],
+   [
+    "Colleague test",
+    "Checking whether someone with little context could follow the prompt."
+   ],
+   [
+    "Context",
+    "Background the model needs: audience, purpose, norms and the reason for rules."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Be clear and direct; the \"brilliant but new employee\"; the colleague test; adding context and reasons; giving a role."
+   },
+   {
+    "title": "Prompt design strategies",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
+    "use": "Clear and specific instructions; where to put role, constraints and output format."
+   },
+   {
+    "title": "Prompt engineering",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "use": "Developer instructions take priority over user messages."
+   },
+   {
+    "title": "When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models (Findings of EMNLP 2024)",
+    "by": "Zheng, Pei, Logeswaran, Lee and Jurgens",
+    "url": "https://aclanthology.org/2024.findings-emnlp.888/",
+    "use": "The abstract: personas in system prompts don't improve performance, and effects can be largely random."
+   }
+  ]
+ }
+}

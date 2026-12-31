@@ -1,0 +1,161 @@
+{
+ "id": "req-11",
+ "section": "req",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Designing for an AI that can be wrong",
+ "resume": "turn Microsoft's guidelines for human-AI interaction into requirements for what users see and can do",
+ "cues": [
+  "How many guidelines for human-AI interaction did Microsoft propose?",
+  "What are the four phases they are grouped into?",
+  "Give two guidelines for when the AI is wrong."
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A customer asks Saathi whether his engine noise is serious. Saathi confidently guesses. Which requirement would have helped most?",
+   "options": [
+    "A faster reply",
+    "When Saathi is unsure or the topic is a diagnosis, it says so and offers a mechanic instead of guessing",
+    "A longer greeting",
+    "More emojis"
+   ],
+   "answer": 1,
+   "explain": "Microsoft's guideline: scope services when in doubt."
+  },
+  {
+   "type": "read",
+   "md": "### Eighteen guidelines in four phases\nIn 2019 a Microsoft team (Amershi and colleagues, with the University of Washington) proposed **18 guidelines for human-AI interaction**, grouped by when they apply:\n- **Initially**: make clear **what the system can do**, and **how well** it can do it.\n- **During interaction**: time services based on context; show relevant information; match social norms; mitigate social biases.\n- **When wrong**: support efficient invocation, dismissal and **correction**; **scope services when in doubt**; **make clear why the system did what it did**.\n- **Over time**: remember recent interactions; learn from behaviour; update cautiously; encourage feedback; convey consequences; provide global controls; **notify users about changes**.\n\nEach one can become a requirement a tester can check."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which phase does each Saathi requirement belong to?",
+   "buckets": [
+    "Initially",
+    "When wrong",
+    "Over time"
+   ],
+   "items": [
+    {
+     "text": "The first message lists what Saathi can and can't help with",
+     "bucket": "Initially"
+    },
+    {
+     "text": "A customer can reply \"that's wrong\" and reach a person in one step",
+     "bucket": "When wrong"
+    },
+    {
+     "text": "Every price answer shows which price list it used",
+     "bucket": "When wrong"
+    },
+    {
+     "text": "Customers are told when Saathi starts answering warranty questions",
+     "bucket": "Over time"
+    },
+    {
+     "text": "When Saathi isn't sure about a diagnosis question, it says so and offers a mechanic",
+     "bucket": "When wrong"
+    }
+   ],
+   "explain": "Set expectations first. For when it may be wrong, make mistakes cheap to fix and show why it answered as it did (the paper puts \"make clear why\" in this phase). Tell people when things change."
+  },
+  {
+   "type": "read",
+   "md": "### From guideline to requirement\nA guideline becomes a requirement when you say what the user sees and how you'll test it:\n- **\"Make clear how well the system can do what it can do\"** becomes: the first warranty answer in a chat says \"I'm right most of the time, but the service desk confirms coverage.\"\n- **\"Support efficient correction\"** becomes: a customer can correct a wrong bike model in one message, and Saathi uses the corrected model from then on.\n- **\"Make clear why the system did what it did\"** becomes: every warranty answer quotes the booklet clause it used."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which guideline does \"every price answer names the price list and date it used\" serve best?",
+   "options": [
+    "Make clear why the system did what it did",
+    "Match relevant social norms",
+    "Remember recent interactions",
+    "Time services based on context"
+   ],
+   "answer": 0,
+   "explain": "Showing the source lets the customer and staff see why Saathi said it, and catch stale prices."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Turn \"Support efficient correction\" into one testable requirement for Saathi.",
+   "answer": "One good requirement:\n\n> \"If a customer says Saathi has their bike model or job wrong, Saathi asks for the correct value in one message, uses it for the rest of the chat, and the tester can confirm the corrected value appears in the next three replies.\"\n\nCheck yours: what the user does, what the system does, and how a tester checks it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-11-c1",
+   "type": "number",
+   "prompt": "How many guidelines for human-AI interaction did Microsoft propose in 2019?",
+   "answer": 18,
+   "unit": "guidelines",
+   "tolerance": 0,
+   "explain": "In four phases."
+  },
+  {
+   "id": "req-11-c2",
+   "type": "mcq",
+   "prompt": "The four phases are initially, during interaction, when wrong and…",
+   "options": [
+    "Over time",
+    "At launch",
+    "In testing",
+    "At night"
+   ],
+   "answer": 0,
+   "explain": "Amershi et al., CHI 2019."
+  },
+  {
+   "id": "req-11-c3",
+   "type": "mcq",
+   "prompt": "\"Scope services when in doubt\" means…",
+   "options": [
+    "Do less, or hand over, when unsure",
+    "Guess confidently",
+    "Ask for payment",
+    "Hide the AI"
+   ],
+   "answer": 0,
+   "explain": "A \"when wrong\" guideline."
+  },
+  {
+   "id": "req-11-c4",
+   "type": "mcq",
+   "prompt": "Which is an \"initially\" guideline?",
+   "options": [
+    "Make clear what the system can do",
+    "Notify users about changes",
+    "Support efficient dismissal",
+    "Learn from user behaviour"
+   ],
+   "answer": 0,
+   "explain": "And how well it can do it."
+  }
+ ],
+ "study": {
+  "intro": "Saathi confidently guessed whether a customer's engine noise was serious. This lesson covers Microsoft's 18 guidelines for human-AI interaction (2019), their four phases (initially, during interaction, when wrong and over time), and how to turn a guideline into a requirement that says what the user sees and how a tester checks it.",
+  "mistakes": "- **Hiding limits.** Say what it can and can't do.\n- **No easy correction.** Make fixing a mistake one step.\n- **Unexplained answers.** Show the source.\n- **Silent changes.** Tell users when behaviour changes.\n- **Guidelines left as slogans.** Make each one testable.",
+  "terms": [
+   [
+    "Guidelines for human-AI interaction",
+    "Microsoft Research's 18 design guidelines (Amershi et al., 2019)."
+   ],
+   [
+    "Scope services when in doubt",
+    "Do less or hand over when the system is unsure."
+   ],
+   [
+    "Efficient correction",
+    "Letting users fix an AI mistake quickly."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Guidelines for Human-AI Interaction (CHI 2019)",
+    "by": "Amershi et al., Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+    "use": "The 18 guidelines and their four phases."
+   }
+  ]
+ }
+}

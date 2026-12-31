@@ -1,0 +1,100 @@
+{
+ "section": "agile",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "agile-1",
+   "type": "buckets",
+   "prompt": "Left of the manifesto (valued more) or right (still has value)?",
+   "buckets": [
+    "Left: valued more",
+    "Right: still has value"
+   ],
+   "items": [
+    {
+     "text": "Working software",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Comprehensive documentation",
+     "bucket": "Right: still has value"
+    },
+    {
+     "text": "Responding to change",
+     "bucket": "Left: valued more"
+    },
+    {
+     "text": "Following a plan",
+     "bucket": "Right: still has value"
+    }
+   ]
+  },
+  {
+   "lesson": "agile-1",
+   "type": "mcq",
+   "prompt": "What does the manifesto say about the items on the right?",
+   "options": [
+    "There is value in them, but the items on the left are valued more",
+    "They should be removed",
+    "They matter more",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-2",
+   "type": "order",
+   "prompt": "Put these events inside one Sprint in order.",
+   "items": [
+    "Sprint Planning",
+    "Daily Scrum, every working day",
+    "Sprint Review",
+    "Sprint Retrospective"
+   ]
+  },
+  {
+   "lesson": "agile-2",
+   "type": "mcq",
+   "prompt": "Which commitment goes with the Product Backlog?",
+   "options": [
+    "The Product Goal",
+    "The Sprint Goal",
+    "The Definition of Done",
+    "The release plan"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-2",
+   "type": "number",
+   "prompt": "What is the maximum timebox of the Sprint Review for a one-month Sprint, in hours?",
+   "answer": 4,
+   "unit": "hours",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-3",
+   "type": "mcq",
+   "prompt": "Where does the 2020 Scrum Guide put analysts?",
+   "options": [
+    "Among the Developers",
+    "In a separate BA accountability",
+    "With the Scrum Master",
+    "Outside the Scrum Team"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-3",
+   "type": "mcq",
+   "prompt": "Choosing which Saathi features come in the next three months belongs to which Agile Extension horizon?",
+   "options": [
+    "Initiative",
+    "Strategy",
+    "Delivery",
+    "Sprint"
+   ],
+   "answer": 0
+  }
+ ]
+}

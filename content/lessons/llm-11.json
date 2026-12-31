@@ -1,0 +1,197 @@
+{
+ "id": "llm-11",
+ "section": "llm",
+ "gear": 4,
+ "minutes": 12,
+ "title": "When not to use the model",
+ "resume": "split an AI feature into the parts plain code, a language model and a person should each handle",
+ "cues": [
+  "When should plain code answer instead of a model?",
+  "Which parts of Saathi need a language model at all?",
+  "Why is a split design faster and safer?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's design sends every message to the model, which writes the whole reply. For *\"bhaiya 4471 kab tak\"* it reads ServiceDesk and writes *\"Your bike will be ready by 5 PM\"*. What is the weak point?",
+   "options": [
+    "Nothing. The model has the data, so it will be right",
+    "The status is already known exactly; letting the model rewrite it adds delay, cost and a chance of a wrong time",
+    "The customer wrote in Hinglish",
+    "The model should use a thinking mode"
+   ],
+   "answer": 1,
+   "explain": "When the answer is already in ServiceDesk, code can state it exactly. The model's job is to understand the message, not to retell a fact."
+  },
+  {
+   "type": "read",
+   "md": "### Don't default to the model\nOpenAI's latency guide has a section titled **\"Don't default to an LLM\"**: use application code when you already know the answer, for example render an order status straight from the order system.\n\nThe UK Government's AI Playbook says the same as a principle: sometimes AI is not the best solution, and a problem may be more easily solved with more established technology. NIST's AI Risk Management Framework asks teams to weigh **viable non-AI alternatives** when managing AI risk.\n\nSo split Saathi into jobs:\n- **The model:** understand a messy message (\"bhaiya 4471 kab tak\") and pick out what is asked and the job number.\n- **Plain code:** look up the fact in ServiceDesk or the price list, and fill a fixed reply template, in Hindi or English.\n- **A person:** safety, refunds and complaints, always."
+  },
+  {
+   "type": "number",
+   "prompt": "In Kavya's November export of 1,200 messages, **480** were job-status questions and **264** were bookings. Both answers come straight from ServiceDesk. What percent of all messages had their key fact supplied by code, not written by the model?",
+   "answer": 62,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "(480 + 264) ÷ 1,200.",
+   "explain": "744 ÷ 1,200 = **62%**. In most chats, the model never has to produce a fact at all, so it can't get one wrong."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Who or what should handle each part?",
+   "buckets": [
+    "Plain code",
+    "Language model",
+    "A person"
+   ],
+   "items": [
+    {
+     "text": "Working out that \"gaadi kab milegi 4471\" asks about job status",
+     "bucket": "Language model"
+    },
+    {
+     "text": "Stating job 4471's status and ready time from ServiceDesk",
+     "bucket": "Plain code"
+    },
+    {
+     "text": "Saying Dwarka's opening hours",
+     "bucket": "Plain code"
+    },
+    {
+     "text": "\"My brakes failed on the flyover\"",
+     "bucket": "A person"
+    },
+    {
+     "text": "Summarising a long, rambling message for Kavya's morning queue",
+     "bucket": "Language model"
+    },
+    {
+     "text": "A refund request",
+     "bucket": "A person"
+    }
+   ],
+   "explain": "Fixed facts are code. Understanding and summarising messy language is the model's job. Anything risky goes to a person."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of a job-status reply in the split design in order.",
+   "items": [
+    "The model reads the message and picks out the request and the job number",
+    "Code checks the job number exists in ServiceDesk",
+    "Code fetches the job's status and ready time",
+    "Code fills the status template in the customer's language",
+    "The reply is sent and logged with what was fetched"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Why is the split design better for Saathi's speed target as well as accuracy?",
+   "options": [
+    "Code returns known facts in a fraction of a second, so fewer model calls stand between the customer and the answer",
+    "Code is always more accurate than a person",
+    "Templates use more tokens",
+    "It removes the need for the golden set"
+   ],
+   "answer": 0,
+   "explain": "Every model call adds wait time (eval-9). Using code where the answer is known cuts cost and delay, and the golden set still tests the whole flow."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun: *\"Two paths is more work. Why not let the model do everything?\"* Reply in two or three sentences.",
+   "answer": "One good reply:\n\n> \"For about 62% of messages the answer is already in ServiceDesk, so code can state it exactly, instantly, and for almost nothing, and the model can't get the time or the price wrong. The model still does the part only it can do: understanding messages like 'bhaiya 4471 kab tak'. It's a little more building once, in exchange for fewer wrong answers and faster replies every day.\"\n\nCheck yours: did you name what code does, what the model does, and the gain in accuracy, speed and cost?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-11-c1",
+   "type": "mcq",
+   "prompt": "When should plain code answer instead of a model?",
+   "options": [
+    "When the answer is already known exactly, like a job status",
+    "Never",
+    "When the customer writes in Hindi",
+    "When the message is long"
+   ],
+   "answer": 0,
+   "explain": "\"Don't default to an LLM.\""
+  },
+  {
+   "id": "llm-11-c2",
+   "type": "mcq",
+   "prompt": "In Saathi's split design, the model's main job is…",
+   "options": [
+    "Understanding messy messages",
+    "Stating prices",
+    "Deciding refunds",
+    "Storing job status"
+   ],
+   "answer": 0,
+   "explain": "Facts come from code; risky cases go to a person."
+  },
+  {
+   "id": "llm-11-c3",
+   "type": "number",
+   "prompt": "300 of 1,000 messages are status questions answered by code. What percent is that?",
+   "answer": 30,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "300 ÷ 1,000 = **30%**."
+  },
+  {
+   "id": "llm-11-c4",
+   "type": "mcq",
+   "prompt": "NIST's AI RMF asks teams to consider…",
+   "options": [
+    "Viable non-AI alternatives",
+    "Always the largest model",
+    "Removing human review",
+    "Fine-tuning first"
+   ],
+   "answer": 0,
+   "explain": "MANAGE 2.1."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's design sends every message to the model, even when the answer is already sitting in ServiceDesk. This lesson splits Saathi into three jobs: the model understands messy messages, plain code states known facts, and a person handles anything risky. It shows why the split is more accurate, faster and cheaper, and how to argue for it.",
+  "mistakes": "- **Letting the model retell known facts.** Code states them exactly.\n- **Using AI because it is available.** Consider non-AI options first.\n- **Removing the model entirely.** It is good at reading messy language.\n- **Forgetting the person.** Safety, refunds and complaints always go to a human.\n- **Testing parts alone.** The golden set still tests the whole flow.",
+  "terms": [
+   [
+    "Split design",
+    "Giving each part of a feature to code, a model or a person, whichever fits."
+   ],
+   [
+    "Reply template",
+    "Fixed wording with slots that code fills from the data."
+   ],
+   [
+    "Intent",
+    "What the customer is asking for, such as job status or a booking."
+   ],
+   [
+    "Non-AI alternative",
+    "A conventional solution, such as code or a form, that may solve the problem better."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Latency optimization",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
+    "use": "The section \"Don't default to an LLM\": use code when the answer is known, such as an order status."
+   },
+   {
+    "title": "Artificial Intelligence Playbook for the UK Government (Feb 2025)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "use": "Principle 6: AI is not always the best solution."
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+    "by": "NIST, US Department of Commerce (Jan 2023)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "MANAGE 2.1: weighing viable non-AI alternative systems."
+   }
+  ]
+ }
+}

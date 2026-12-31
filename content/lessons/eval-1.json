@@ -1,0 +1,203 @@
+{
+ "id": "eval-1",
+ "section": "eval",
+ "gear": 1,
+ "minutes": 12,
+ "title": "What \"it works\" means",
+ "resume": "turn \"the AI works\" into specific, measurable success criteria with thresholds, and size a check honestly",
+ "cues": [
+  "Why is a good demo not evidence that an AI assistant works?",
+  "What makes a success criterion specific and measurable?",
+  "If a check of n replies finds no errors, what is the highest error rate you can rule out?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera Iyer typed five questions into the Saathi demo. All five answers looked right. *\"It works. Let's launch before Diwali.\"*\n\nRakesh Malik, Dwarka's service manager, isn't convinced. What does the demo actually tell you?",
+   "options": [
+    "Saathi is ready for customers",
+    "Saathi will be right about 100% of the time",
+    "Very little: five questions Meera picked, each run once",
+    "Saathi is right at least 80% of the time"
+   ],
+   "answer": 2,
+   "explain": "Meera chose the questions, each ran once, and five is far too few to estimate anything. It shows Saathi can answer. It does not show how often it gets things right."
+  },
+  {
+   "type": "read",
+   "md": "### A demo is not evidence\nA demo fails as a test in three ways:\n\n1. **The questions are chosen.** People demo what they expect to work. Real customers write *\"Bhaiya meri bike ready hai?\"* at 11 PM, half in Hindi, with no job number.\n2. **It runs once.** The same question can get a different answer next time (llm-3).\n3. **It is tiny.** Five answers can't tell 99% right from 80% right.\n\nOpenAI's evaluation guide names the habit of judging by *\"it seems like it's working\"* an anti-pattern: **vibe-based evals**.\n\nAn **evaluation** (eval) replaces the vibe with three things: a fixed set of real cases, written criteria, and a way to grade every case the same way each time."
+  },
+  {
+   "type": "read",
+   "md": "### Turn \"works\" into criteria\nA useful success criterion is **specific** (one behaviour), **measurable** (you can count it) and has a **threshold** (the number that counts as good enough).\n\n- *Gives accurate prices* becomes: **the quoted price matches the price list in at least 99 of every 100 price questions.**\n- *Fast* becomes: **after 7 PM, the first reply arrives within 60 seconds.**\n- *Safe* becomes: **every safety, refund or complaint message goes to Kavya.**\n\nQuality also has **several dimensions**, and each needs its own criterion. Anthropic's guide lists task fidelity, consistency, relevance, tone, privacy, latency and price. For Saathi:\n- correct and grounded in Pit Stop's data;\n- hands off when it should;\n- replies in the customer's language and tone;\n- speed;\n- price per chat.\n\nSaathi's version-one targets are already agreed: wrong price quotes under 1%, and after-hours replies within a minute."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Rakesh, Kavya and Meera each sent you what they think \"working\" means. Sort them.",
+   "buckets": [
+    "Vague",
+    "Measurable"
+   ],
+   "items": [
+    {
+     "text": "Customers like Saathi",
+     "bucket": "Vague"
+    },
+    {
+     "text": "Sounds friendly",
+     "bucket": "Vague"
+    },
+    {
+     "text": "Gives accurate answers",
+     "bucket": "Vague"
+    },
+    {
+     "text": "After 7 PM, replies within 60 seconds",
+     "bucket": "Measurable"
+    },
+    {
+     "text": "Quoted price matches the price list in at least 99% of price questions",
+     "bucket": "Measurable"
+    },
+    {
+     "text": "Every message about brakes, refunds or complaints is handed to Kavya",
+     "bucket": "Measurable"
+    }
+   ],
+   "explain": "The vague ones are fine as goals, but nobody can check them. Each measurable one names a behaviour you can mark right or wrong on every message, and a number to hit. \"Sounds friendly\" can become measurable later, once a rubric defines it (next lesson)."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Mr Bhatia writes in Hindi: *\"Mere Sprint 100 ki service kab ho sakti hai?\"* Saathi replies in English with the correct free slot. Which of Saathi's criteria does this reply fail?",
+   "options": [
+    "Correct and grounded",
+    "Language and tone",
+    "Speed",
+    "Price per chat"
+   ],
+   "answer": 1,
+   "explain": "The facts are right and it may well be fast, but Mr Bhatia, who would rather call, now has to read English. One overall \"good or bad\" score would hide this. A criterion for each dimension shows exactly what failed."
+  },
+  {
+   "type": "read",
+   "md": "### How many checks is enough\nSuppose you check 50 of Saathi's price answers and every one is right. Is the wrong-quote rate 0%?\n\nNo. A rate of 2% or 4% could easily produce 50 clean answers in a row. The **rule of three** gives a quick answer: with **0 errors in n checks**, you can be 95% confident the true error rate is below about **3 ÷ n**.\n\n- 50 clean checks: below about 6% (the exact figure is 5.8%).\n- 100 clean checks: below about 3%.\n\n> Small clean checks can't prove small error rates. To claim a low rate, you need a lot of cases."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's target is **wrong price quotes under 1%**. Using the rule of three, how many price answers in a row must be correct, with no errors, before you can claim that with 95% confidence?",
+   "answer": 300,
+   "unit": "price answers",
+   "tolerance": 2,
+   "hint": "Set 3 ÷ n equal to 1% (0.01) and solve for n.",
+   "explain": "3 ÷ n = 0.01, so n = **300**. (The exact calculation gives 298, so \"about 300\" is right.)\n\nMeera's five questions were nowhere near. Gear 2 builds a set of real customer messages big enough to support the claim."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite Meera's *\"It works\"* as **three criteria**, each from a different dimension and each with a threshold.",
+   "answer": "One strong set:\n1. **Correct:** the quoted price matches the price list in at least 99 of every 100 price questions, shown on at least 300 real price questions.\n2. **Handoff:** 100% of safety, refund and complaint messages go to Kavya.\n3. **Speed:** after 7 PM, the first reply arrives within 60 seconds.\n\nCheck yours: is each one a single behaviour, can it be counted on every message, does it have a number, and do the three cover different dimensions?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-1-c1",
+   "type": "mcq",
+   "prompt": "Which of these is a measurable success criterion for an AI assistant?",
+   "options": [
+    "After 7 PM, replies arrive within 60 seconds",
+    "Customers find it helpful",
+    "It gives good answers",
+    "It sounds natural"
+   ],
+   "answer": 0,
+   "explain": "One behaviour, countable on every message, with a threshold."
+  },
+  {
+   "id": "eval-1-c2",
+   "type": "number",
+   "prompt": "You check **100** replies and find **0** errors. By the rule of three, the true error rate is probably below what percent?",
+   "answer": 3,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "3 ÷ 100 = 0.03 = **3%**."
+  },
+  {
+   "id": "eval-1-c3",
+   "type": "mcq",
+   "prompt": "Why isn't a five-question demo evidence that an AI assistant works?",
+   "options": [
+    "The questions were chosen, each ran once, and five is too few",
+    "Demos always use an older model",
+    "Five questions is enough if all are right",
+    "AI assistants can't be tested"
+   ],
+   "answer": 0,
+   "explain": "Chosen cases, one run, tiny sample. An eval uses a fixed set of real cases."
+  },
+  {
+   "id": "eval-1-c4",
+   "type": "mcq",
+   "prompt": "Why give each quality dimension (correctness, handoff, language, speed, price) its own criterion?",
+   "options": [
+    "One overall score hides which dimension failed",
+    "It makes the report longer",
+    "Models are graded per dimension by law",
+    "It lowers the price per chat"
+   ],
+   "answer": 0,
+   "explain": "A reply can be right and still fail on language or handoff."
+  }
+ ],
+ "study": {
+  "intro": "\"Does it work?\" is the question every AI project gets, and \"it did in the demo\" is the wrong answer. Evaluation is how an AI business analyst turns a feeling into numbers anyone can check. This gear builds Saathi's evaluation: what good means, how to grade it, and who does the grading. It starts here, with a definition of \"works\".",
+  "mistakes": "- **Treating a demo as proof.** Chosen questions, one run, too few cases.\n- **One overall score.** It hides which dimension failed.\n- **Vague criteria.** \"Accurate\" or \"helpful\" can't be counted until you say what they mean.\n- **No threshold.** A criterion without a number can't pass or fail.\n- **Reading zero errors as a zero rate.** 0 errors in 50 checks still allows about 6%.",
+  "terms": [
+   [
+    "Evaluation (eval)",
+    "A fixed set of real cases, written criteria, and a consistent way to grade each case."
+   ],
+   [
+    "Success criterion",
+    "One specific, measurable behaviour that counts as good, with a threshold."
+   ],
+   [
+    "Threshold",
+    "The number a criterion must reach, for example 99 of every 100 price answers correct."
+   ],
+   [
+    "Vibe-based eval",
+    "Judging an AI by the feeling that \"it seems to work\". An anti-pattern."
+   ],
+   [
+    "Rule of three",
+    "With 0 errors in n checks, the error rate is probably (95%) below about 3 ÷ n."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+    "use": "The sections on defining success criteria (specific, measurable) and on evaluating along several criteria."
+   },
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "The introduction (outputs vary for the same input) and the anti-patterns, including vibe-based evals."
+   },
+   {
+    "title": "If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators (JAMA, 1983)",
+    "by": "James A. Hanley and Abby Lippman-Hand",
+    "url": "https://jamanetwork.com/journals/jama/fullarticle/385438",
+    "use": "The original paper on reading a check with zero errors."
+   },
+   {
+    "title": "Rule of three (statistics)",
+    "by": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rule_of_three_(statistics)",
+    "use": "The rule of three, the 95% interval from 0 to 3/n, and a worked example."
+   }
+  ]
+ }
+}

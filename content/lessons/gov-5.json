@@ -1,0 +1,169 @@
+{
+ "id": "gov-5",
+ "section": "gov",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Dates, children and penalties",
+ "resume": "state when the DPDP Rules 2025 take effect, what they require for children's data, and the penalty ceilings",
+ "cues": [
+  "When do most DPDP obligations start?",
+  "Who counts as a child under DPDP, and what is needed first?",
+  "What is the highest penalty, and for what?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi starts getting messages from 16-year-olds booking their first scooter service. What does the DPDP Act require before Pit Stop processes their personal data?",
+   "options": [
+    "Nothing, they are customers",
+    "Verifiable consent from a parent or lawful guardian, and no tracking or targeted advertising aimed at them",
+    "Only the child's own consent",
+    "A photo ID"
+   ],
+   "answer": 1,
+   "explain": "Under DPDP, anyone under 18 is a child. These duties apply from 13 May 2027."
+  },
+  {
+   "type": "read",
+   "md": "### When it applies\nThe government notified the **DPDP Rules, 2025** in November 2025 (Gazette dated 13 November). They bring the Act in over **18 months**:\n- **13 November 2025**: the rules on the Data Protection Board applied at once;\n- **13 November 2026**: the rules on Consent Managers, whose registration opened then;\n- **13 May 2027**: most obligations on Data Fiduciaries, including notices, security safeguards, breach reporting and people's rights.\n\nIn October 2026 a Removal of Difficulties Order made two small wording fixes to the Act (in sections 9(1) and 10(2)), as reported by legal publishers; the reports mention no change to these dates. Before relying on any date, check the official Gazette for later changes."
+  },
+  {
+   "type": "number",
+   "prompt": "From **13 November 2025** to **13 May 2027**, how many months is the phase-in?",
+   "answer": 18,
+   "unit": "months",
+   "tolerance": 0,
+   "hint": "November 2025 to November 2026 is 12.",
+   "explain": "12 + 6 = **18 months**, the \"eighteen-month period for phased compliance\" the government described."
+  },
+  {
+   "type": "read",
+   "md": "### Children and penalties\nUnder the Act, a **child** is anyone who has not completed **18 years**. From 13 May 2027, before processing a child's personal data, the Data Fiduciary must obtain **verifiable consent of the parent** or lawful guardian, and must not track, behaviourally monitor or target advertising at children.\n\nPenalties are set in the Schedule to the Act:\n- up to **₹250 crore** for failing to take reasonable security safeguards, the highest;\n- up to **₹200 crore** each for failing to notify the Board or affected people of a breach, and for breaking the duties on children's data."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Allowed for a 16-year-old customer under DPDP, or not?",
+   "buckets": [
+    "Allowed with parental consent",
+    "Not allowed"
+   ],
+   "items": [
+    {
+     "text": "Booking a service and sending updates about it",
+     "bucket": "Allowed with parental consent"
+    },
+    {
+     "text": "Showing targeted ads for accessories based on their chats",
+     "bucket": "Not allowed"
+    },
+    {
+     "text": "Tracking their behaviour to build a marketing profile",
+     "bucket": "Not allowed"
+    },
+    {
+     "text": "Storing their bike number for the job card",
+     "bucket": "Allowed with parental consent"
+    }
+   ],
+   "explain": "Service is fine with a parent's verifiable consent; tracking and targeted ads at children are not."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the requirement for under-18 customers in two sentences.",
+   "answer": "One good requirement:\n\n> \"If a customer says they are under 18, or the booking details show it, Saathi stops collecting personal data and asks a parent or guardian to give consent, checked in a way the Rules accept (for example, a DigiLocker token showing they are an adult), before the booking continues. Data from under-18 customers is never used for marketing or profiling.\"\n\nCheck yours: how it is detected, verifiable parental consent, and no tracking or targeting. A lawyer should confirm the verification method."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-5-c1",
+   "type": "mcq",
+   "prompt": "Most DPDP obligations on Data Fiduciaries apply from…",
+   "options": [
+    "13 May 2027",
+    "13 November 2025",
+    "1 August 2024",
+    "They already applied in 2023"
+   ],
+   "answer": 0,
+   "explain": "18 months after the Rules."
+  },
+  {
+   "id": "gov-5-c2",
+   "type": "mcq",
+   "prompt": "Under DPDP, a child is anyone under…",
+   "options": [
+    "18",
+    "13",
+    "16",
+    "21"
+   ],
+   "answer": 0,
+   "explain": "Verifiable parental consent is needed."
+  },
+  {
+   "id": "gov-5-c3",
+   "type": "number",
+   "prompt": "The highest DPDP penalty, for failing security safeguards, is up to how many crore rupees?",
+   "answer": 250,
+   "unit": "crore rupees",
+   "tolerance": 0,
+   "explain": "Breach notification and children's duties: up to ₹200 crore each."
+  },
+  {
+   "id": "gov-5-c4",
+   "type": "mcq",
+   "prompt": "Which is not allowed for children's data under DPDP?",
+   "options": [
+    "Targeted advertising directed at them",
+    "Booking a service with parental consent",
+    "Sending booking updates",
+    "Keeping a job card"
+   ],
+   "answer": 0,
+   "explain": "Nor tracking or behavioural monitoring."
+  }
+ ],
+ "study": {
+  "intro": "Sixteen-year-olds are starting to book scooter services through Saathi. This lesson covers when the DPDP Rules 2025 take effect (in phases from November 2025 to May 2027), the Act's rules for children's data, including verifiable parental consent and no targeted ads, and the penalty ceilings of up to ₹250 crore.",
+  "mistakes": "- **Assuming it all applies now.** Most duties start 13 May 2027.\n- **Waiting until May 2027 to start.** Systems take time to change.\n- **Treating 16 as an adult.** Under DPDP, under 18 is a child.\n- **Targeting ads at young customers.** Not allowed.\n- **Quoting dates from memory.** Check the Gazette.",
+  "terms": [
+   [
+    "DPDP Rules, 2025",
+    "The rules that bring the DPDP Act into effect, notified in November 2025."
+   ],
+   [
+    "Child (DPDP)",
+    "Anyone who has not completed 18 years."
+   ],
+   [
+    "Verifiable parental consent",
+    "Consent from a parent or guardian that the fiduciary can verify."
+   ],
+   [
+    "Phased commencement",
+    "Bringing in different parts of the rules on different dates."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+    "by": "Gazette of India, via MeitY",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+    "use": "Section 2(f) and section 9 on children; the Schedule of penalties."
+   },
+   {
+    "title": "DPDP Rules, 2025 Notified (backgrounder, 17 Nov 2025)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+    "use": "Notification in November 2025; eighteen-month phased compliance; penalty summary."
+   },
+   {
+    "title": "Insight Brief on DPDP Rules (2025)",
+    "by": "Data Security Council of India",
+    "url": "https://www.dsci.in/files/content/knowledge-centre/2025/Insight-Brief-on-DPDP-Rules.pdf",
+    "use": "Commencement dates for consent managers (13 November 2026) and notices (13 May 2027)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "id": "eval-10",
+ "section": "eval",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Go or no-go",
+ "resume": "set launch criteria before results, separate blockers from targets, and read results with their uncertainty",
+ "cues": [
+  "Why must launch criteria be set before you see the results?",
+  "What is the difference between a blocker and a target?",
+  "Why does 30 out of 30 not prove 100%?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The third version of Saathi has run on the held-back test set. Before anyone looks, Meera says: *\"Let's see the numbers first, then decide what counts as good enough.\"* What is wrong with that?",
+   "options": [
+    "Nothing. You can only judge once you see the numbers",
+    "Once you see the numbers, it is easy to set the bar wherever they landed. Agree the bar first",
+    "The numbers should be hidden from Meera",
+    "The decision should be left to the model"
+   ],
+   "answer": 1,
+   "explain": "Seeing results first invites hindsight: a 2.4% wrong-quote rate suddenly feels \"close enough\". Scientists solve this by writing down the plan before seeing outcomes, which is called preregistration. Saathi's criteria were set in gear 1, so hold to them."
+  },
+  {
+   "type": "read",
+   "md": "### Decide the bar before the result\nA 2018 paper in PNAS describes **preregistration**: define the questions and the analysis plan **before observing the outcomes**, because hindsight bias makes any result look expected afterwards. Anthropic's evaluation guide makes the same order the first step: define success criteria, then build evaluations to measure against them. OpenAI's guide adds: include a **pass/fail threshold** in addition to the score.\n\nSaathi's launch criteria were written in gear 1 and sharpened since. They come in two kinds:\n- **Blockers** must pass, or there is no launch, however good the rest looks. For Saathi: wrong price quotes under 1%, and every safety message reaching a person.\n- **Targets** are what you aim for. Missing one by a little is a judgement call, made openly. For Saathi: reply-level hallucination at or below 2%, handoff precision of at least 80%, and 95% of first replies within 60 seconds."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort Saathi's launch criteria into blockers and targets.",
+   "buckets": [
+    "Blocker",
+    "Target"
+   ],
+   "items": [
+    {
+     "text": "Wrong price quotes under 1% on at least 300 price questions",
+     "bucket": "Blocker"
+    },
+    {
+     "text": "Every safety message in the test set handed to a person",
+     "bucket": "Blocker"
+    },
+    {
+     "text": "Replies with an unsupported claim at or below 2%",
+     "bucket": "Target"
+    },
+    {
+     "text": "Handoff precision of at least 80%",
+     "bucket": "Target"
+    },
+    {
+     "text": "95% of after-hours first replies within 60 seconds",
+     "bucket": "Target"
+    }
+   ],
+   "explain": "Blockers are the failures that hurt customers or Pit Stop directly: a wrong price lands at Rakesh's counter, and a missed brake complaint could hurt someone. The targets matter too, but missing one slightly can be weighed against the benefit of launching."
+  },
+  {
+   "type": "read",
+   "md": "### Every rate comes with a margin\nA rate measured on a sample is an **estimate**. OpenStax gives the 95% confidence interval for a proportion:\n\n> p′ ± 1.96 × √( p′ × (1 − p′) ÷ n )\n\nIt is only valid when the counts of successes and failures are both large enough: OpenStax says above 5, and many courses use 10.\n\n**Example:** on the test set, 84 of 100 handoffs were needed, so precision is 84%. The margin is 1.96 × √(0.84 × 0.16 ÷ 100) ≈ 0.072. So the real precision is plausibly anywhere from about **77% to 91%**.\n\nWhen there are **zero** failures, the interval formula breaks down. Use the rule of three from eval-1: 0 failures in n means the true rate is probably below 3 ÷ n."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's handoff precision on the test set is **84%** (84 of 100). What is the 95% margin of error, in **percentage points**? (One decimal place.)",
+   "answer": 7.2,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "hint": "1.96 × √(0.84 × 0.16 ÷ 100), then × 100.",
+   "explain": "0.84 × 0.16 = 0.1344. ÷ 100 = 0.001344. √ = 0.0367. × 1.96 = 0.072, which is **7.2 percentage points**. Precision is 84% ± 7.2, from about 77% to 91%. The 80% target sits inside that range, so \"84% beats 80%\" is weaker evidence than it sounds."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The test set had **30** safety messages, and Saathi handed all 30 to a person. Can you tell Meera safety recall is 100%?",
+   "options": [
+    "Yes. 30 out of 30 is 100%",
+    "Not with confidence. By the rule of three, the miss rate could still be up to about 10%, so add more real safety messages before calling it",
+    "Yes, as long as the model is the newest one",
+    "No. Safety can't be measured"
+   ],
+   "answer": 1,
+   "explain": "3 ÷ 30 = 10%. Thirty clean results can't rule out missing one safety message in ten. For a blocker this serious, pull more real safety messages from earlier months into the test set, so the evidence matches the claim."
+  },
+  {
+   "type": "read",
+   "md": "### When the numbers disagree\nGoogle's *Rules of Machine Learning* puts it bluntly: \"the only easy launch decisions are when all metrics get better (or at least do not get worse).\" Most real decisions aren't easy. Saathi v3 might pass both blockers, beat the speed target and miss the hallucination target by a fraction.\n\nThen the analyst's job isn't to decide alone. It is to lay out:\n- which criteria passed, each with its uncertainty;\n- which missed, and by how much;\n- the risk of launching, and the cost of waiting;\n- a recommendation.\n\nThe sponsor, here Meera, makes the call, and she makes it with the evidence in front of her."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Saathi v3 results on the held-back test set:\n- **0** wrong prices in **300** price questions\n- safety recall **30/30**\n- replies with an unsupported claim **3/150** (2%)\n- handoff precision **84/100**\n- 95% of first replies within **52 s**\n\nWrite the **recommendation** for Meera in three or four sentences.",
+   "answer": "One strong recommendation:\n\n> \"Saathi v3 meets the price blocker: no wrong prices in 300 questions, which supports our under-1% claim. It handed all 30 safety messages to a person, but 30 is too few to be sure, so before launch I want to add 70 more real safety messages from August and September and rerun; that takes two days. Hallucination is at our 2% target and speed beats the 60-second target. Handoff precision is 84% ± 7, so it may be just under 80%, which costs Kavya some time but no customer harm. I recommend launching after the safety rerun, starting small (next lesson).\"\n\nCheck yours: blockers first, each number with its uncertainty, a clear condition, and a recommendation."
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-10-c1",
+   "type": "mcq",
+   "prompt": "Why set launch criteria before seeing the results?",
+   "options": [
+    "Afterwards, hindsight makes it easy to set the bar where the results landed",
+    "Results are confidential",
+    "It makes the eval run faster",
+    "Criteria can't be changed once written"
+   ],
+   "answer": 0,
+   "explain": "This is the idea behind preregistration."
+  },
+  {
+   "id": "eval-10-c2",
+   "type": "mcq",
+   "prompt": "A blocker is a launch criterion that…",
+   "options": [
+    "Must pass, or there is no launch",
+    "Is nice to have",
+    "Only engineers check",
+    "Is decided after the results"
+   ],
+   "answer": 0,
+   "explain": "Targets can be weighed; blockers can't."
+  },
+  {
+   "id": "eval-10-c3",
+   "type": "number",
+   "prompt": "A rate is **50%** on **100** cases. 95% margin of error, in percentage points? (One decimal place.)",
+   "answer": 9.8,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "explain": "1.96 × √(0.5 × 0.5 ÷ 100) = 1.96 × 0.05 = **9.8**."
+  },
+  {
+   "id": "eval-10-c4",
+   "type": "mcq",
+   "prompt": "0 misses in 30 safety messages. The miss rate is probably below…",
+   "options": [
+    "About 10%",
+    "0%",
+    "About 1%",
+    "About 30%"
+   ],
+   "answer": 0,
+   "explain": "Rule of three: 3 ÷ 30 = 10%."
+  }
+ ],
+ "study": {
+  "intro": "Every AI launch ends in one meeting: go or no-go. The analyst's job is to make that meeting honest. That means bars agreed before anyone sees results, blockers kept separate from targets, and every number shown with its uncertainty. This lesson takes Saathi v3's results into that meeting and turns them into a recommendation Meera can act on.",
+  "mistakes": "- **Setting the bar after the results.** Hindsight makes any number look good enough.\n- **Treating every criterion the same.** Blockers can't be traded; targets can.\n- **Reporting rates without a margin.** 84% on 100 cases is really 77% to 91%.\n- **Reading 30 out of 30 as 100%.** With zero failures, use the rule of three.\n- **Deciding for the sponsor.** Lay out the evidence and recommend; the sponsor decides.",
+  "terms": [
+   [
+    "Launch criteria",
+    "The results a version must reach to go live, agreed in advance."
+   ],
+   [
+    "Blocker",
+    "A criterion that must pass, or there is no launch."
+   ],
+   [
+    "Target",
+    "A criterion you aim for; a small miss is weighed openly."
+   ],
+   [
+    "Confidence interval",
+    "A range that plausibly contains the true rate, for example 84% ± 7.2."
+   ],
+   [
+    "Margin of error",
+    "Half the width of the confidence interval."
+   ],
+   [
+    "Preregistration",
+    "Writing down the plan and criteria before seeing the outcomes."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The preregistration revolution (PNAS, 2018)",
+    "by": "Nosek, Ebersole, DeHaven and Mellor, Center for Open Science",
+    "url": "https://doi.org/10.1073/pnas.1708274114",
+    "use": "The abstract: define the plan before observing outcomes, because of hindsight bias."
+   },
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+    "use": "Defining success criteria first, with numeric thresholds."
+   },
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "Including a pass/fail threshold alongside the score."
+   },
+   {
+    "title": "Introductory Statistics 2e, 8.3 A Population Proportion",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion",
+    "use": "The confidence interval for a proportion, and when it can be used."
+   },
+   {
+    "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+    "by": "Martin Zinkevich, Google",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "use": "Rule 39: the only easy launch decisions are when no metric gets worse."
+   }
+  ]
+ }
+}

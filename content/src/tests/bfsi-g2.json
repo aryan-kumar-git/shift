@@ -1,0 +1,104 @@
+{
+ "section": "bfsi",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "bfsi-4",
+   "type": "buckets",
+   "prompt": "Officially valid document or not?",
+   "buckets": [
+    "Officially valid document",
+    "Not an OVD"
+   ],
+   "items": [
+    {
+     "text": "Passport",
+     "bucket": "Officially valid document"
+    },
+    {
+     "text": "Voter ID card",
+     "bucket": "Officially valid document"
+    },
+    {
+     "text": "A Pit Stop service invoice",
+     "bucket": "Not an OVD"
+    }
+   ]
+  },
+  {
+   "lesson": "bfsi-4",
+   "type": "mcq",
+   "prompt": "How often must KYC be updated for a medium-risk customer?",
+   "options": [
+    "Once in every eight years",
+    "At least once in every two years",
+    "Once in every 10 years",
+    "Never after onboarding"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-5",
+   "type": "number",
+   "prompt": "Within how many working days of being satisfied a transaction is suspicious should an STR be furnished to FIU-IND?",
+   "answer": 7,
+   "unit": "working days",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-5",
+   "type": "mcq",
+   "prompt": "Which bureau was formerly called CRIF High Mark?",
+   "options": [
+    "CRIF Credit Information Services",
+    "Equifax",
+    "Experian",
+    "TransUnion CIBIL"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-5",
+   "type": "number",
+   "prompt": "As-on date the **23rd**. Incremental file due within four calendar days. Latest date?",
+   "answer": 27,
+   "unit": "day of the month",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-6",
+   "type": "order",
+   "prompt": "Put the DPDP milestones in date order.",
+   "items": [
+    "DPDP Act enacted by Parliament",
+    "DPDP Rules notified",
+    "Consent manager framework becomes operational",
+    "Core obligations become enforceable"
+   ]
+  },
+  {
+   "lesson": "bfsi-6",
+   "type": "mcq",
+   "prompt": "Under RBI's bank rules, when may a recovery agent call a borrower?",
+   "options": [
+    "Only between 8 a.m. and 7 p.m.",
+    "Any time before 10 p.m.",
+    "Only after 7 p.m.",
+    "At any hour"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-6",
+   "type": "mcq",
+   "prompt": "Which scheme handles escalated complaints against RBI-regulated lenders as of December 2026?",
+   "options": [
+    "The Reserve Bank – Integrated Ombudsman Scheme, 2026",
+    "The DPDP Rules, 2025",
+    "The PMLA",
+    "The Fair Practices Code"
+   ],
+   "answer": 0
+  }
+ ]
+}

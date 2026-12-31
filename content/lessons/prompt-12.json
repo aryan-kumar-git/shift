@@ -1,0 +1,183 @@
+{
+ "id": "prompt-12",
+ "section": "prompt",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Stable first, changing last",
+ "resume": "order a prompt so its fixed part can be cached, estimate the saving, and judge when caching helps",
+ "cues": [
+  "What must be true for a cached prefix to be reused?",
+  "What goes at the start of the prompt, and what at the end?",
+  "Why might caching save little at Dwarka at 2 AM?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's prompt starts with *\"Current time: 21:14:07\"*, then 2,000 tokens of fixed instructions, examples and FAQ, then the customer's message. Arjun has switched on prompt caching, but the bill hasn't changed. Why?",
+   "options": [
+    "Caching is broken",
+    "The first line changes every second, so no two prompts share the same beginning and nothing can be reused",
+    "The FAQ is too long",
+    "Caching only works in English"
+   ],
+   "answer": 1,
+   "explain": "A cache reuses an identical beginning. Put anything that changes at the end, and the fixed 2,000 tokens become reusable."
+  },
+  {
+   "type": "read",
+   "md": "### How prompt caching works\nWhen many requests start with the same text, the provider can reuse its processing of that **prefix**, which cuts cost and the time before the reply starts.\n\nThe rule that matters: the prefix must be **identical**.\n- Anthropic: cache hits require **100 percent identical** prompt segments, up to the point marked for caching. Put static content (tools, system instructions, examples, context) at the beginning.\n- OpenAI: cache reuse requires the **entire rendered prefix to match**. Put stable instructions and shared reference material first, and timestamps or user-specific content **at the end**.\n\nThe prices, on 31 Dec 2026:\n- **cache reads** cost **0.1×** the normal input price on most models (lower on several of the newest);\n- **cache writes** can cost more: Anthropic charges 1.25× for its default 5-minute lifetime and 2× for a 1-hour option; OpenAI charges 1.25× for its newest models' default 30-minute lifetime;\n- **minimum length:** below it nothing is cached. Anthropic's minimum is 512 to 4,096 tokens depending on the model, and it gives no error when a prompt is too short; OpenAI's is 1,024 tokens for its newest models.\n\nNeither provider promises a fixed speed-up; both say caching can shorten the time before the reply starts (Anthropic: especially for long documents)."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Where does each part of Saathi's prompt go?",
+   "buckets": [
+    "Start (stable prefix)",
+    "End (changes each request)"
+   ],
+   "items": [
+    {
+     "text": "The system instructions",
+     "bucket": "Start (stable prefix)"
+    },
+    {
+     "text": "The five examples",
+     "bucket": "Start (stable prefix)"
+    },
+    {
+     "text": "The current date and time",
+     "bucket": "End (changes each request)"
+    },
+    {
+     "text": "The job record fetched for this customer",
+     "bucket": "End (changes each request)"
+    },
+    {
+     "text": "The 60 FAQ answers",
+     "bucket": "Start (stable prefix)"
+    },
+    {
+     "text": "The customer's message",
+     "bucket": "End (changes each request)"
+    }
+   ],
+   "explain": "Anything identical for every chat goes first; anything specific to this chat or this moment goes last."
+  },
+  {
+   "type": "number",
+   "prompt": "Each of Dwarka's **1,200** monthly chats sends a **2,000-token** fixed prefix. At **$2 per million** input tokens, that costs $4.80 a month uncached. If every prefix were read from the cache at **0.1×**, what would it cost, in dollars a month?",
+   "answer": 0.48,
+   "unit": "dollars a month",
+   "tolerance": 0.005,
+   "hint": "1,200 × 2,000 = 2.4 million tokens. 2.4 × $2 × 0.1.",
+   "explain": "2.4 million × $2 × 0.1 = **$0.48**. That is the best case. Real savings are smaller, because cache writes cost extra and the cache expires."
+  },
+  {
+   "type": "mcq",
+   "prompt": "At Dwarka, about 40 chats a day arrive, a third of them after 7 PM, sometimes 20 minutes apart. With a 5-minute cache lifetime, what happens?",
+   "options": [
+    "Every chat hits the cache",
+    "Many chats arrive after the cache has expired, so they pay to write it again; caching saves less than the best case",
+    "The cache lasts all night",
+    "Caching makes it more expensive in every case"
+   ],
+   "answer": 1,
+   "explain": "Caching pays off with steady traffic. Sparse night-time chats often miss. A longer lifetime costs more to write, so compare the options on Dwarka's real traffic before choosing. At $4.80 a month, this saving matters far less than the people costs in llm-12."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun asks how to rearrange Saathi's prompt for caching. Give him the order, top to bottom, in one line per part.",
+   "answer": "One good order:\n\n> 1. System instructions (fixed)\n> 2. The examples (fixed)\n> 3. The FAQ answers and policies (fixed, changed only with a new prompt version)\n> 4. Cache point here\n> 5. Today's date and time\n> 6. The fetched price rows and job record\n> 7. The conversation so far and the customer's new message\n\nCheck yours: everything identical first, everything that changes after the cache point, and nothing time-stamped at the top."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-12-c1",
+   "type": "mcq",
+   "prompt": "For a cached prefix to be reused, it must be…",
+   "options": [
+    "Identical to the earlier one",
+    "Similar in meaning",
+    "Shorter each time",
+    "In English"
+   ],
+   "answer": 0,
+   "explain": "100 percent identical, up to the cache point."
+  },
+  {
+   "id": "prompt-12-c2",
+   "type": "mcq",
+   "prompt": "Where does the current timestamp go in a cached prompt?",
+   "options": [
+    "At the end, after the fixed parts",
+    "At the very top",
+    "Inside the examples",
+    "Nowhere"
+   ],
+   "answer": 0,
+   "explain": "Changing content goes last."
+  },
+  {
+   "id": "prompt-12-c3",
+   "type": "number",
+   "prompt": "5 million prefix tokens at $2 per million, all read from cache at 0.1×. Dollars a month?",
+   "answer": 1,
+   "unit": "dollars a month",
+   "tolerance": 0.005,
+   "explain": "5 × $2 × 0.1 = **$1.00**."
+  },
+  {
+   "id": "prompt-12-c4",
+   "type": "mcq",
+   "prompt": "Why might caching save little on sparse night-time traffic?",
+   "options": [
+    "The cache expires between chats, so it is written again",
+    "Night prompts are longer",
+    "Caching is off at night",
+    "Cached tokens cost more to read"
+   ],
+   "answer": 0,
+   "explain": "Lifetimes run from 5 minutes to an hour on Anthropic, and 30 minutes by default (up to 12 hours as an option) on OpenAI."
+  }
+ ],
+ "study": {
+  "intro": "Arjun switched on prompt caching and the bill didn't move, because the prompt began with a timestamp. This lesson explains how caching reuses an identical prefix, how to order a prompt (fixed parts first, changing parts last), what cached reads and writes cost, and why sparse traffic like Dwarka's at night saves less than the best case.",
+  "mistakes": "- **Changing text at the top.** One timestamp breaks every cache hit.\n- **Assuming the best-case saving.** Writes cost extra and caches expire.\n- **Prompts below the minimum.** They are silently not cached.\n- **Quoting old figures.** Prices and lifetimes change; check the date.\n- **Optimising the smallest cost.** Compare it with the full running cost.",
+  "terms": [
+   [
+    "Prompt caching",
+    "Reusing a provider's processing of an identical prompt prefix."
+   ],
+   [
+    "Prefix",
+    "The beginning of a prompt, up to the cache point."
+   ],
+   [
+    "Cache read",
+    "Using a cached prefix, billed at a fraction of the input price."
+   ],
+   [
+    "Cache write",
+    "Storing a prefix in the cache, which may cost more than normal input."
+   ],
+   [
+    "Cache lifetime",
+    "How long a cached prefix stays available without being used."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Prompt caching",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "use": "Identical segments; static content first; 5-minute and 1-hour lifetimes; write and read multipliers; minimum lengths."
+   },
+   {
+    "title": "Prompt caching",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "use": "Entire prefix must match; stable content first, dynamic at the end; 0.1× reads; write costs for newer models; minimum 1,024."
+   }
+  ]
+ }
+}

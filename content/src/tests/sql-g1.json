@@ -1,0 +1,61 @@
+{
+ "section": "sql",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "sql-1",
+   "type": "sql",
+   "prompt": "Show the **name** of every dealer in the **West** zone that opened in **2015 or later**.",
+   "starter": "",
+   "solution": "SELECT name FROM dealers WHERE zone = 'West' AND opened_year >= 2015;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-1",
+   "type": "mcq",
+   "prompt": "Which query lists the models priced **under ₹1,00,000**?",
+   "options": [
+    "SELECT model_name FROM models WHERE price_inr < 100000;",
+    "SELECT model_name FROM models WHERE price_inr < '1,00,000';",
+    "SELECT model_name WHERE price_inr < 100000 FROM models;",
+    "SELECT price_inr < 100000 FROM models WHERE model_name;"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "sql-2",
+   "type": "sql",
+   "prompt": "How many sales were paid by **loan**? (The **payment** column holds `'loan'`.)",
+   "starter": "",
+   "solution": "SELECT COUNT(*) FROM sales WHERE payment = 'loan';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-2",
+   "type": "sql",
+   "prompt": "What is the **highest labour_inr** charged on any service job?",
+   "starter": "",
+   "solution": "SELECT MAX(labour_inr) FROM service_jobs;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-3",
+   "type": "sql",
+   "prompt": "Count the **leads per dealer_id**, with the dealer that has the **most leads first**.",
+   "starter": "",
+   "solution": "SELECT dealer_id, COUNT(*) AS leads FROM leads GROUP BY dealer_id ORDER BY leads DESC;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true
+  },
+  {
+   "lesson": "sql-3",
+   "type": "sql",
+   "prompt": "Top **3** models by **number of sales**: show **model_id** and the count, biggest first.",
+   "starter": "",
+   "solution": "SELECT model_id, COUNT(*) AS sales FROM sales GROUP BY model_id ORDER BY sales DESC LIMIT 3;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "stake-1",
+ "section": "stake",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Finding every stakeholder",
+ "resume": "find everyone who affects or is affected by a change, inside and outside the business, and record them in a stakeholder list",
+ "cues": [
+  "How did Freeman define a stakeholder?",
+  "Why do people who are only affected by a change count?",
+  "Which stakeholders do teams usually forget?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop Dwarka is adding price answers to Saathi, the WhatsApp chatbot: *\"How much for a general service on my Activa?\"* Arjun says: *\"Rakesh owns the price list, so I'll just talk to him.\"* Who else most clearly belongs in the conversation?",
+   "options": [
+    "Nobody: the owner of the price list is enough",
+    "Only Arjun, because he builds the feature",
+    "Kavya, Meera, Pooja at the front desk, the mechanics, walk-in and fleet customers, and the parts supplier",
+    "Only the customers who will chat to Saathi"
+   ],
+   "answer": 2,
+   "explain": "A price answer touches everyone who quotes, changes, pays or explains a price. Talking only to the list owner misses most of them."
+  },
+  {
+   "type": "read",
+   "md": "### What a stakeholder is\nThe definition most writers start from is Freeman's (*Strategic Management: A Stakeholder Approach*, 1984), as quoted by Mitchell, Agle and Wood (1997):\n\n> \"any group or individual who can affect or is affected by the achievement of the organization's objectives\" (1984: 46)\n\nNote the two halves: people who **can affect** the change, and people who **are affected by** it. The BABOK Guide puts it in BA terms: a stakeholder is **\"A group or individual with a relationship to the change, the need, or the solution.\"**\n\nAt Pit Stop that includes Meera, Kavya, Rakesh and Arjun, and also the riders who will chat to Saathi."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Pooja at the front desk has no say in how Saathi is built. Is she a stakeholder in the price answers?",
+   "options": [
+    "No: she cannot change the design",
+    "Only if Meera invites her to meetings",
+    "Only if she uses WhatsApp herself",
+    "Yes: she is affected, because customers bring Saathi's quote to her desk at pick-up"
+   ],
+   "answer": 3,
+   "explain": "\"Is affected by\" counts as much as \"can affect\". People who only feel the change are the ones lists most often leave out."
+  },
+  {
+   "type": "read",
+   "md": "### Inside and outside\nSort the people you find into two groups, so you don't look in only one place.\n\n| Internal | External |\n|---|---|\n| Meera, the owner | Walk-in customers |\n| Kavya, the service lead | Fleet customers, such as Mr Sethi with 40 delivery scooters |\n| Rakesh, who owns the price list | The parts supplier |\n| Arjun, the developer, who also looks after customer data | |\n| Imran and the other three mechanics | |\n| Pooja at the front desk | |\n\nThe data side matters too: customers' chats with Saathi carry phone numbers and bike details, so someone has to speak for how that data is handled. Here that is Arjun."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Internal or external to Pit Stop Dwarka?",
+   "buckets": [
+    "Internal",
+    "External"
+   ],
+   "items": [
+    {
+     "text": "Imran, the senior mechanic",
+     "bucket": "Internal"
+    },
+    {
+     "text": "Pooja at the front desk",
+     "bucket": "Internal"
+    },
+    {
+     "text": "Mr Sethi, who manages a fleet of 40 delivery scooters",
+     "bucket": "External"
+    },
+    {
+     "text": "The company that supplies brake pads and filters",
+     "bucket": "External"
+    },
+    {
+     "text": "A walk-in customer with an Activa",
+     "bucket": "External"
+    },
+    {
+     "text": "Rakesh, who keeps the price list",
+     "bucket": "Internal"
+    }
+   ],
+   "explain": "Internal people work for Pit Stop; external ones buy from it or sell to it. Both groups hold a stake in what Saathi says about price."
+  },
+  {
+   "type": "read",
+   "md": "### The ones teams forget\n- **The front desk.** Meera counted 12 complaints last month about \"the price went up at pick-up\". Pooja hears every one of them.\n- **The mechanics.** Inspection is where extra parts get added, which is why the final bill can differ from the list. Imran knows how often that happens.\n- **Fleet customers.** Mr Sethi's riders may ask Saathi for a price and get the walk-in rate, not the fleet rate.\n- **The parts supplier.** When part prices change, the price list goes stale, and so does every answer Saathi gives.\n\nA good habit: ask each person you talk to, \"Who else should I speak to about this?\""
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for building a stakeholder list in order.",
+   "items": [
+    "Write the change down in one sentence",
+    "Name everyone who can affect the change or is affected by it, inside and outside the business",
+    "Ask each person on that first list who else should be involved",
+    "Record each stakeholder's role, interest and what you need from them",
+    "Check the finished list with Meera, the sponsor, before planning how to engage each person"
+   ],
+   "explain": "Start from the change, look both ways (affect and affected), widen the net by asking, record what you know, then check the list with the sponsor before you plan engagement."
+  },
+  {
+   "type": "read",
+   "md": "### The stakeholder list\nBABOK defines a stakeholder list as **\"A catalogue of the stakeholders affected by a change, business need, or proposed solution, and a description of their attributes and characteristics related to their involvement in the initiative.\"** IIBA's task card for planning stakeholder engagement names \"Stakeholder list, map, persona\" among its techniques.\n\nA simple one for Saathi's price answers:\n\n| Stakeholder | Role in this change | What they care about |\n|---|---|---|\n| Meera | Owner and sponsor | Fewer complaints at pick-up |\n| Rakesh | Owns the price list | Saathi quoting the list exactly |\n| Kavya | Service lead | Quotes that allow for inspection |\n| Pooja | Front desk | Not facing angry customers |"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the stakeholder list row for Mr Sethi.",
+   "answer": "One good row:\n\n> **Stakeholder:** Mr Sethi, fleet manager, delivery company (external).\n> **Role in this change:** affected; his 40 riders may ask Saathi for prices.\n> **What he cares about:** riders being quoted his fleet rate, not the walk-in rate, and no surprises on the monthly bill.\n> **What we need from him:** how his riders book today, and whether they should ask Saathi at all.\n\nCheck yours: who he is, why he is on the list, what he wants, and what you need from him."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-1-c1",
+   "type": "mcq",
+   "prompt": "Freeman's definition counts as stakeholders people who…",
+   "options": [
+    "Can affect or are affected by the achievement of the organization's objectives",
+    "Pay for the project",
+    "Sit on the board",
+    "Build the solution"
+   ],
+   "answer": 0,
+   "explain": "Freeman (1984: 46), quoted by Mitchell, Agle and Wood (1997)."
+  },
+  {
+   "id": "stake-1-c2",
+   "type": "mcq",
+   "prompt": "Pooja cannot change Saathi but deals with its quotes at pick-up. She is…",
+   "options": [
+    "A stakeholder, because she is affected",
+    "Not a stakeholder",
+    "Only a user",
+    "Only a stakeholder if senior"
+   ],
+   "answer": 0,
+   "explain": "Being affected is enough."
+  },
+  {
+   "id": "stake-1-c3",
+   "type": "mcq",
+   "prompt": "Which of these is an external stakeholder for Pit Stop?",
+   "options": [
+    "The parts supplier",
+    "Imran, the senior mechanic",
+    "Pooja at the front desk",
+    "Kavya, the service lead"
+   ],
+   "answer": 0,
+   "explain": "External stakeholders buy from or sell to the business."
+  },
+  {
+   "id": "stake-1-c4",
+   "type": "mcq",
+   "prompt": "A stakeholder list records…",
+   "options": [
+    "Each stakeholder and their attributes related to the change",
+    "Only the sponsor",
+    "Only the people who approve",
+    "The project budget"
+   ],
+   "answer": 0,
+   "explain": "BABOK glossary."
+  }
+ ],
+ "study": {
+  "intro": "Arjun plans to build Saathi's price answers after talking only to Rakesh. This lesson covers Freeman's 1984 definition of a stakeholder (those who can affect or are affected), the BABOK wording, how to look both inside and outside the business, the people teams most often forget, and how to record them all in a stakeholder list.",
+  "mistakes": "- **Only the people who decide.** Add those who are affected.\n- **Looking only inside.** Customers and suppliers count.\n- **Forgetting the front desk.** It hears every complaint.\n- **Treating fleet customers like walk-ins.** Their terms differ.\n- **A list of names only.** Record role, interest and need.",
+  "terms": [
+   [
+    "Stakeholder",
+    "Anyone who can affect or is affected by the change."
+   ],
+   [
+    "Internal stakeholder",
+    "Someone inside the organization, such as staff or the owner."
+   ],
+   [
+    "External stakeholder",
+    "Someone outside it, such as customers or suppliers."
+   ],
+   [
+    "Sponsor",
+    "The stakeholder who authorizes the work and controls its budget and scope."
+   ],
+   [
+    "Stakeholder list",
+    "A catalogue of stakeholders and their attributes for a change."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts (Academy of Management Review 22(4): 853-886, 1997)",
+    "by": "Ronald K. Mitchell, Bradley R. Agle and Donna J. Wood",
+    "url": "https://doi.org/10.5465/amr.1997.9711022105",
+    "use": "Quotes Freeman's definition with its page number (1984: 46)."
+   },
+   {
+    "title": "BABOK Guide v3 glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "BABOK v3 definitions of stakeholder, stakeholder list and sponsor."
+   },
+   {
+    "title": "Task card: Plan Stakeholder Engagement (v2.0, 2025)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/contentassets/68282b0837a84197a67ff3aa7c828488/task-card-plan-stakeholder-engagement.pdf",
+    "use": "Stakeholder list, map and persona as techniques for planning stakeholder engagement."
+   },
+   {
+    "title": "Project delivery glossary: stakeholder",
+    "by": "UK Government Project Delivery",
+    "url": "https://projectdelivery.gov.uk/?p=67996",
+    "use": "UK government wording: can affect, be affected by, or perceive itself to be affected by a decision, initiative or activity."
+   }
+  ]
+ }
+}

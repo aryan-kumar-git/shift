@@ -1,0 +1,81 @@
+{
+ "section": "llm",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "llm-7",
+   "type": "mcq",
+   "prompt": "On the golden set, model X has 4 wrong prices in 300 and 95% of replies within 18 s. Model Y has 0 in 300 and 95% within 50 s. Model Z has 0 in 300 and 95% within 90 s. The blocker is under 1% wrong prices and the target is 95% within 60 s. Which do you choose?",
+   "options": [
+    "Y: the only one that passes both",
+    "X: the fastest",
+    "Z: the biggest",
+    "X and Z in turns"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-7",
+   "type": "number",
+   "prompt": "A model costs $4 per million input and $20 per million output tokens. Saathi has 1,200 chats a month, each with 3,000 input and 500 output tokens. Monthly cost in dollars?",
+   "answer": 26.4,
+   "unit": "dollars a month",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "llm-8",
+   "type": "buckets",
+   "prompt": "Would a thinking mode be worth testing?",
+   "buckets": [
+    "Worth testing",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "Reconciling a disputed bill against the job card, line by line",
+     "bucket": "Worth testing"
+    },
+    {
+     "text": "Saying whether job 5102 is ready",
+     "bucket": "Not needed"
+    },
+    {
+     "text": "Telling a customer the opening hours",
+     "bucket": "Not needed"
+    }
+   ]
+  },
+  {
+   "lesson": "llm-8",
+   "type": "mcq",
+   "prompt": "Arjun wants to paste the full 300-page manual into every chat now that the window is big enough. Best reply?",
+   "options": [
+    "Send only the rows and rules the question needs, because accuracy drops in long contexts and we pay for every token every turn",
+    "Fine, the model reads everything equally well",
+    "Paste it twice so it is not missed",
+    "Use a thinking mode so it finds the right page"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "llm-9",
+   "type": "order",
+   "prompt": "Put the steps after a retirement notice in order.",
+   "items": [
+    "Note the date and the candidates",
+    "Run the golden set on each candidate",
+    "Compare quality, speed and cost per successful task",
+    "Roll out in stages",
+    "Update the pinned version"
+   ]
+  },
+  {
+   "lesson": "llm-9",
+   "type": "number",
+   "prompt": "A model costs ₹1.00 per chat and resolves 80% of chats without a person. What is its cost per resolved chat, in rupees?",
+   "answer": 1.25,
+   "unit": "rupees",
+   "tolerance": 0.01
+  }
+ ]
+}

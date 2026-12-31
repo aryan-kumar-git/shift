@@ -1,0 +1,209 @@
+{
+ "id": "agile-7",
+ "section": "agile",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Relative estimates and story points",
+ "resume": "size backlog items against each other with story points and Planning Poker, and know what points are not for",
+ "cues": [
+  "Why size items against each other instead of in hours?",
+  "Why does everyone in Planning Poker reveal at the same time?",
+  "What did Ron Jeffries actually write about story points in 2019?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya asks Arjun how long **Hindi replies** for Saathi will take. Nobody on the team has built Hindi replies before. Which question can the team answer more usefully?",
+   "options": [
+    "Exactly how many hours will Hindi replies take?",
+    "Is the Hindi replies item bigger or smaller than Saathi's price answers, which we already built, and by roughly how much?",
+    "How many hours are there in a two-week sprint?",
+    "Which developer types fastest?"
+   ],
+   "answer": 1,
+   "explain": "Comparing a new item with one the team has already built gives everyone the same reference point. That is the idea behind relative estimates."
+  },
+  {
+   "type": "read",
+   "md": "### Relative size, not hours\nA **story point** is a relative size: \"this is about twice that one\". The team picks an item it has already built and knows well, such as Saathi's **price answers**, as a reference, and sizes the rest of Saathi's backlog against it. Points are not hours, and a 2-point item is not \"2 days\".\n\nThe 2020 Scrum Guide never mentions story points or user stories. It does say who sizes: **\"The Developers who will be doing the work are responsible for the sizing.\"** For Saathi that is Arjun, Neha and Farhan. Kavya, as Product Owner, and you, as BA, explain the items; you don't pick the numbers."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Is each statement a relative estimate or an absolute one (hours or dates)?",
+   "buckets": [
+    "Relative",
+    "Absolute"
+   ],
+   "items": [
+    {
+     "text": "Payment links are about the same size as booking reminders",
+     "bucket": "Relative"
+    },
+    {
+     "text": "Hindi replies will take 26 hours",
+     "bucket": "Absolute"
+    },
+    {
+     "text": "The fleet report for Mr Sethi is roughly twice pick-up status updates",
+     "bucket": "Relative"
+    },
+    {
+     "text": "Booking reminders will be finished by 14 March",
+     "bucket": "Absolute"
+    },
+    {
+     "text": "The AI-drafted quote feature is far bigger than anything sized so far",
+     "bucket": "Relative"
+    }
+   ],
+   "explain": "Relative estimates compare items with each other. Hours and dates are absolute: a promise about time, not a comparison of size."
+  },
+  {
+   "type": "read",
+   "md": "### Planning Poker\nJames Grenning described **Planning Poker** in a 2002 paper. He wrote it after an XP planning meeting in which the two most senior people did all the talking while the others switched off. Mike Cohn later popularised it. Each estimator holds a deck of cards; Cohn's typical deck is **0, 1, 2, 3, 5, 8, 13, 20, 40, 100**.\n\nEveryone picks a card privately, then, in Cohn's words, **\"Everyone reveals at the same time.\"** No one hears the senior developer's number first and drifts towards it.\n\nCohn adds that it **\"is most often used with story points, but it can also be used with ideal days or another estimating unit.\"**\n\nA wide spread is useful. If Neha shows 13 and Farhan shows 3 for Hindi replies, one of them knows something the other doesn't. Ask them both, then estimate again."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Why do Planning Poker estimators reveal their cards together?",
+   "options": [
+    "To finish the meeting faster",
+    "So no estimate is pulled towards a number someone else said first",
+    "So the Product Owner can overrule the team",
+    "Because the Scrum Guide requires it"
+   ],
+   "answer": 1,
+   "explain": "Revealing together keeps each estimate independent. The Scrum Guide says nothing about Planning Poker."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the history of story points in order, as Ron Jeffries tells it.",
+   "items": [
+    "His team estimated stories in \"ideal days\"",
+    "Ideal days were multiplied by a \"load factor\" of about three to get real time",
+    "The team started calling ideal days just \"points\"",
+    "In 2019 he wrote that comparing teams on velocity is harmful"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "On Jeffries's team, a story estimated at **3** ideal days, with a load factor of about **3**, took roughly how many real days?",
+   "answer": 9,
+   "unit": "days",
+   "tolerance": 0,
+   "hint": "Ideal days × load factor.",
+   "explain": "**About 9 days**. Jeffries gives the same example: three points \"meant it would take about nine days to complete\". Stakeholders were confused by how it could keep taking three days to get a day's work done, which is why \"ideal days\" became \"points\"."
+  },
+  {
+   "type": "read",
+   "md": "### What the possible inventor actually said\nRon Jeffries, \"Story Points Revisited\", 23 May 2019. His opening line:\n\n> \"I like to say that I may have invented story points, and if I did, I'm sorry now.\"\n\nThe \"invention\" was a name. On his XP team, stakeholders were confused that a \"day\" of work kept taking three real days, so the team started calling ideal days \"points\". He writes: \"I may have made the name-changing suggestion. If I did, I'm sorry now.\"\n\nAsked by a colleague whether he regrets points or deplores their misuse, he replied that he certainly deplores their misuse:\n\n> \"I think using them to predict 'when we'll be done' is at best a weak idea; I think tracking how actuals compare with estimates is at best wasteful; I think comparing teams on quality of estimates or velocity is harmful.\"\n\nBecause managers find it hard not to compare teams, he would drop story points, and even estimating stories, where possible, and slice stories small instead. His summing up:\n\n> \"Well, if I did invent story points, I'm probably a little sorry now, but not very sorry.\"\n\nSo don't quote him as \"I invented story points, I'm sorry\". He says **may have**, his complaint is how points get used, and he ends **not very sorry**."
+  },
+  {
+   "type": "reveal",
+   "prompt": "In refinement, Neha says: *\"Even the man who invented story points apologised for them, so let's stop estimating.\"* Write your reply to the team in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Jeffries actually wrote that he *may* have invented them, and his summing up was 'a little sorry now, but not very sorry'. His objection is to misuse: treating points as a delivery promise, chasing estimates against actuals, and comparing teams. He does say he would rather slice stories small than estimate them, so let's ask whether points help us plan. If we keep them, they stay a rough size for our own sprints and nothing more.\"\n\nCheck yours: the accurate quote, what he objected to, and a decision on how the team will use points."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-7-c1",
+   "type": "mcq",
+   "prompt": "A story point measures…",
+   "options": [
+    "Size relative to other backlog items",
+    "Hours of work",
+    "Calendar days",
+    "A developer's productivity"
+   ],
+   "answer": 0,
+   "explain": "Points compare items; they are not time."
+  },
+  {
+   "id": "agile-7-c2",
+   "type": "mcq",
+   "prompt": "In Planning Poker, estimators…",
+   "options": [
+    "Reveal their cards at the same time",
+    "Speak in order of seniority",
+    "Accept the Product Owner's number",
+    "Write estimates alone a week later"
+   ],
+   "answer": 0,
+   "explain": "\"Everyone reveals at the same time.\" (Cohn)"
+  },
+  {
+   "id": "agile-7-c3",
+   "type": "mcq",
+   "prompt": "Ron Jeffries (2019) on story points…",
+   "options": [
+    "He may have invented them and objects to their misuse, such as comparing teams",
+    "He invented them and wants them banned",
+    "He never used them",
+    "He says they measure hours"
+   ],
+   "answer": 0,
+   "explain": "He ends \"a little sorry now, but not very sorry\"."
+  },
+  {
+   "id": "agile-7-c4",
+   "type": "number",
+   "prompt": "4 ideal days with a load factor of about 3. Roughly how many real days?",
+   "answer": 12,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "4 × 3 = **12** days."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants sizes for Saathi's backlog, and Arjun's team has never built most of it. This lesson covers story points as relative sizes rather than hours, who does the sizing, how Planning Poker makes everyone reveal at once, where points came from, and what Ron Jeffries actually wrote in 2019 about the story points he may have invented.",
+  "mistakes": "- **Treating points as hours.** They are relative sizes.\n- **Revealing one at a time.** The first number pulls the others towards it.\n- **Ignoring a wide spread.** Ask the high and low estimators why.\n- **Shortening Jeffries.** He said \"may have\", and \"not very sorry\".\n- **Letting the BA or PO pick the number.** The Developers size the work.",
+  "terms": [
+   [
+    "Story point",
+    "A relative size for a backlog item, not a unit of time."
+   ],
+   [
+    "Relative estimate",
+    "Sizing an item by comparing it with items already sized."
+   ],
+   [
+    "Reference item",
+    "A small, well-understood item the team sizes everything else against."
+   ],
+   [
+    "Planning Poker",
+    "Estimators pick cards privately and reveal them together (Grenning, 2002)."
+   ],
+   [
+    "Ideal day",
+    "The early unit Jeffries describes, converted to real time with a load factor of about three."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Story Points Revisited (23 May 2019), Wayback Machine copy of ronjeffries.com",
+    "by": "Ron Jeffries",
+    "url": "https://web.archive.org/web/20250104090214/https://ronjeffries.com/articles/019-01ff/story-points/Index.html",
+    "use": "\"May have invented\" and its context (renaming ideal days as points); misuse; \"not very sorry\"; ideal days and the load factor."
+   },
+   {
+    "title": "Planning Poker - The Original Paper (2002)",
+    "by": "James Grenning, Wingman Software",
+    "url": "https://wingman-sw.com/articles/planning-poker",
+    "use": "The original 2002 Planning Poker paper and the XP planning meeting it came from."
+   },
+   {
+    "title": "Planning Poker",
+    "by": "Mike Cohn, Mountain Goat Software",
+    "url": "https://www.mountaingoatsoftware.com/agile/planning-poker",
+    "use": "Typical deck; \"Everyone reveals at the same time\"; points, ideal days or another unit."
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "No story points or user stories; \"The Developers who will be doing the work are responsible for the sizing.\""
+   }
+  ]
+ }
+}

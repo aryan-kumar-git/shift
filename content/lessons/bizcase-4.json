@@ -1,0 +1,167 @@
+{
+ "id": "bizcase-4",
+ "section": "bizcase",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Whole life cost",
+ "resume": "count one-off and recurring costs over the whole life of each option, not just the up-front price",
+ "cues": [
+  "What three kinds of cost does the Green Book separate?",
+  "What is whole life cost?",
+  "How can the cheaper up-front option cost more?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Rakesh: *\"The delivery partner costs nothing up front. The van needs 1,20,000 rupees to set up. Easy choice.\"* What is missing from his comparison?",
+   "options": [
+    "Nothing",
+    "The running costs of each option over their whole life: the partner charges per job, every month, for years",
+    "The van's colour",
+    "The partner's logo"
+   ],
+   "answer": 1,
+   "explain": "Up-front price is one slice. Compare the total over the period you will use the option."
+  },
+  {
+   "type": "read",
+   "md": "### Three kinds of cost\nThe Green Book (2026) asks practitioners to **distinguish between capital costs, operating costs and maintenance costs**:\n- **Capital costs**: incurred **early in the implementation**, such as buying or fitting out a van.\n- **Operating costs**: incurred **when an output becomes operational**, such as riders' pay and fuel.\n- **Maintenance costs**: incurred **to ensure that an output continues to operate**, such as servicing and repairs.\n\nThe time horizon **should cover the whole lifetime of the proposal**, from development through operation to winding down."
+  },
+  {
+   "type": "read",
+   "md": "### Whole life cost\nThe Treasury's business case guidance: **the whole life cost of a proposal is not simply the upfront capital costs**. **An option may have a higher upfront cost than another option, but may still have a lower whole life cost**, if its running costs are much lower. Outside government, a closely related idea is called **total cost of ownership** (TCO).\n\n| Option | One-off | Recurring |\n|---|---|---|\n| Leased van, two riders | 1,20,000 rupees set-up | 55,000 rupees a month |\n| Delivery partner | none | 300 rupees a job, about 200 jobs a month |"
+  },
+  {
+   "type": "number",
+   "prompt": "Over **36** months, what is the whole life cost of the **delivery partner** option, in thousands of rupees? (300 rupees a job, 200 jobs a month.)",
+   "answer": 2160,
+   "unit": "thousand rupees",
+   "tolerance": 0,
+   "hint": "300 × 200 = 60,000 a month. Times 36.",
+   "explain": "**2,160 thousand rupees** (21.6 lakh). The van option is 120 + 55 × 36 = 2,100 thousand. Zero up front, yet the partner costs more over three years."
+  },
+  {
+   "type": "buckets",
+   "prompt": "One-off or recurring cost for the van option?",
+   "buckets": [
+    "One-off",
+    "Recurring"
+   ],
+   "items": [
+    {
+     "text": "Branding and racks fitted to the van",
+     "bucket": "One-off"
+    },
+    {
+     "text": "Riders' monthly pay",
+     "bucket": "Recurring"
+    },
+    {
+     "text": "Training the riders before launch",
+     "bucket": "One-off"
+    },
+    {
+     "text": "Fuel and van servicing",
+     "bucket": "Recurring"
+    },
+    {
+     "text": "Monthly van lease",
+     "bucket": "Recurring"
+    }
+   ],
+   "explain": "One-off costs happen once to set up; recurring costs repeat for as long as the option runs."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Name two costs Arjun's first draft probably missed for the van option.",
+   "answer": "Two likely misses:\n\n> **Insurance and permits** for the van and riders, every year.\n> **Cover when a rider is off sick**, or a delivery partner as backup, so the service doesn't stop.\n\nOthers: wear on the van, the time Kavya spends scheduling routes, and winding down if the service is stopped. Check yours: costs that recur or appear later, not just the price tag."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-4-c1",
+   "type": "mcq",
+   "prompt": "Operating costs are incurred…",
+   "options": [
+    "When an output becomes operational",
+    "Before the project starts",
+    "Only at the end",
+    "Never"
+   ],
+   "answer": 0,
+   "explain": "Green Book 2026."
+  },
+  {
+   "id": "bizcase-4-c2",
+   "type": "mcq",
+   "prompt": "Whole life cost is…",
+   "options": [
+    "All costs over the proposal's life, not just up-front",
+    "The purchase price",
+    "The monthly cost",
+    "The cost of the cheapest option"
+   ],
+   "answer": 0,
+   "explain": "Closely related to total cost of ownership."
+  },
+  {
+   "id": "bizcase-4-c3",
+   "type": "number",
+   "prompt": "One-off 50 thousand rupees, recurring 10 thousand a month. Whole life cost over 24 months, in thousands?",
+   "answer": 290,
+   "unit": "thousand rupees",
+   "tolerance": 0,
+   "explain": "50 + 10 × 24 = **290**."
+  },
+  {
+   "id": "bizcase-4-c4",
+   "type": "mcq",
+   "prompt": "An option with a higher up-front cost can…",
+   "options": [
+    "Still have a lower whole life cost",
+    "Never be chosen",
+    "Always be cheaper",
+    "Ignore running costs"
+   ],
+   "answer": 0,
+   "explain": "If its running costs are lower."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh says the delivery partner is the easy choice because it costs nothing up front. This lesson covers the Green Book's split into capital, operating and maintenance costs, why the time horizon should cover the whole life of a proposal, and how whole life cost (total cost of ownership) can reverse a comparison based on up-front price.",
+  "mistakes": "- **Comparing up-front prices only.** Count the whole life.\n- **Forgetting recurring costs.** They add up for years.\n- **Missing later costs.** Insurance, cover, winding down.\n- **Too short a horizon.** Match the option's life.\n- **Mixing one-off and monthly figures.** Put them on one basis.",
+  "terms": [
+   [
+    "Capital cost",
+    "Cost incurred early, to set up the option."
+   ],
+   [
+    "Operating cost",
+    "Cost incurred once the option is running."
+   ],
+   [
+    "Maintenance cost",
+    "Cost to keep the option working."
+   ],
+   [
+    "Whole life cost",
+    "Every cost over the proposal's life; closely related to total cost of ownership."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "Capital, operating and maintenance costs; time horizon over the whole lifetime."
+   },
+   {
+    "title": "Guidance on Developing Business Cases for Projects and Programmes 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf",
+    "use": "Whole life cost is not simply the up-front capital costs."
+   }
+  ]
+ }
+}

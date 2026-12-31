@@ -1,0 +1,210 @@
+{
+ "id": "llm-6",
+ "section": "llm",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Where meaning isn't enough",
+ "resume": "explain where embeddings fail (exact terms, negation, languages) and when to use keyword or hybrid search",
+ "cues": [
+  "Why can embeddings miss \"Glide\" versus \"Glide Max\" or a job number?",
+  "What is hybrid search?",
+  "Why test an embedding model on your own messages rather than trusting a benchmark?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The new meaning-based lookup handles \"scooty\" well. But for *\"Glide Max periodic service price?\"* it returns the **Glide** row. Why?",
+   "options": [
+    "The embedding model is broken",
+    "\"Glide\" and \"Glide Max\" mean almost the same thing, so their vectors sit very close, even though the price differs",
+    "The threshold is too high",
+    "The customer made a typo"
+   ],
+   "answer": 1,
+   "explain": "Embeddings capture meaning, and to a meaning model two versions of the same scooter are nearly the same thing. For prices, the exact model name is what matters. That is the gap this lesson covers."
+  },
+  {
+   "type": "read",
+   "md": "### Exact terms: where keyword search wins\nAnthropic's retrieval post says it directly: embedding models \"excel at capturing semantic relationships\" but \"can miss crucial exact matches\". Its example is an error code, TS-999: an embedding finds content about error codes in general and can miss the exact one.\n\nMicrosoft's search documentation lists where **keyword search** does better because it matches exactly: **product codes, specialised jargon, dates and people's names**. At Dwarka that means:\n- model names: Glide versus Glide Max, Ridge 160 versus Ridge 200;\n- job numbers: 4471 versus 4417;\n- prices and dates.\n\n**Hybrid search** runs both. Keyword matching (often the BM25 method) and embeddings each produce a ranked list, and the lists are merged. Anthropic found that combining the two gave more comprehensive and accurate results."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For each lookup, which method should do the main work?",
+   "buckets": [
+    "Keyword (exact)",
+    "Embedding (meaning)",
+    "Hybrid"
+   ],
+   "items": [
+    {
+     "text": "Find job 4471 in ServiceDesk",
+     "bucket": "Keyword (exact)"
+    },
+    {
+     "text": "Find the price row for \"Ridge 200 chain set\"",
+     "bucket": "Hybrid"
+    },
+    {
+     "text": "Match \"gaadi se awaaz aa rahi hai\" to the noise-complaints FAQ",
+     "bucket": "Embedding (meaning)"
+    },
+    {
+     "text": "Find the row for \"scooty ki service, Glide Max\"",
+     "bucket": "Hybrid"
+    },
+    {
+     "text": "Group a month of messages into topics",
+     "bucket": "Embedding (meaning)"
+    }
+   ],
+   "explain": "A job number has one right answer, so exact matching wins. Pure meaning works for topics and loosely worded complaints. A price question needs both: meaning to understand \"chain set\" or \"scooty\", and exact matching to get the right model."
+  },
+  {
+   "type": "read",
+   "md": "### Not, and other languages\n**Negation.** A 2025 study found that common text embedding models show \"a significant lack of negation awareness\", often treating a sentence and its negation as similar. *\"The brakes are making noise\"* and *\"the brakes are not making noise\"* can sit close together. Don't rely on similarity alone for anything where \"not\" changes the action.\n\n**Languages.** Many embedding models map different languages into one shared space, so a Hindi message can match an English FAQ answer. Microsoft's documentation notes that if the embeddings cover several languages, vector queries can find a match without translation. Quality still varies a lot between models: when OpenAI released new embedding models in 2024, they averaged 44.0% (smaller) and 54.9% (larger) on the MIRACL multilingual retrieval benchmark, against 31.4% for the older model they replaced. No source covers romanised Hinglish specifically, so measure it.\n\n**Choosing a model.** The MTEB benchmark found that **no single embedding method dominates across all tasks**. A leaderboard is a starting point, not an answer."
+  },
+  {
+   "type": "number",
+   "prompt": "You test the lookup on **50** Hinglish messages from the golden set. It finds the right FAQ answer for **41**. What percent is that?",
+   "answer": 82,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "Right matches ÷ messages tested.",
+   "explain": "41 ÷ 50 = **82%**. On 50 English messages the same lookup got 47 right, 94%. A 12-point gap on Pit Stop's own customers is exactly what a benchmark wouldn't tell you."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun has found the embedding model at the top of a public leaderboard. *\"Let's just use that one.\"* What do you say?",
+   "options": [
+    "Agree. The top model is best at everything",
+    "Shortlist it, then test it and one or two others on our own golden-set messages, Hinglish included, before choosing",
+    "Pick the cheapest model instead, since they are all the same",
+    "Skip embeddings and use keyword search only"
+   ],
+   "answer": 1,
+   "explain": "MTEB itself found no model wins every task, and Pit Stop's mix of English, Hindi and Hinglish service messages isn't what most benchmarks measure. Shortlist from the leaderboard, decide on your own data."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun proposes: *\"Let's use embeddings for every lookup: prices, job numbers, FAQs, all of it.\"* Reply in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Embeddings are great for understanding what the customer means, like 'scooty' or 'awaaz aa rahi hai', but they blur exact details: Glide and Glide Max look almost the same to them, and so do job 4471 and 4417. So job numbers should be an exact lookup, prices should use hybrid search with the model name matched exactly, and FAQs can lean on meaning. We'll check each choice on the golden set, including the Hinglish messages.\"\n\nCheck yours: did you say what embeddings are good for, where exact matching is needed, and how you'd check?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-6-c1",
+   "type": "mcq",
+   "prompt": "Which lookup should be an exact (keyword) match rather than embeddings?",
+   "options": [
+    "A job number like 4471",
+    "A vaguely worded complaint",
+    "Grouping messages by topic",
+    "Matching Hinglish to an English FAQ"
+   ],
+   "answer": 0,
+   "explain": "IDs, codes, names and dates need exact matching."
+  },
+  {
+   "id": "llm-6-c2",
+   "type": "mcq",
+   "prompt": "What is hybrid search?",
+   "options": [
+    "Combining keyword matching and embedding search, then merging the results",
+    "Searching in two languages",
+    "Using two language models",
+    "Searching twice with different thresholds"
+   ],
+   "answer": 0,
+   "explain": "Often BM25 plus embeddings, merged into one ranked list."
+  },
+  {
+   "id": "llm-6-c3",
+   "type": "mcq",
+   "prompt": "\"The brakes are making noise\" and \"the brakes are not making noise\" may get similar embeddings. Why does that matter?",
+   "options": [
+    "Embeddings often miss negation, so \"not\" can be ignored",
+    "They will always be far apart",
+    "It only matters in English",
+    "It means the model is broken"
+   ],
+   "answer": 0,
+   "explain": "Don't rely on similarity alone where \"not\" changes the action."
+  },
+  {
+   "id": "llm-6-c4",
+   "type": "mcq",
+   "prompt": "MTEB found that…",
+   "options": [
+    "No single embedding method dominates across all tasks",
+    "The biggest model always wins",
+    "Embeddings don't work for search",
+    "All models score the same"
+   ],
+   "answer": 0,
+   "explain": "So test candidates on your own data."
+  }
+ ],
+ "study": {
+  "intro": "Embeddings understand that \"scooty\" means a scooter, but to them Glide and Glide Max are nearly the same thing, and so are job 4471 and 4417. This lesson covers where meaning-based search fails (exact terms, negation, languages), when keyword or hybrid search does better, and why you pick an embedding model by testing it on your own messages.",
+  "mistakes": "- **Using embeddings for IDs and codes.** Job numbers, model names and dates need exact matching.\n- **Trusting similarity across \"not\".** Embeddings often miss negation.\n- **Assuming multilingual means good at Hinglish.** Measure it on your own messages.\n- **Picking the leaderboard winner.** No model wins every task; test a shortlist.\n- **Choosing one method for everything.** Match the method to the lookup.",
+  "terms": [
+   [
+    "Keyword search",
+    "Matching exact words or terms, for example with BM25."
+   ],
+   [
+    "BM25",
+    "A standard keyword ranking method that scores exact term matches."
+   ],
+   [
+    "Hybrid search",
+    "Keyword and embedding search combined, with results merged."
+   ],
+   [
+    "Negation blindness",
+    "Embeddings treating a sentence and its negation as similar."
+   ],
+   [
+    "Multilingual embedding",
+    "A model that maps several languages into one shared space."
+   ],
+   [
+    "MTEB",
+    "A large benchmark for comparing text embedding models."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introducing Contextual Retrieval (Sep 2024)",
+    "by": "Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+    "use": "Embeddings missing exact matches (the TS-999 example), BM25, and combining the two."
+   },
+   {
+    "title": "Hybrid search overview (Azure AI Search)",
+    "by": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+    "use": "What keyword search does better (codes, names, dates), hybrid merging, and cross-language vector queries."
+   },
+   {
+    "title": "Semantic Adapter for Universal Text Embeddings: Diagnosing and Mitigating Negation Blindness (ECAI 2025)",
+    "by": "Hongliu Cao",
+    "url": "https://arxiv.org/abs/2504.00584",
+    "use": "The abstract: embedding models' lack of negation awareness."
+   },
+   {
+    "title": "New embedding models and API updates (Jan 2024)",
+    "by": "OpenAI",
+    "url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+    "use": "The multilingual retrieval scores for the 2024 embedding models."
+   },
+   {
+    "title": "MTEB: Massive Text Embedding Benchmark (EACL 2023)",
+    "by": "Muennighoff, Tazi, Magne and Reimers",
+    "url": "https://arxiv.org/abs/2210.07316",
+    "use": "The abstract: no embedding method dominates across all tasks."
+   }
+  ]
+ }
+}

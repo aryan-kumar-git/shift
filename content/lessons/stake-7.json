@@ -1,0 +1,216 @@
+{
+ "id": "stake-7",
+ "section": "stake",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Planning a workshop",
+ "resume": "plan a workshop from its purpose and outcomes, with the right people, a timeboxed agenda, pre-reads and a parking lot",
+ "cues": [
+  "What do you write before the agenda?",
+  "Why frame agenda items as questions rather than topics?",
+  "What is a parking lot for, and when do you set it up?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"Get Rakesh, Kavya, Imran and Arjun in a room on Saturday and sort out Saathi's prices.\"* What do you write first?",
+   "options": [
+    "An agenda with ten topics",
+    "The purpose of the workshop and the outcomes you want by the end of it",
+    "A slide deck on how chatbots work",
+    "The calendar invite, so the date is fixed"
+   ],
+   "answer": 1,
+   "explain": "The agenda, the guest list and the pre-reads all follow from the purpose and the outcomes. Without them, \"sort out prices\" can fill a Saturday and settle nothing."
+  },
+  {
+   "type": "read",
+   "md": "### A workshop is a structured meeting\nThe BABOK Guide v3 glossary defines a requirements workshop as **\"a structured meeting in which a carefully selected group of stakeholders collaborate to define and/or refine requirements under the guidance of a skilled neutral facilitator.\"**\n\nIIBA's *Prepare for Elicitation* task card says this preparation **\"defines the desired outcomes of each elicitation activity and ensures that stakeholders have the necessary information\"** to understand what they will take part in.\n\nSo write two lines before anything else:\n- **Purpose**: why the group is meeting. *Agree which services Saathi gives price answers for at launch.*\n- **Outcomes**: what will exist at the end. *A list of launch services, each with an owner for its price wording, and a list of open questions with owners.*"
+  },
+  {
+   "type": "order",
+   "prompt": "Put the planning steps in order.",
+   "items": [
+    "Write the purpose",
+    "Write the outcomes you want by the end",
+    "Draft the agenda with timeboxes",
+    "Invite the attendees and send the pre-reads",
+    "Run the workshop and agree actions in the room"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### Who attends, and what they read first\n\"Carefully selected\" means the people who hold the knowledge or the decision, and no more:\n- **Rakesh**, who owns the price list;\n- **Kavya**, the service lead, who sees what inspection adds;\n- **Imran**, the senior mechanic, who does the inspections;\n- **Pooja** from the front desk, who hears the \"price went up\" complaints first;\n- **Arjun**, who knows what Saathi can and cannot do;\n- **Meera**, who hears the discussion and then makes the launch decision.\n\nMr Sethi, the fleet customer, need not sit through it. Ask him two questions beforehand and bring his answers.\n\n**Pre-reads**, sent two days ahead: the purpose and agenda, the current price list, and a one-page summary of last month's 12 complaints."
+  },
+  {
+   "type": "read",
+   "md": "### The agenda\nThe GDS blog on workshops puts it simply: **\"It all begins with the agenda.\"** Talking through the purpose, the shape of the activities **\"and even timings\"** helps the group work together.\n\n- **Timebox every item**, and frame it as a **question to answer**: *\"Which three services go into Saathi first?\"*, not *\"Pricing\"*.\n- **Set up a parking lot at the start**: a visible list for good points that are off this agenda. GDS: **\"Set up the idea of the 'parking lot' at the start of the session.\"**\n- **End with actions and owners**: **\"Agreeing actions in the room is a great way to make sure things happen after the workshop.\"**\n\n> Steven Rogelberg: **\"Our research shows that having an agenda in and of itself does nothing for meeting effectiveness.\"** The questions and outcomes do the work. He also suggests estimating the time you need and cutting it by **\"five to 10 minutes\"**, because work expands to fill the time allotted."
+  },
+  {
+   "type": "number",
+   "prompt": "The workshop is **90** minutes. Agenda so far: welcome, purpose and parking lot **10** min; walk through the 12 complaints **15** min; \"Which three services go into Saathi first?\" **20** min; \"What must every price answer include?\" **25** min; actions and owners **10** min. How many minutes are left for \"Who checks Saathi's answers each week?\"",
+   "answer": 10,
+   "unit": "minutes",
+   "tolerance": 0,
+   "hint": "90 minus the sum of the other timeboxes.",
+   "explain": "10 + 15 + 20 + 25 + 10 = **80** minutes, so **10** are left. If that feels tight, cut an item or move it to the parking lot. Don't let the whole agenda run over."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Where does each line belong in the workshop plan?",
+   "buckets": [
+    "Purpose",
+    "Outcome",
+    "Agenda item",
+    "Parking lot"
+   ],
+   "items": [
+    {
+     "text": "Agree which services Saathi gives price answers for at launch",
+     "bucket": "Purpose"
+    },
+    {
+     "text": "A list of launch services, each with an owner for its wording",
+     "bucket": "Outcome"
+    },
+    {
+     "text": "Which three services go into Saathi first? (20 min)",
+     "bucket": "Agenda item"
+    },
+    {
+     "text": "Should Saathi also take bookings?",
+     "bucket": "Parking lot"
+    },
+    {
+     "text": "Fleet discounts for Mr Sethi's 40 scooters",
+     "bucket": "Parking lot"
+    }
+   ],
+   "explain": "Bookings and fleet discounts are real questions, just not today's. Parking them keeps the workshop on its purpose and shows people their point was heard."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Halfway through, Arjun starts explaining how Saathi could take bookings too. Everyone is interested. What do you do?",
+   "options": [
+    "Let it run, since everyone is interested",
+    "Thank him, write \"Saathi bookings\" on the parking lot with Arjun as owner, and go back to the current question",
+    "Tell him it is a bad idea",
+    "End the workshop early"
+   ],
+   "answer": 1,
+   "explain": "The parking lot keeps the idea without spending the timebox on it. Give each parked point an owner so it is picked up later."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the first five lines of your workshop plan: purpose, two outcomes, attendees and pre-reads.",
+   "answer": "One good plan:\n\n> **Purpose:** agree which services Saathi gives price answers for at launch.\n> **Outcome 1:** a list of launch services, each with an owner for its price wording.\n> **Outcome 2:** open questions written down, each with an owner and a date.\n> **Attendees:** Rakesh, Kavya, Imran, Pooja and Arjun, with Meera, who decides after the discussion.\n> **Pre-reads:** this plan, the price list, and the summary of last month's 12 complaints.\n\nCheck yours: a purpose in one line, outcomes you could tick off, and only the people who hold knowledge or the decision."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-7-c1",
+   "type": "mcq",
+   "prompt": "Before you write a workshop agenda, write…",
+   "options": [
+    "The purpose and the outcomes",
+    "The seating plan",
+    "The minutes",
+    "The slides"
+   ],
+   "answer": 0,
+   "explain": "Everything else follows from them."
+  },
+  {
+   "id": "stake-7-c2",
+   "type": "mcq",
+   "prompt": "A good agenda item is framed as…",
+   "options": [
+    "A question with a timebox",
+    "A one-word topic",
+    "A list of names",
+    "A slide title"
+   ],
+   "answer": 0,
+   "explain": "\"Which three services go into Saathi first? (20 min)\""
+  },
+  {
+   "id": "stake-7-c3",
+   "type": "mcq",
+   "prompt": "A parking lot is…",
+   "options": [
+    "A visible list of off-agenda points, set up at the start",
+    "A break",
+    "The last agenda item",
+    "A list of absent people"
+   ],
+   "answer": 0,
+   "explain": "GDS: set it up at the start of the session."
+  },
+  {
+   "id": "stake-7-c4",
+   "type": "mcq",
+   "prompt": "Rogelberg found that an agenda on its own…",
+   "options": [
+    "Does nothing for meeting effectiveness",
+    "Halves meeting time",
+    "Guarantees a decision",
+    "Replaces a facilitator"
+   ],
+   "answer": 0,
+   "explain": "Clear questions and outcomes do the work."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants everyone in a room on Saturday to sort out Saathi's prices. This lesson covers planning a workshop: the purpose and outcomes you write first, choosing who attends, an agenda of timeboxed questions, pre-reads, a parking lot set up at the start, and why Rogelberg found that an agenda alone does nothing for a meeting.",
+  "mistakes": "- **Agenda before purpose.** Write the purpose and outcomes first.\n- **Topics, not questions.** Frame each item as a question to answer.\n- **No timeboxes.** Give every item minutes that add up.\n- **Everyone invited.** Pick the people with the knowledge or the decision.\n- **No parking lot.** Set one up at the start.",
+  "terms": [
+   [
+    "Requirements workshop",
+    "A structured meeting where selected stakeholders define or refine requirements with a neutral facilitator."
+   ],
+   [
+    "Purpose",
+    "One line on why the group is meeting."
+   ],
+   [
+    "Outcome",
+    "What will exist at the end of the workshop."
+   ],
+   [
+    "Timebox",
+    "A fixed number of minutes for one agenda item."
+   ],
+   [
+    "Parking lot",
+    "A visible list of off-agenda points, each with an owner."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "BABOK Guide v3 glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "Definition of a requirements workshop."
+   },
+   {
+    "title": "Task card: Prepare for Elicitation (v2.0, 2025)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/contentassets/f9d6452d436d43ddb73a79267ad146db/task-card-prepare-for-elicitation.pdf",
+    "use": "Preparation defines desired outcomes and gives stakeholders the information they need."
+   },
+   {
+    "title": "Ten tips for getting the best from workshops (2017)",
+    "by": "Sally Creasey, Government Digital Service",
+    "url": "https://gds.blog.gov.uk/2017/12/18/ten-tips-for-getting-the-best-from-workshops/",
+    "use": "Agenda, timings, the parking lot, agreeing actions in the room."
+   },
+   {
+    "title": "Less fluff, more stuff: how to make meetings more productive (2019)",
+    "by": "Knowledge at Wharton, interviewing Steven Rogelberg",
+    "url": "https://knowledge.wharton.upenn.edu/article/less-fluff-more-stuff-how-to-make-meetings-more-productive",
+    "use": "Rogelberg: an agenda alone does nothing; cut estimated time by five to 10 minutes."
+   }
+  ]
+ }
+}

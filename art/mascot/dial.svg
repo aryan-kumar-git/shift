@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+<g id="bot-legs" class="i-line i-shade" fill="#15466E" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<rect x="45" y="100" width="10" height="12" rx="3"/><rect x="65" y="100" width="10" height="12" rx="3"/>
+</g>
+<g id="bot-body" class="i-line" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<rect class="i-acc" fill="#2479BD" x="36" y="74" width="48" height="30" rx="10"/>
+<path class="i-shade" fill="#15466E" d="M36 94h48v0a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10z"/>
+<rect class="i-plate" fill="#E0ECF6" x="50" y="81" width="20" height="8" rx="4"/>
+</g>
+<g id="bot-ears" class="i-line i-shade" fill="#15466E" stroke="#222831" stroke-width="2.5">
+<circle cx="31" cy="46" r="6"/><circle cx="89" cy="46" r="6"/>
+</g>
+<g id="bot-head" class="i-line" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<circle class="i-acc" fill="#2479BD" cx="60" cy="46" r="30"/>
+<circle class="i-face" fill="#FFFFFF" cx="60" cy="46" r="23"/>
+</g>
+<g id="bot-ticks" class="i-detail" stroke="#222831" stroke-width="2" stroke-linecap="round" fill="none">
+<path d="M41.3 37.5l3.6 1.6M47.7 28.9l2.3 3.2M60 25.5v4M72.3 28.9l-2.3 3.2M78.7 37.5l-3.6 1.6"/>
+</g>
+<g id="bot-face" class="i-line" stroke="#222831" stroke-width="2.5" stroke-linecap="round" fill="none">
+<path d="M53 59.5q7 5 14 0"/>
+</g>
+<g id="bot-eyes" fill="#222831"><circle cx="51.5" cy="51" r="3.2"/><circle cx="68.5" cy="51" r="3.2"/></g>
+<g id="bot-needle" class="dial-needle" stroke="#222831" stroke-width="3" stroke-linecap="round">
+<path class="i-line" d="M60 41v-12"/>
+</g>
+<circle id="bot-hub" fill="#222831" cx="60" cy="41" r="2.6"/>
+<g id="bot-shine" class="i-hi i-detail" fill="#FFFFFF" opacity=".55"><path d="M40 30a26 26 0 0 1 12-10l1.5 3a22 22 0 0 0-10.5 8.5z"/></g>
+</svg>

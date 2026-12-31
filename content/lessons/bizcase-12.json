@@ -1,0 +1,179 @@
+{
+ "id": "bizcase-12",
+ "section": "bizcase",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Pilot first, with the bar set",
+ "resume": "read headline AI statistics critically and design a pilot with success measures and a stop rule agreed in advance",
+ "cues": [
+  "What are the limits of the \"95% get zero return\" study?",
+  "Is \"over 40% of agentic AI projects will be cancelled\" a measurement?",
+  "What must be agreed before an AI pilot starts?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Rakesh forwards a headline: *\"95% of AI pilots fail.\"* He says Pit Stop shouldn't bother. What is the best response?",
+   "options": [
+    "Agree and drop it",
+    "Look at what the study measured and how, then design our pilot so we can tell clearly whether it works for us",
+    "Ignore all studies",
+    "Say ours will be in the 5%"
+   ],
+   "answer": 1,
+   "explain": "Headlines compress studies. Read what was measured, then let your own pilot decide."
+  },
+  {
+   "type": "read",
+   "md": "### Headline statistics\nA 2025 report from MIT's Project NANDA was widely shared as \"95% of AI pilots fail\". Its headline was that **95% of organizations are getting zero return** from generative AI. It also spoke of a 95% failure rate, but for custom enterprise tools that never reached production, not all AI pilots. It was labelled **preliminary findings**, drew on **interviews with 52 organisations** and **153 survey responses collected at conferences**, and judged success about **six months** after a pilot. Its own caveats note that may be too short for complex systems.\n\nGartner **predicted** in June 2025 that **over 40% of agentic AI projects will be canceled by the end of 2027**, citing **escalating costs, unclear business value, and inadequate risk controls**. It is a forecast, not a count.\n\nThe honest lesson: many AI pilots never prove their value. That is why the business case defines success before the pilot starts."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Measured finding, forecast, or misquote?",
+   "buckets": [
+    "Measured finding",
+    "Forecast",
+    "Misquote"
+   ],
+   "items": [
+    {
+     "text": "Gartner: over 40% of agentic AI projects will be cancelled by 2027",
+     "bucket": "Forecast"
+    },
+    {
+     "text": "\"MIT proved 95% of all AI pilots fail\"",
+     "bucket": "Misquote"
+    },
+    {
+     "text": "Flyvbjerg and Budzier: 27% average cost overrun across 1,471 IT projects",
+     "bucket": "Measured finding"
+    },
+    {
+     "text": "AI Index 2025: GPT-3.5-level inference cost fell over 280-fold, 2022 to 2024",
+     "bucket": "Measured finding"
+    }
+   ],
+   "explain": "Say which kind of number you are quoting, and where it came from."
+  },
+  {
+   "type": "read",
+   "md": "### Designing the pilot\nThe course's pilot checklist, drawing on the last two gears:\n1. **Success measures agreed before the start**, with a baseline: for example, advisor time per quote, and the share of drafts changed.\n2. **A safety bar**: zero quotes sent without an advisor's check.\n3. **A fixed period and volume**: for example, 8 weeks and at least 300 quotes.\n4. **A stop rule**: if drafts need changing more than 40% of the time after week 4, stop.\n5. **A decision meeting** at the end: scale, change or stop, written down."
+  },
+  {
+   "type": "mcq",
+   "prompt": "After 8 weeks, AI drafts save 4 minutes per quote instead of 5, and 25% of drafts are changed. The stop rule was \"more than 40% changed\". What does the business case say?",
+   "options": [
+    "Stop: it missed 5 minutes",
+    "Re-run the numbers at 4 minutes: the switching value rises to about 375 quotes against 600 a month, so it still pays; scale with the safety bar kept",
+    "Scale to every branch at once",
+    "Ignore the pilot"
+   ],
+   "answer": 1,
+   "explain": "At 4 minutes, each quote is worth 20 rupees; 7,500 ÷ 20 = 375. Still well below 600."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the stop rule and the scale rule for the AI quote pilot.",
+   "answer": "One good pair:\n\n> **Stop if:** after week 4, more than 40% of drafts need changing, or any quote reaches a customer without an advisor's check.\n> **Scale if:** after 8 weeks and at least 300 quotes, average time saved is at least 3 minutes per quote, changes are under 30%, and no unchecked quote was sent.\n\nCheck yours: numbers agreed in advance, a safety condition, and a minimum volume before deciding."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-12-c1",
+   "type": "mcq",
+   "prompt": "The MIT NANDA 2025 findings were…",
+   "options": [
+    "Preliminary, from interviews and conference surveys",
+    "A census of all companies",
+    "An audited dataset",
+    "A controlled trial"
+   ],
+   "answer": 0,
+   "explain": "Read the method before quoting it."
+  },
+  {
+   "id": "bizcase-12-c2",
+   "type": "mcq",
+   "prompt": "Gartner's \"over 40% of agentic AI projects cancelled by 2027\" is…",
+   "options": [
+    "A forecast",
+    "A measured count",
+    "A legal limit",
+    "A survey of users"
+   ],
+   "answer": 0,
+   "explain": "June 2025 prediction."
+  },
+  {
+   "id": "bizcase-12-c3",
+   "type": "mcq",
+   "prompt": "An AI pilot's success measures should be agreed…",
+   "options": [
+    "Before it starts",
+    "After the results",
+    "Never",
+    "Only if it fails"
+   ],
+   "answer": 0,
+   "explain": "With a baseline and a stop rule."
+  },
+  {
+   "id": "bizcase-12-c4",
+   "type": "number",
+   "prompt": "Benefit per quote 20 rupees, monthly cost 7,500 rupees. Switching value in quotes a month?",
+   "answer": 375,
+   "unit": "quotes a month",
+   "tolerance": 0,
+   "explain": "7,500 ÷ 20 = **375**."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh forwards a headline that 95% of AI pilots fail. This lesson covers reading such statistics critically (what MIT's 2025 study measured, and why Gartner's cancellation figure is a forecast), then designing an AI pilot with success measures, a safety bar, a fixed period, a stop rule and a decision agreed in advance.",
+  "mistakes": "- **Quoting headlines.** Read the method.\n- **Treating forecasts as facts.** Say it is a prediction.\n- **Pilots without a bar.** Agree success first.\n- **No stop rule.** Decide when to stop in advance.\n- **Pilots drifting live.** End with a decision.",
+  "terms": [
+   [
+    "Pilot",
+    "A limited, time-boxed trial to test whether an option works."
+   ],
+   [
+    "Stop rule",
+    "A condition, agreed in advance, that ends the pilot."
+   ],
+   [
+    "Forecast",
+    "A prediction, not a measurement."
+   ],
+   [
+    "Safety bar",
+    "A condition that must hold throughout, such as no unchecked output."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The GenAI Divide: State of AI in Business 2025 (Preliminary Findings), July 2025",
+    "by": "MIT Project NANDA (Challapally, Pease, Raskar, Chari); copy hosted on SlideShare by a third party",
+    "url": "https://www.slideshare.net/slideshow/state-of-ai-in-business-2025-mit-nanda/282804851",
+    "use": "The report itself: preliminary findings, six-month window and its caveats."
+   },
+   {
+    "title": "The GenAI Divide: State of AI in Business 2025 (preliminary findings), as reported",
+    "by": "Virtualization Review on MIT Project NANDA",
+    "url": "https://virtualizationreview.com/Articles/2025/08/19/MIT-Report-Finds-Most-AI-Business-Investments-Fail-Reveals-GenAI-Divide.aspx",
+    "use": "Sample: 52 interviews and 153 conference survey responses, as reported."
+   },
+   {
+    "title": "Gartner: more than 40% of agentic AI projects will be canceled by 2027 (Jun 2025)",
+    "by": "SD Times, reporting a Gartner prediction",
+    "url": "https://sdtimes.com/agentic-ai/gartner-more-than-40-of-agentic-ai-projects-will-be-canceled-in-next-few-years/",
+    "use": "Gartner's prediction on agentic AI project cancellations, as reported."
+   },
+   {
+    "title": "Good practice guide for organisations using AI (May 2026)",
+    "by": "UK National Audit Office",
+    "url": "https://www.nao.org.uk/wp-content/uploads/2026/05/good-practice-guide-for-organisations-using-ai.pdf",
+    "use": "Pilots drifting into live use without proper controls."
+   }
+  ]
+ }
+}

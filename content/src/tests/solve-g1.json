@@ -1,0 +1,88 @@
+{
+ "section": "solve",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "solve-1",
+   "type": "mcq",
+   "prompt": "Which is the strongest problem statement?",
+   "options": [
+    "Cut average reply time to Pune leads from 6 hours to 1 hour by March, because slow replies lose walk-ins",
+    "Improve how Pune handles leads so customers are happier with how quickly we reply",
+    "Hire two more sales staff at Pune by March so that leads get answered faster",
+    "Find out why Pune is losing customers to rivals, and fix whatever the cause is"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "solve-1",
+   "type": "mcq",
+   "prompt": "Your forecast is built and the numbers add up. In Pólya's method, what comes next?",
+   "options": [
+    "Look back: check the result against something you already know",
+    "Present it, because the plan has been carried out",
+    "Make a new plan with a different method",
+    "Go back and restate the problem from scratch"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "solve-1",
+   "type": "mcq",
+   "prompt": "Service revenue fell **15%**. Which first split lets you check each part with data?",
+   "options": [
+    "Number of service jobs × average bill per job",
+    "Skilled mechanics vs unskilled mechanics",
+    "Weekday jobs vs jobs that were done well",
+    "Problems we control vs plain bad luck"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "solve-2",
+   "type": "buckets",
+   "prompt": "Is each split of **dealers** MECE?",
+   "buckets": [
+    "MECE",
+    "Not MECE"
+   ],
+   "items": [
+    {
+     "text": "Opened before 2015 vs opened in 2015 or later",
+     "bucket": "MECE"
+    },
+    {
+     "text": "North, South, East and West zone (every dealer has one zone)",
+     "bucket": "MECE"
+    },
+    {
+     "text": "Profitable dealers vs dealers in Delhi",
+     "bucket": "Not MECE"
+    },
+    {
+     "text": "Large dealers vs new dealers",
+     "bucket": "Not MECE"
+    }
+   ]
+  },
+  {
+   "lesson": "solve-2",
+   "type": "mcq",
+   "prompt": "The tree splits \"Why did sales fall?\" into **Fewer leads?** and **Lower conversion?** Which belongs under **Fewer leads?**",
+   "options": [
+    "Website enquiries dropped after the ad budget was cut",
+    "Sales staff took longer to follow up on enquiries",
+    "Test-ride bikes were often not available",
+    "Prices were higher than at the dealer next door"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "solve-2",
+   "type": "number",
+   "prompt": "Sales = leads × conversion. A dealer needs **240** sales next month and converts **12%** of leads. How many leads does it need?",
+   "answer": 2000,
+   "tolerance": 0.5
+  }
+ ]
+}

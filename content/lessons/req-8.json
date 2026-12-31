@@ -1,0 +1,174 @@
+{
+ "id": "req-8",
+ "section": "req",
+ "gear": 3,
+ "minutes": 12,
+ "title": "A checklist of qualities",
+ "resume": "use the ISO/IEC 25010:2023 product quality model as a checklist so no kind of non-functional requirement is forgotten",
+ "cues": [
+  "How many characteristics are in ISO/IEC 25010:2023?",
+  "What did usability and portability become in 2023?",
+  "Which characteristic was added in 2023?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The online booking PRD has requirements on speed and nothing else non-functional. Two weeks after launch, a fault takes bookings offline for a day and nobody knows how it should recover. What would have caught the gap?",
+   "options": [
+    "A longer PRD",
+    "A checklist of quality characteristics, such as reliability and recoverability, worked through before sign-off",
+    "More developers",
+    "A faster server"
+   ],
+   "answer": 1,
+   "explain": "Teams remember speed and forget the rest. A standard checklist stops that."
+  },
+  {
+   "type": "read",
+   "md": "### ISO/IEC 25010:2023\nThe ISO/IEC 25010 **product quality model** was revised in November 2023. It now has **nine** characteristics:\n1. Functional suitability\n2. Performance efficiency\n3. Compatibility\n4. **Interaction capability** (renamed from usability)\n5. Reliability\n6. Security\n7. Maintainability\n8. **Flexibility** (renamed from portability)\n9. **Safety** (new in 2023)\n\nEach has sub-characteristics. For a booking app, useful ones include **inclusivity** and **user error protection** (interaction capability), **availability** and **recoverability** (reliability), and **confidentiality** (security)."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which 25010 characteristic does each requirement belong to?",
+   "buckets": [
+    "Reliability",
+    "Security",
+    "Interaction capability",
+    "Performance efficiency"
+   ],
+   "items": [
+    {
+     "text": "After a failure, bookings are back online within 1 hour with no data lost",
+     "bucket": "Reliability"
+    },
+    {
+     "text": "Only the customer and Pit Stop staff can see a booking's phone number",
+     "bucket": "Security"
+    },
+    {
+     "text": "The slot picker warns before booking a slot that clashes with an existing one",
+     "bucket": "Interaction capability"
+    },
+    {
+     "text": "Free slots appear within 2 seconds for 95% of page loads",
+     "bucket": "Performance efficiency"
+    },
+    {
+     "text": "The site is available 99.5% of each month",
+     "bucket": "Reliability"
+    }
+   ],
+   "explain": "Recovery and availability are reliability; who sees what is security; preventing mistakes is interaction capability; speed is performance."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You see an older template using \"usability\" and \"portability\". What do you tell the team?",
+   "options": [
+    "Those words are banned",
+    "They map to \"interaction capability\" and \"flexibility\" in the 2023 model, so update the headings when you next revise the template",
+    "Delete those sections",
+    "The 2023 model has fewer characteristics"
+   ],
+   "answer": 1,
+   "explain": "The ideas remain; the names changed in 2023."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one requirement each for reliability and security for online booking.",
+   "answer": "One good pair:\n\n> **Reliability:** \"If the booking service fails, it is back online within 1 hour during opening hours, and no confirmed booking is lost; checked by a monthly restore test.\"\n> **Security:** \"Only the customer (after OTP login) and Pit Stop staff can view a booking's phone number and bike number; checked by an access test with three roles.\"\n\nCheck yours: a measure, a check, and the right characteristic."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-8-c1",
+   "type": "number",
+   "prompt": "How many characteristics does ISO/IEC 25010:2023 have?",
+   "answer": 9,
+   "unit": "characteristics",
+   "tolerance": 0,
+   "explain": "Safety was added."
+  },
+  {
+   "id": "req-8-c2",
+   "type": "mcq",
+   "prompt": "In 25010:2023, usability was renamed…",
+   "options": [
+    "Interaction capability",
+    "Flexibility",
+    "Compatibility",
+    "Safety"
+   ],
+   "answer": 0,
+   "explain": "Portability became flexibility."
+  },
+  {
+   "id": "req-8-c3",
+   "type": "mcq",
+   "prompt": "Which characteristic was added in 2023?",
+   "options": [
+    "Safety",
+    "Security",
+    "Reliability",
+    "Maintainability"
+   ],
+   "answer": 0,
+   "explain": "With sub-characteristics such as fail safe."
+  },
+  {
+   "id": "req-8-c4",
+   "type": "mcq",
+   "prompt": "\"Back online within 1 hour after a failure\" is…",
+   "options": [
+    "Reliability (recoverability)",
+    "Security",
+    "Compatibility",
+    "Flexibility"
+   ],
+   "answer": 0,
+   "explain": "Recoverability is part of reliability."
+  }
+ ],
+ "study": {
+  "intro": "The booking PRD covered speed and nothing else, and a day-long outage found the gap. This lesson uses the ISO/IEC 25010:2023 product quality model as a checklist: its nine characteristics, the renaming of usability and portability, the new safety characteristic, and the sub-characteristics that matter for a booking app.",
+  "mistakes": "- **Only writing speed requirements.** Walk the whole checklist.\n- **Using the 2011 names without noticing.** Map them to 2023.\n- **Forgetting recovery.** Say how fast and with what loss.\n- **Security as \"secure\".** Name who may see what.\n- **Writing for every characteristic.** Skip what truly doesn't apply, and say so.",
+  "terms": [
+   [
+    "ISO/IEC 25010",
+    "The international product quality model; revised in 2023 with nine characteristics."
+   ],
+   [
+    "Interaction capability",
+    "The 2023 name for usability."
+   ],
+   [
+    "Flexibility",
+    "The 2023 name for portability."
+   ],
+   [
+    "Recoverability",
+    "How well a system recovers data and service after a failure."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISO/IEC 25010:2023 Product quality model",
+    "by": "ISO/IEC, via the IEC Webstore",
+    "url": "https://webstore.iec.ch/en/publication/90024",
+    "use": "The product quality model is composed of nine characteristics (edition 2, November 2023)."
+   },
+   {
+    "title": "ISO/IEC 25010",
+    "by": "iso25000.com (summary of the standard)",
+    "url": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
+    "use": "The nine characteristics and their sub-characteristics."
+   },
+   {
+    "title": "Update on ISO 25010, version 2023",
+    "by": "Gernot Starke, arc42 quality",
+    "url": "https://quality.arc42.org/articles/iso-25010-update-2023",
+    "use": "Usability renamed interaction capability; portability renamed flexibility; safety added."
+   }
+  ]
+ }
+}

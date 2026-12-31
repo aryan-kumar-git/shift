@@ -1,0 +1,73 @@
+{
+ "section": "sql",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "sql-4",
+   "type": "sql",
+   "prompt": "Revenue per **segment**: join `sales` to `models` and show **segment** and **revenue** (SUM of price_paid), biggest first.",
+   "starter": "",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "solution": "SELECT m.segment, SUM(s.price_paid) AS revenue FROM sales s JOIN models m ON s.model_id = m.model_id GROUP BY m.segment ORDER BY revenue DESC;"
+  },
+  {
+   "lesson": "sql-4",
+   "type": "sql",
+   "prompt": "List **every** dealer's **name** and its number of **Volt X** sales (model_id 9) in **June 2026** (`sale_date BETWEEN '2026-06-01' AND '2026-06-30'`). Dealers with none must show **0**.",
+   "starter": "",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "solution": "SELECT d.name, COUNT(s.sale_id) AS volt_x FROM dealers d LEFT JOIN sales s ON s.dealer_id = d.dealer_id AND s.model_id = 9 AND s.sale_date BETWEEN '2026-06-01' AND '2026-06-30' GROUP BY d.name;"
+  },
+  {
+   "lesson": "sql-4",
+   "type": "mcq",
+   "prompt": "Table A has 12 rows and table B has 50. What is the fewest rows `A LEFT JOIN B` can return?",
+   "options": [
+    "12",
+    "0",
+    "50",
+    "600"
+   ],
+   "answer": 0,
+   "shuffle": true
+  },
+  {
+   "lesson": "sql-5",
+   "type": "sql",
+   "prompt": "Average **hours** for **repair** jobs, rounded to 2 decimals, leaving out jobs with no hours recorded.",
+   "starter": "",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "solution": "SELECT ROUND(AVG(hours), 2) FROM service_jobs WHERE job_type = 'repair';"
+  },
+  {
+   "lesson": "sql-5",
+   "type": "sql",
+   "prompt": "How many **WhatsApp** leads **converted** (converted = 1), counting every spelling of the source? Return one number.",
+   "starter": "",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "solution": "SELECT SUM(converted) FROM leads WHERE LOWER(TRIM(source)) = 'whatsapp';"
+  },
+  {
+   "lesson": "sql-6",
+   "type": "sql",
+   "prompt": "Dealers with **more than 400** service jobs: show **dealer_id** and the number of jobs.",
+   "starter": "",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "solution": "SELECT dealer_id, COUNT(*) AS jobs FROM service_jobs GROUP BY dealer_id HAVING COUNT(*) > 400;"
+  },
+  {
+   "lesson": "sql-6",
+   "type": "mcq",
+   "prompt": "You want dealers with more than 50 **cash** sales. Where do the two conditions go?",
+   "options": [
+    "payment = 'cash' in WHERE; COUNT(*) > 50 in HAVING",
+    "Both in WHERE",
+    "Both in HAVING",
+    "COUNT(*) > 50 in WHERE; payment = 'cash' in HAVING"
+   ],
+   "answer": 0,
+   "shuffle": true
+  }
+ ]
+}

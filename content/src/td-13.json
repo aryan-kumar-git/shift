@@ -1,0 +1,63 @@
+{
+ "id": "td-13",
+ "title": "Redesigning the service process with Meera and Kavya",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The workshop\nYou mapped Pit Stop's service process at the gemba and mined October and November from the app's log. The findings:\n- Average lead time from the log **240 minutes** (the single job you timed in gear 3 took 5 hours); only about **40 minutes** of value-added work.\n- **7 hand-offs** per job; the longest wait is **80 minutes** for the customer's approval of extra work.\n- The **wash bay** is the constraint: 4 bikes an hour against 6 from repair.\n- Mechanics walk to the store **3 to 4 times** per job.\n\nYou now present a to-be to Meera, with Kavya for the service floor.\n\nInterviewers ask this too: *\"Walk me through how you improved a process.\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun's slide says: *\"Automation cuts process costs by 80%.\"* Should you use it? Answer in two sentences.",
+   "answer": "One strong answer:\n\n> \"I wouldn't: it has no source, and savings depend on the process, so a general figure tells Meera nothing about ours. Let's use our own baseline instead: 240 minutes of lead time and an 80-minute approval wait, and promise only what we can measure after the change.\"\n\nCheck yours: why the number is weak, and the evidence you have instead."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the to-be service process to Meera out loud: the findings, three changes and how you will measure them.",
+   "seconds": 120,
+   "rubric": [
+    "Opened with the main finding in numbers",
+    "Linked each change to a finding",
+    "Addressed the constraint before adding capacity",
+    "Placed automation and human approval by risk",
+    "Gave a baseline, a target and a date",
+    "Spoke plainly, without jargon"
+   ],
+   "model": "\"A bike is with us for four hours on average, but only about forty minutes of that is work on the bike. The rest is waiting.\n\nThree changes. First, the mechanic sends the customer a photo and quote from the bay on WhatsApp, and the customer approves there. Today that approval takes 80 minutes and passes through the desk twice. The quote is drafted automatically, but the advisor checks every one before it goes, because it costs the customer money.\n\nSecond, the wash bay limits us to four bikes an hour. Before buying a second washer, we keep a bike always staged next to it and cover the lunch break, so it never stands empty.\n\nThird, the desk puts out a tray of parts for each booked job the evening before, so mechanics stop walking to the store.\n\nWe'll measure from the app's log: lead time from 240 minutes to 180 within six weeks, and the approval wait under 20 minutes. Kavya and I review the numbers after four weeks.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Kavya: *\"If the AI writes quotes, won't my advisors just click approve without reading?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Took the concern seriously",
+    "Explained why the approval step exists",
+    "Proposed a way to measure real checking",
+    "Kept the advisor accountable, not the AI",
+    "Offered a fallback if checking slips",
+    "Respectful and clear"
+   ],
+   "model": "\"That's a real risk, and it's why the approval is a named person's job, not a button. We'll track how often advisors change the draft and spot-check ten quotes a week against the job card. If changes drop to zero, or a wrong quote reaches a customer, we look at it together and, if needed, go back to advisors writing quotes themselves while we fix the drafts.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Process Mining Manifesto (BPM 2011 Workshops, Springer, 2012)",
+   "by": "IEEE Task Force on Process Mining",
+   "url": "https://www.tf-pm.org/upload/1580737614108.pdf",
+   "use": "Process mining to find waits and bottlenecks in the real process."
+  },
+  {
+   "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (Jan 2023)",
+   "by": "NIST",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+   "use": "Human-AI oversight roles; some systems need oversight, some don't."
+  },
+  {
+   "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3",
+   "by": "IIBA",
+   "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+   "use": "Process modelling and process analysis as BA techniques."
+  }
+ ]
+}

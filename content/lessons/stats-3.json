@@ -1,0 +1,213 @@
+{
+ "id": "stats-3",
+ "section": "stats",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Outliers",
+ "resume": "flag potential outliers with the 1.5 × IQR rule, know its limits and check a point before removing it",
+ "cues": [
+  "How do you compute the 1.5 × IQR fences?",
+  "Why does the rule flag so many repair bills?",
+  "What should you do before removing an outlier?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun runs the 1.5 × IQR rule over all 364 Dwarka jobs in 2026. It flags **43** high bills. He says: *\"I'll delete those before we report the average bill.\"* What do you say?",
+   "options": [
+    "Fine, outliers are errors",
+    "Look first: all 43 are repair or accident jobs, real work of a different type, not mistakes",
+    "Delete twice as many to be safe",
+    "Replace them with the mean"
+   ],
+   "answer": 1,
+   "explain": "A flag is a prompt to investigate, not a verdict. Here the \"outliers\" are 28 repairs and 15 accidents."
+  },
+  {
+   "type": "read",
+   "md": "### Quartiles and the fences\nSort the data. The median splits it in half; **Q1** is the median of the lower half and **Q3** the median of the upper half (OpenStax's method: with an odd count, leave the median out of both halves). **IQR = Q3 − Q1**.\n\nOpenStax: \"A value is suspected to be a potential outlier if it is less than (1.5)(IQR) below the first quartile\" or \"more than (1.5)(IQR) above the third quartile.\"\n\nNIST adds outer fences at 3 × IQR:\n- \"A point beyond an inner fence on either side is considered a mild outlier.\"\n- \"A point beyond an outer fence is considered an extreme outlier.\"\n\n| Fence | Formula |\n|---|---|\n| Lower inner | Q1 − 1.5 × IQR |\n| Upper inner | Q3 + 1.5 × IQR |\n| Lower outer | Q1 − 3 × IQR |\n| Upper outer | Q3 + 3 × IQR |"
+  },
+  {
+   "type": "number",
+   "prompt": "All 11 Dwarka jobs dated 12 to 24 January 2026, sorted: ₹680, ₹810, ₹870, ₹960, ₹1,140, ₹1,160, ₹1,350, ₹1,380, ₹1,400, ₹2,630, ₹7,230. Using OpenStax's method, what is the **IQR**?",
+   "answer": 530,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "The median is the 6th value. Q1 is the middle of the five below it, Q3 the middle of the five above it.",
+   "explain": "Median ₹1,160. Q1 = ₹870 (3rd value), Q3 = ₹1,400 (9th value). IQR = 1,400 − 870 = **₹530**."
+  },
+  {
+   "type": "number",
+   "prompt": "Same 11 jobs: Q1 = ₹870, Q3 = ₹1,400, IQR = ₹530. What is the **upper inner fence**?",
+   "answer": 2195,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "Q3 + 1.5 × IQR.",
+   "explain": "1,400 + 795 = **₹2,195**. The upper outer fence is 1,400 + 3 × 530 = ₹2,990, and the lower inner fence 870 − 795 = ₹75."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Classify each of these January bills with the fences ₹75 (lower inner), ₹2,195 (upper inner) and ₹2,990 (upper outer).",
+   "buckets": [
+    "Inside the fences",
+    "Mild outlier",
+    "Extreme outlier"
+   ],
+   "items": [
+    {
+     "text": "₹7,230 repair",
+     "bucket": "Extreme outlier"
+    },
+    {
+     "text": "₹2,630 repair",
+     "bucket": "Mild outlier"
+    },
+    {
+     "text": "₹1,400 periodic",
+     "bucket": "Inside the fences"
+    },
+    {
+     "text": "₹680 periodic",
+     "bucket": "Inside the fences"
+    }
+   ],
+   "explain": "Both flagged bills are repairs in a fortnight of mostly periodic services. The rule found the job type, not an error."
+  },
+  {
+   "type": "read",
+   "md": "### The rule's limits\nOn all 364 Dwarka jobs in 2026 (same method): Q1 = ₹1,040, median ₹1,320, Q3 = ₹2,790, IQR = ₹1,750, so the upper inner fence is ₹5,415 and the upper outer fence ₹8,040. The rule flags **43** jobs: **28 repairs and 15 accidents**. Two accidents pass the outer fence. Other quartile methods give slightly different values (numpy's default puts Q3 at ₹2,765), so state the method.\n\nWhy so many? Walker & Chakraborti (2013) note that on normal data the inner fences flag only about 0.7% of points, but \"for data from highly skewed distributions, a traditional boxplot flags an alarmingly high number of potential outliers\".\n\nAnd 1.5 is a judgment call, not a derivation. Tukey's early boxplot used 1.0 and 2.0; he had \"finalized these constants to k = 1.5 and k = 3.0\" by his 1977 book *Exploratory Data Analysis*, and the authors suggest he settled on 1.5 \"for intuitive reasons\"."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You run the rule on **periodic jobs only** (Q1 ₹1,000, Q3 ₹1,370, IQR ₹370; fences ₹445 and ₹1,925). Periodic bills ranged from ₹680 to ₹1,750. What does this tell you?",
+   "options": [
+    "Periodic bills are full of errors",
+    "No periodic bill is flagged: split by job type first, and the \"outliers\" were really a different kind of job",
+    "The rule is broken and should never be used",
+    "Repairs should be deleted from the data"
+   ],
+   "answer": 1,
+   "explain": "Within one job type the data are far less skewed, and the rule behaves. Summarise each type on its own."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Suppose a bill of ₹0 turned up with job_type \"periodic\". What does NIST say to do first?",
+   "options": [
+    "Delete it, it is clearly wrong",
+    "Try to understand why it appeared, for example a warranty job mislabelled, before considering removing it",
+    "Keep it and say nothing",
+    "Replace it with the median"
+   ],
+   "answer": 1,
+   "explain": "NIST: \"Before considering the possible elimination of these points from the data, one should try to understand why they appeared.\" OpenStax: \"Potential outliers always require further investigation.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Arjun a three-line note on the 43 flagged jobs.",
+   "answer": "One good note:\n\n> **What:** the 1.5 × IQR rule on all 364 Dwarka jobs flags 43 bills above ₹5,415.\n> **Why:** all are repairs (28) or accidents (15), genuine work; on periodic jobs alone nothing is flagged.\n> **So:** keep them, report each job type separately, and only remove a point if we find it is a recording error.\n\nCheck yours: the count, the reason, and a decision that does not delete real jobs."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-3-c1",
+   "type": "mcq",
+   "prompt": "A potential outlier by the 1.5 × IQR rule is a value…",
+   "options": [
+    "More than 1.5 × IQR below Q1 or above Q3",
+    "More than 1.5 SD from the mean",
+    "Above the median",
+    "Outside the range"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 2.3."
+  },
+  {
+   "id": "stats-3-c2",
+   "type": "mcq",
+   "prompt": "NIST calls a point beyond Q3 + 3 × IQR…",
+   "options": [
+    "An extreme outlier",
+    "A mild outlier",
+    "An error",
+    "Normal"
+   ],
+   "answer": 0,
+   "explain": "Beyond an outer fence: extreme. Beyond an inner fence but not an outer one: mild."
+  },
+  {
+   "id": "stats-3-c3",
+   "type": "mcq",
+   "prompt": "Before removing an outlier, you should…",
+   "options": [
+    "Understand why it appeared",
+    "Check it is above the mean",
+    "Ask for a bigger sample",
+    "Round it"
+   ],
+   "answer": 0,
+   "explain": "NIST 7.1.6."
+  },
+  {
+   "id": "stats-3-c4",
+   "type": "number",
+   "prompt": "All Dwarka jobs, 2026: Q1 = ₹1,040, Q3 = ₹2,790. What is the upper inner fence?",
+   "answer": 5415,
+   "unit": "rupees",
+   "tolerance": 0,
+   "explain": "IQR ₹1,750; 2,790 + 2,625 = **₹5,415**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants to delete 43 high bills that the 1.5 × IQR rule flags before reporting Dwarka's average bill. This lesson covers quartiles, the IQR and the inner and outer fences, why the rule flags so many points in skewed data such as repair bills, why the 1.5 was a judgment call, and NIST's advice to understand a point before removing it.",
+  "mistakes": "- **Deleting every flagged point.** Investigate first.\n- **Running the rule on mixed groups.** Split by job type.\n- **Treating 1.5 as a law.** It was a judgment call.\n- **Not stating the quartile method.** Methods give different Q1 and Q3.\n- **Forgetting the lower fence.** Check both sides.",
+  "terms": [
+   [
+    "Quartiles",
+    "Q1 and Q3: the medians of the lower and upper halves of the sorted data."
+   ],
+   [
+    "IQR",
+    "Interquartile range, Q3 − Q1."
+   ],
+   [
+    "Inner fences",
+    "Q1 − 1.5 × IQR and Q3 + 1.5 × IQR; beyond them is a mild outlier."
+   ],
+   [
+    "Outer fences",
+    "Q1 − 3 × IQR and Q3 + 3 × IQR; beyond them is an extreme outlier."
+   ],
+   [
+    "Potential outlier",
+    "A value outside the inner fences that needs investigating."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 2.3 Measures of the Location of the Data (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "use": "The 1.5 × IQR rule; potential outliers always require further investigation."
+   },
+   {
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods, 7.1.6 What are outliers in the data?",
+    "by": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm",
+    "use": "Inner and outer fences, mild and extreme outliers; understand a point before removing it."
+   },
+   {
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.5.17 Detection of Outliers",
+    "by": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm",
+    "use": "Outlier definition; do not simply delete outlying observations."
+   },
+   {
+    "title": "An Asymmetrically Modified Boxplot for Exploratory Data Analysis (JSM 2013 Proceedings)",
+    "by": "Walker & Chakraborti",
+    "url": "https://ww2.amstat.org/meetings/proceedings/2013/data/assets/handouts/310115_83897.pdf",
+    "use": "History of Tukey's 1.5 and 3 constants; about 0.7% flagged on normal data, many more on skewed data."
+   }
+  ]
+ }
+}

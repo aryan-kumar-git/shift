@@ -1,0 +1,162 @@
+{
+ "id": "req-2",
+ "section": "req",
+ "gear": 1,
+ "minutes": 12,
+ "title": "INVEST in good stories",
+ "resume": "check user stories against INVEST and split stories that are too big",
+ "cues": [
+  "What does INVEST stand for?",
+  "Which letter is broken by a story that takes three months?",
+  "How do you split a big story?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A story reads: *\"As a customer, I want to manage everything about my bike online, so that I never need to call.\"* Arjun estimates \"two to six months\". What is the main problem?",
+   "options": [
+    "The role is wrong",
+    "It is far too big to estimate or finish in one go: split it into smaller stories that each deliver something",
+    "It has no benefit",
+    "It should be written in Gherkin"
+   ],
+   "answer": 1,
+   "explain": "A story you can't estimate or finish soon is really several stories."
+  },
+  {
+   "type": "read",
+   "md": "### INVEST\nBill Wake proposed the **INVEST** checklist in 2003. A good story is:\n- **Independent**: it can be built in any order, without depending on another story;\n- **Negotiable**: the details are worked out in conversation, not fixed in advance;\n- **Valuable**: it is valuable to the customer, not just to the developers;\n- **Estimable**: the team can estimate it;\n- **Small**: typically at most a few person-weeks of work (some teams aim for a few person-days);\n- **Testable**: you can say how you'll know it works.\n\nIt's a checklist, not a law. A story that fails one letter is a prompt for a conversation."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which INVEST letter does each story break most clearly?",
+   "buckets": [
+    "Small",
+    "Testable",
+    "Valuable",
+    "Independent"
+   ],
+   "items": [
+    {
+     "text": "\"Saathi should be friendly.\" (No way to check it.)",
+     "bucket": "Testable"
+    },
+    {
+     "text": "\"Build the whole customer portal.\"",
+     "bucket": "Small"
+    },
+    {
+     "text": "\"Rename the jobs table.\" (No user benefit.)",
+     "bucket": "Valuable"
+    },
+    {
+     "text": "\"Show the invoice total\", which only works after \"Store invoice lines\" is built",
+     "bucket": "Independent"
+    }
+   ],
+   "explain": "Vague quality words fail Testable; giant scope fails Small; pure tech fails Valuable; hard ordering fails Independent."
+  },
+  {
+   "type": "read",
+   "md": "### Splitting a big story\nBill Wake compares a story to a multi-layer cake: when you split it, slice vertically through the layers, so each piece is something the customer can use. Don't split by technical layer. For \"manage everything online\":\n- see job status;\n- get a message when the job is ready;\n- book a periodic service;\n- approve extra work with a price;\n- pay online.\n\nEach one is valuable alone and can ship alone. \"Build the database\", \"build the screens\" is not a split: no customer can use half of it."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which split of \"manage everything online\" is best?",
+   "options": [
+    "Front end, back end, database",
+    "See job status; get a ready message; book a service; approve extra work; pay online",
+    "Week 1, week 2, week 3",
+    "Easy parts, hard parts"
+   ],
+   "answer": 1,
+   "explain": "Each slice is something a customer can use, so each one can be tested and shipped."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Make \"Saathi should be friendly\" testable in one or two sentences.",
+   "answer": "One good rewrite:\n\n> \"As a customer, I want Saathi's replies to greet me, use my name once, and avoid blame words, so that I feel looked after. Kavya rates 50 sample replies against a 5-point tone checklist, and at least 45 score 4 or 5.\"\n\nCheck yours: what \"friendly\" means in observable terms, and how you'll measure it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-2-c1",
+   "type": "mcq",
+   "prompt": "INVEST stands for Independent, Negotiable, Valuable, Estimable, Small and…",
+   "options": [
+    "Testable",
+    "Timely",
+    "Technical",
+    "Tracked"
+   ],
+   "answer": 0,
+   "explain": "Bill Wake, 2003."
+  },
+  {
+   "id": "req-2-c2",
+   "type": "mcq",
+   "prompt": "\"Saathi should be friendly\" breaks which letter?",
+   "options": [
+    "Testable",
+    "Small",
+    "Independent",
+    "Estimable"
+   ],
+   "answer": 0,
+   "explain": "No way to check it."
+  },
+  {
+   "id": "req-2-c3",
+   "type": "mcq",
+   "prompt": "The best way to split a big story is by…",
+   "options": [
+    "Slices a user can use on their own",
+    "Technical layers",
+    "Calendar weeks",
+    "Team members"
+   ],
+   "answer": 0,
+   "explain": "Each slice delivers value."
+  },
+  {
+   "id": "req-2-c4",
+   "type": "mcq",
+   "prompt": "INVEST is…",
+   "options": [
+    "A checklist that prompts conversation",
+    "A law",
+    "A test framework",
+    "A pricing model"
+   ],
+   "answer": 0,
+   "explain": "Use it to spot problems."
+  }
+ ],
+ "study": {
+  "intro": "A story asks to \"manage everything about my bike online\", and Arjun estimates two to six months. This lesson covers Bill Wake's INVEST checklist (independent, negotiable, valuable, estimable, small and testable), how to spot which letter a story breaks, and how to split big stories into slices a customer can use on their own.",
+  "mistakes": "- **Splitting by layer.** Split by user value.\n- **Vague quality words.** Make them observable.\n- **Pure tech as stories.** Tie work to a user benefit.\n- **Treating INVEST as law.** It prompts a conversation.\n- **Hidden dependencies.** Make them visible or remove them.",
+  "terms": [
+   [
+    "INVEST",
+    "Independent, Negotiable, Valuable, Estimable, Small, Testable (Bill Wake, 2003)."
+   ],
+   [
+    "Story splitting",
+    "Breaking a big story into smaller ones that each deliver value."
+   ],
+   [
+    "Vertical slice",
+    "A small piece of working value through every layer."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "INVEST in Good Stories, and SMART Tasks (Aug 2003)",
+    "by": "Bill Wake, XP123",
+    "url": "https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/",
+    "use": "The INVEST acronym and its six letters, 2003; splitting stories as vertical slices through the layers."
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "section": "bfsi",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "bfsi-1",
+   "type": "number",
+   "prompt": "EMI on a **₹12,000** loan at **18% a year** on a reducing balance over **12** months, to the nearest rupee?",
+   "answer": 1100,
+   "unit": "rupees",
+   "tolerance": 1
+  },
+  {
+   "lesson": "bfsi-1",
+   "type": "mcq",
+   "prompt": "A ₹24,000 loan at 18% a year for 12 months: which costs the rider more interest?",
+   "options": [
+    "18% flat",
+    "18% on a reducing balance",
+    "They cost the same",
+    "It depends on the EMI date"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-1",
+   "type": "mcq",
+   "prompt": "What happens to a fee that is not in the Key Facts Statement?",
+   "options": [
+    "It cannot be charged at any stage",
+    "It can be charged with a month's notice",
+    "It is added to the APR",
+    "It is charged only on late EMIs"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-2",
+   "type": "buckets",
+   "prompt": "Which layer is each NBFC in?",
+   "buckets": [
+    "Base",
+    "Middle",
+    "Upper"
+   ],
+   "items": [
+    {
+     "text": "Non-deposit-taking, ₹500 crore of assets",
+     "bucket": "Base"
+    },
+    {
+     "text": "Deposit-taking, ₹200 crore of assets",
+     "bucket": "Middle"
+    },
+    {
+     "text": "Non-deposit-taking, ₹1,50,000 crore of assets",
+     "bucket": "Upper"
+    }
+   ]
+  },
+  {
+   "lesson": "bfsi-2",
+   "type": "mcq",
+   "prompt": "Pit Stop wants riders to pay Sahaj loan EMIs into a Pit Stop account that forwards them to Sahaj. What is the problem?",
+   "options": [
+    "Repayments must go directly into the lender's bank account, with no pool account",
+    "There is none if Pit Stop forwards them within a week",
+    "Only banks may collect EMIs",
+    "EMIs must be paid in cash"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-2",
+   "type": "number",
+   "prompt": "Under co-lending, what is the minimum each lender must keep of a **₹40,000** loan, in rupees?",
+   "answer": 4000,
+   "unit": "rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bfsi-3",
+   "type": "order",
+   "prompt": "Put the steps of a UPI payment in order.",
+   "items": [
+    "The payer app checks the device and sends the request through NPCI",
+    "The remitter bank checks the PIN and debits the payer",
+    "The beneficiary bank credits the payee",
+    "NPCI settles between the banks"
+   ]
+  },
+  {
+   "lesson": "bfsi-3",
+   "type": "mcq",
+   "prompt": "What may Pit Stop's booking page keep so that a rider can pay by card again later?",
+   "options": [
+    "A token for that card and merchant",
+    "The card number, encrypted",
+    "The card number and CVV",
+    "A photo of the card"
+   ],
+   "answer": 0
+  }
+ ]
+}

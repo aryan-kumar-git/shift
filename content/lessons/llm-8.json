@@ -1,0 +1,215 @@
+{
+ "id": "llm-8",
+ "section": "llm",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Long context, thinking and photos",
+ "resume": "judge when a long context, a thinking or reasoning mode, or image input helps, and what each costs or risks",
+ "cues": [
+  "Why doesn't a bigger context window mean you should fill it?",
+  "What does a thinking mode add, and what doesn't it add?",
+  "What can go wrong when a model reads a photo?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The new model has a context window of a million tokens. Arjun: *\"Now we can paste the whole service manual and every price list into each chat. It'll find what it needs.\"* What is the main risk?",
+   "options": [
+    "None. A bigger window means it reads everything equally well",
+    "Accuracy drops as the context grows, facts in the middle are the easiest to miss, and every chat sends all those tokens",
+    "The model will refuse long inputs",
+    "Prices will be rounded"
+   ],
+   "answer": 1,
+   "explain": "A big window lets you send more, but the model uses it less well as it fills, and you pay for every token on every turn. Retrieval (gear 2) sends only what is needed."
+  },
+  {
+   "type": "read",
+   "md": "### A big window, used carefully\nAnthropic defines the context window as all the text a model can reference when generating a response, **including the response itself**. It adds a warning: as the token count grows, **accuracy and recall degrade**, which it calls **context rot**.\n\nThe \"Lost in the Middle\" study (TACL, 2024) showed where it hurts most. Models did best when the relevant information was at the **beginning or end** of the input, and significantly worse when it sat **in the middle**, even models built for long contexts.\n\nThere is also the bill. Every chat turn resends the context, so a pasted manual is paid for again and again. So for Saathi:\n- send the few rows and rules this question needs;\n- put the key facts near the start or end of the context;\n- treat the window size as a limit, not a target."
+  },
+  {
+   "type": "read",
+   "md": "### Thinking modes\nMany models can **think** before answering: they work through the problem in tokens of their own before writing the reply. OpenAI calls these internal **reasoning tokens**, and Anthropic's docs call the feature thinking.\n\nWhat it is good for, per Anthropic: tasks with **several steps**, such as debugging, analysis and agent work. What it is not: Anthropic says plainly, **\"Thinking doesn't add facts.\"** If the price list isn't in the context, more thinking won't produce the right price.\n\nThe cost: both providers bill thinking or reasoning tokens **as output tokens**, whether or not you see them, and the extra work takes time."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's chats use 3,000 input and 500 output tokens, $13.20 a month at $2 and $10 per million. If thinking adds **1,000** tokens per chat, billed as output, what is the new monthly cost? (1,200 chats.)",
+   "answer": 25.2,
+   "unit": "dollars a month",
+   "tolerance": 0.05,
+   "hint": "Extra output: 1,200 × 1,000 = 1.2 million tokens at $10 per million. Add that to $13.20.",
+   "explain": "1.2 million × $10 = $12 more, so **$25.20**, nearly double, and every reply is slower too. Worth it only where it measurably helps."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Would a thinking mode be worth testing for each job?",
+   "buckets": [
+    "Worth testing",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "Explaining why a bill came to ₹1,900 against a ₹1,199 quote, line by line from the job card",
+     "bucket": "Worth testing"
+    },
+    {
+     "text": "Telling a customer whether job 4471 is ready",
+     "bucket": "Not needed"
+    },
+    {
+     "text": "Finding a slot that fits two jobs and a courtesy bike request",
+     "bucket": "Worth testing"
+    },
+    {
+     "text": "Saying what time Dwarka opens on Saturday",
+     "bucket": "Not needed"
+    },
+    {
+     "text": "Writing a reply in Hindi",
+     "bucket": "Not needed"
+    }
+   ],
+   "explain": "Multi-step reasoning over several facts can gain from thinking. Looking up one fact, or writing a short reply, doesn't, and paying for it there adds cost and delay for nothing."
+  },
+  {
+   "type": "read",
+   "md": "### Reading photos\nMost current models accept **images**. Customers will send photos: a dashboard warning light, a bill, a scratch on the tank.\n\nThe providers list the limits themselves:\n- Anthropic: the model **might hallucinate or make mistakes** with low-quality, rotated or very small images, and counts are approximate. Its advice is to carefully review the model's reading of images, **especially for high-stakes uses**.\n- OpenAI: models may perform worse on text in **non-Latin alphabets**, and may misread **rotated or upside-down** images.\n\nA bill printed in Devanagari and photographed at an angle at night is exactly the hard case."
+  },
+  {
+   "type": "mcq",
+   "prompt": "At 11 PM Priya sends a blurry photo of a warning light on her Glide's dashboard: *\"Is it safe to ride to office tomorrow?\"* What should Saathi do?",
+   "options": [
+    "Identify the light from the photo and tell her it is safe",
+    "Say what it seems to show, say clearly that it can't judge safety from a photo, and hand it to a person first thing, with a call if she prefers",
+    "Ignore the photo and answer from the text",
+    "Ask her to send a sharper photo and then decide"
+   ],
+   "answer": 1,
+   "explain": "Safety questions always go to a person (AI evaluation, gear 1), and a blurry photo is where image reading is least reliable. Describing without judging, then handing off, is honest and safe."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh asks: *\"Can customers send a photo of their bill and Saathi checks whether we overcharged?\"* Answer him in two or three sentences.",
+   "answer": "One good answer:\n\n> \"It can read a clear photo and point to lines that don't match the job card, but the providers themselves say image reading makes mistakes, especially with blurry or angled photos and Hindi text. So Saathi should compare against the job card in ServiceDesk, which it can read exactly, and pass any dispute to you or Kavya rather than ruling on it. We'd test it on real bill photos before switching it on.\"\n\nCheck yours: did you name the reading risk, use the exact data instead where you can, and keep a person on disputes?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-8-c1",
+   "type": "mcq",
+   "prompt": "Where in a long context are facts easiest for a model to miss?",
+   "options": [
+    "In the middle",
+    "At the start",
+    "At the end",
+    "In the instructions"
+   ],
+   "answer": 0,
+   "explain": "Lost in the Middle: best at the start or end, worse in the middle."
+  },
+  {
+   "id": "llm-8-c2",
+   "type": "mcq",
+   "prompt": "What does a thinking mode not add?",
+   "options": [
+    "Facts",
+    "Steps of reasoning",
+    "Output tokens",
+    "Time"
+   ],
+   "answer": 0,
+   "explain": "\"Thinking doesn't add facts.\" Give it the data."
+  },
+  {
+   "id": "llm-8-c3",
+   "type": "mcq",
+   "prompt": "Thinking or reasoning tokens are billed as…",
+   "options": [
+    "Output tokens",
+    "Free",
+    "Input tokens",
+    "A flat monthly fee"
+   ],
+   "answer": 0,
+   "explain": "Both providers bill them as output, seen or not."
+  },
+  {
+   "id": "llm-8-c4",
+   "type": "mcq",
+   "prompt": "Which photo is hardest for a model to read reliably?",
+   "options": [
+    "A rotated, blurry bill printed in Devanagari",
+    "A clear, upright English receipt",
+    "A sharp photo of a single number",
+    "A screenshot of typed text"
+   ],
+   "answer": 0,
+   "explain": "Low quality, rotation and non-Latin text are listed limits."
+  }
+ ],
+ "study": {
+  "intro": "New models offer huge context windows, a thinking mode and photo reading. Each helps in the right place and costs or misleads in the wrong one. This lesson covers context rot and facts lost in the middle, what thinking adds (steps, not facts) and what it costs, and where reading photos goes wrong, so you can tell Arjun and Rakesh when to use each.",
+  "mistakes": "- **Filling the context window because it is there.** Accuracy drops, and you pay every turn.\n- **Burying the key fact in the middle.** Put it near the start or end, or send less.\n- **Expecting thinking to supply missing facts.** It reasons over what it has.\n- **Paying for thinking on simple lookups.** Test it where steps matter.\n- **Trusting a photo reading for safety or money.** Verify, and keep a person on disputes.",
+  "terms": [
+   [
+    "Context window",
+    "All the text a model can reference for a reply, including the reply itself."
+   ],
+   [
+    "Context rot",
+    "Accuracy and recall falling as the context grows."
+   ],
+   [
+    "Lost in the middle",
+    "Models using information at the start or end of a long input better than in the middle."
+   ],
+   [
+    "Thinking or reasoning tokens",
+    "Tokens a model generates to work through a problem before replying, billed as output."
+   ],
+   [
+    "Image input",
+    "Sending a photo or screenshot for the model to read."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Context windows",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "use": "The definition of the context window and context rot."
+   },
+   {
+    "title": "Lost in the Middle: How Language Models Use Long Contexts (TACL, 2024)",
+    "by": "Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni and Liang",
+    "url": "https://aclanthology.org/2024.tacl-1.9/",
+    "use": "The abstract: performance highest at the beginning or end, and worse in the middle."
+   },
+   {
+    "title": "Thinking",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+    "use": "What thinking helps with, \"Thinking doesn't add facts\", and billing as output tokens."
+   },
+   {
+    "title": "Reasoning models",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning",
+    "use": "Reasoning tokens, what they suit, and billing as output tokens."
+   },
+   {
+    "title": "Vision",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "use": "The Limitations section: low-quality, rotated or small images, counting, and reviewing high-stakes readings."
+   },
+   {
+    "title": "Images and vision",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/images-vision",
+    "use": "The Limitations section: non-Latin text and rotation."
+   }
+  ]
+ }
+}

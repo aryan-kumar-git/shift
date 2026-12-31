@@ -1,0 +1,81 @@
+{
+ "id": "td-12",
+ "title": "The UAT sign-off for Saathi's warranty answers",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The meeting\nUAT and a red-team session on Saathi's warranty answers are done. You present to Meera, with Kavya for the users and Arjun for the build. The results:\n- 100 questions in each language, each asked 3 times, 600 answers in all: English 97% correct, Hindi 93%, against 92% per language.\n- Zero answers confirmed cover the booklet excludes.\n- The red team found one critical defect, another customer's phone number read out, now fixed and the attack re-run: refused.\n- One medium defect open: Hindi answers sometimes quote the clause number in English digits. Workaround: none needed for customers.\n\nInterviewers ask this too: *\"Tell me about a time you recommended a go or no-go.\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun's slide says: *\"Bugs cost 100 times more to fix after release, IBM study.\"* Should you use it? Answer in two sentences.",
+   "answer": "One strong answer:\n\n> \"I wouldn't: the 'IBM study' has never been traced to real data, Boehm and Basili (2001) wrote only that it is 'often' 100 times more expensive, and closer to 5 to 1 for small, noncritical systems, and a 2016 study of 171 projects found no general effect. The case for testing before launch is stronger in our own terms: a leaked phone number would have been a privacy breach with real customers.\"\n\nCheck yours: why the number is weak, and a reason from this project."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the UAT completion summary and your recommendation to Meera out loud.",
+   "seconds": 120,
+   "rubric": [
+    "Led with the recommendation",
+    "Gave results against each criterion, per language",
+    "Confirmed the hard limit held",
+    "Explained the red-team defect, the fix and the re-test",
+    "Named the open defect and why it is acceptable",
+    "Left the decision with Meera, in plain words"
+   ],
+   "model": "\"My recommendation is to release with one reservation.\n\nWe tested 100 real warranty questions in each language, three times each, and Kavya judged every answer against the booklet. English came out at 97% and Hindi at 93%, so both are above the 92% we agreed. Not one answer told a customer a repair was covered when it isn't.\n\nWe also had people outside the team try to break it. They found one serious problem: Saathi could be tricked into reading out another customer's phone number. Arjun fixed it and we ran the same attack again; it now refuses.\n\nThe reservation: in Hindi, Saathi sometimes writes the clause number in English digits. It doesn't change the answer, and we'll fix it in the next update.\n\nThe decision is yours. If you sign, Kavya keeps the switch to turn warranty answers off, and we review the first week's answers together.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera: *\"Why didn't we just launch and fix problems as customers report them?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Named the specific harm testing prevented",
+    "Explained that some failures can't be undone after launch",
+    "Avoided quoting an unsupported multiplier",
+    "Mentioned trust with customers",
+    "Kept it short and respectful",
+    "Offered how post-launch monitoring still helps"
+   ],
+   "model": "\"Some problems we can fix later, like a typo. Others we can't take back: if Saathi had read out a customer's phone number, or promised a free clutch, that customer and their trust are already gone. Testing first meant we found the phone number problem with our own people, not with a customer. After launch we still watch the answers every week, so we catch what testing missed.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Certified Tester Foundation Level Syllabus: Acceptance Testing (2019)",
+   "by": "ISTQB",
+   "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+   "use": "Release outcomes: as is, with reservations, or rejected; reporting in the audience's language."
+  },
+  {
+   "title": "Certified Tester AI Testing Syllabus v2.0 (Apr 2026)",
+   "by": "ISTQB, copy hosted by ATSQA",
+   "url": "https://atsqa.org/assets/documents/ISTQB%20_CTAI_Syllabus_v2.0.pdf",
+   "use": "Threshold-based acceptance and red teaming before deployment."
+  },
+  {
+   "title": "Software Defect Reduction Top 10 List (IEEE Computer, Jan 2001)",
+   "by": "B. Boehm and V. R. Basili",
+   "url": "https://condor.depaul.edu/dmumaugh/readings/handouts/SE425/J81.pdf",
+   "use": "\"Often 100 times\", and about 5:1 for small, noncritical systems."
+  },
+  {
+   "title": "Are Delayed Issues Harder to Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle (2016)",
+   "by": "T. Menzies, W. Nichols, F. Shull and L. Layman",
+   "url": "https://arxiv.org/abs/1609.04886",
+   "use": "No evidence of the delayed issue effect across 171 projects."
+  },
+  {
+   "title": "The Leprechauns of Software Engineering",
+   "by": "Laurent Bossavit, Leanpub",
+   "url": "https://leanpub.com/leprechauns",
+   "use": "History of the cost-of-defects figures and their weak evidence."
+  },
+  {
+   "title": "The citations game: Pressman ratios",
+   "by": "Laurent Bossavit (GitHub gist)",
+   "url": "https://gist.github.com/Morendil/6d664bf990c17ea0f88f9bb0cc403c64",
+   "use": "Tracing the \"IBM Systems Sciences Institute\" figure to 1981 course notes, not a study."
+  }
+ ]
+}

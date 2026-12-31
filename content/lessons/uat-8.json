@@ -1,0 +1,177 @@
+{
+ "id": "uat-8",
+ "section": "uat",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Severity, priority and testing after a fix",
+ "resume": "separate severity from priority in triage, and plan confirmation and regression testing after a fix",
+ "cues": [
+  "How do severity and priority differ?",
+  "What does a triage meeting decide?",
+  "How does confirmation testing differ from regression testing?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Two defects: the Pit Stop logo is misspelt on the home screen, launch is tomorrow; and the yearly export for the accountant crashes, used once a year in April. Which should Arjun fix first?",
+   "options": [
+    "The crash, because crashes are always first",
+    "The logo, probably: lower impact on the system but more urgent for tomorrow's launch. Severity and priority are different questions",
+    "Neither",
+    "Whichever is easier"
+   ],
+   "answer": 1,
+   "explain": "Severity is how bad the impact is. Priority is how soon to fix it. They can disagree."
+  },
+  {
+   "type": "read",
+   "md": "### Two separate questions\nThe ISTQB Glossary defines **severity** as **the degree of impact that a defect has** on the development, testing or operation of a system. The Foundation syllabus lists, as separate fields in a defect report, the **severity** and the **priority to fix**.\n\nThe acceptance testing syllabus gives the BA a role here: the business analyst and tester **analyze the priority of the defect from a usage point of view**.\n\nTeams usually call this step **triage** (a common term, not an ISTQB one): for each new report, decide whether it is a real defect, how severe it is, how soon to fix it and who owns it."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which description fits each defect best?",
+   "buckets": [
+    "High severity, high priority",
+    "Low severity, high priority",
+    "High severity, lower priority"
+   ],
+   "items": [
+    {
+     "text": "Fleet bookings are charged the walk-in price, from launch day",
+     "bucket": "High severity, high priority"
+    },
+    {
+     "text": "Pit Stop is misspelt on the launch banner",
+     "bucket": "Low severity, high priority"
+    },
+    {
+     "text": "The yearly accountant export crashes; next needed in April",
+     "bucket": "High severity, lower priority"
+    },
+    {
+     "text": "Saathi confirms warranty cover the booklet excludes",
+     "bucket": "High severity, high priority"
+    }
+   ],
+   "explain": "Usage decides priority: who hits it, how often, and when."
+  },
+  {
+   "type": "read",
+   "md": "### After the fix\nThe syllabus separates two kinds of change-related testing:\n- **Confirmation testing** confirms that **an original defect has been successfully fixed**. Run the test case that failed.\n- **Regression testing** confirms that **no adverse consequences have been caused by a change**, including a fix.\n\nThe syllabus lists defect statuses such as **open**, **deferred**, **duplicate**, **waiting to be fixed**, **awaiting confirmation testing**, **re-opened**, **closed** and **rejected**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun fixes the 10-bike limit. Which testing does the fix need?",
+   "options": [
+    "Only re-run TC-041",
+    "Re-run TC-041 to confirm the fix, and regression tests around booking, such as 2 and 11 bikes, walk-in bookings and prices",
+    "None, the developer checked it",
+    "The whole UAT from scratch, always"
+   ],
+   "answer": 1,
+   "explain": "Confirm the fix, then check nothing nearby broke. Choose the regression set by risk."
+  },
+  {
+   "type": "reveal",
+   "prompt": "In triage, an advisor reports: \"Saathi should also answer questions about tyre brands.\" Is it a defect? What happens to it?",
+   "answer": "One good answer:\n\n> **Not a defect.** No requirement or acceptance criterion says Saathi answers tyre-brand questions, so the system is behaving as specified.\n> **Action:** record it as a **change request**, give it to Meera to prioritise for a later release, and close the defect report as rejected with a link to the request.\n\nCheck yours: tested against the agreed criteria, and the idea kept, not lost."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-8-c1",
+   "type": "mcq",
+   "prompt": "Severity is…",
+   "options": [
+    "The degree of impact a defect has",
+    "How soon to fix it",
+    "Who found it",
+    "The defect's age"
+   ],
+   "answer": 0,
+   "explain": "Priority is how soon to fix."
+  },
+  {
+   "id": "uat-8-c2",
+   "type": "mcq",
+   "prompt": "Confirmation testing checks…",
+   "options": [
+    "That the original defect has been fixed",
+    "That nothing else broke",
+    "Performance",
+    "Usability"
+   ],
+   "answer": 0,
+   "explain": "Also called retesting."
+  },
+  {
+   "id": "uat-8-c3",
+   "type": "mcq",
+   "prompt": "Regression testing checks…",
+   "options": [
+    "That a change caused no adverse consequences",
+    "That the defect report is complete",
+    "Only the fixed test case",
+    "The contract"
+   ],
+   "answer": 0,
+   "explain": "Including a confirmed fix."
+  },
+  {
+   "id": "uat-8-c4",
+   "type": "mcq",
+   "prompt": "In UAT, the BA and tester analyse defect priority from…",
+   "options": [
+    "A usage point of view",
+    "The code's complexity",
+    "The developer's schedule",
+    "Alphabetical order"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AcT."
+  }
+ ],
+ "study": {
+  "intro": "A misspelt logo before launch and a yearly export that crashes raise a question: what gets fixed first? This lesson separates severity (impact) from priority (how soon), shows how triage decides each report's fate, including reports that are really change requests, and how confirmation testing and regression testing differ after a fix.",
+  "mistakes": "- **Treating severity as priority.** Ask both.\n- **Priority by who shouts loudest.** Use usage and timing.\n- **Closing after the developer's check.** Run confirmation testing.\n- **Skipping regression.** Fixes break neighbours.\n- **Calling every wish a defect.** Some are change requests.",
+  "terms": [
+   [
+    "Severity",
+    "The degree of impact a defect has."
+   ],
+   [
+    "Priority",
+    "The importance of fixing a defect, set against agreed criteria (CTFL: \"priority to fix\")."
+   ],
+   [
+    "Confirmation testing",
+    "Testing that confirms a defect has been fixed. Also called retesting."
+   ],
+   [
+    "Regression testing",
+    "Testing to detect whether defects have been introduced or uncovered in unchanged areas of the software."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of severity, confirmation testing and regression testing."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Severity and priority to fix as separate defect report fields; defect statuses; confirmation versus regression testing."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus: Acceptance Testing (2019)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+    "use": "BA and tester analyse defect priority from a usage point of view."
+   }
+  ]
+ }
+}

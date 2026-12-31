@@ -1,0 +1,192 @@
+{
+ "id": "req-5",
+ "section": "req",
+ "gear": 2,
+ "minutes": 12,
+ "title": "BRD or PRD",
+ "resume": "tell a BRD from a PRD, choose which one a piece of work needs, and outline either one",
+ "cues": [
+  "What does a BRD usually explain?",
+  "What does a PRD usually describe?",
+  "Is there an official template for either?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera needs approval from the dealership owner to spend on online booking. Arjun needs to know exactly what to build. Should one document do both jobs?",
+   "options": [
+    "Yes, always one document",
+    "Often two views: a business case for why and what is in scope (a BRD), and product detail for what it does and how success is measured (a PRD)",
+    "No documents at all",
+    "Only a slide deck"
+   ],
+   "answer": 1,
+   "explain": "Different readers, different questions. Many teams use two documents; small teams may combine them with clear sections."
+  },
+  {
+   "type": "read",
+   "md": "### No single official template\nNo one template is official. The BABOK Guide classifies **requirements**, not documents. ISO/IEC/IEEE 29148:2018 gives an example outline for a \"business requirements specification\" (BRS), but most BRD and PRD templates in use come from companies and training firms. As one analyst points out, in everyday use a \"BRD\" holds project-level, often detailed requirements, which is very different from BABOK's \"business requirements\".\n\nTypically:\n- A **BRD** (business requirements document) explains **why** the business needs a change: objectives, background, scope, stakeholders, constraints, functionality requirements, and often a cost-benefit analysis. HubSpot's example lists those sections.\n- A **PRD** (product requirements document) describes **what the product will do, for whom, and how success is measured**. Atlassian's example includes goals, assumptions, user stories, design, questions, and a section on **what we're not doing**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "More likely in the BRD or the PRD for online booking?",
+   "buckets": [
+    "BRD",
+    "PRD"
+   ],
+   "items": [
+    {
+     "text": "Calls about job status cost the desk about 25 hours a month",
+     "bucket": "BRD"
+    },
+    {
+     "text": "User story: as a customer, I want to pick a slot from free times",
+     "bucket": "PRD"
+    },
+    {
+     "text": "In scope: Dwarka branch only; out of scope: payments",
+     "bucket": "BRD"
+    },
+    {
+     "text": "Success metric: 40% of periodic bookings online in three months",
+     "bucket": "PRD"
+    },
+    {
+     "text": "Stakeholders: Meera, Kavya, Rakesh, the dealership owner",
+     "bucket": "BRD"
+    },
+    {
+     "text": "Not doing: rescheduling by voice call",
+     "bucket": "PRD"
+    }
+   ],
+   "explain": "The BRD argues for the change and bounds it; the PRD specifies the product. Some items, like success metrics, can appear in both."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which PRD section most often prevents scope creep?",
+   "options": [
+    "Background",
+    "\"What we're not doing\" (out of scope)",
+    "Team members",
+    "Release date"
+   ],
+   "answer": 1,
+   "explain": "Writing down what you are not doing ends arguments before they start."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Outline the PRD for online booking in five headings, with one line under each.",
+   "answer": "One good outline:\n\n> **Goal:** customers book periodic services online, cutting desk calls.\n> **Users:** individual customers and fleet managers, in English and Hindi.\n> **Stories:** pick a slot; get a confirmation; get a reminder; cancel or move a booking.\n> **Success metrics:** 40% of periodic bookings online in three months; no double bookings.\n> **Not doing:** payments, voice booking, other branches.\n\nCheck yours: who, what, how success is measured, and what is out."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-5-c1",
+   "type": "mcq",
+   "prompt": "A BRD mainly explains…",
+   "options": [
+    "Why the business needs the change, and its scope",
+    "The database schema",
+    "The test scripts",
+    "The colour palette"
+   ],
+   "answer": 0,
+   "explain": "Objectives, background, scope, stakeholders."
+  },
+  {
+   "id": "req-5-c2",
+   "type": "mcq",
+   "prompt": "A PRD mainly describes…",
+   "options": [
+    "What the product does, for whom, and how success is measured",
+    "The company's history",
+    "Only the budget",
+    "Only the risks"
+   ],
+   "answer": 0,
+   "explain": "Goals, stories, design, out of scope."
+  },
+  {
+   "id": "req-5-c3",
+   "type": "mcq",
+   "prompt": "Is there one official BRD template that everyone uses?",
+   "options": [
+    "No; most templates come from companies and training firms",
+    "Yes, every BRD must follow ISO",
+    "Yes, in the BABOK Guide",
+    "Yes, from the Scrum Guide"
+   ],
+   "answer": 0,
+   "explain": "BABOK classifies requirements, not documents. ISO 29148 offers an example BRS outline, not a required BRD template."
+  },
+  {
+   "id": "req-5-c4",
+   "type": "mcq",
+   "prompt": "Which section stops scope creep?",
+   "options": [
+    "What we're not doing",
+    "Background",
+    "Glossary",
+    "Version history"
+   ],
+   "answer": 0,
+   "explain": "Out of scope, written down."
+  }
+ ],
+ "study": {
+  "intro": "Meera needs the owner's approval to spend, and Arjun needs to know what to build. This lesson explains what a BRD usually covers (why, scope, stakeholders), what a PRD usually covers (what the product does, for whom, and how success is measured), why no single template is official, and how an out-of-scope section prevents scope creep.",
+  "mistakes": "- **Calling a template \"the standard\".** No single one is.\n- **A BRD with no measurable objective.** Add one.\n- **A PRD with no out-of-scope list.** Write it.\n- **One document for every reader.** Shape it to who decides.\n- **Copying a vendor template whole.** Keep what helps.",
+  "terms": [
+   [
+    "BRD",
+    "Business requirements document: why the change, its scope and stakeholders."
+   ],
+   [
+    "PRD",
+    "Product requirements document: what the product does, for whom, and how success is measured."
+   ],
+   [
+    "Scope",
+    "What a project includes and excludes."
+   ],
+   [
+    "Out of scope",
+    "What the team agrees not to do."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What's in a BABOK Name?",
+    "by": "Dan Tasker, Modern Analyst",
+    "url": "https://modernanalyst.com/Resources/Articles/tabid/115/ID/5733/Whats-in-a-BABOK-Name.aspx",
+    "use": "In everyday use a BRD holds project-level, often detailed requirements, very different from BABOK's \"business requirements\"."
+   },
+   {
+    "title": "ISO/IEC/IEEE 29148:2018, clauses 8.2 and 9.3 (business requirements specification)",
+    "by": "ISO/IEC/IEEE (table of contents checked, 31 Dec 2026)",
+    "url": "https://standards.ieee.org/ieee/29148/6937/",
+    "use": "ISO gives an example BRS outline; it does not mandate a BRD template."
+   },
+   {
+    "title": "The Business Requirement Document: What It Is and How to Write It (vendor example)",
+    "by": "HubSpot (updated Jul 2026)",
+    "url": "https://blog.hubspot.com/marketing/business-requirement-document",
+    "use": "BRD sections: objectives, background, scope, stakeholders, constraints, cost-benefit."
+   },
+   {
+    "title": "How to create a product requirements document (PRD) (vendor example)",
+    "by": "Atlassian",
+    "url": "https://www.atlassian.com/agile/product-management/requirements",
+    "use": "PRD sections: goals, assumptions, user stories, design, questions, what we're not doing."
+   },
+   {
+    "title": "The Only PRD Template You Need (vendor example)",
+    "by": "Product School (updated Nov 2025)",
+    "url": "https://www.productschool.com/blog/product-strategy/product-template-requirements-document-prd",
+    "use": "PRD sections including success metrics and features out."
+   }
+  ]
+ }
+}

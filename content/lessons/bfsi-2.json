@@ -1,0 +1,229 @@
+{
+ "id": "bfsi-2",
+ "section": "bfsi",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Who lends",
+ "resume": "tell banks and NBFC layers apart, explain co-lending, and list what the digital lending rules mean for Pit Stop as an LSP",
+ "cues": [
+  "Which four layers does RBI sort NBFCs into, and where does the Upper Layer start?",
+  "How much of each co-lent loan must each lender keep?",
+  "What makes Pit Stop a lending service provider, and how must the money flow?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"Sahaj gives the loans. Saathi only shows the offer and sends riders to Sahaj's app. So RBI's lending rules don't touch us, right?\"* What is the best answer?",
+   "options": [
+    "Right, only the lender is covered by RBI rules",
+    "Not quite: by doing part of Sahaj's digital lending, Pit Stop becomes Sahaj's lending service provider, so the digital lending rules shape what Saathi may do",
+    "Right, as long as Saathi never mentions interest",
+    "Only if Pit Stop lends its own money"
+   ],
+   "answer": 1,
+   "explain": "RBI's digital lending rules cover the lender and the agents who carry out its digital lending functions. Showing the offer and sending riders to apply is such a function."
+  },
+  {
+   "type": "read",
+   "md": "### Banks and NBFCs\nA rider can borrow from a **bank** or from a **non-banking financial company (NBFC)**. RBI regulates both. In November 2025 it consolidated its rulebook into **Master Directions for each type of lender**, so commercial banks, small finance banks and NBFCs each have their own set.\n\nFor two-wheelers, NBFCs matter most. CRIF's August 2026 report (data as of June 2026) says **\"NBFCs hold the majority share in Two-Wheelers and CVL (65–70%)\"**. **Sahaj Finance**, Pit Stop's partner in this course, is a fictional NBFC in the Middle Layer."
+  },
+  {
+   "type": "read",
+   "md": "### Scale-based regulation\nRBI says the **\"Regulatory structure for NBFCs shall comprise of four layers based on their size, activity and perceived riskiness.\"** As of December 2026 (directions updated 1 July 2026):\n- **Base Layer**: non-deposit-taking NBFCs **\"below the asset size of ₹1,000 crore\"**, plus some types such as P2P platforms and account aggregators.\n- **Middle Layer**: **all deposit-taking NBFCs**, and non-deposit-taking NBFCs with **\"asset size of ₹1,000 crore and above\"**, plus some types such as housing finance companies.\n- **Upper Layer**: **\"NBFCs having asset size of ₹1,00,000 crore and above as per the latest audited balance sheet\"**. It is now a plain asset-size test, and RBI identifies these NBFCs each year.\n- **Top Layer**: **\"The Top Layer will ideally remain empty.\"**\n\nThe higher the layer, the stricter the rules."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which layer is each NBFC in?",
+   "buckets": [
+    "Base",
+    "Middle",
+    "Upper"
+   ],
+   "items": [
+    {
+     "text": "A non-deposit-taking NBFC with ₹600 crore of assets",
+     "bucket": "Base"
+    },
+    {
+     "text": "Sahaj: non-deposit-taking, ₹4,000 crore of assets",
+     "bucket": "Middle"
+    },
+    {
+     "text": "A deposit-taking NBFC with ₹300 crore of assets",
+     "bucket": "Middle"
+    },
+    {
+     "text": "An NBFC with ₹1,20,000 crore of assets on its latest audited balance sheet",
+     "bucket": "Upper"
+    }
+   ],
+   "explain": "Size decides most of it, but taking deposits puts an NBFC in at least the Middle Layer, however small."
+  },
+  {
+   "type": "read",
+   "md": "### Co-lending\nIn **co-lending**, two regulated lenders, often a bank and an NBFC, fund the same loans together. RBI's *Co-Lending Arrangements Directions, 2025* **\"shall come into force from January 1, 2026\"**:\n- **\"Each RE under a CLA shall be required to retain a minimum 10 per cent share of the individual loans in its books.\"** (RE: regulated entity. CLA: co-lending arrangement.)\n- **\"Originating RE may provide default loss guarantee up to five per cent of loans outstanding\"** under the arrangement.\n- The borrower pays **\"the blended interest rate\"**.\n\nThey cover commercial banks (other than small finance banks, local area banks and regional rural banks), all-India financial institutions and NBFCs, including housing finance companies. As of December 2026 this is the current rule."
+  },
+  {
+   "type": "number",
+   "prompt": "Sahaj co-lends a rider's **₹24,000** repair loan with a bank. What is the **smallest** amount of that loan Sahaj must keep in its own books?",
+   "answer": 2400,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "Each lender keeps at least 10% of each individual loan.",
+   "explain": "**₹2,400**, 10% of ₹24,000. The bank must keep at least 10% too. The rule is per loan, so neither lender can hand the other the whole of any one loan."
+  },
+  {
+   "type": "read",
+   "md": "### Digital lending: RE, LSP, DLA\nRBI's *Digital Lending Directions, 2025* (8 May 2025, replacing the 2022 guidelines) set the rules quoted here and use three roles:\n- **Regulated entity (RE)**: the lender, here Sahaj.\n- **Lending service provider (LSP)**: **\"An agent of a RE (including another RE) who carries out one or more of RE's digital lending functions, or part thereof\"**. Saathi showing the offer and sending riders to apply makes **Pit Stop an LSP**.\n- **Digital lending app (DLA)**: **\"Mobile and/or web-based applications\"**, here Sahaj's app.\n\nWhat this means for the money:\n- Disbursement **\"shall always be made into the bank account of the borrower\"**.\n- Repayment goes **\"directly in the RE's bank account without any pass-through account/ pool account\"**.\n- The borrower gets **\"an explicit option to exit a digital loan by paying the principal and the proportionate APR\"**. For banks, the board sets this cooling-off period, **\"not being less than one day\"**.\n- Any default loss guarantee **\"shall not exceed five per cent\"** of the amount disbursed from that portfolio.\n\nAs of December 2026, after the November 2025 consolidation, these rules sit for banks in Chapter III of the *Commercial Banks – Credit Facilities Directions, 2025*, which is where the one-day minimum is quoted from. Sahaj, an NBFC, has its own parallel set: check it. How riders' data is handled (DPDP) is covered in gear 2.\n\n> **Course guidance:** this is not legal advice. Before a rule goes into Saathi's requirements, check how it applies with Sahaj's compliance team, including how the repair bill is paid to Pit Stop."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does each design for the Sahaj repair loan fit the digital lending rules, or break them?",
+   "buckets": [
+    "Fits the rules",
+    "Breaks the rules"
+   ],
+   "items": [
+    {
+     "text": "The rider repays each EMI straight into Sahaj's bank account",
+     "bucket": "Fits the rules"
+    },
+    {
+     "text": "EMIs are collected into a Pit Stop pool account and sent on to Sahaj each month",
+     "bucket": "Breaks the rules"
+    },
+    {
+     "text": "In the cooling-off period the rider can exit by repaying the principal and the proportionate APR",
+     "bucket": "Fits the rules"
+    },
+    {
+     "text": "Pit Stop gives Sahaj a default loss guarantee covering 10% of the amount disbursed",
+     "bucket": "Breaks the rules"
+    },
+    {
+     "text": "Saathi shows the offer and links to Sahaj's app to apply",
+     "bucket": "Fits the rules"
+    }
+   ],
+   "explain": "Money moves between the rider's and Sahaj's bank accounts with no pool account in between, the rider can exit early, and a default loss guarantee is capped at 5%."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya asks for the three digital lending checks you would raise before Saathi shows its first loan offer. Write them.",
+   "answer": "One good list:\n\n1. **Money flow**: EMIs go straight from the rider's bank account to Sahaj's, never through a Pit Stop account.\n2. **KFS and exit**: the rider sees the KFS before signing, and Sahaj's app offers the cooling-off exit (principal plus proportionate APR).\n3. **Pit Stop's role**: Sahaj records Pit Stop as its LSP, and compliance confirms what Saathi may and may not say.\n\nCheck yours: each check names a rule, not just \"make it compliant\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-2-c1",
+   "type": "mcq",
+   "prompt": "An NBFC enters the Upper Layer at…",
+   "options": [
+    "₹1,00,000 crore of assets and above",
+    "₹1,000 crore of assets and above",
+    "Any amount, if it takes deposits",
+    "A score set by RBI each year"
+   ],
+   "answer": 0,
+   "explain": "As per the latest audited balance sheet, under the directions updated 1 Jul 2026."
+  },
+  {
+   "id": "bfsi-2-c2",
+   "type": "number",
+   "prompt": "Under the Co-Lending Arrangements Directions, 2025, what minimum share of each loan must each lender keep, in percent?",
+   "answer": 10,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "From 1 Jan 2026."
+  },
+  {
+   "id": "bfsi-2-c3",
+   "type": "mcq",
+   "prompt": "A lending service provider is…",
+   "options": [
+    "An agent of a lender that carries out some of its digital lending functions",
+    "Any NBFC",
+    "The borrower's bank",
+    "A credit bureau"
+   ],
+   "answer": 0,
+   "explain": "Pit Stop, through Saathi, for Sahaj."
+  },
+  {
+   "id": "bfsi-2-c4",
+   "type": "mcq",
+   "prompt": "Digital loan repayments must go…",
+   "options": [
+    "Directly into the lender's bank account, with no pool account",
+    "Through the LSP's account",
+    "In cash to the LSP",
+    "Into an escrow run by the app"
+   ],
+   "answer": 0,
+   "explain": "No pass-through or pool account."
+  }
+ ],
+ "study": {
+  "intro": "Pit Stop plans to show Sahaj Finance's repair loans through Saathi. This lesson covers who lends in India: banks and NBFCs, RBI's four scale-based layers for NBFCs and the ₹1,00,000 crore Upper Layer line, co-lending with its 10% retention, and why showing Sahaj's offer makes Pit Stop a lending service provider under the digital lending rules.",
+  "mistakes": "- **\"Only the lender is regulated\".** An LSP is covered too.\n- **Old layer tests.** The Upper Layer is now a plain ₹1,00,000 crore line.\n- **Pool accounts.** Repayments go straight to the lender.\n- **Forgetting the exit option.** Riders can leave in the cooling-off period.\n- **Citing 2022 guidelines.** Use the 2025 directions.",
+  "terms": [
+   [
+    "NBFC",
+    "Non-banking financial company: a lender regulated by RBI that is not a bank."
+   ],
+   [
+    "Scale-based regulation",
+    "RBI's Base, Middle, Upper and Top layers for NBFCs."
+   ],
+   [
+    "Co-lending",
+    "Two regulated lenders funding the same loans, each keeping at least 10%."
+   ],
+   [
+    "Regulated entity (RE)",
+    "The RBI-regulated lender, here Sahaj."
+   ],
+   [
+    "Lending service provider (LSP)",
+    "An agent that carries out some of a lender's digital lending functions."
+   ],
+   [
+    "Digital lending app (DLA)",
+    "The mobile or web app through which a digital loan is offered."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Reserve Bank of India (NBFCs – Registration, Exemptions and Framework for Scale Based Regulation) Directions, 2025 (updated as on 1 Jul 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12965",
+    "use": "Four layers; Base and Middle Layer tests; Upper Layer at ₹1,00,000 crore; Top Layer ideally empty."
+   },
+   {
+    "title": "Reserve Bank of India (Co-Lending Arrangements) Directions, 2025 (6 Aug 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12888&Mode=0",
+    "use": "Co-lending from 1 Jan 2026: 10% retention each, default loss guarantee up to 5%, blended rate."
+   },
+   {
+    "title": "Reserve Bank of India (Digital Lending) Directions, 2025, RBI/2025-26/36 (8 May 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848",
+    "use": "LSP and DLA definitions; disbursement and repayment without a pool account; exit option; 5% DLG cap."
+   },
+   {
+    "title": "Reserve Bank of India (Commercial Banks – Credit Facilities) Directions, 2025, Chapter III (updated as on 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+    "use": "Digital lending rules for banks in Chapter III; cooling-off period not less than one day."
+   },
+   {
+    "title": "Wheels & Ambition: wheels finance report, August 2026 (data as of Jun 2026)",
+    "by": "CRIF Credit Information Services",
+    "url": "https://www.crifscore.com/media/7384/wheels-finance-report-august-2026.pdf",
+    "use": "NBFCs hold 65–70% of two-wheeler loans."
+   }
+  ]
+ }
+}

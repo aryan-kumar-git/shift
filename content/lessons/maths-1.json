@@ -1,0 +1,158 @@
+{
+ "id": "maths-1",
+ "section": "maths",
+ "gear": 1,
+ "title": "Percent change: the number in every report",
+ "minutes": 12,
+ "resume": "calculate percent change correctly, reverse it, and spot the up-and-down trap",
+ "cues": [
+  "What do you divide by in percent change, and why?",
+  "Why doesn't a 20% fall and then a 20% rise get you back to the start?",
+  "How do you undo a percent change to find the original number?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop Dwarka sold **1,200** scooters in Q1 and **950** in Q2. The manager says sales fell **25%**. Is she right?",
+   "options": [
+    "Yes: 1,200 − 950 = 250, which is about 25%",
+    "No: sales fell about 20.8%",
+    "No: sales fell about 26.3%",
+    "You can't tell without Q3"
+   ],
+   "answer": 1,
+   "explain": "The fall is 250 scooters. Compared with where you **started** (1,200), that is 250 ÷ 1,200 = 0.208, so **20.8%**. The 26.3% comes from dividing by the new number (250 ÷ 950), which is the most common mistake."
+  },
+  {
+   "type": "read",
+   "md": "### The one formula\n> Percent change = (new − old) ÷ old × 100\n\nAlways divide by the **starting** value, the number you are changing *from*.\n\n| | Q1 (old) | Q2 (new) |\n|---|---|---|\n| Scooters | 1,200 | 950 |\n\n1. Change: 950 − 1,200 = **−250**\n2. Divide by the old value: −250 ÷ 1,200 = **−0.2083**\n3. Times 100: **−20.8%**, a fall of 20.8%\n\nA minus sign means a fall. Say it in words: \"sales fell 20.8%\"."
+  },
+  {
+   "type": "number",
+   "prompt": "Leads at a dealer went from **640** to **800**. What is the percent change?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "Change = 800 − 640. Divide that by the starting value.",
+   "explain": "(800 − 640) ÷ 640 = 160 ÷ 640 = 0.25, so **+25%**."
+  },
+  {
+   "type": "number",
+   "prompt": "Monthly service revenue fell from **₹4,50,000** to **₹3,60,000**. What is the percent change? Use a minus sign for a fall.",
+   "answer": -20,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "(new − old) ÷ old. The answer is negative.",
+   "explain": "(3,60,000 − 4,50,000) ÷ 4,50,000 = −90,000 ÷ 4,50,000 = **−20%**."
+  },
+  {
+   "type": "read",
+   "md": "### The up-and-down trap\nA fall and a rise of the same percent **don't cancel out**, because the second percent is taken from a different starting point.\n\n| Step | Value |\n|---|---|\n| Start | 100 |\n| Fall 20% | 80 |\n| Rise 20% (of 80) | 96 |\n\nTo get from 80 back to 100 you need **+25%** (20 ÷ 80). Multiply the factors to combine changes: 0.8 × 1.2 = 0.96, which is 4% below the start."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A model's price was cut **10%** in October and raised **10%** in December. Compared with September, the price now is:",
+   "options": [
+    "The same",
+    "1% lower",
+    "1% higher",
+    "10% higher"
+   ],
+   "answer": 1,
+   "explain": "Multiply the factors: 0.9 × 1.1 = **0.99**, so 1% lower than September."
+  },
+  {
+   "type": "number",
+   "prompt": "After a **20%** drop, monthly sales are **800**. What were they before the drop?",
+   "answer": 1000,
+   "tolerance": 0.5,
+   "hint": "800 is 80% of the old value. Divide, don't multiply.",
+   "explain": "800 = old × 0.8, so old = 800 ÷ 0.8 = **1,000**. A common wrong answer is 800 × 1.2 = 960."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain to a new colleague, in one or two sentences, why dividing by the **new** number gives the wrong percent change.",
+   "answer": "Percent change measures how big the change is **compared with where you started**. The starting value is the base everyone is comparing against, so it goes on the bottom. Dividing by the new number answers a different question: how big the change is compared with where you ended up."
+  }
+ ],
+ "cards": [
+  {
+   "id": "maths-1-c1",
+   "type": "number",
+   "prompt": "Sales went from **2,000** to **2,300**. Percent change?",
+   "answer": 15,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "300 ÷ 2,000 = 15%."
+  },
+  {
+   "id": "maths-1-c2",
+   "type": "mcq",
+   "prompt": "In percent change, you divide the change by:",
+   "options": [
+    "The starting value",
+    "The ending value",
+    "Whichever is bigger",
+    "The average of the two"
+   ],
+   "answer": 0,
+   "explain": "Always the starting (old) value."
+  },
+  {
+   "id": "maths-1-c3",
+   "type": "number",
+   "prompt": "A price falls **25%**, then rises **25%**. What is the overall percent change?",
+   "answer": -6.25,
+   "unit": "%",
+   "tolerance": 0.01,
+   "explain": "0.75 × 1.25 = 0.9375, so −6.25%."
+  },
+  {
+   "id": "maths-1-c4",
+   "type": "number",
+   "prompt": "After a **10%** rise a bike costs **₹88,000**. What did it cost before, in ₹?",
+   "answer": 80000,
+   "tolerance": 1,
+   "explain": "88,000 ÷ 1.1 = 80,000."
+  }
+ ],
+ "study": {
+  "intro": "Every business review opens with change: revenue up, leads down, cost per sale higher. Interviewers test it in the first five minutes of a case or a SQL round, usually as \"by how much did X change?\". Getting the base wrong is the most common and most visible slip, so this lesson drills the one formula until it is automatic.",
+  "mistakes": "- **Dividing by the new number.** 250 ÷ 950 gives 26.3%; the right base is the starting value, 1,200, giving 20.8%.\n- **Adding percent changes.** −20% then +20% is not 0%. Multiply the factors: 0.8 × 1.2 = 0.96, a 4% fall.\n- **Reversing with the same percent.** If a price rose 25% to ₹1,250, the original is 1,250 ÷ 1.25 = ₹1,000, not 1,250 − 25%.\n- **Dropping the sign in words.** Say \"fell 20.8%\", not \"changed −20.8%\".",
+  "terms": [
+   [
+    "Base",
+    "The starting value you divide by. In percent change it is always the old number."
+   ],
+   [
+    "Growth factor",
+    "1 + the change as a decimal. +20% is 1.2, −20% is 0.8. Multiply factors to combine changes."
+   ],
+   [
+    "Reverse percent",
+    "Finding the original from the new value: original = new ÷ factor."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Percentage increase or decrease (Succeed with maths, Week 6, Section 2)",
+    "by": "The Open University, OpenLearn",
+    "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=115999&section=2",
+    "use": "Read 2.2, does the order of percentage changes matter, and 2.3, calculating original amounts."
+   },
+   {
+    "title": "Solve General Applications of Percent (Prealgebra 2e, 6.2)",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent",
+    "use": "Find Percent Increase and Percent Decrease, Examples 6.23 and 6.24."
+   },
+   {
+    "title": "Statistics for Business, Engineering and Social Sciences I",
+    "by": "IIM Bangalore on SWAYAM (free)",
+    "url": "https://onlinecourses.swayam2.ac.in/imb26_mg195/preview",
+    "use": "Weeks 1 and 2, descriptive statistics. Background for the whole maths section."
+   }
+  ]
+ }
+}

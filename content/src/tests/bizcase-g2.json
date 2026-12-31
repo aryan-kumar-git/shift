@@ -1,0 +1,73 @@
+{
+ "section": "bizcase",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "bizcase-4",
+   "type": "number",
+   "prompt": "One-off **100** thousand rupees, recurring **20** thousand a month. Whole life cost over **12** months, in thousands?",
+   "answer": 340,
+   "unit": "thousand rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-4",
+   "type": "buckets",
+   "prompt": "One-off or recurring?",
+   "buckets": [
+    "One-off",
+    "Recurring"
+   ],
+   "items": [
+    {
+     "text": "Training riders before launch",
+     "bucket": "One-off"
+    },
+    {
+     "text": "Monthly fuel",
+     "bucket": "Recurring"
+    }
+   ]
+  },
+  {
+   "lesson": "bizcase-5",
+   "type": "number",
+   "prompt": "Cost **200** thousand rupees, benefit **250** thousand over the same period. ROI in percent?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-5",
+   "type": "number",
+   "prompt": "Up-front cost **120** thousand rupees, net benefit **10** thousand a month. Payback in months?",
+   "answer": 12,
+   "unit": "months",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-6",
+   "type": "mcq",
+   "prompt": "Which benefit is ready for a benefits register?",
+   "options": [
+    "Fleet downtime from 5 to 3 hours per service by June; owner Kavya",
+    "Happier customers",
+    "Better service",
+    "More efficiency soon"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-6",
+   "type": "mcq",
+   "prompt": "When should a benefit's baseline be measured?",
+   "options": [
+    "At the start, during initiation",
+    "After launch",
+    "Only at the end",
+    "When the target is missed"
+   ],
+   "answer": 0
+  }
+ ]
+}

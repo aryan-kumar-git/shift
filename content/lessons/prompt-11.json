@@ -1,0 +1,177 @@
+{
+ "id": "prompt-11",
+ "section": "prompt",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Improving it without fooling yourself",
+ "resume": "improve a prompt from its failures on a working set, and confirm the gain on a held-out set it was never tuned on",
+ "cues": [
+  "Where do prompt improvements come from?",
+  "Why keep a held-out set you never tune on?",
+  "What do you do with new failures from live chats?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun tweaks the prompt again and again, rerunning the **150 held-back test messages** each time, until all 150 pass. *\"100%. It's perfect.\"* What is wrong with that claim?",
+   "options": [
+    "Nothing, 150 of 150 is perfect",
+    "He tuned on the test set, so its score no longer tells you how the prompt does on messages it hasn't seen",
+    "150 is too many",
+    "He should have used temperature 0"
+   ],
+   "answer": 1,
+   "explain": "A test set only measures what it measures while it stays unseen. Once you tune on it, you need a fresh set to know where you stand."
+  },
+  {
+   "type": "read",
+   "md": "### The improvement loop\nAnthropic's guide to building evaluations draws the loop: **test the prompt against cases, refine the prompt**, and repeat, then **test against held-out evals**. OpenAI's optimisation guide says the same: establish a baseline, change the instructions or context, then **compare the results on held-out examples**.\n\nThis is why the golden set was split in AI evaluation gear 2: **450 working messages** to improve on, **150 held back** to confirm.\n\nWhere do improvements come from? From the failures. Anthropic's 2026 post on evaluations advises that you **read the transcripts** and grades, and that **20 to 50 simple tasks drawn from real failures** is a great start for an evaluation set.\n\nWhy hold back? Neither provider page puts it in one word, but the reason is plain: if you keep adjusting the prompt until the test set passes, you have fitted the prompt to those 150 messages, and their score stops predicting how it does on new ones."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun's tuned prompt scores 150 of 150 on the test set he tuned on. On **100** fresh December messages it gets **88** right. How many **percentage points** lower is the fresh score?",
+   "answer": 12,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "hint": "100% − 88%.",
+   "explain": "**12 points.** The fresh number, 88%, is the honest estimate. The December messages now become the new held-out set, and the old 150 join the working set."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the improvement loop in order.",
+   "items": [
+    "Read the failing transcripts on the working set",
+    "Group the failures by cause",
+    "Change the prompt for one cause at a time",
+    "Rerun the working set and compare with the baseline",
+    "When the changes are done, run the held-out set once to confirm",
+    "Add new failures from live chats to the golden set"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Working set or held-out set?",
+   "buckets": [
+    "Working set",
+    "Held-out set"
+   ],
+   "items": [
+    {
+     "text": "Reading failures to decide what to change",
+     "bucket": "Working set"
+    },
+    {
+     "text": "Rerunning after every small tweak",
+     "bucket": "Working set"
+    },
+    {
+     "text": "The one final check before a release decision",
+     "bucket": "Held-out set"
+    },
+    {
+     "text": "The number you report to Meera as the expected live quality",
+     "bucket": "Held-out set"
+    }
+   ],
+   "explain": "Tune and iterate on the working set. Touch the held-out set rarely, and only to confirm, so its number stays honest."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"100%, it's perfect\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"That 100% is on the 150 messages you tuned against, so it shows the prompt fits those messages, not how it does on new ones. On 100 fresh December messages it gets 88, which is the number I'd give Meera. From now on we iterate on the working set and run the held-out set only once per release.\"\n\nCheck yours: why the number is inflated, the honest number, and the rule going forward."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-11-c1",
+   "type": "mcq",
+   "prompt": "You iterate on a prompt using…",
+   "options": [
+    "The working set",
+    "The held-out set",
+    "Live customers only",
+    "No data"
+   ],
+   "answer": 0,
+   "explain": "Keep the held-out set for confirmation."
+  },
+  {
+   "id": "prompt-11-c2",
+   "type": "mcq",
+   "prompt": "Why can't you tune on the held-out set?",
+   "options": [
+    "Its score would stop predicting quality on new messages",
+    "It is too small to read",
+    "It is illegal",
+    "The model can't read it"
+   ],
+   "answer": 0,
+   "explain": "You'd fit the prompt to those exact messages."
+  },
+  {
+   "id": "prompt-11-c3",
+   "type": "mcq",
+   "prompt": "Prompt improvements should come from…",
+   "options": [
+    "Reading the failing transcripts",
+    "Guessing",
+    "The longest replies",
+    "A bigger model"
+   ],
+   "answer": 0,
+   "explain": "Anthropic: read the transcripts and grades."
+  },
+  {
+   "id": "prompt-11-c4",
+   "type": "number",
+   "prompt": "100% on the tuned set, 91% on fresh messages. Gap in percentage points?",
+   "answer": 9,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "explain": "100 − 91 = **9**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun tuned the prompt until every held-back test message passed, then called it perfect. This lesson covers the improvement loop: read failures on the working set, change one cause at a time, rerun, then confirm once on a held-out set. It shows why tuning on the test set inflates the score, and how live failures keep the golden set current.",
+  "mistakes": "- **Tuning on the test set.** Its score stops meaning anything.\n- **Changing many things at once.** You can't tell which change helped.\n- **Not reading the failures.** Scores say how often, transcripts say why.\n- **A frozen golden set.** Add new live failures.\n- **Reporting the tuned score.** Report the held-out one.",
+  "terms": [
+   [
+    "Working set",
+    "The part of the evaluation set you iterate on."
+   ],
+   [
+    "Held-out set",
+    "The part you keep unseen and use only to confirm."
+   ],
+   [
+    "Overfitting",
+    "Fitting something so closely to known examples that it does worse on new ones."
+   ],
+   [
+    "Transcript",
+    "The full record of an input, the model's output and its grade."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Define success criteria and build evaluations",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+    "use": "The loop: test against cases, refine the prompt, repeat, then test against held-out evals."
+   },
+   {
+    "title": "Model optimization",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+    "use": "Establish a baseline, change the prompt, compare results on held-out examples."
+   },
+   {
+    "title": "Demystifying evals for AI agents (Jan 2026)",
+    "by": "Grace, Hadfield, Olivares and De Jonghe, Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "use": "Read the transcripts and grades; 20 to 50 tasks from real failures; regression and capability evals."
+   }
+  ]
+ }
+}

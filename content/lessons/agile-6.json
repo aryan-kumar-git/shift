@@ -1,0 +1,233 @@
+{
+ "id": "agile-6",
+ "section": "agile",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Prioritising the backlog",
+ "resume": "prioritise a backlog with MoSCoW for scope, WSJF for sequence and Kano for the kind of value",
+ "cues": [
+  "What is the 60% in MoSCoW a share of?",
+  "How is WSJF calculated?",
+  "What is a must-be feature in the Kano model?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera looks at the Saathi backlog for the next release, about five sprints, and says: *\"All of it is a Must.\"* What is the problem?",
+   "options": [
+    "None, because Meera is the sponsor",
+    "If everything is a Must, nothing can give way when work takes longer than estimated. MoSCoW guidance keeps Musts to no more than about 60% of the effort",
+    "MoSCoW allows only three Musts",
+    "Musts should be at least 90% of the items"
+   ],
+   "answer": 1,
+   "explain": "Priorities only help if some items can move. A release made entirely of Musts has no room for surprises."
+  },
+  {
+   "type": "read",
+   "md": "### MoSCoW\nThe Agile Business Consortium's guide to MoSCoW (dated 28 May 2026) sorts requirements for a fixed timeframe into four groups:\n- **Must have**: \"These provide the Minimum Usable SubseT (MUST) of requirements which the project guarantees to deliver.\"\n- **Should have**: \"Important but not vital\".\n- **Could have**: \"Wanted or desirable but less important\".\n- **Won't have this time**: \"These are requirements which the project team has agreed will not be delivered (as part of this timeframe).\"\n\nThe balance it advises is about **effort**, not the number of items: \"typically no more than 60% Must Have effort\" and \"typically around 20% Could Have effort\". The page treats anything other than a Must as, to some degree, contingency: Shoulds and Coulds can give way so the Musts still land."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Kavya's goal for the next release is to **cut \"is my bike ready?\" calls to the desk**. Sort the backlog.",
+   "buckets": [
+    "Must",
+    "Should",
+    "Could",
+    "Won't this time"
+   ],
+   "items": [
+    {
+     "text": "Pick-up status updates: without them, riders keep calling to ask",
+     "bucket": "Must"
+    },
+    {
+     "text": "Booking reminders: important, but riders can still book without them",
+     "bucket": "Should"
+    },
+    {
+     "text": "Monthly fleet report: important to Mr Sethi, but this release's goal is met without it",
+     "bucket": "Should"
+    },
+    {
+     "text": "Hindi replies: wanted, but less important for this goal",
+     "bucket": "Could"
+    },
+    {
+     "text": "Online payment links: Meera has agreed they wait for a later release",
+     "bucket": "Won't this time"
+    }
+   ],
+   "explain": "MoSCoW is judged against the goal of this timeframe. \"Won't\" means agreed not now, not never."
+  },
+  {
+   "type": "read",
+   "md": "### WSJF\n**Weighted Shortest Job First** comes from SAFe, the Scaled Agile Framework (the numbered version is still SAFe 6.0). SAFe says WSJF is \"estimated as the relative cost of delay divided by the relative job duration\", and that it \"uses relative user and business value, time criticality, risk reduction and/or opportunity enablement, and job size.\" The page opens with Don Reinertsen's line: \"If you only quantify one thing, quantify the Cost of Delay.\"\n\n**Cost of delay** is what waiting costs: value lost, a deadline missed, a risk left open. **Job size** is how big the work is; SAFe lists it among the inputs and divides by relative job duration. Both are relative scores, not rupees or days.\n\n**WSJF = cost of delay ÷ job size**\n\n| Item | Cost of delay | Job size | WSJF |\n|---|---|---|---|\n| Pick-up status updates | 20 | 5 | 4 |\n| Booking reminders | 9 | 3 | 3 |\n| Hindi replies | 13 | 13 | 1 |"
+  },
+  {
+   "type": "number",
+   "prompt": "Mr Sethi's fleet contract comes up for renewal next month, so the monthly fleet report is time-critical. Cost of delay **15**, job size **3**. What is its WSJF?",
+   "answer": 5,
+   "unit": "WSJF score",
+   "tolerance": 0,
+   "hint": "Cost of delay divided by job size.",
+   "explain": "**5**: 15 ÷ 3. That is the highest score on the list, so by WSJF it goes ahead of the bigger, more valuable status updates."
+  },
+  {
+   "type": "mcq",
+   "prompt": "By WSJF alone, in what order should the four items go?",
+   "options": [
+    "Status updates, Hindi replies, fleet report, reminders",
+    "Fleet report, status updates, reminders, Hindi replies",
+    "Hindi replies, status updates, reminders, fleet report",
+    "Reminders, fleet report, Hindi replies, status updates"
+   ],
+   "answer": 1,
+   "explain": "Highest WSJF first: 5, 4, 3, 1. A small, urgent job beats a big one, even a valuable one. MoSCoW judged the fleet report against one release goal; WSJF sees the renewal date. When the two disagree, Kavya decides; the scores inform her."
+  },
+  {
+   "type": "read",
+   "md": "### Kano\nKano, Seraku, Takahashi and Tsuji published \"Attractive Quality and Must-Be Quality\" in the *Journal of the Japanese Society for Quality Control* (1984, volume 14, issue 2, pages 147 to 156). They proposed \"two dimensional recognition\" of quality: how fully a feature is there, and how satisfied customers are with it. Their categories include:\n- **Must-be**: expected. Nobody praises it, but its absence makes customers unhappy.\n- **One-dimensional**: the more or better, the more satisfied.\n- **Attractive**: not expected, so nobody misses it, but it delights when it is there.\n\nKano doesn't give you an order. It tells you what kind of value each item carries: get the must-be items right before chasing delight."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which Kano category fits each Saathi feature, for most riders?",
+   "buckets": [
+    "Must-be",
+    "One-dimensional",
+    "Attractive"
+   ],
+   "items": [
+    {
+     "text": "Saathi quotes the same price as Rakesh's list",
+     "bucket": "Must-be"
+    },
+    {
+     "text": "The \"ready\" message never arrives before the bike is actually ready",
+     "bucket": "Must-be"
+    },
+    {
+     "text": "Replies in seconds rather than minutes: the faster, the better",
+     "bucket": "One-dimensional"
+    },
+    {
+     "text": "A reply in Hindi when the rider writes in Hindi",
+     "bucket": "Attractive"
+    },
+    {
+     "text": "A photo of the washed bike with the pick-up message",
+     "bucket": "Attractive"
+    }
+   ],
+   "explain": "A wrong price loses trust however good the rest is. Speed pleases in proportion. Hindi replies and photos delight because riders don't expect them yet."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya asks: *\"MoSCoW, WSJF or Kano: which one do I use?\"* Answer her in three or four lines.",
+   "answer": "One good answer:\n\n> **MoSCoW** to agree what is in and out of this release, with Musts at no more than about 60% of the effort.\n> **WSJF** to decide the sequence: cost of delay over job size puts small, urgent items first.\n> **Kano** to see what kind of value an item carries, so must-be items like correct prices come before delighters like Hindi replies.\n> The order is still yours as Product Owner, because you are accountable for maximizing the value of the product. My job is to bring the evidence behind each score.\n\nCheck yours: a different job for each method, and the decision left with the Product Owner."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-6-c1",
+   "type": "mcq",
+   "prompt": "In MoSCoW, MUST stands for…",
+   "options": [
+    "Minimum Usable SubseT",
+    "Most Urgent Stories Today",
+    "Mandatory Under Statute",
+    "Maximum Useful Scope"
+   ],
+   "answer": 0,
+   "explain": "Agile Business Consortium: what the project guarantees to deliver."
+  },
+  {
+   "id": "agile-6-c2",
+   "type": "number",
+   "prompt": "A release is estimated at 120 points of effort. Following the Agile Business Consortium guidance, at most how many points should be Must have?",
+   "answer": 72,
+   "unit": "points",
+   "tolerance": 0,
+   "explain": "No more than 60% of the effort: 0.6 × 120 = **72**."
+  },
+  {
+   "id": "agile-6-c3",
+   "type": "number",
+   "prompt": "Cost of delay 12, job size 4. What is the WSJF?",
+   "answer": 3,
+   "unit": "WSJF score",
+   "tolerance": 0,
+   "explain": "Cost of delay ÷ job size = **3**."
+  },
+  {
+   "id": "agile-6-c4",
+   "type": "mcq",
+   "prompt": "In the Kano model, a correct price from Rakesh's list is…",
+   "options": [
+    "Must-be quality",
+    "Attractive quality",
+    "One-dimensional quality",
+    "A Won't have"
+   ],
+   "answer": 0,
+   "explain": "Expected: nobody praises it, everybody notices when it is wrong."
+  }
+ ],
+ "study": {
+  "intro": "Meera called the whole Saathi release a Must. This lesson covers three ways to argue about priority: MoSCoW from the Agile Business Consortium (Musts at no more than about 60% of the effort), WSJF from SAFe (cost of delay divided by job size), and the Kano model of 1984 (must-be, one-dimensional and attractive quality).",
+  "mistakes": "- **Everything a Must.** Keep Musts to about 60% of the effort.\n- **Counting items, not effort.** The 60% is a share of effort.\n- **WSJF in rupees or days.** Use relative scores.\n- **Chasing delighters first.** Fix must-be items before attractive ones.\n- **Letting a formula decide.** The Product Owner orders the backlog.",
+  "terms": [
+   [
+    "MoSCoW",
+    "Must, Should, Could and Won't have this time, for a fixed timeframe."
+   ],
+   [
+    "Minimum Usable SubseT",
+    "The Musts: what the project guarantees to deliver."
+   ],
+   [
+    "Cost of delay",
+    "What waiting costs: value, time criticality, risk reduction or opportunity."
+   ],
+   [
+    "WSJF",
+    "Weighted Shortest Job First: cost of delay divided by job size."
+   ],
+   [
+    "Must-be quality",
+    "Kano: expected, and missed only when absent."
+   ],
+   [
+    "Attractive quality",
+    "Kano: unexpected, and delights when present."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What is MoSCoW Prioritization? (2026)",
+    "by": "Agile Business Consortium",
+    "url": "https://www.agilebusiness.org/?p=1907",
+    "use": "MoSCoW definitions; no more than 60% Must Have effort, around 20% Could Have effort."
+   },
+   {
+    "title": "Weighted Shortest Job First",
+    "by": "Scaled Agile, Inc. (SAFe)",
+    "url": "https://framework.scaledagile.com/wsjf",
+    "use": "WSJF as relative cost of delay divided by relative job duration, and its inputs."
+   },
+   {
+    "title": "Attractive Quality and Must-Be Quality (1984)",
+    "by": "Kano, Seraku, Takahashi and Tsuji (Journal of the Japanese Society for Quality Control)",
+    "url": "https://www.jstage.jst.go.jp/article/quality/14/2/14_KJ00002952366/_article/-char/en",
+    "use": "Kano et al. (1984), 14(2): 147 to 156; attractive, must-be and one-dimensional quality."
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "The Product Owner is accountable for maximizing the value of the product."
+   }
+  ]
+ }
+}

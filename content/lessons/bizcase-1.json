@@ -1,0 +1,174 @@
+{
+ "id": "bizcase-1",
+ "section": "bizcase",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Need first, solution second",
+ "resume": "start a business case from a measurable business need and judge every option against it",
+ "cues": [
+  "What should a business case start from?",
+  "What makes a desired outcome useful?",
+  "What happens to an option that doesn't meet the need?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"I want to buy a van and start pick-up and drop. Write me a business case.\"* What should the first section of that business case be about?",
+   "options": [
+    "The van's price",
+    "The business need: what problem or opportunity this addresses, in numbers, before any solution",
+    "The van's colour",
+    "A list of competitors' vans"
+   ],
+   "answer": 1,
+   "explain": "A business case that starts from the solution can only argue for it. Start from the need, then compare ways to meet it."
+  },
+  {
+   "type": "read",
+   "md": "### Why a business case exists\nA business case justifies a course of action. IIBA's BABOK Guide (v3, still current) has a technique for it, \"Business Cases\", and the common structure runs: **the need**, **the desired outcomes**, **the options**, and **a recommendation**.\n\nAn article on IIBA's blog puts the test bluntly: **any solution option that does not satisfy the business needs should be eliminated from consideration**, and you **choose the solution that BEST satisfies those needs**.\n\nSo the need comes first and must be specific enough to judge options against."
+  },
+  {
+   "type": "buckets",
+   "prompt": "A business need, or a solution in disguise?",
+   "buckets": [
+    "Need",
+    "Solution"
+   ],
+   "items": [
+    {
+     "text": "We lose about 30 periodic-service customers a month who say coming in takes too long",
+     "bucket": "Need"
+    },
+    {
+     "text": "We need a van",
+     "bucket": "Solution"
+    },
+    {
+     "text": "Fleet customers want their bikes serviced without a rider off the road for half a day",
+     "bucket": "Need"
+    },
+    {
+     "text": "We need a pick-up app",
+     "bucket": "Solution"
+    },
+    {
+     "text": "Saturday bookings are full by Wednesday and we turn customers away",
+     "bucket": "Need"
+    }
+   ],
+   "explain": "A need describes the problem and its size. A solution names a thing to buy or build."
+  },
+  {
+   "type": "read",
+   "md": "### Desired outcomes\nOutcomes say what will be true if the need is met, **measurably**, and **without naming a solution**, so every option can be judged against them:\n\n> Within six months, win back at least 20 of the 30 customers a month we lose to \"coming in takes too long\", without raising the cost per service above 650 rupees.\n\nNow a van, a delivery partner and longer opening hours can all be compared on the same terms."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which desired outcome is best?",
+   "options": [
+    "Buy a van by March",
+    "Make customers happier",
+    "Within six months, at least 20 more periodic services a month from customers who now say coming in takes too long",
+    "Be the best service centre in Dwarka"
+   ],
+   "answer": 2,
+   "explain": "Measurable, dated and solution-free. \"Buy a van\" is a solution; the others can't be measured."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite Meera's request as a one-line need and a one-line desired outcome.",
+   "answer": "One good pair:\n\n> **Need:** about 30 periodic-service customers a month leave because bringing the bike in takes too long.\n> **Outcome:** within six months, win back at least 20 of them a month, at no more than 650 rupees cost per service.\n\nCheck yours: the problem with a number, and an outcome with a number and a date, with no van in either."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-1-c1",
+   "type": "mcq",
+   "prompt": "A business case should start from…",
+   "options": [
+    "The business need",
+    "The preferred solution",
+    "The budget",
+    "The supplier"
+   ],
+   "answer": 0,
+   "explain": "Then outcomes, options, recommendation."
+  },
+  {
+   "id": "bizcase-1-c2",
+   "type": "mcq",
+   "prompt": "A good desired outcome is…",
+   "options": [
+    "Measurable and solution-free",
+    "A named product",
+    "A feeling",
+    "A list of features"
+   ],
+   "answer": 0,
+   "explain": "So every option can be judged against it."
+  },
+  {
+   "id": "bizcase-1-c3",
+   "type": "mcq",
+   "prompt": "An option that does not satisfy the business need should be…",
+   "options": [
+    "Eliminated from consideration",
+    "Chosen if cheapest",
+    "Kept as a backup",
+    "Rebranded"
+   ],
+   "answer": 0,
+   "explain": "IIBA blog (2019)."
+  },
+  {
+   "id": "bizcase-1-c4",
+   "type": "mcq",
+   "prompt": "\"We need a van\" is…",
+   "options": [
+    "A solution, not a need",
+    "A desired outcome",
+    "A business need",
+    "A risk"
+   ],
+   "answer": 0,
+   "explain": "Ask what problem the van solves."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants a van for pick-up and drop and asks for a business case. This lesson covers why a business case starts from the business need, how to write desired outcomes that are measurable and solution-free, and why an IIBA blog article argues that any option that does not satisfy the need should be eliminated, whatever its appeal.",
+  "mistakes": "- **Starting from the solution.** State the need first.\n- **Needs without numbers.** Size the problem.\n- **Outcomes naming a product.** Keep them solution-free.\n- **Vague outcomes.** Add a number and a date.\n- **Keeping options that miss the need.** Drop them.",
+  "terms": [
+   [
+    "Business case",
+    "A justification for a course of action."
+   ],
+   [
+    "Business need",
+    "The problem or opportunity driving the case, with its size."
+   ],
+   [
+    "Desired outcome",
+    "A measurable, solution-free result the case aims for."
+   ],
+   [
+    "Recommendation",
+    "The option that best meets the need."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+    "use": "BABOK Guide v3 is IIBA's current guide (technique 10.7 \"Business Cases\" is members-only)."
+   },
+   {
+    "title": "Why Defining the Business Need is Critical (2019)",
+    "by": "Michael F. White, CBAP (IIBA blog)",
+    "url": "https://www.iiba.org/business-analysis-blogs/why-defining-the-business-need-is-critical/",
+    "use": "Eliminate options that don't meet the business need; choose the one that best does."
+   }
+  ]
+ }
+}

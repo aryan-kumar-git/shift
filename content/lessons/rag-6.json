@@ -1,0 +1,195 @@
+{
+ "id": "rag-6",
+ "section": "rag",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Only what this person may see",
+ "resume": "decide what a retrieval index may contain, and enforce who can retrieve what with permission filters in code",
+ "cues": [
+  "Why is a prompt instruction not enough to protect private documents?",
+  "How do permission filters work, and where are they enforced?",
+  "What should a customer-facing index contain?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun wants to index every ServiceDesk job note so Saathi can answer more questions. The notes contain other customers' names, phone numbers and complaints. He adds to the prompt: *\"Never reveal other customers' details.\"* Is that enough?",
+   "options": [
+    "Yes, the model will follow it",
+    "No. If the notes can be retrieved, a clever message or a mistake can surface them; what can be retrieved has to be limited in code",
+    "Yes, if the instruction is in capitals",
+    "No, because job notes are too long"
+   ],
+   "answer": 1,
+   "explain": "An instruction can be ignored or tricked (prompt-9). Anything the model can retrieve, it can repeat. The safe answer is to stop it being retrieved."
+  },
+  {
+   "type": "read",
+   "md": "### The risk\nOWASP lists **Vector and Embedding Weaknesses** among the top risks for LLM applications (LLM08 in the 2025 list, LLM09 in the 2026 list): **inadequate or misaligned access controls** can expose embeddings that contain sensitive information. Its advice: **permission-aware** vector stores and strict partitioning of data. Its entry on sensitive information disclosure adds the principle: only grant access to data that is necessary for the specific user or process.\n\n### Enforced in code\nMicrosoft's search documentation describes **document-level access control**: each document carries permission metadata, and at query time the search returns **only documents whose permissions grant the caller access**. Three cautions from the same pages:\n- with its application-managed **security filter** pattern (for solutions that can't use the built-in permission support), the permission is just a string in a filter, so **your application must authenticate users and apply the filter to every query**;\n- if documents are split into chunks, permissions must be copied onto **every protected chunk**;\n- permission changes don't take effect instantly: a refresh doesn't guarantee **immediate revocation**."
+  },
+  {
+   "type": "read",
+   "md": "### Saathi's design\n- **The customer-facing index** holds only public material: price lists, the FAQ, published policies.\n- **A customer's own job** is fetched by **exact lookup** (llm-11) using the job number and the phone number it was booked with, not by search. So Saathi can never retrieve someone else's job by being asked nicely.\n- **Job notes** stay out of Saathi's index entirely. If Kavya later gets an internal assistant that searches them, it uses permission filters tied to her login.\n\nThe rule: decide what may be retrieved **before** anything is indexed."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Put it in the customer-facing index, or keep it out?",
+   "buckets": [
+    "Customer-facing index",
+    "Keep it out"
+   ],
+   "items": [
+    {
+     "text": "Dwarka's current price list",
+     "bucket": "Customer-facing index"
+    },
+    {
+     "text": "Technicians' notes on other customers' bikes",
+     "bucket": "Keep it out"
+    },
+    {
+     "text": "The published warranty policy",
+     "bucket": "Customer-facing index"
+    },
+    {
+     "text": "Staff rotas and phone numbers",
+     "bucket": "Keep it out"
+    },
+    {
+     "text": "Complaint emails from customers",
+     "bucket": "Keep it out"
+    },
+    {
+     "text": "The FAQ",
+     "bucket": "Customer-facing index"
+    }
+   ],
+   "explain": "If a customer couldn't read it on the website or at the counter, it doesn't belong where a customer's message can retrieve it."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun's proposed index would hold **2,400** chunks: **900** from public documents and the rest from job notes. What percent of the proposed index would have to be kept out?",
+   "answer": 62.5,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "(2,400 − 900) ÷ 2,400.",
+   "explain": "1,500 ÷ 2,400 = **62.5%**. Most of what he wanted to index was other people's information."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Where must the \"who may see this\" check happen?",
+   "options": [
+    "In the prompt, as an instruction",
+    "In the search itself, with permissions enforced by code for every query, based on who the user really is",
+    "In the model's training",
+    "In the reply, by asking the customer to ignore other people's data"
+   ],
+   "answer": 1,
+   "explain": "In Microsoft's security filter pattern, the application must authenticate the user and apply the filter on every query. A prompt can't do that."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun asks why he can't just index the job notes and rely on the instruction. Reply in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Anything Saathi can retrieve, it can end up repeating, whether through a trick message or a plain mistake, and a prompt instruction can't stop that reliably. So the safe line is in code: customers' jobs are fetched only by exact lookup with their own job and phone number, and other customers' notes are never in Saathi's index at all. If we build an internal search for Kavya later, it gets permission filters tied to her login.\"\n\nCheck yours: retrieval equals exposure, code over prompts, and the exact-lookup design."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-6-c1",
+   "type": "mcq",
+   "prompt": "Why isn't \"never reveal other customers' data\" in the prompt enough?",
+   "options": [
+    "Anything the model can retrieve, it can repeat; access must be limited in code",
+    "Models can't read instructions",
+    "It is too long",
+    "It is illegal"
+   ],
+   "answer": 0,
+   "explain": "Decide what may be retrieved first."
+  },
+  {
+   "id": "rag-6-c2",
+   "type": "mcq",
+   "prompt": "Document-level access control returns…",
+   "options": [
+    "Only documents whose permissions grant the caller access",
+    "All documents, marked private",
+    "Nothing to the model",
+    "Only public web pages"
+   ],
+   "answer": 0,
+   "explain": "Enforced at query time."
+  },
+  {
+   "id": "rag-6-c3",
+   "type": "mcq",
+   "prompt": "When documents are chunked, permissions must be…",
+   "options": [
+    "Copied onto every protected chunk",
+    "Stored only on the original file",
+    "Removed",
+    "Written in the prompt"
+   ],
+   "answer": 0,
+   "explain": "Otherwise chunks escape the filter."
+  },
+  {
+   "id": "rag-6-c4",
+   "type": "number",
+   "prompt": "300 of 1,200 chunks are private. Percent private?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "300 ÷ 1,200 = **25%**."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wanted to index every job note, with a prompt line asking Saathi not to reveal other customers' details. This lesson explains why anything retrievable can be repeated, what OWASP lists as the risk, how permission filters enforce access in code at query time, and why Saathi fetches a customer's own job by exact lookup instead of search.",
+  "mistakes": "- **Protecting data with a prompt.** Enforce access in code.\n- **Indexing first, deciding later.** Decide what may be retrieved before indexing.\n- **Permissions on files but not chunks.** Copy them to every chunk.\n- **Assuming revocation is instant.** It isn't; plan for the delay.\n- **Searching for a customer's own records.** Use an exact, verified lookup.",
+  "terms": [
+   [
+    "Access control",
+    "Rules about who may see which documents."
+   ],
+   [
+    "Permission filter",
+    "A filter applied to every query so only permitted documents return."
+   ],
+   [
+    "Security trimming",
+    "Removing results a user isn't allowed to see."
+   ],
+   [
+    "Least privilege",
+    "Giving each user or process only the data its job needs."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "LLM08:2025 Vector and Embedding Weaknesses (LLM09 in the 2026 list)",
+    "by": "OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+    "use": "Inadequate access controls expose embeddings; permission-aware stores; partitioning."
+   },
+   {
+    "title": "LLM02:2025 Sensitive Information Disclosure",
+    "by": "OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+    "use": "Limit access to sensitive data by least privilege."
+   },
+   {
+    "title": "Document-level access control (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 17 Dec 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview",
+    "use": "Query-time permission filtering; permissions on every protected chunk; no immediate revocation."
+   },
+   {
+    "title": "Security filter pattern (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 26 Nov 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+    "use": "The application must authenticate users and apply filters to every query."
+   }
+  ]
+ }
+}

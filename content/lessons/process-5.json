@@ -1,0 +1,170 @@
+{
+ "id": "process-5",
+ "section": "process",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Gateways",
+ "resume": "model decisions and parallel work with exclusive, parallel, inclusive and event-based gateways",
+ "cues": [
+  "How many paths does an exclusive gateway take?",
+  "What does a parallel join wait for?",
+  "When do you use an event-based gateway?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "After inspection, a bike either needs extra work or it doesn't. Separately, the wash and the paperwork can happen at the same time. Should both be drawn with the same diamond?",
+   "options": [
+    "Yes, a diamond is a diamond",
+    "No: one is a choice of exactly one path, the other is work running in parallel. BPMN has different gateways for each",
+    "Draw neither",
+    "Use two start events"
+   ],
+   "answer": 1,
+   "explain": "The marker inside the diamond says how paths behave. Getting it wrong changes the process."
+  },
+  {
+   "type": "read",
+   "md": "### Four gateways\nFrom the BPMN 2.0.2 specification:\n- **Exclusive (X)**: **only one of the paths can be taken**. If no condition is true and there is no default path, the process fails, so give it a **default** unless the conditions cover every case.\n- **Parallel (+)**: creates parallel paths **without checking any conditions**. As a join, it **waits for all incoming flows** before continuing.\n- **Inclusive (O)**: every path whose condition is true is taken: **one or more** in a good design. Give it a default path too.\n- **Event-based**: the path depends on **which event happens**, usually a message arriving, not on data."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which gateway fits each situation?",
+   "buckets": [
+    "Exclusive",
+    "Parallel",
+    "Inclusive"
+   ],
+   "items": [
+    {
+     "text": "Extra work needed: yes or no",
+     "bucket": "Exclusive"
+    },
+    {
+     "text": "Wash the bike and prepare the invoice at the same time",
+     "bucket": "Parallel"
+    },
+    {
+     "text": "Notify by SMS, WhatsApp or both, depending on the customer's settings",
+     "bucket": "Inclusive"
+    },
+    {
+     "text": "Under warranty, paid, or goodwill repair",
+     "bucket": "Exclusive"
+    },
+    {
+     "text": "Order parts and book the mechanic, both always",
+     "bucket": "Parallel"
+    }
+   ],
+   "explain": "Exactly one: exclusive. All, always: parallel. Any that apply: inclusive."
+  },
+  {
+   "type": "number",
+   "prompt": "A parallel gateway splits into three tasks: wash (**10** min), invoice (**25** min) and update the service record (**15** min). A parallel join follows. How many minutes after the split does the join let the process continue?",
+   "answer": 25,
+   "unit": "minutes",
+   "tolerance": 0,
+   "hint": "The join waits for all incoming flows.",
+   "explain": "**25 minutes**: the longest path. Speeding up the wash changes nothing; speed up the invoice."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The desk sends a quote for extra work and waits. Either the customer approves, or 2 hours pass. Which gateway?",
+   "options": [
+    "Exclusive, based on data",
+    "Event-based: whichever happens first, the approval message or the 2-hour timer, decides the path",
+    "Parallel",
+    "No gateway"
+   ],
+   "answer": 1,
+   "explain": "An event-based gateway waits for events. The first to occur wins."
+  },
+  {
+   "type": "reveal",
+   "prompt": "The exclusive gateway \"Payment type?\" has paths for cash and UPI only. What is missing, and why does it matter?",
+   "answer": "One good answer:\n\n> **Missing:** a default path, and probably a card path. If a customer pays by card, no condition is true and, per the spec, a runtime exception occurs at that gateway: the process cannot continue.\n> **Fix:** add the card path, and mark one path as the default, such as \"Other: desk handles manually\".\n\nCheck yours: every exclusive gateway needs a path for \"none of the above\", unless its conditions cover every case."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-5-c1",
+   "type": "mcq",
+   "prompt": "An exclusive gateway takes…",
+   "options": [
+    "Exactly one path",
+    "All paths",
+    "One or more paths",
+    "No paths"
+   ],
+   "answer": 0,
+   "explain": "Marker: X."
+  },
+  {
+   "id": "process-5-c2",
+   "type": "mcq",
+   "prompt": "A parallel join…",
+   "options": [
+    "Waits for all incoming flows",
+    "Continues on the first flow",
+    "Checks conditions",
+    "Ends the process"
+   ],
+   "answer": 0,
+   "explain": "Marker: +."
+  },
+  {
+   "id": "process-5-c3",
+   "type": "number",
+   "prompt": "A parallel split into tasks of 8, 20 and 12 minutes, then a parallel join. Minutes until the join continues?",
+   "answer": 20,
+   "unit": "minutes",
+   "tolerance": 0,
+   "explain": "The longest path: **20**."
+  },
+  {
+   "id": "process-5-c4",
+   "type": "mcq",
+   "prompt": "An event-based gateway chooses a path by…",
+   "options": [
+    "Which event occurs first",
+    "Evaluating process data",
+    "Random choice",
+    "Taking all paths"
+   ],
+   "answer": 0,
+   "explain": "Usually a message or timer."
+  }
+ ],
+ "study": {
+  "intro": "A repair decision and parallel work after inspection both look like diamonds on Arjun's map. This lesson covers BPMN's four main gateways: exclusive (exactly one path), parallel (all paths, with a join that waits for all), inclusive (any true path) and event-based (the first event decides), plus why exclusive gateways need a default.",
+  "mistakes": "- **One diamond for everything.** The marker matters.\n- **No default path.** The process can fail.\n- **Exclusive for \"both\".** Use parallel or inclusive.\n- **Speeding the short branch.** The join waits for the longest.\n- **Data gateway for waiting.** Use event-based.",
+  "terms": [
+   [
+    "Exclusive gateway",
+    "Takes exactly one outgoing path."
+   ],
+   [
+    "Parallel gateway",
+    "Splits into all paths; as a join, waits for all."
+   ],
+   [
+    "Inclusive gateway",
+    "Takes every path whose condition is true."
+   ],
+   [
+    "Event-based gateway",
+    "Chooses a path by which event happens first."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Business Process Model and Notation (BPMN) 2.0.2",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+    "use": "Exclusive, parallel, inclusive and event-based gateway behaviour (10.6)."
+   }
+  ]
+ }
+}

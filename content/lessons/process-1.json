@@ -1,0 +1,197 @@
+{
+ "id": "process-1",
+ "section": "process",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Process, procedure and scope",
+ "resume": "define a process and its scope with a SIPOC before mapping any detail",
+ "cues": [
+  "How does ISO 9000 define a process?",
+  "How does a process differ from a procedure?",
+  "What do the five letters of SIPOC stand for?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks you to \"map the service process\". Kavya starts drawing from the moment a mechanic picks up a spanner. Rakesh starts from the customer's phone call. What should you agree first?",
+   "options": [
+    "Which colours to use",
+    "Where the process starts and ends, who it serves and what it produces, before drawing any detail",
+    "Which software to draw in",
+    "Who draws fastest"
+   ],
+   "answer": 1,
+   "explain": "Without an agreed start, end and customer, two people map two different processes."
+  },
+  {
+   "type": "read",
+   "md": "### Process and procedure\nISO 9000 (the 2015 edition, now replaced by a 2026 edition) defines a **process** as a **set of interrelated or interacting activities that use inputs to deliver an intended result**. A **procedure** is the **specified way to carry out an activity or a process**: the agreed \"how\", often but not always written down.\n\nAt Pit Stop Dwarka, \"service a bike\" is one process, from booking to collection. The job card that says exactly how a mechanic does an oil change is a procedure inside it (some call this level a work instruction).\n\nA BA usually maps processes first. Procedures come later, if at all."
+  },
+  {
+   "type": "read",
+   "md": "### SIPOC\nA **SIPOC** is a **high-level** one-page view: **Suppliers, Inputs, Process, Outputs, Customers**. Guides commonly suggest **five to seven** high-level steps for the process column (iSixSigma). ASQ uses a high-level SIPOC (its version adds constraints and measures) to set the context before detailed mapping.\n\n| Suppliers | Inputs | Process | Outputs | Customers |\n|---|---|---|---|---|\n| Customer, parts dealer | Bike, booking, parts, price list | Book, receive, inspect, repair, collect | Serviced bike, invoice, job record | Customer, Meera (reports) |"
+  },
+  {
+   "type": "buckets",
+   "prompt": "In the Pit Stop service SIPOC, is each one an input or an output?",
+   "buckets": [
+    "Input",
+    "Output"
+   ],
+   "items": [
+    {
+     "text": "The customer's bike, as it arrives",
+     "bucket": "Input"
+    },
+    {
+     "text": "The invoice",
+     "bucket": "Output"
+    },
+    {
+     "text": "Spare parts from the dealer",
+     "bucket": "Input"
+    },
+    {
+     "text": "The serviced bike",
+     "bucket": "Output"
+    },
+    {
+     "text": "The completed job record",
+     "bucket": "Output"
+    }
+   ],
+   "explain": "Inputs come in from suppliers. Outputs go to customers, including internal ones like Meera."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the high-level steps of the Pit Stop service process in order.",
+   "items": [
+    "Book the service",
+    "Receive the bike and open a job card",
+    "Inspect and agree the work",
+    "Repair and test",
+    "Invoice and hand over the bike"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the start point, end point and customer for the \"service a bike\" process.",
+   "answer": "One good answer:\n\n> **Starts:** when a customer books a service, by phone, app or walk-in.\n> **Ends:** when the customer has paid and ridden away with the bike, and the job card is closed.\n> **Customer:** the bike owner. Meera is an internal customer of the job records.\n\nCheck yours: an observable trigger, an observable end, and who the output is for."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-1-c1",
+   "type": "mcq",
+   "prompt": "ISO 9000 defines a process as…",
+   "options": [
+    "A set of interrelated activities that use inputs to deliver an intended result",
+    "A written work instruction",
+    "A software system",
+    "A department"
+   ],
+   "answer": 0,
+   "explain": "ISO 9000:2015, 3.4.1."
+  },
+  {
+   "id": "process-1-c2",
+   "type": "mcq",
+   "prompt": "A procedure is…",
+   "options": [
+    "The specified way to carry out an activity or process",
+    "The same as a process",
+    "A list of customers",
+    "A diagram type"
+   ],
+   "answer": 0,
+   "explain": "The agreed \"how\", often written down."
+  },
+  {
+   "id": "process-1-c3",
+   "type": "mcq",
+   "prompt": "SIPOC stands for…",
+   "options": [
+    "Suppliers, Inputs, Process, Outputs, Customers",
+    "Steps, Inputs, People, Outcomes, Costs",
+    "Systems, Interfaces, Processes, Owners, Controls",
+    "Scope, Issues, Plan, Owners, Checks"
+   ],
+   "answer": 0,
+   "explain": "A high-level scoping view."
+  },
+  {
+   "id": "process-1-c4",
+   "type": "mcq",
+   "prompt": "The process column of a SIPOC usually has…",
+   "options": [
+    "Five to seven high-level steps",
+    "Every detailed step",
+    "One step",
+    "Fifty steps"
+   ],
+   "answer": 0,
+   "explain": "Detail comes in the next map."
+  }
+ ],
+ "study": {
+  "intro": "Kavya and Rakesh start mapping Pit Stop's service process from different places. This lesson covers what ISO 9000 means by a process and a procedure, and how a SIPOC (suppliers, inputs, process, outputs, customers) agrees the scope, start, end and customers on one page before anyone maps the detail.",
+  "mistakes": "- **Mapping before scoping.** Agree start and end first.\n- **Confusing process and procedure.** The \"how\" comes later.\n- **Too many SIPOC steps.** Keep it to about five to seven.\n- **Forgetting internal customers.** Reports have readers too.\n- **Vague start points.** Use an observable trigger.",
+  "terms": [
+   [
+    "Process",
+    "Interrelated activities that use inputs to deliver an intended result."
+   ],
+   [
+    "Procedure",
+    "The specified way to carry out an activity or process."
+   ],
+   [
+    "SIPOC",
+    "Suppliers, Inputs, Process, Outputs, Customers: a high-level scoping view."
+   ],
+   [
+    "Process scope",
+    "The agreed start, end and customers of a process."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISO 9000:2015 Quality management systems: Fundamentals and vocabulary (superseded by the 2026 edition)",
+    "by": "ISO, public copy at law.resource.org",
+    "url": "https://law.resource.org/pub/us/cfr/ibr/inc/iso/iso.9000.2015.pdf",
+    "use": "Definition of a process (3.4.1)."
+   },
+   {
+    "title": "BS EN ISO 9000:2026 Quality management: Fundamentals and vocabulary",
+    "by": "BSI Knowledge",
+    "url": "https://knowledge.bsigroup.com/products/quality-management-fundamentals-and-vocabulary-2",
+    "use": "The 2026 edition supersedes ISO 9000:2015."
+   },
+   {
+    "title": "Glossary term: procedure",
+    "by": "NIST (citing ISO 9000:2015, 3.4.5)",
+    "url": "https://www.nist.gov/glossary-term/47981",
+    "use": "Definition of a procedure, from ISO 9000:2015, 3.4.5."
+   },
+   {
+    "title": "SIPOC (Workflow Assessment for Health IT Toolkit)",
+    "by": "US Agency for Healthcare Research and Quality",
+    "url": "https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc",
+    "use": "SIPOC as a high-level flowchart used at the start of a project."
+   },
+   {
+    "title": "Documentation and Process Mapping (2025)",
+    "by": "ASQ",
+    "url": "https://asq.org/-/media/public/wqm/ASQ-WQM25_Document-ProcessMapping.pdf",
+    "use": "A high-level SIPOC sets the context before detailed mapping."
+   },
+   {
+    "title": "Suppliers, inputs, process, output, customers (SIPOC)",
+    "by": "iSixSigma dictionary",
+    "url": "https://www.isixsigma.com/dictionary/suppliers-inputs-process-output-customers-sipoc/",
+    "use": "Describe the process in 5 to 7 high-level steps (secondary)."
+   }
+  ]
+ }
+}

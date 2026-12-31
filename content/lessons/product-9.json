@@ -1,0 +1,221 @@
+{
+ "id": "product-9",
+ "section": "product",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Separating cause from season",
+ "resume": "separate a seasonal pattern from a product fault and confirm the cause by fixing it",
+ "cues": [
+  "Does the pattern of the drop fit the season or a product change?",
+  "Are you comparing festive window with festive window?",
+  "Did the affected segment recover after the fix?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"It is the festive season, everyone is busy. Bookings will come back on their own.\"* The festive window and Arjun's template change both began on 11 October. What is the best reply?",
+   "options": [
+    "Agree, and look again in December",
+    "Both began on 11 October, so the dates alone cannot separate them; check whether the shape of the drop fits the season or the template change",
+    "Undo every change made this year",
+    "Blame the garage across the road"
+   ],
+   "answer": 1,
+   "explain": "When two candidates start together, timing cannot decide. Look at who was hit and who was not."
+  },
+  {
+   "type": "read",
+   "md": "### Two-wheeler demand has a calendar\nSIAM, the manufacturers' body: \"The upcoming festive season typically serves as a demand driver, particularly for Passenger Vehicles and Two-Wheelers\". Its monthly press releases give domestic two-wheeler sales for 2025:\n\n| Month (2025) | Two-wheelers |\n|---|---|\n| June | 15,59,851 |\n| July | 15,67,267 |\n| September | 21,60,889 |\n| October | 22,10,727 |\n| December | 15,41,036 |\n\nThree cautions. The September–October 2025 peak was also lifted by the GST cut on two-wheelers that took effect on 22 September 2025, so it is not pure season. SIAM counts **dispatches to dealers**; FADA counts **retail registrations**. And both measure **sales**. No source checked for this course measures seasonality in **servicing**, so \"servicing also peaks at festivals\" is a hypothesis to test in Pit Stop's own job cards."
+  },
+  {
+   "type": "read",
+   "md": "### Festival dates move\nFADA's window runs from the \"1st day of Navratri to 15 days post Dhanteras due to time lag for vehicle registration\". So it shifts every year:\n\n> \"Festive'26 – 11th Oct'26 – 21st Nov'26\" and \"Festive'25 – 22nd Sep'25 - 02nd Nov'25\"\n\nSIAM noted in 2025 that \"the festive season commenced earlier than last year, beginning from 22nd September with Navratri\". FADA also warns of \"last year's extraordinary base which got amplified by GST 2.0\", its name for the GST rate cuts of 22 September 2025.\n\nSo \"week of 12 October 2026 against week of 12 October 2025\" compares day 2 of a festive window with week 3 of one. Compare festive window with festive window."
+  },
+  {
+   "type": "number",
+   "prompt": "Ignoring the year, how many calendar days later did FADA's festive window start in 2026 (**11 October**) than in 2025 (**22 September**)?",
+   "answer": 19,
+   "unit": "days",
+   "tolerance": 0,
+   "hint": "Days left in September after the 22nd, plus 11.",
+   "explain": "**19 days**: 8 more days in September, then 11 in October. A same-date comparison is out of step by almost three weeks."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which story does each clue fit better?",
+   "buckets": [
+    "Fits a seasonal story",
+    "Fits a product fault"
+   ],
+   "items": [
+    {
+     "text": "Walk-ins rose the same week",
+     "bucket": "Fits a seasonal story"
+    },
+    {
+     "text": "Two-wheeler retail sales usually rise in the festive window",
+     "bucket": "Fits a seasonal story"
+    },
+    {
+     "text": "Only riders on older WhatsApp versions stopped booking",
+     "bucket": "Fits a product fault"
+    },
+    {
+     "text": "Returning riders kept booking at about 60 a week",
+     "bucket": "Fits a product fault"
+    },
+    {
+     "text": "New riders on the current WhatsApp version still see the button and book",
+     "bucket": "Fits a product fault"
+    }
+   ],
+   "explain": "A season shifts demand broadly. A fault hits one path. Here the fall sits on one path: new riders on older versions."
+  },
+  {
+   "type": "read",
+   "md": "### What Arjun found\nOn 11 October Arjun changed the message template that carries Saathi's price answer. On older WhatsApp versions, the **Book now** button in that template stopped showing. Returning riders mostly book by replying to their service reminder, a different message, so they were not affected.\n\nThe season still matters. Walk-ins rose, so the bays looked busy and nobody at the front desk noticed fewer Saathi bookings: the season **hid** the drop. And some riders who could not book on Saathi walked in instead, which made the drop look like a festive shift from chat to walk-in: the season could **mimic** the real cause.\n\nAmplitude's guide puts it plainly: \"New app releases can introduce bugs or behavioral changes\". A template change is a release."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps to confirm the cause in order.",
+   "items": [
+    "Reproduce the missing button on an older WhatsApp version",
+    "Fix the template or roll it back",
+    "Watch new-rider bookings on older versions for the next week or two",
+    "Add an older-version check to the release checklist"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun ships the fix on Tuesday 20 October. In the week starting Monday 26 October, new-rider bookings are back to about 38, while the festive window runs until 21 November. What does this show?",
+   "options": [
+    "The season ended early",
+    "The template change was the main cause: the season carried on, but the bookings came back",
+    "Nothing, because one week proves nothing",
+    "Returning riders caused the drop"
+   ],
+   "answer": 1,
+   "explain": "The season did not change between the two weeks; the fix did. Recovery in the segment that was hit, while the season continues, is strong evidence. Keep watching for another week to be sure."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the three-line root-cause note for Meera.",
+   "answer": "One good answer:\n\n> **What happened:** Saathi bookings fell from about 100 to 70 a week from 12 October. The count is real (job cards agree). Returning riders held at about 60; new riders fell from 40 to 10.\n> **Why:** Arjun's template change on 11 October hid the Book now button on older WhatsApp versions. The festive window opened the same day, and busier walk-ins hid the drop, but the season does not explain why only older-version new riders stopped.\n> **Confirmed and prevented:** after the fix on 20 October, new-rider bookings returned to about 38 while the festive window was still running. Older WhatsApp versions are now on the release checklist.\n\nCheck yours: what, why with evidence, and how you confirmed it, in plain words."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-9-c1",
+   "type": "mcq",
+   "prompt": "SIAM's monthly two-wheeler figures count…",
+   "options": [
+    "Dispatches to dealers",
+    "Retail registrations",
+    "Bikes serviced",
+    "Bikes on the road"
+   ],
+   "answer": 0,
+   "explain": "FADA counts retail registrations."
+  },
+  {
+   "id": "product-9-c2",
+   "type": "number",
+   "prompt": "Festive window start: 22 September in 2025, 11 October in 2026. Calendar days later?",
+   "answer": 19,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "8 days left in September + 11 = **19**."
+  },
+  {
+   "id": "product-9-c3",
+   "type": "mcq",
+   "prompt": "The strongest way to confirm a product change caused a drop is…",
+   "options": [
+    "Fix it and watch the hit segment recover while the season continues",
+    "Wait for the season to end",
+    "Ask the team what they think",
+    "Compare with the same date last year"
+   ],
+   "answer": 0,
+   "explain": "Change one thing, watch the right segment."
+  },
+  {
+   "id": "product-9-c4",
+   "type": "mcq",
+   "prompt": "Seasonality in two-wheeler servicing in India is…",
+   "options": [
+    "A hypothesis to test in your own data",
+    "Proven by SIAM",
+    "Proven by FADA",
+    "Known to be absent"
+   ],
+   "answer": 0,
+   "explain": "The sources checked cover sales, not servicing."
+  }
+ ],
+ "study": {
+  "intro": "Arjun changed a WhatsApp message template on 11 October, the day FADA's festive window opened. This lesson covers reading seasonality in SIAM and FADA data, why festival dates move each year, telling a seasonal pattern from a product fault by who was hit, and confirming a cause by fixing it and watching that segment recover.",
+  "mistakes": "- **Blaming the season by default.** Check whether the pattern fits it.\n- **Same date, last year.** Compare festive window with festive window.\n- **Treating sales data as servicing data.** Test servicing seasonality in your own job cards.\n- **Stopping at a plausible story.** Fix the suspect and watch the hit segment.\n- **No prevention.** Add the missed check to the release list.",
+  "terms": [
+   [
+    "Seasonality",
+    "A pattern that repeats with the calendar, such as festive demand."
+   ],
+   [
+    "Festive window",
+    "FADA's 42 days from the first day of Navratri to 15 days after Dhanteras."
+   ],
+   [
+    "Wholesale",
+    "Dispatches from manufacturers to dealers, as SIAM counts them."
+   ],
+   [
+    "Retail",
+    "Sales to customers, counted by FADA from registrations."
+   ],
+   [
+    "Rollback",
+    "Undoing a release to its previous version."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Press release: June 2025 and Q1 (15 Jul 2025)",
+    "by": "Society of Indian Automobile Manufacturers (SIAM)",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=583",
+    "use": "The festive season as a demand driver for two-wheelers; June 2025 sales."
+   },
+   {
+    "title": "Press release: September 2025 and Q2 (15 Oct 2025)",
+    "by": "Society of Indian Automobile Manufacturers (SIAM)",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=591",
+    "use": "The 2025 festive season began earlier, from 22 September with Navratri; September 2025 sales."
+   },
+   {
+    "title": "Auto Industry Performance of October-2025 (press release, 14 Nov 2025)",
+    "by": "Society of Indian Automobile Manufacturers (SIAM)",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=592",
+    "use": "October 2025 sales; dispatches to dealers; registrations lifted by the GST cut from 22 September 2025."
+   },
+   {
+    "title": "42 Days Festive'26 Vehicle Retail Data (23 Nov 2026)",
+    "by": "Federation of Automobile Dealers Associations (FADA)",
+    "url": "https://fada.in/images/press-release/16b03c447ab70cFADA_Press_Release_42%20Days%20Festive%20Vehicle%20Retail%20Data%202026_FINAL.pdf",
+    "use": "Festive'26 and Festive'25 window dates; the window definition; the GST 2.0 base."
+   },
+   {
+    "title": "Analyzing Metric Changes (series introduction)",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/analyzing-metric-changes",
+    "use": "Product changes and seasonal factors among the usual causes of metric changes."
+   },
+   {
+    "title": "Debug metric spikes and dips (updated Oct 2026)",
+    "by": "Amplitude docs",
+    "url": "https://amplitude.com/docs/feature-experiment/troubleshooting/debug-metric-spikes-dips",
+    "use": "New releases can introduce bugs; segment by app version."
+   }
+  ]
+ }
+}

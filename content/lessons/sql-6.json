@@ -1,0 +1,205 @@
+{
+ "id": "sql-6",
+ "section": "sql",
+ "gear": 2,
+ "minutes": 14,
+ "title": "Subqueries and HAVING",
+ "resume": "filter groups with HAVING, compare against a subquery, and remove duplicates with DISTINCT",
+ "cues": [
+  "What is the difference between WHERE and HAVING?",
+  "How do you find dealers above the average without typing the average in?",
+  "When does a JOIN give duplicate names, and how do you remove them?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Which dealers made more than 200 sales? A colleague writes:\n```\nSELECT dealer_id, COUNT(*) FROM sales\nWHERE COUNT(*) > 200\nGROUP BY dealer_id;\n```\nWhat happens?",
+   "options": [
+    "It returns the right dealers",
+    "It returns every dealer",
+    "An error: WHERE runs before the groups exist, so it cannot use COUNT(*)",
+    "It returns a single row"
+   ],
+   "answer": 2,
+   "explain": "SQLite stops with \"misuse of aggregate\". A condition on a count belongs in HAVING, after GROUP BY."
+  },
+  {
+   "type": "read",
+   "md": "### WHERE filters rows, HAVING filters groups\nThe PostgreSQL tutorial puts it this way: \"WHERE selects input rows before groups and aggregates are computed (thus, it controls which rows go into the aggregate computation), whereas HAVING selects group rows after groups and aggregates are computed.\"\n\nIn SQLite's words, HAVING \"is evaluated once for each group of rows\"; \"If the result of evaluating the HAVING clause is false, the group is discarded.\"\n```\nSELECT job_type, COUNT(*) AS jobs\nFROM service_jobs\nWHERE parts_inr > 0\nGROUP BY job_type\nHAVING COUNT(*) > 300;\n```"
+  },
+  {
+   "type": "sql",
+   "prompt": "Dealers with **more than 200** sales: show **dealer_id** and the number of sales.",
+   "starter": "SELECT dealer_id, COUNT(*) AS sales\nFROM sales\nGROUP BY dealer_id\n",
+   "solution": "SELECT dealer_id, COUNT(*) AS sales FROM sales GROUP BY dealer_id HAVING COUNT(*) > 200;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Add HAVING COUNT(*) > 200 after GROUP BY.",
+   "explain": "Three dealers: 7 (246), 9 (245) and 12 (236). A reported Swiggy question starts with this same HAVING step: \"How many delivery boys have called customers more than 5 times?\" Counting the groups that pass comes in a later lesson."
+  },
+  {
+   "type": "sql",
+   "prompt": "Dealers with **more than 100 loan sales** (`payment = 'loan'`): show **dealer_id** and the number of loan sales.",
+   "starter": "",
+   "solution": "SELECT dealer_id, COUNT(*) AS loan_sales FROM sales WHERE payment = 'loan' GROUP BY dealer_id HAVING COUNT(*) > 100;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "The payment filter is about rows (WHERE); the \"more than 100\" is about groups (HAVING).",
+   "explain": "Five dealers: 1 (101), 5 (102), 7 (134), 9 (122) and 12 (131). Leave out the WHERE and all 12 dealers pass, because every dealer has over 100 sales of any kind."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of a grouped query in the logical order SQLite's SELECT page describes.",
+   "items": [
+    "FROM and JOIN: gather the rows",
+    "WHERE: drop rows",
+    "GROUP BY: form groups",
+    "HAVING: drop groups",
+    "DISTINCT: remove duplicate result rows",
+    "ORDER BY, then LIMIT"
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### A query inside a query\n\"A SELECT statement enclosed in parentheses is a subquery.\" Three common uses:\n- **Scalar:** returns one value, such as an average, to compare against.\n- **IN:** `dealer_id IN (SELECT dealer_id FROM ...)` keeps rows whose value is in the subquery's list.\n- **EXISTS:** \"If executing the SELECT statement specified as the right-hand operand of the EXISTS operator would return one or more rows, then the EXISTS operator evaluates to 1.\"\n```\nSELECT model_name, price_inr\nFROM models\nWHERE price_inr > (SELECT AVG(price_inr) FROM models);\n```\nThe average model price is ₹1,18,800, so this returns Ridge 160, Ridge 200, Tourer 300 and Volt X, and stays right when prices change."
+  },
+  {
+   "type": "sql",
+   "prompt": "Dealers whose revenue is **above the average dealer's revenue**. Show **dealer_id** and **revenue** (SUM of price_paid), biggest first. The average is `(SELECT SUM(price_paid) * 1.0 / COUNT(DISTINCT dealer_id) FROM sales)`.",
+   "starter": "SELECT dealer_id, SUM(price_paid) AS revenue\nFROM sales\nGROUP BY dealer_id\nHAVING SUM(price_paid) > ( )\nORDER BY revenue DESC;",
+   "solution": "SELECT dealer_id, SUM(price_paid) AS revenue FROM sales GROUP BY dealer_id HAVING SUM(price_paid) > (SELECT SUM(price_paid) * 1.0 / COUNT(DISTINCT dealer_id) FROM sales) ORDER BY revenue DESC;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Paste the average subquery inside the brackets after HAVING SUM(price_paid) >.",
+   "explain": "Four dealers: 9, 7, 12 and 2. The average dealer revenue is about ₹1,69,97,333; Dwarka (2) clears it at ₹1,84,43,000; Kolkata, next at ₹1,67,24,000, does not."
+  },
+  {
+   "type": "sql",
+   "prompt": "Using **IN** with a subquery, list the **names** of dealers that sold at least one **Tourer 300** (model_id 7) between **1 October and 31 December 2026**.",
+   "starter": "SELECT name FROM dealers\nWHERE dealer_id IN (\n  SELECT dealer_id FROM sales\n  WHERE \n);",
+   "solution": "SELECT name FROM dealers WHERE dealer_id IN (SELECT dealer_id FROM sales WHERE model_id = 7 AND sale_date BETWEEN '2026-10-01' AND '2026-12-31');",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Inside: model_id = 7 AND sale_date BETWEEN '2026-10-01' AND '2026-12-31'.",
+   "explain": "Six dealers: Dwarka, Noida, Pune, Ahmedabad, Kolkata and Lucknow. The subquery returns 11 dealer_ids with repeats, but IN only asks whether each dealer is in the list."
+  },
+  {
+   "type": "sql",
+   "prompt": "Same question with a **JOIN** from `dealers` to `sales` instead. Each **name** must appear **once**.",
+   "starter": "",
+   "solution": "SELECT DISTINCT d.name FROM dealers d JOIN sales s ON s.dealer_id = d.dealer_id WHERE s.model_id = 7 AND s.sale_date BETWEEN '2026-10-01' AND '2026-12-31';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Write SELECT DISTINCT d.name, or GROUP BY d.name.",
+   "explain": "The same six names. Without DISTINCT the join returns 11 rows: Kolkata three times, Pune, Ahmedabad and Lucknow twice, one row per sale. `GROUP BY d.name` gives the same six rows; use DISTINCT to remove duplicates, GROUP BY when you also want a count per name."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite the IN query with **EXISTS**, and say in one line how the two read differently.",
+   "answer": "One good answer:\n\n```\nSELECT name FROM dealers d\nWHERE EXISTS (\n  SELECT 1 FROM sales s\n  WHERE s.dealer_id = d.dealer_id\n    AND s.model_id = 7\n    AND s.sale_date BETWEEN '2026-10-01' AND '2026-12-31'\n);\n```\n> IN asks \"is this dealer_id in the list?\"; EXISTS asks \"is there at least one matching row for this dealer?\", with a subquery that refers to the outer table (a correlated subquery). Both return the same six names.\n\nCheck yours: the subquery links `s.dealer_id = d.dealer_id`, and what it selects does not matter to EXISTS."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-6-c1",
+   "type": "mcq",
+   "prompt": "HAVING filters…",
+   "options": [
+    "Groups, after aggregation",
+    "Rows, before grouping",
+    "Columns",
+    "Tables"
+   ],
+   "answer": 0,
+   "explain": "WHERE filters rows before grouping."
+  },
+  {
+   "id": "sql-6-c2",
+   "type": "mcq",
+   "prompt": "\"Dealers with more than 50 cash sales.\" Where does `payment = 'cash'` go?",
+   "options": [
+    "WHERE",
+    "HAVING",
+    "ORDER BY",
+    "LIMIT"
+   ],
+   "answer": 0,
+   "explain": "It filters rows. `COUNT(*) > 50` goes in HAVING."
+  },
+  {
+   "id": "sql-6-c3",
+   "type": "mcq",
+   "prompt": "A JOIN lists a dealer once per sale. To show each name once, add…",
+   "options": [
+    "DISTINCT",
+    "HAVING",
+    "LIMIT 1",
+    "ORDER BY"
+   ],
+   "answer": 0,
+   "explain": "SELECT DISTINCT removes duplicate result rows. GROUP BY name also works."
+  },
+  {
+   "id": "sql-6-c4",
+   "type": "mcq",
+   "prompt": "`EXISTS (subquery)` is true when the subquery returns…",
+   "options": [
+    "One or more rows",
+    "Exactly one row",
+    "A non-zero number",
+    "No NULLs"
+   ],
+   "answer": 0,
+   "explain": "The values it returns do not matter."
+  }
+ ],
+ "study": {
+  "intro": "Your manager wants dealers with more than 200 sales, and dealers above the average. This lesson covers WHERE versus HAVING, the order SQLite processes a grouped query, subqueries that compare against a computed average, IN and EXISTS for \"has at least one\", and DISTINCT versus GROUP BY when a join repeats names.",
+  "mistakes": "- **Aggregates in WHERE.** `WHERE COUNT(*) > 200` is an error; use HAVING.\n- **Row filters in HAVING.** Filter rows like `payment = 'loan'` in WHERE, before grouping.\n- **Typing the average in by hand.** Use a subquery so it stays right when data changes.\n- **NOT IN with NULLs in the list.** If the list contains NULL, NOT IN gives NULL for unmatched values, so those rows drop out.\n- **Duplicate names after a join.** Use DISTINCT, or GROUP BY if you need a count.",
+  "terms": [
+   [
+    "HAVING",
+    "A filter on groups, applied after aggregation."
+   ],
+   [
+    "Subquery",
+    "A SELECT inside brackets inside another query."
+   ],
+   [
+    "Scalar subquery",
+    "A subquery that returns one value to compare against."
+   ],
+   [
+    "EXISTS",
+    "True when its subquery returns at least one row."
+   ],
+   [
+    "DISTINCT",
+    "Removes duplicate rows from the result."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "SELECT",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "Section 2: the processing order (FROM, WHERE, GROUP BY and HAVING, DISTINCT); 2.6 on DISTINCT; section 4 on ORDER BY."
+   },
+   {
+    "title": "SQL Language Expressions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_expr.html",
+    "use": "Sections 8, 10 and 11: IN and NOT IN (including the NULL rules), EXISTS, and subquery expressions."
+   },
+   {
+    "title": "Aggregate Functions (tutorial 2.7)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+    "use": "WHERE selects rows before aggregation; HAVING selects groups after."
+   },
+   {
+    "title": "Swiggy Business Analyst Interview Questions & Experience Guide (forum reports, secondary)",
+    "by": "Board Infinity discussion forum",
+    "url": "https://discuss.boardinfinity.com/t/swiggy-business-analyst-interview-questions-experience-guide/23579",
+    "use": "Interview reports listing the \"more than 5 times\" question."
+   }
+  ]
+ }
+}

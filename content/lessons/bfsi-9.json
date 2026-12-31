@@ -1,0 +1,218 @@
+{
+ "id": "bfsi-9",
+ "section": "bfsi",
+ "gear": 3,
+ "minutes": 14,
+ "title": "Delinquency: DPD, SMA, NPA and vintages",
+ "resume": "bucket overdue loans by days past due, read a vintage and a roll rate, and say what changes for banks from April 2027",
+ "cues": [
+  "What are SMA-0, SMA-1 and SMA-2 for a bank?",
+  "When does a bank term loan become an NPA?",
+  "What is a roll rate, and why compare vintages at the same age?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A rider's EMI was due on **5 August** and is still unpaid on **20 September**. How would a bank describe the loan?",
+   "options": [
+    "Current, because it is less than three months",
+    "About 46 days past due: SMA-1",
+    "A non-performing asset",
+    "Written off"
+   ],
+   "answer": 1,
+   "explain": "26 days left in August plus 20 in September: 46 days past due. For a bank that is SMA-1 (more than 30 and up to 60 days)."
+  },
+  {
+   "type": "read",
+   "md": "### Days past due and the buckets\n**Days past due (DPD)** counts the days since a payment fell due and was not paid. Lenders group loans into DPD buckets to see trouble early.\n\nFor commercial banks, as of December 2026, the buckets are set in RBI's *Resolution of Stressed Assets Directions, 2025*:\n\n| Bucket | Principal or interest overdue |\n|---|---|\n| SMA-0 | Up to 30 days |\n| SMA-1 | More than 30 days and up to 60 days |\n| SMA-2 | More than 60 days and up to 90 days |\n\nRBI's *Income Recognition, Asset Classification and Provisioning Directions, 2025* make a term loan a **non-performing asset (NPA)** when interest or principal \"remains overdue for a period of more than 90 days\". An NPA is \"an asset, including a leased asset, which has ceased to generate income for a bank.\"\n\nIts illustration tags an account \"as SMA-1 upon running day-end process\": status is set at the end of each day, not each month. That is a system requirement, not just a report.\n\n> Course guidance: Sahaj is an NBFC. NBFCs have their own parallel Directions, which this course has not checked. Ask Sahaj's compliance team which bucket rules apply before writing requirements."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Put each bank term loan in its bucket.",
+   "buckets": [
+    "SMA-0",
+    "SMA-1",
+    "SMA-2",
+    "NPA"
+   ],
+   "items": [
+    {
+     "text": "12 days past due",
+     "bucket": "SMA-0"
+    },
+    {
+     "text": "31 days past due",
+     "bucket": "SMA-1"
+    },
+    {
+     "text": "58 days past due",
+     "bucket": "SMA-1"
+    },
+    {
+     "text": "90 days past due",
+     "bucket": "SMA-2"
+    },
+    {
+     "text": "97 days past due",
+     "bucket": "NPA"
+    }
+   ],
+   "explain": "Each band is \"more than\" its lower edge and \"up to\" its upper edge. At exactly 90 days the loan is still SMA-2; it becomes an NPA after more than 90."
+  },
+  {
+   "type": "read",
+   "md": "### Sahaj's April–June vintage at the end of September\nA **vintage** is all the loans disbursed in the same period (this course's working definition; RBI's Directions do not define it). Here it is the 500 loans from lesson 7 (illustrative numbers, counted by number of loans; lenders also track them by outstanding balance).\n\n| Status on 30 September 2026 | Loans |\n|---|---|\n| Current (nothing overdue) | 440 |\n| SMA-0 (up to 30 DPD) | 30 |\n| SMA-1 (31 to 60 DPD) | 15 |\n| SMA-2 (61 to 90 DPD) | 10 |\n| NPA (more than 90 DPD) | 5 |\n| Total | 500 |"
+  },
+  {
+   "type": "number",
+   "prompt": "What share of the vintage is more than 30 days past due, in percent?",
+   "answer": 6,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(15 + 10 + 5) ÷ 500 × 100.",
+   "explain": "**6%**: 15 + 10 + 5 = 30 loans, and 30 ÷ 500 × 100 = 6%. NPAs are 5 ÷ 500 = 1%, only three to six months after disbursal."
+  },
+  {
+   "type": "read",
+   "md": "### Vintage curves and roll rates\nThese two tools are standard in lending teams. RBI does not define them, so these are this course's working definitions.\n\n- **Vintage curve:** for each vintage, plot the share of loans 30+ DPD against **months on book** (months since disbursal). Compare vintages at the same age, not on the same calendar date. Older loans have had more time to fall behind.\n- **Roll rate:** the share of loans in one bucket this month that are in the next bucket a month later.\n\nExample: on 31 August, **50** of Sahaj's April–June loans were in SMA-0. On 30 September, **15** of those 50 were in SMA-1. The other 35 had paid up or stayed in SMA-0."
+  },
+  {
+   "type": "number",
+   "prompt": "What was the roll rate from SMA-0 to SMA-1 in September, in percent?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "15 ÷ 50 × 100.",
+   "explain": "**30%**: 15 ÷ 50 × 100 = 30% of SMA-0 loans rolled to SMA-1. Watching this rate each month warns of NPAs two months before they arrive."
+  },
+  {
+   "type": "read",
+   "md": "### Gross and net NPA, and what changes in April 2027\nThis course's working definitions: the **gross NPA (GNPA) ratio** is gross NPAs as a share of gross loans, before provisions. The **net NPA (NNPA) ratio** is the same after subtracting the provisions set aside for those NPAs. Check the exact definition in the report you are quoting.\n\nRBI's Trend and Progress report (press release, 28 December 2026) puts scheduled commercial banks' GNPA ratio at a multi-decadal low of **1.7% at end-March 2026** and **1.5% at end-September 2026**.\n\nAs of December 2026, RBI's *Asset Classification, Provisioning and Income Recognition Directions, 2026*, issued 27 April 2026, \"shall come into force with effect from April 1, 2027\" for commercial banks (not small finance banks, payments banks or local area banks):\n- Banks provide for **expected credit loss (ECL)**, not only losses already incurred.\n- A loan more than \"30 days past due\" is presumed to have a significant increase in credit risk: **Stage 2**, which needs a lifetime-loss provision.\n- The 90-day NPA rule stays: ECL applies \"while retaining the extant norms for classification of non-performing assets\".\n\nNBFCs like Sahaj are not covered by this Direction."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera reads the report: *\"Our vintage has 1% NPAs and banks have 1.5% GNPA, so our loans are safer than a bank's.\"* What should you say?",
+   "options": [
+    "She is right: 1% is lower than 1.5%",
+    "The numbers do not compare: ours is a count of 500 young loans, theirs is a share of a whole banking system's loans by value. Compare our vintages with each other at the same months on book",
+    "She is right, but only after April 2027",
+    "Banks do not measure NPAs"
+   ],
+   "answer": 1,
+   "explain": "A three-to-six-month-old vintage has not had time to default, and a count is not a balance-weighted ratio."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Lesson 8's LTV assumed 3 in 100 loans default. Write a short note to Kavya on what this vintage report means for that assumption.",
+   "answer": "One good answer:\n\n> \"Three to six months after disbursal, 6% of the April–June loans are already more than 30 days past due and 1% are NPAs, and 30% of SMA-0 loans rolled to SMA-1 last month. If that continues, lifetime defaults could pass 3%; at 5%, LTV falls to about ₹231, below our ₹510 CAC. I suggest we track roll rates monthly, compare the July–September vintage at the same months on book, and hold the WhatsApp spend until we know.\"\n\nCheck yours: the vintage numbers, the link to the LTV assumption, and a next step."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-9-c1",
+   "type": "mcq",
+   "prompt": "For a bank, SMA-1 means principal or interest overdue for…",
+   "options": [
+    "More than 30 and up to 60 days",
+    "Up to 30 days",
+    "More than 60 and up to 90 days",
+    "Over 90 days"
+   ],
+   "answer": 0,
+   "explain": "Resolution of Stressed Assets Directions, 2025."
+  },
+  {
+   "id": "bfsi-9-c2",
+   "type": "mcq",
+   "prompt": "A bank term loan becomes an NPA when overdue for…",
+   "options": [
+    "More than 90 days",
+    "More than 30 days",
+    "More than 60 days",
+    "Twelve months"
+   ],
+   "answer": 0,
+   "explain": "The 90-day rule stays after ECL starts."
+  },
+  {
+   "id": "bfsi-9-c3",
+   "type": "number",
+   "prompt": "40 loans were in SMA-1 last month; 10 of them are in SMA-2 this month. Roll rate, in percent?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "10 ÷ 40 = **25%**."
+  },
+  {
+   "id": "bfsi-9-c4",
+   "type": "mcq",
+   "prompt": "From 1 April 2027, a commercial bank loan more than 30 days past due is presumed to be in…",
+   "options": [
+    "Stage 2",
+    "Stage 1",
+    "NPA",
+    "Write-off"
+   ],
+   "answer": 0,
+   "explain": "A rebuttable presumption of significant increase in credit risk."
+  }
+ ],
+ "study": {
+  "intro": "Sahaj's first 500 repair loans are three to six months old, and 30 are already more than 30 days past due. This lesson covers days past due, RBI's SMA-0, SMA-1 and SMA-2 buckets and the 90-day NPA rule for banks, vintage curves and roll rates, gross and net NPA, and the ECL rules that start for commercial banks on 1 April 2027.",
+  "mistakes": "- **Assuming bank rules bind an NBFC.** Check which Directions apply to the lender.\n- **Comparing vintages on the same date.** Compare them at the same months on book.\n- **Calling 90 days an NPA.** It takes more than 90 days overdue.\n- **Comparing a young vintage with a system GNPA.** Different measures, different ages.\n- **Thinking ECL replaces the NPA rule.** The 90-day rule stays.",
+  "terms": [
+   [
+    "Days past due (DPD)",
+    "Days since a payment fell due and was not paid."
+   ],
+   [
+    "SMA-0, SMA-1, SMA-2",
+    "Bank buckets for loans overdue up to 30, 31 to 60 and 61 to 90 days."
+   ],
+   [
+    "NPA",
+    "A term loan overdue for more than 90 days, which has stopped generating income."
+   ],
+   [
+    "Vintage",
+    "All loans disbursed in the same period, tracked together over time (course definition)."
+   ],
+   [
+    "Roll rate",
+    "Share of loans in one bucket that move to the next bucket a month later (course definition)."
+   ],
+   [
+    "Stage 2 (ECL)",
+    "Loans with a significant increase in credit risk, presumed at more than 30 DPD from 1 Apr 2027."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Commercial Banks – Resolution of Stressed Assets Directions, 2025 (updated 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13145",
+    "use": "SMA-0, SMA-1 and SMA-2 bands for commercial banks."
+   },
+   {
+    "title": "Commercial Banks – Income Recognition, Asset Classification and Provisioning Directions, 2025 (updated 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13146",
+    "use": "NPA definition and the more-than-90-days rule for term loans; day-end SMA tagging."
+   },
+   {
+    "title": "Commercial Banks – Asset Classification, Provisioning and Income Recognition Directions, 2026 (27 Apr 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13400",
+    "use": "ECL from 1 Apr 2027; Stage 2 presumed at more than 30 days past due; NPA norms retained."
+   },
+   {
+    "title": "Press release: Report on Trend and Progress of Banking in India 2025–26 (28 Dec 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64263",
+    "use": "Banks' GNPA ratio 1.7% at end-March 2026 and 1.5% at end-September 2026."
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "id": "agile-5",
+ "section": "agile",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Splitting stories",
+ "resume": "split big stories into thin end-to-end slices and lay them out on a story map",
+ "cues": [
+  "Why not split a story by technical layer?",
+  "What runs along the backbone of a story map?",
+  "What is a walking skeleton?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "\"Pick-up status updates on WhatsApp\" is sized at 40 points, and the team does about 20 a sprint. Arjun proposes: *\"Story 1: the database tables. Story 2: the API. Story 3: the WhatsApp templates.\"* What is wrong with that split?",
+   "options": [
+    "Nothing, that is how stories are split",
+    "No single story gives a rider anything. Split so each piece works end to end, such as one status message at a time",
+    "It needs more stories of the same kind",
+    "The estimate is too high, so reduce it"
+   ],
+   "answer": 1,
+   "explain": "A story split by layer can't be shown, tested or released on its own. A thin slice through every layer can."
+  },
+  {
+   "type": "read",
+   "md": "### Splitting patterns\nRichard Lawrence and Peter Green's **Humanizing Work Guide to Splitting User Stories** lists nine patterns, in this order:\n1. Workflow steps\n2. Operations (for example create, read, update, delete)\n3. Business rule variations\n4. Variations in data\n5. Data entry methods\n6. Major effort\n7. Simple/complex\n8. Defer performance\n9. Break out a spike\n\nBehind them sits one idea: \"focus on the complexity and reduce the variations through it\". Each slice still cuts **through** the whole system, so it gives a rider or Kavya something real. It is not one technical layer.\n\nTheir rule of thumb on size: \"by the time a story makes it to the top of your backlog, you should be able to fit 6 to 10 into a sprint.\""
+  },
+  {
+   "type": "number",
+   "prompt": "Velocity has averaged **20** points a sprint. If at least **6** stories from the top of the backlog should fit in a sprint, roughly how many points can a top-of-backlog story be, on average, at most?",
+   "answer": 3.3,
+   "unit": "points",
+   "tolerance": 0.4,
+   "hint": "Divide the velocity by 6.",
+   "explain": "**About 3 points**: 20 ÷ 6 ≈ 3.3. At 40 points, the status-updates item is more than ten times that, so it must be split."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which splitting pattern is each proposed cut of \"pick-up status updates\"?",
+   "buckets": [
+    "Workflow steps",
+    "Business rule variations",
+    "Variations in data",
+    "Break out a spike"
+   ],
+   "items": [
+    {
+     "text": "Send \"bike received\" first; \"repair started\" and \"ready\" in later stories",
+     "bucket": "Workflow steps"
+    },
+    {
+     "text": "Standard jobs first; jobs held for a call about extra parts later",
+     "bucket": "Business rule variations"
+    },
+    {
+     "text": "Riders with one bike first; fleet accounts with many bikes on one phone number later",
+     "bucket": "Variations in data"
+    },
+    {
+     "text": "Two days, timeboxed, to find out whether the job-card system can trigger a message at all",
+     "bucket": "Break out a spike"
+    }
+   ],
+   "explain": "Steps in the journey, different rules, different data, and a short timeboxed investigation when nobody knows if it can be done."
+  },
+  {
+   "type": "read",
+   "md": "### Story mapping\nJeff Patton's **story mapping** (his book *User Story Mapping* came out in 2014) lays the work out as the user's journey. His site puts it this way: \"Talk about the user's journey through your product by building a simple model that tells your user's story as you do.\"\n- The **backbone** runs left to right: activities at a higher goal level, **arranged in a narrative flow**, in the order the rider lives them.\n- Smaller stories hang **underneath** each activity.\n- **Release slices** cut across the map. Patton's quick reference says: \"Use release slices to identify small experiments, minimal viable product releases, or a \"walking skeleton\" version of your product.\"\n\nA **walking skeleton** is the thinnest version that works end to end. Each later slice adds flesh to it."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the backbone of the rider's pick-up journey in narrative order.",
+   "items": [
+    "Hand the bike over at the counter",
+    "Get a \"bike received\" message",
+    "Take a call to approve any extra parts",
+    "Get a \"your bike is ready\" message",
+    "Pay and ride away"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which first release slice is a walking skeleton?",
+   "options": [
+    "Every status message, in English and Hindi, for every customer",
+    "The database and the API first, with WhatsApp in a later sprint",
+    "Only the \"your bike is ready\" message, sent when Kavya marks the job card done, for walk-in riders, in English",
+    "A full design document for every status"
+   ],
+   "answer": 2,
+   "explain": "Thin but complete: a real rider gets a real message, through every part of the system. Hindi, fleet accounts and other statuses come in later slices."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Split \"pick-up status updates\" into three stories by workflow step. Each must be usable on its own. Which goes first?",
+   "answer": "One good answer:\n\n> 1. **\"Your bike is ready\"**: when Kavya marks the job card done, Saathi sends the rider a WhatsApp message.\n> 2. **\"Bike received\"**: when the job card is opened, Saathi confirms the bike is in, with the expected ready time.\n> 3. **\"Waiting for parts\"**: when a job is held for parts, Saathi tells the rider and gives a new expected time.\n\nThe first goes first: it removes most of the \"is my bike ready?\" calls. Check yours: each story ends in a message a rider actually gets, and Hindi or fleet variations are left for later splits."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-5-c1",
+   "type": "mcq",
+   "prompt": "A good story split gives pieces that…",
+   "options": [
+    "Each work end to end and deliver something",
+    "Each cover one technical layer",
+    "Are all the same size in hours",
+    "Can only be released together"
+   ],
+   "answer": 0,
+   "explain": "Thin vertical slices, not layers."
+  },
+  {
+   "id": "agile-5-c2",
+   "type": "mcq",
+   "prompt": "The backbone of a story map is…",
+   "options": [
+    "Activities in narrative order of the user's journey",
+    "The system architecture",
+    "The release dates",
+    "The list of Developers"
+   ],
+   "answer": 0,
+   "explain": "Patton: arranged in a narrative flow, left to right."
+  },
+  {
+   "id": "agile-5-c3",
+   "type": "mcq",
+   "prompt": "A walking skeleton is…",
+   "options": [
+    "The thinnest version that works end to end",
+    "A wireframe with no code",
+    "The final release",
+    "A list of risks"
+   ],
+   "answer": 0,
+   "explain": "Usually the first release slice."
+  },
+  {
+   "id": "agile-5-c4",
+   "type": "number",
+   "prompt": "Humanizing Work's rule of thumb: at least how many top-of-backlog stories should fit into one sprint?",
+   "answer": 6,
+   "unit": "stories",
+   "tolerance": 0,
+   "explain": "\"6 to 10\" a sprint."
+  }
+ ],
+ "study": {
+  "intro": "Pick-up status updates was sized at 40 points, twice a sprint, and Arjun wanted to split it by database, API and templates. This lesson covers the Humanizing Work splitting patterns, the 6-to-10-stories-a-sprint rule of thumb, and Jeff Patton's story mapping: a backbone in the rider's order, release slices, and a walking skeleton first.",
+  "mistakes": "- **Splitting by technical layer.** Slice end to end.\n- **Stories too big for the top of the backlog.** Aim for 6 to 10 a sprint.\n- **A backbone in system order.** Use the rider's order.\n- **A first release with everything.** Start with a walking skeleton.\n- **Estimating the unknown.** Break out a timeboxed spike.",
+  "terms": [
+   [
+    "Story splitting",
+    "Cutting a big story into smaller ones that each still deliver value."
+   ],
+   [
+    "Spike",
+    "A short, timeboxed investigation to answer a question before building."
+   ],
+   [
+    "Story map",
+    "A layout of stories under the user's journey, left to right."
+   ],
+   [
+    "Backbone",
+    "The higher-level activities along the top of a story map, in narrative order."
+   ],
+   [
+    "Release slice",
+    "A horizontal cut across the map forming one release."
+   ],
+   [
+    "Walking skeleton",
+    "The thinnest version that works end to end."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Humanizing Work Guide to Splitting User Stories",
+    "by": "Richard Lawrence and Peter Green (Humanizing Work)",
+    "url": "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
+    "use": "The nine splitting patterns, the meta-pattern and the 6-to-10 rule of thumb."
+   },
+   {
+    "title": "Story mapping quick reference (2013, PDF)",
+    "by": "Jeff Patton (Comakers LLC)",
+    "url": "https://jpattonassociates.com/wp-content/uploads/2015/03/story_mapping.pdf",
+    "use": "Backbone, release slices and the walking skeleton."
+   },
+   {
+    "title": "Story mapping",
+    "by": "Jeff Patton & Associates",
+    "url": "https://jpattonassociates.com/story-mapping/",
+    "use": "Story mapping as a model of the user's journey."
+   }
+  ]
+ }
+}

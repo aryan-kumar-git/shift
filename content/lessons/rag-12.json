@@ -1,0 +1,149 @@
+{
+ "id": "rag-12",
+ "section": "rag",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Testing an agent: pass^k",
+ "resume": "set up agent evaluations with tasks, trials and graders, and read pass@k against pass^k",
+ "cues": [
+  "What are tasks, trials and graders?",
+  "What is the difference between pass@k and pass^k?",
+  "Why grade the outcome rather than the path?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The fleet-planning agent produced a valid plan on its first try for 9 out of 10 test customers. Arjun: *\"90%, ship it.\"* Each real customer may ask three times over a month. What is missing?",
+   "options": [
+    "Nothing, 90% is high",
+    "Whether it succeeds every time: run each task several times and see how often all the runs succeed",
+    "A bigger model",
+    "A faster server"
+   ],
+   "answer": 1,
+   "explain": "Agents vary from run to run. One good run doesn't tell you whether customers will get a good result every time."
+  },
+  {
+   "type": "read",
+   "md": "### The words\nAnthropic's \"Demystifying evals for AI agents\" (2026) sets out the vocabulary:\n- a **task** is a single test with defined inputs and success criteria;\n- each attempt at a task is a **trial**;\n- a **grader** is logic that scores some aspect of the agent's performance;\n- the **transcript** (also called a trace or trajectory) is the complete record of a trial: outputs, tool calls, reasoning and intermediate results;\n- the **outcome** is the final state in the environment at the end of the trial.\n\nIts advice: it's often better to **grade what the agent produced, not the path it took**. For the fleet plan, check that the bookings in ServiceDesk are valid, not that the agent called tools in one fixed order."
+  },
+  {
+   "type": "read",
+   "md": "### Two ways to count\nThe same post defines two measures over **k** trials:\n- **pass@k**: the chance that **at least one** of k trials succeeds. It rises as k grows.\n- **pass^k**: the chance that **all** k trials succeed. It falls as k grows.\n\nFor a customer-facing agent, pass^k is usually the one that matters: every customer conversation has to work. The τ-bench paper (2024, a preprint), which introduced pass^k, found that the best function-calling agents it tested succeeded on **fewer than half** of its tasks and were inconsistent: in its retail tasks, pass^8 was **below 25%**.\n\nIf each trial succeeds with chance p and trials are independent, pass^k is p × p × … (k times)."
+  },
+  {
+   "type": "number",
+   "prompt": "The agent succeeds on a task **90%** of the time, independently each run. What is **pass^3**, the chance that all three runs succeed, as a percentage?",
+   "answer": 72.9,
+   "unit": "percent",
+   "tolerance": 0.1,
+   "hint": "0.9 × 0.9 × 0.9.",
+   "explain": "0.9 × 0.9 × 0.9 = 0.729, so **72.9%**. A customer who asks three times has about a 27% chance, a little over one in four, of at least one bad plan."
+  },
+  {
+   "type": "number",
+   "prompt": "Same agent, 90% a run. What is **pass@3**, the chance that at least one of three runs succeeds, as a percentage?",
+   "answer": 99.9,
+   "unit": "percent",
+   "tolerance": 0.1,
+   "hint": "1 − (0.1 × 0.1 × 0.1).",
+   "explain": "The chance all three fail is 0.1 × 0.1 × 0.1 = 0.001, so pass@3 = **99.9%**. Same agent, very different story: quote the measure that fits how customers use it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"90%, ship it\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"That 90% is one run per customer. Real customers will use it about three times a month, and if each run is an independent 90%, the chance that all three go right is only about 73%. Let's run each of the 10 test customers five times, grade the bookings it actually creates, and ship when pass^k on that set meets the bar we agree now.\"\n\nCheck yours: repeated trials, pass^k, grading the outcome, and a bar set in advance."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-12-c1",
+   "type": "mcq",
+   "prompt": "pass^k is the chance that…",
+   "options": [
+    "All k trials succeed",
+    "At least one of k trials succeeds",
+    "The first trial succeeds",
+    "k tools are called"
+   ],
+   "answer": 0,
+   "explain": "pass@k is \"at least one\"."
+  },
+  {
+   "id": "rag-12-c2",
+   "type": "number",
+   "prompt": "Success 80% a run, independent. pass^2, as a percentage?",
+   "answer": 64,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "0.8 × 0.8 = **64%**."
+  },
+  {
+   "id": "rag-12-c3",
+   "type": "mcq",
+   "prompt": "A single attempt at a task in an agent eval is called a…",
+   "options": [
+    "Trial",
+    "Grader",
+    "Transcript",
+    "Outcome"
+   ],
+   "answer": 0,
+   "explain": "A grader scores it; the transcript records it."
+  },
+  {
+   "id": "rag-12-c4",
+   "type": "mcq",
+   "prompt": "Anthropic advises grading…",
+   "options": [
+    "What the agent produced, not the path it took",
+    "Only the tool order",
+    "Only the speed",
+    "Only the first step"
+   ],
+   "answer": 0,
+   "explain": "Check the outcome in the environment."
+  }
+ ],
+ "study": {
+  "intro": "The fleet-planning agent got 9 of 10 test customers right on the first try, and Arjun wants to ship. This lesson sets out the vocabulary of agent evals (tasks, trials, graders, transcripts and outcomes), the difference between pass@k and pass^k, why repeat runs matter for agents, and why you grade the outcome, not the path.",
+  "mistakes": "- **One run per task.** Agents vary; run each task several times.\n- **Quoting pass@k for customers.** Use pass^k when every run must work.\n- **Grading the exact tool order.** Grade the outcome.\n- **Setting the bar after seeing results.** Agree it first.\n- **Assuming independence blindly.** Real failures often cluster on hard tasks.",
+  "terms": [
+   [
+    "Task",
+    "A single test with defined inputs and success criteria."
+   ],
+   [
+    "Trial",
+    "One attempt at a task."
+   ],
+   [
+    "Grader",
+    "Logic that scores some aspect of an agent's performance."
+   ],
+   [
+    "pass@k",
+    "The chance that at least one of k trials succeeds."
+   ],
+   [
+    "pass^k",
+    "The chance that all k trials succeed."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Demystifying evals for AI agents (Jan 2026)",
+    "by": "Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe, Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "use": "Task, trial, grader, transcript and outcome; pass@k and pass^k; grade what the agent produced."
+   },
+   {
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv preprint, 2024)",
+    "by": "Shunyu Yao, Noah Shinn, Pedram Razavi and Karthik Narasimhan",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "use": "pass^k for reliability; best agents under 50% of tasks; pass^8 below 25% in retail."
+   }
+  ]
+ }
+}

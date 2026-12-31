@@ -1,0 +1,61 @@
+{
+ "section": "maths",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "maths-1",
+   "type": "number",
+   "prompt": "Test-ride bookings rose from **1,500** to **1,860**. What is the percent change?",
+   "answer": 24,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "maths-1",
+   "type": "number",
+   "prompt": "After a **25%** price rise, a helmet costs **₹2,500**. What did it cost before, in ₹?",
+   "answer": 2000,
+   "tolerance": 1
+  },
+  {
+   "lesson": "maths-1",
+   "type": "mcq",
+   "prompt": "Showroom footfall fell **50%** in a strike week, then rose **50%** the week after. Compared with before the strike, footfall is now:",
+   "options": [
+    "25% lower",
+    "Back where it started",
+    "25% higher",
+    "50% lower"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "maths-2",
+   "type": "number",
+   "prompt": "The share of sales on EMI went from **40%** to **46%**. What is the **relative** percent change?",
+   "answer": 15,
+   "unit": "%",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "maths-2",
+   "type": "mcq",
+   "prompt": "Net margin went from **8%** to **10%**. Which sentence is correct?",
+   "options": [
+    "It rose 2 percentage points, a 25% relative rise",
+    "It rose 2%, which is 2 percentage points in relative terms",
+    "It rose 25 percentage points, a 2% relative rise",
+    "It rose 20%, which equals 2 percentage points"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "maths-3",
+   "type": "number",
+   "prompt": "Dealer X converts **15%** of **600** leads. Dealer Y converts **40%** of **400** leads. What is the combined conversion rate, in %?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.05
+  }
+ ]
+}

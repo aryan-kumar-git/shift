@@ -1,0 +1,212 @@
+{
+ "id": "bfsi-3",
+ "section": "bfsi",
+ "gear": 1,
+ "minutes": 14,
+ "title": "How UPI and cards move money",
+ "resume": "trace a UPI payment from the rider's app to Meera's bank, and name the issuer, acquirer, network, MDR and token in a card payment",
+ "cues": [
+  "Who does what in a UPI payment: payer app, NPCI, remitter bank, beneficiary bank?",
+  "What changed for UPI collect requests in October 2025?",
+  "What may Pit Stop's booking page store instead of a card number?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "About 70% of counter payments at Pit Stop are by UPI. A rider scans the QR and pays ₹1,800. Where does the money actually go?",
+   "options": [
+    "Into the rider's UPI app, which holds it for Meera",
+    "From the rider's bank account to Pit Stop's bank account, with NPCI processing the payment and settling between the two banks",
+    "Into the QR code, which Pit Stop empties at night",
+    "To RBI, which pays Meera at the end of the day"
+   ],
+   "answer": 1,
+   "explain": "The app is only the front end. Money moves between bank accounts, and NPCI sits in the middle."
+  },
+  {
+   "type": "read",
+   "md": "### Who is who in UPI\nNPCI's *UPI Consolidated Circular* (v1.0, 18 September 2026) calls UPI **\"an interoperable, real-time payment system developed and operated by NPCI\"**. The parties:\n- **Payer PSP**: the rider's UPI app provider. It is **\"responsible for the first factor of authentication, including device binding\"**.\n- **NPCI**: **\"responsible for transaction processing, clearing and settlement\"** between members.\n- **Remitter bank**: the rider's bank, which debits the account.\n- **Beneficiary bank**: Pit Stop's bank, which credits Meera.\n\n**\"A UPI ID is a unique identifier (e.g., username@pspname) issued and assigned by a PSP to a User\"**. Before the rider pays, the app shows who will be paid. For a payment to a person it is the name on their bank account. For a merchant such as Pit Stop it is the verified brand name, or the bank account name, never a name typed into the QR code. So the rider can check it is really Pit Stop."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of the rider's ₹1,800 UPI payment in order.",
+   "items": [
+    "The rider scans Pit Stop's QR and checks the payee name the app shows",
+    "The payer app checks the bound device and sends the request through NPCI",
+    "The remitter bank checks the UPI PIN and debits the rider's account",
+    "The beneficiary bank credits Pit Stop's account",
+    "NPCI settles between the two banks"
+   ],
+   "explain": "Name check on screen, device check at the app, PIN check and debit at the rider's bank (NPCI's circular makes the remitter bank responsible for UPI PIN authentication), credit at Meera's bank, then settlement between the banks through NPCI."
+  },
+  {
+   "type": "read",
+   "md": "### What has changed on UPI\nAs of December 2026:\n- **No person-to-person collect.** NPCI's circular says the **\"'collect' functionality on Person-to-Person (P2P) transactions is not permitted.\"** As reported by Business Today, the cut-off was **1 October 2025**, and merchant collect requests continue.\n- **UPI Lite**, for small payments, allows ₹1,000 a payment and ₹5,000 in total, under RBI's *Payment Systems – Miscellaneous Directions, 2026* (24 December 2026).\n- **Credit on UPI.** Pre-sanctioned bank credit lines can now be a funding account for UPI. NPCI's circular names two kinds: **\"Interest Free Credit Line (CLIF)\"** and **\"Interest Bearing Credit Lines (CLIB)\"**. The RBI rule now sits in the same Miscellaneous Directions.\n\nIn a requirement, write the rule with its date. UPI rules change several times a year."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun suggests that when a rider leaves without paying, the front-desk staff send a UPI collect request from their **personal** UPI IDs. What should the BA say?",
+   "options": [
+    "Good idea, it is quick and free",
+    "It will not work: person-to-person collect requests are not permitted on UPI",
+    "Fine, if the amount is under ₹2,000",
+    "Fine, if Meera approves each request"
+   ],
+   "answer": 1,
+   "explain": "Staff personal IDs make it a person-to-person collect, which UPI no longer allows. Pit Stop can use its own merchant QR or merchant request instead; merchant collect continues, as reported."
+  },
+  {
+   "type": "read",
+   "md": "### Cards: issuer, acquirer, network\nIn a card payment:\n- The **issuer** is the rider's bank, which gave them the card.\n- The **acquirer** is Meera's bank or payment provider, which signs Pit Stop up to take cards. RBI's card Directions make acquirers ensure the MDR charged to the merchant stays within the caps. NPCI's UPI circular uses \"Acquirer\" for the merchant side too.\n- The **network** (RuPay, Visa, Mastercard) connects the two.\n- The merchant pays a **merchant discount rate (MDR)** on each payment.\n\nAs of December 2026, RBI's *Card-based transaction Directions, 2026* (27 November 2026) cap debit-card MDR. For small merchants (turnover up to ₹20 lakh in the previous financial year) it is **\"Not exceeding 0.40% (MDR cap of ₹200 per transaction)\"**, or 0.30% for QR payments. For other merchants it is 0.90%, capped at ₹1,000, or 0.80% for QR payments.\n\n**Tokenisation.** For online payments, **\"No entity in the card transaction / payment chain, other than the card issuers and / or card networks, shall store\"** the actual card data. Instead a merchant can keep a card-on-file token: **\"A token unique for the combination of card, token requestor and merchant.\"** It is created **\"only on explicit customer consent, and with AFA validation\"** (AFA: additional factor of authentication), and **\"No charges shall be recovered from the cardholder\"** for it."
+  },
+  {
+   "type": "number",
+   "prompt": "Pit Stop's turnover last financial year was above ₹20 lakh, so it is not a small merchant. A rider pays a **₹10,000** repair bill by **debit card** on the card machine (not by QR). What is the **most** MDR Pit Stop can be charged, in rupees?",
+   "answer": 90,
+   "unit": "rupees",
+   "tolerance": 0,
+   "hint": "Other merchants: 0.90%, capped at ₹1,000.",
+   "explain": "**₹90**: 0.90% of ₹10,000, well under the ₹1,000 cap. A small merchant would pay at most 0.40%, or ₹40."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun wants Pit Stop's online booking page to save riders' card numbers for repeat bookings. What should the requirement say?",
+   "options": [
+    "Save the full card number, encrypted",
+    "Save the card number and expiry date only",
+    "Keep a token for that card and Pit Stop, created only with the rider's consent and extra authentication",
+    "Ask the rider to email the card details once"
+   ],
+   "answer": 2,
+   "explain": "Only issuers and networks may store actual card data for online payments. A token tied to the card, the token requestor and Pit Stop does the job."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera: *\"UPI is free for merchants, so we push everyone to UPI, right?\"* Write the BA's two-sentence answer, as of December 2026.",
+   "answer": "One good answer:\n\n> \"As reported in September 2026, NPCI announced a 0.4% MDR on person-to-merchant UPI payments above ₹2,000, capped at ₹300 and with small merchants exempt, and then, as reported in October, put it off until after Diwali with no new date. Unless NPCI has notified a date since, it is still free, but before we price the Sahaj repair loans or a ₹24,000 bill around UPI, I will check NPCI's current position.\"\n\nCheck yours: says \"as reported\", gives the date, and does not promise \"free forever\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-3-c1",
+   "type": "mcq",
+   "prompt": "In a UPI payment, clearing and settlement between banks is done by…",
+   "options": [
+    "NPCI",
+    "The payer's UPI app",
+    "The merchant",
+    "RBI, payment by payment"
+   ],
+   "answer": 0,
+   "explain": "NPCI operates UPI."
+  },
+  {
+   "id": "bfsi-3-c2",
+   "type": "mcq",
+   "prompt": "Since October 2025, which UPI request is not permitted?",
+   "options": [
+    "Person-to-person collect",
+    "Merchant QR payments",
+    "UPI Lite payments",
+    "Payments from a credit line"
+   ],
+   "answer": 0,
+   "explain": "NPCI's circular, 2.16."
+  },
+  {
+   "id": "bfsi-3-c3",
+   "type": "mcq",
+   "prompt": "In a card payment, the acquirer is…",
+   "options": [
+    "The merchant's bank",
+    "The cardholder's bank",
+    "The card network",
+    "The regulator"
+   ],
+   "answer": 0,
+   "explain": "The issuer is the cardholder's bank."
+  },
+  {
+   "id": "bfsi-3-c4",
+   "type": "mcq",
+   "prompt": "A card-on-file token is unique for…",
+   "options": [
+    "The card, the token requestor and the merchant",
+    "The cardholder only",
+    "The bank branch",
+    "Each day"
+   ],
+   "answer": 0,
+   "explain": "Created only with consent and extra authentication."
+  }
+ ],
+ "study": {
+  "intro": "About 70% of counter payments at Pit Stop Dwarka are by UPI, and its booking page takes cards. This lesson traces a UPI payment from the rider's app through NPCI to Meera's bank, covers the end of P2P collect, UPI Lite and credit on UPI, then names the issuer, acquirer, network, MDR and token in a card payment, as of December 2026.",
+  "mistakes": "- **Thinking the app holds the money.** Banks do; NPCI settles.\n- **Designing P2P collect.** It is not permitted.\n- **Storing card numbers.** Keep a token instead.\n- **\"UPI is free forever\".** Check the MDR position, as reported.\n- **Rules without dates.** UPI rules change often.",
+  "terms": [
+   [
+    "PSP",
+    "Payment service provider: the provider behind a UPI app, which issues UPI IDs."
+   ],
+   [
+    "NPCI",
+    "National Payments Corporation of India, which runs UPI and settles between banks."
+   ],
+   [
+    "Remitter and beneficiary bank",
+    "The payer's bank, which debits, and the payee's bank, which credits."
+   ],
+   [
+    "Issuer and acquirer",
+    "The cardholder's bank and the merchant's bank."
+   ],
+   [
+    "MDR",
+    "Merchant discount rate: the fee a merchant pays on a payment."
+   ],
+   [
+    "Token",
+    "A stand-in for a card number, unique to the card, token requestor and merchant."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "UPI Consolidated Circular v1.0 (18 Sep 2026)",
+    "by": "National Payments Corporation of India",
+    "url": "https://www.npci.org.in/uploads/UPI_Consolidated_Circular_f9c023a0ef.pdf",
+    "use": "UPI roles, UPI ID, device binding, payee name before paying, P2P collect not permitted, CLIF and CLIB."
+   },
+   {
+    "title": "NPCI to tighten UPI rules: peer-to-peer collect feature to end in October (13 Aug 2025) (news report)",
+    "by": "Business Today",
+    "url": "https://www.businesstoday.in/personal-finance/banking/story/npci-to-tighten-upi-rules-peer-to-peer-collect-feature-to-end-in-october-489244-2025-08-13",
+    "use": "As reported: P2P collect ended on 1 Oct 2025; merchant collect continues."
+   },
+   {
+    "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026, RBI/DPSS/2026-27/485 (24 Dec 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
+    "use": "UPI Lite limits and credit lines on UPI, 24 Dec 2026."
+   },
+   {
+    "title": "Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026 (27 Nov 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13760",
+    "use": "Debit-card MDR caps; card-on-file tokens, consent and AFA, no charge; who may store card data."
+   },
+   {
+    "title": "UPI MDR rules: ₹12 on ₹3,000, ₹200 on ₹50,000 and ₹300 cap on ₹75,000 payments (15 Sep 2026) (news report)",
+    "by": "Business Today",
+    "url": "https://www.businesstoday.in/personal-finance/story/upi-mdr-rules-rs12-on-rs3000-rs200-on-rs50000-and-rs300-cap-on-rs75000-payments-check-faqs-555724-2026-09-15",
+    "use": "As reported: the announced 0.4% UPI MDR above ₹2,000, ₹300 cap, small-merchant exemption."
+   },
+   {
+    "title": "NPCI postpones implementation of MDR on select person-to-merchant UPI transactions (15 Oct 2026) (news report)",
+    "by": "News On AIR",
+    "url": "https://newsonair.gov.in/npci-postpones-implementation-of-mdr-on-select-person-to-merchant-upi-transactions/",
+    "use": "As reported: the UPI MDR put off until after Diwali, date to be notified."
+   }
+  ]
+ }
+}

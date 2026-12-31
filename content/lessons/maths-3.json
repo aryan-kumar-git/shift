@@ -1,0 +1,165 @@
+{
+ "id": "maths-3",
+ "section": "maths",
+ "gear": 1,
+ "title": "Averages that don't lie: weighted average and median",
+ "minutes": 14,
+ "resume": "choose between mean, median and weighted average, and explain the choice",
+ "cues": [
+  "Why can't you average two rates directly?",
+  "How do you calculate a weighted average?",
+  "When is the median a better summary than the mean?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Karol Bagh converts **30%** of **1,000** leads. Lucknow converts **50%** of **100** leads. What is the combined conversion rate?",
+   "options": [
+    "40%",
+    "31.8%",
+    "35%",
+    "80%"
+   ],
+   "answer": 1,
+   "explain": "Count the sales: 300 + 50 = 350, out of 1,100 leads. 350 ÷ 1,100 = **31.8%**. Averaging 30% and 50% to get 40% ignores that Karol Bagh has ten times the leads."
+  },
+  {
+   "type": "read",
+   "md": "### Weighted average\nWhen groups are different sizes, combine the **counts**, not the rates.\n\n> Combined rate = total converted ÷ total leads\n\n| Dealer | Leads | Rate | Sales |\n|---|---|---|---|\n| Karol Bagh | 1,000 | 30% | 300 |\n| Lucknow | 100 | 50% | 50 |\n| **Total** | **1,100** | **31.8%** | **350** |\n\nThe bigger group pulls the combined rate towards its own rate."
+  },
+  {
+   "type": "number",
+   "prompt": "Showroom A converts **20%** of **500** leads. Showroom B converts **40%** of **1,500** leads. Combined conversion, in %?",
+   "answer": 35,
+   "unit": "%",
+   "tolerance": 0.05,
+   "hint": "Work out each showroom's sales first, then divide by all leads.",
+   "explain": "Sales: 100 + 600 = 700. Leads: 2,000. 700 ÷ 2,000 = **35%**."
+  },
+  {
+   "type": "read",
+   "md": "### Mean vs median\nFive service bills: ₹800, ₹900, ₹950, ₹1,000 and **₹12,000** (an accident repair).\n\n- **Mean** (add up, divide by count): 15,650 ÷ 5 = **₹3,130**\n- **Median** (the middle value once sorted): **₹950**\n\nOne big bill dragged the mean far above what a typical customer pays. When data has a long tail (salaries, repair bills, delivery times, house prices) the median describes the typical case better."
+  },
+  {
+   "type": "number",
+   "prompt": "Labour bills: ₹450, ₹900, ₹600, ₹1,350, ₹750. What is the **median**, in ₹?",
+   "answer": 750,
+   "tolerance": 0.5,
+   "hint": "Sort them first.",
+   "explain": "Sorted: 450, 600, **750**, 900, 1,350. The middle one is ₹750."
+  },
+  {
+   "type": "number",
+   "prompt": "Same bills. What is the **mean**, in ₹?",
+   "answer": 810,
+   "tolerance": 0.5,
+   "explain": "Total 4,050 ÷ 5 = **₹810**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A team's average salary is **₹25 LPA**, but most people earn **₹8–12 LPA**. What's the most likely explanation?",
+   "options": [
+    "A few very high salaries pull the mean up; the median would describe the team better",
+    "The data must be wrong",
+    "Mean and median are always equal",
+    "Most people are underpaid"
+   ],
+   "answer": 0,
+   "explain": "Salary data is skewed: a few large values lift the mean. Report the median (or both)."
+  },
+  {
+   "type": "reveal",
+   "prompt": "When would you report the **median** instead of the mean? Give one example from work.",
+   "answer": "Use the median when a few extreme values would distort the mean, such as salaries, service bills, resolution times or deal sizes. Example: \"median time to close a support ticket is 2 days\" is more honest than a mean inflated by a few tickets that took months. If you're unsure, show both."
+  }
+ ],
+ "cards": [
+  {
+   "id": "maths-3-c1",
+   "type": "number",
+   "prompt": "Combined conversion: **10%** of **200** leads and **30%** of **800** leads, in %?",
+   "answer": 26,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "(20 + 240) ÷ 1,000 = 26%."
+  },
+  {
+   "id": "maths-3-c2",
+   "type": "number",
+   "prompt": "Median of 3, 9, 4, 12, 7?",
+   "answer": 7,
+   "tolerance": 0.01,
+   "explain": "Sorted 3, 4, 7, 9, 12: the middle is 7."
+  },
+  {
+   "id": "maths-3-c3",
+   "type": "mcq",
+   "prompt": "Which is less affected by one huge outlier?",
+   "options": [
+    "Mean",
+    "Median",
+    "Both equally",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "The median only cares about the middle value."
+  },
+  {
+   "id": "maths-3-c4",
+   "type": "number",
+   "prompt": "Mean of 200, 400, 600, 800?",
+   "answer": 500,
+   "tolerance": 0.01,
+   "explain": "2,000 ÷ 4 = 500."
+  }
+ ],
+ "study": {
+  "intro": "\"What is the average?\" sounds simple, but two traps catch analysts constantly: averaging rates from groups of different sizes, and using the mean on skewed data like salaries, bills or delivery times. Senior reviewers notice both immediately, and interviewers use them to separate careful analysts from button-pushers.",
+  "mistakes": "- **Averaging averages.** (30% + 50%) ÷ 2 = 40% ignores that one dealer had ten times the leads; the real combined rate is 31.8%.\n- **Reporting the mean on a long tail.** One ₹12,000 repair lifts the mean bill to ₹3,130 while the typical bill is ₹950.\n- **Deleting outliers to make the mean behave.** Report the median, and explain the outlier separately.\n- **Forgetting to sort before taking the median.**",
+  "terms": [
+   [
+    "Weighted average",
+    "Each group's value counted in proportion to its size. For rates: total successes ÷ total attempts."
+   ],
+   [
+    "Mean",
+    "Sum ÷ count. Sensitive to extreme values."
+   ],
+   [
+    "Median",
+    "The middle value once sorted. Robust to extreme values."
+   ],
+   [
+    "Skew",
+    "A long tail on one side, which pulls the mean towards it."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Measures of the Center of the Data (Introductory Statistics 2e, 2.5)",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data",
+    "use": "Weighted and grouped means; Example 2.27 shows one high income skewing the mean."
+   },
+   {
+    "title": "Skewness and the Mean, Median, and Mode (Introductory Statistics 2e, 2.6)",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-6-skewness-and-the-mean-median-and-mode",
+    "use": "When to prefer the median."
+   },
+   {
+    "title": "Statistics for Business, Engineering and Social Sciences I",
+    "by": "IIM Bangalore on SWAYAM (free)",
+    "url": "https://onlinecourses.swayam2.ac.in/imb26_mg195/preview",
+    "use": "Week 1, descriptive statistics, and Week 2, skewness."
+   },
+   {
+    "title": "Summarizing quantitative data",
+    "by": "Khan Academy",
+    "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data",
+    "use": "Choosing the best measure of center; the effect of outliers on mean and median."
+   }
+  ]
+ }
+}

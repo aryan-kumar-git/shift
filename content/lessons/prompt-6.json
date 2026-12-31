@@ -1,0 +1,191 @@
+{
+ "id": "prompt-6",
+ "section": "prompt",
+ "gear": 2,
+ "minutes": 12,
+ "title": "When the customer didn't say",
+ "resume": "design extraction so missing details come back as null, and have the app ask a follow-up or route to a person",
+ "cues": [
+  "Why make a field required but nullable instead of optional?",
+  "Can you rely on the model to ask a follow-up question?",
+  "What happens to a missing detail when no one is there to ask?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A customer writes *\"kal service karwani hai\"* (I want a service tomorrow). There is no time and no model. Saathi's booking comes back with `\"preferred_time\": \"10:00\"` and `\"model\": \"Glide\"`. What went wrong?",
+   "options": [
+    "Nothing, 10 AM is a sensible default",
+    "The schema forced a value, so the model made one up; the customer never gave a time or a model",
+    "The customer should have written in English",
+    "The date is wrong"
+   ],
+   "answer": 1,
+   "explain": "A model asked to fill a field fills it. If \"not given\" isn't an allowed answer, you get an invented one."
+  },
+  {
+   "type": "read",
+   "md": "### Let \"not given\" be an answer\nAnthropic's troubleshooting guide is precise about this: **keep the property required, and allow `null`** if the input might lack a value. **Otherwise, the model might make up a value.** It also warns that the model might **skip an optional property** even when the input has a value for it. Google's schemas allow null the same way, by adding \"null\" to the field's type. OpenAI advises including instructions for when the input can't produce a valid response.\n\nSo for Saathi:\n- every field is **required**;\n- fields the customer may not give (model, time, job number) are **nullable**;\n- the prompt says: \"If the customer didn't say it, return null. Never infer a time or a model.\""
+  },
+  {
+   "type": "number",
+   "prompt": "Of the **264** booking messages in Kavya's November export, **99** gave no time at all. What percent is that? (One decimal place.)",
+   "answer": 37.5,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "99 ÷ 264.",
+   "explain": "99 ÷ 264 = **37.5%**. Missing details aren't an edge case: more than a third of bookings need a follow-up question."
+  },
+  {
+   "type": "read",
+   "md": "### Asking a follow-up is your design, not the model's promise\nAnthropic's tool-use docs describe what models do when required details are missing. Claude Opus is **much more likely** to notice and ask. Claude Sonnet **might ask**, especially when prompted to think first, but **might also infer a reasonable value**. And: **this behaviour is not guaranteed**, especially for ambiguous prompts and less capable models.\n\nSo don't leave it to the model. Build it:\n1. The model extracts, returning null for anything not said.\n2. Code checks which required details are null.\n3. Saathi sends a short follow-up from a template: *\"Kaunsa time theek rahega: 10 AM, 12 PM ya 4 PM?\"*\n4. Where nobody can be asked, such as a batch of messages processed overnight, the record goes to a person."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For *\"Ridge 200 ki chain bahut awaaz kar rahi hai, Saturday ko aa sakta hoon\"*, what should each field be?",
+   "buckets": [
+    "A value from the message",
+    "null"
+   ],
+   "items": [
+    {
+     "text": "model",
+     "bucket": "A value from the message"
+    },
+    {
+     "text": "preferred_date (the Saturday)",
+     "bucket": "A value from the message"
+    },
+    {
+     "text": "preferred_time",
+     "bucket": "null"
+    },
+    {
+     "text": "job_number",
+     "bucket": "null"
+    },
+    {
+     "text": "service_type",
+     "bucket": "A value from the message"
+    }
+   ],
+   "explain": "He names the model (Ridge 200), the day (Saturday) and a fault, so it is a repair. He gives no time and no job number, so those are null and the follow-up asks for a time."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which schema design best stops invented times?",
+   "options": [
+    "Make preferred_time optional and hope the model leaves it out",
+    "Make preferred_time required but allow null, and tell the model to return null when no time was given",
+    "Make preferred_time required with no null allowed",
+    "Remove preferred_time from the schema"
+   ],
+   "answer": 1,
+   "explain": "Required-and-nullable is Anthropic's advice: the model must address the field, and null is an honest answer. Optional fields can be skipped even when the customer gave the time."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Design the follow-up for a booking where both the model and the time are null. Write the message Saathi sends, in Hinglish.",
+   "answer": "One good follow-up:\n\n> \"Booking ke liye do cheezein bataiye: aapki bike ka model kya hai (jaise Glide, Sprint 125), aur kaunsa time theek rahega: 10 AM, 12 PM ya 4 PM?\"\n\nCheck yours: it asks only for the missing details, offers real choices, and is short. Code, not the model, decides that a follow-up is needed."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-6-c1",
+   "type": "mcq",
+   "prompt": "To stop a model inventing missing details, make the field…",
+   "options": [
+    "Required, but allow null",
+    "Optional",
+    "Required with no null",
+    "Hidden"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the model might make up a value."
+  },
+  {
+   "id": "prompt-6-c2",
+   "type": "mcq",
+   "prompt": "Will a model reliably ask for missing details on its own?",
+   "options": [
+    "Not guaranteed, so build the follow-up into the app",
+    "Always",
+    "Never",
+    "Only in English"
+   ],
+   "answer": 0,
+   "explain": "Anthropic: this behaviour is not guaranteed."
+  },
+  {
+   "id": "prompt-6-c3",
+   "type": "number",
+   "prompt": "45 of 180 booking messages give no model. Percent?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "45 ÷ 180 = **25%**."
+  },
+  {
+   "id": "prompt-6-c4",
+   "type": "mcq",
+   "prompt": "In an overnight batch with no one to ask, a record with a missing required detail…",
+   "options": [
+    "Goes to a person",
+    "Gets a default value",
+    "Is deleted",
+    "Is booked anyway"
+   ],
+   "answer": 0,
+   "explain": "Never fill it with a guess."
+  }
+ ],
+ "study": {
+  "intro": "More than a third of booking messages give no time, and Saathi filled the gap with an invented 10 AM. This lesson shows how to let \"not given\" be an answer (required fields that allow null), why you can't rely on the model to ask a follow-up, and how the app asks for missing details or routes them to a person.",
+  "mistakes": "- **No way to say \"not given\".** The model invents a value.\n- **Optional fields.** They can be skipped even when the value is there.\n- **Relying on the model to ask.** Build the follow-up in code.\n- **Defaults that look like data.** A made-up 10 AM is a wrong booking.\n- **Long follow-ups.** Ask only for what is missing.",
+  "terms": [
+   [
+    "Extraction",
+    "Pulling specific fields out of free text into a structure."
+   ],
+   [
+    "Nullable field",
+    "A field that may hold null, meaning \"not given\"."
+   ],
+   [
+    "Required field",
+    "A field that must appear in every output."
+   ],
+   [
+    "Follow-up question",
+    "A short question that asks the customer for a missing detail."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Troubleshooting structured outputs",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+    "use": "A value is made up or missing: keep the property required and allow null."
+   },
+   {
+    "title": "Structured outputs",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/structured-output?generate-content=true",
+    "use": "Allowing null by adding it to the type array."
+   },
+   {
+    "title": "Structured model outputs",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "use": "Instructions for inputs that can't produce a valid response."
+   },
+   {
+    "title": "Tool use with Claude",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    "use": "When required parameters are missing: models may ask or may infer, and it is not guaranteed."
+   }
+  ]
+ }
+}

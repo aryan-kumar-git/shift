@@ -1,0 +1,175 @@
+{
+ "id": "gov-11",
+ "section": "gov",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Incidents and hazards",
+ "resume": "tell an AI incident from an AI hazard using the OECD definitions, and log both so lessons are not lost",
+ "cues": [
+  "What is the OECD's definition of an AI incident?",
+  "How is a hazard different?",
+  "What does the EU AI Act require of high-risk providers after a serious incident?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "In testing, Kavya finds Saathi **would have** told a customer a brake fault could wait. No customer saw it. Arjun: *\"Nothing happened, so there's nothing to log.\"* What is wrong with that?",
+   "options": [
+    "Nothing; only real harm counts",
+    "A near-miss that could plausibly lead to harm is an AI hazard: log it, fix it and learn from it before it becomes an incident",
+    "It should be posted online",
+    "Testing results never matter"
+   ],
+   "answer": 1,
+   "explain": "Near-misses are the cheapest lessons you will get."
+  },
+  {
+   "type": "read",
+   "md": "### The OECD's definitions\nIn May 2024 the OECD proposed definitions. An **AI incident** is an event where the development, use or malfunction of one or more AI systems **directly or indirectly leads to** harm of these kinds:\n- injury or harm to the **health** of people;\n- disruption of **critical infrastructure**;\n- violations of **human rights** or breaches of obligations under laws protecting fundamental, labour and intellectual property rights;\n- harm to **property, communities or the environment**.\n\nAn **AI hazard** is an event where the development, use or malfunction of one or more AI systems **could plausibly lead** to an AI incident.\n\nThe OECD runs the **AI Incidents and Hazards Monitor**, which tracks AI incidents and hazards reported in the news. India's guidelines recommend a national AI incidents database with localised reporting."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Incident or hazard?",
+   "buckets": [
+    "Incident",
+    "Hazard"
+   ],
+   "items": [
+    {
+     "text": "A customer rode on with faulty brakes after Saathi said the fault could wait, and crashed",
+     "bucket": "Incident"
+    },
+    {
+     "text": "In testing, Saathi would have said a brake fault could wait",
+     "bucket": "Hazard"
+    },
+    {
+     "text": "Saathi showed one customer another customer's phone number",
+     "bucket": "Incident"
+    },
+    {
+     "text": "A planted review page could make Saathi offer a fake discount, but nobody has used it",
+     "bucket": "Hazard"
+    }
+   ],
+   "explain": "Harm happened: incident. Harm plausible but not yet: hazard. Log both."
+  },
+  {
+   "type": "read",
+   "md": "### Reporting duties for high-risk systems\nUnder the EU AI Act's **Article 73**, providers of **high-risk** AI systems must report a **serious incident** to the market surveillance authorities of the EU countries where it happened, immediately once they establish a causal link (or that one is reasonably likely), and in any case no later than:\n- **15 days** after becoming aware, as the general rule;\n- **10 days** in the event of a person's **death**;\n- **2 days** for a widespread infringement or a serious and irreversible disruption of **critical infrastructure**.\n\nArticle 73 has no start date of its own, but it covers only high-risk systems, and the rule that makes Annex III systems high-risk applies from 2 December 2027. So in practice that is when these duties start for Annex III systems. Saathi isn't high-risk, but the habit is the same: a log, an owner, a clock and a review."
+  },
+  {
+   "type": "number",
+   "prompt": "Under Article 73's general rule, a provider becomes aware of a serious incident on **3 March**. By what day of March, at the latest, must it report? (15 days after.)",
+   "answer": 18,
+   "unit": "March",
+   "tolerance": 0,
+   "hint": "3 + 15.",
+   "explain": "**18 March** at the latest, and sooner if a causal link is established earlier: \"immediately\" comes first."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the fields of Pit Stop's AI incident and hazard log, in one line each.",
+   "answer": "One good log:\n\n> **Date and time noticed; who noticed.**\n> **Type:** incident (harm happened) or hazard (harm plausible).\n> **What happened:** the message, the reply, the source it used.\n> **Who was or could be affected, and how badly.**\n> **Immediate action** and who took it.\n> **Reports made** (CERT-In, the Board, customers), with times.\n> **Root cause and fix;** golden-set case added.\n> **Owner and review date.**\n\nCheck yours: incidents and hazards together, times, owner, and a test case so it can't quietly come back."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-11-c1",
+   "type": "mcq",
+   "prompt": "An AI hazard is an event that…",
+   "options": [
+    "Could plausibly lead to an AI incident",
+    "Has already caused harm",
+    "Only affects servers",
+    "Is always reported in the news"
+   ],
+   "answer": 0,
+   "explain": "OECD, 2024."
+  },
+  {
+   "id": "gov-11-c2",
+   "type": "mcq",
+   "prompt": "Which is one of the OECD's harm types for an AI incident?",
+   "options": [
+    "Harm to the health of people",
+    "A slow reply",
+    "A typo",
+    "A higher token bill"
+   ],
+   "answer": 0,
+   "explain": "Also critical infrastructure, rights, and property, communities or environment."
+  },
+  {
+   "id": "gov-11-c3",
+   "type": "number",
+   "prompt": "Article 73's general deadline for reporting a serious incident is how many days after awareness?",
+   "answer": 15,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "10 for a death; 2 for a widespread infringement or critical-infrastructure disruption."
+  },
+  {
+   "id": "gov-11-c4",
+   "type": "mcq",
+   "prompt": "A near-miss found in testing should be…",
+   "options": [
+    "Logged as a hazard and fixed",
+    "Ignored",
+    "Deleted",
+    "Kept secret from the team"
+   ],
+   "answer": 0,
+   "explain": "And turned into a test case."
+  }
+ ],
+ "study": {
+  "intro": "In testing, Saathi would have told a customer a brake fault could wait, and Arjun says nothing happened so there is nothing to log. This lesson covers the OECD's definitions of AI incidents and hazards, the EU AI Act's reporting deadlines for serious incidents with high-risk systems, and the fields of a useful incident and hazard log.",
+  "mistakes": "- **Logging only real harm.** Near-misses matter.\n- **No times in the log.** Reporting clocks depend on them.\n- **Fixing without a test case.** Add one so it can't return.\n- **Reading Article 73 as covering every chatbot.** It is for high-risk systems.\n- **Blame instead of learning.** Log facts and fixes.",
+  "terms": [
+   [
+    "AI incident",
+    "An event where an AI system directly or indirectly leads to harm."
+   ],
+   [
+    "AI hazard",
+    "An event where an AI system could plausibly lead to an incident."
+   ],
+   [
+    "Serious incident",
+    "Under the EU AI Act, an AI incident or malfunction that leads to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of EU law protecting fundamental rights, or serious harm to property or the environment."
+   ],
+   [
+    "Incident log",
+    "A record of incidents and hazards, actions, reports and fixes."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Name it to tame it: Defining AI incidents and hazards (May 2024)",
+    "by": "Aranda and Perset, OECD.AI",
+    "url": "https://oecd.ai/en/wonk/defining-ai-incidents-and-hazards",
+    "use": "Definitions of AI incident and AI hazard, and the four kinds of harm."
+   },
+   {
+    "title": "AIM: AI Incidents and Hazards Monitor",
+    "by": "OECD.AI (accessed 31 Dec 2026)",
+    "url": "https://oecd.ai/en/incidents",
+    "use": "The OECD's AI Incidents and Hazards Monitor, based on news reports."
+   },
+   {
+    "title": "Article 73: Reporting of serious incidents (consolidated text as at 27 Jul 2026)",
+    "by": "European Commission, AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73",
+    "use": "Serious-incident reporting: 15 days, 10 days for a death, 2 days for a widespread infringement or critical infrastructure."
+   },
+   {
+    "title": "India AI Governance Guidelines: Enabling Safe and Trusted AI Innovation (backgrounder, 15 Feb 2026)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026215790801.pdf",
+    "use": "Recommends a national AI incidents database with localised reporting."
+   }
+  ]
+ }
+}

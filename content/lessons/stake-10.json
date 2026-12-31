@@ -1,0 +1,204 @@
+{
+ "id": "stake-10",
+ "section": "stake",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Handling conflict",
+ "resume": "name the five Thomas-Kilmann conflict modes and choose the one that fits the stakes and the time you have",
+ "cues": [
+  "What two dimensions does the Thomas-Kilmann model use?",
+  "Name the five conflict modes.",
+  "When is avoiding a sensible choice?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "At the Monday meeting Rakesh says Saathi must quote exact prices from his list. Kavya says it must give a range, because inspection often adds parts. Meera turns to you. What is the best first move?",
+   "options": [
+    "Back Rakesh, because he owns the price list",
+    "Find out what each of them needs, then choose how to handle the disagreement based on the stakes and the time you have",
+    "Back Kavya, because she runs the floor",
+    "Drop price answers from Saathi so nobody is upset"
+   ],
+   "answer": 1,
+   "explain": "Picking a side or dropping the feature are both ways of handling conflict, but neither starts from what each person needs. There are several ways to handle a disagreement, and the right one depends on the situation."
+  },
+  {
+   "type": "read",
+   "md": "### Two dimensions, five modes\nThe **Thomas-Kilmann** model (1974) describes how people handle conflict on two dimensions:\n- **Assertiveness**: \"the extent to which the person attempts to satisfy his own concerns\".\n- **Cooperativeness**: \"the extent to which the person attempts to satisfy the other person's concerns\".\n\nKilmann Diagnostics describes the five modes this way:\n\n| Mode | Assertive | Cooperative | In their words |\n|---|---|---|---|\n| Competing | High | Low | \"a power-oriented mode\" |\n| Accommodating | Low | High | neglects your own concerns to satisfy the other person's |\n| Avoiding | Low | Low | pursues neither person's concerns |\n| Collaborating | High | High | find a solution that \"fully satisfies their concerns\" |\n| Compromising | Moderate | Moderate | an \"expedient, mutually acceptable solution that partially satisfies both parties\" |\n\nThe model is behind the TKI questionnaire, and Kilmann Diagnostics says more than ten million copies have been published since 1974."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which mode is each person using?",
+   "buckets": [
+    "Competing",
+    "Collaborating",
+    "Compromising",
+    "Avoiding",
+    "Accommodating"
+   ],
+   "items": [
+    {
+     "text": "Rakesh: \"I own the list. Saathi quotes my prices, end of discussion.\"",
+     "bucket": "Competing"
+    },
+    {
+     "text": "Kavya: \"Let's sit down with the job cards and find an answer that works for both of us.\"",
+     "bucket": "Collaborating"
+    },
+    {
+     "text": "Rakesh: \"Fine, you get a range for repairs if I get exact prices for services.\"",
+     "bucket": "Compromising"
+    },
+    {
+     "text": "Arjun keeps moving the price item to next week's agenda.",
+     "bucket": "Avoiding"
+    },
+    {
+     "text": "Kavya: \"It matters more to you than to me. Do it your way.\"",
+     "bucket": "Accommodating"
+    }
+   ],
+   "explain": "Look at whose concerns each person is trying to meet: only their own (competing), both fully (collaborating), both in part (compromising), neither (avoiding), or only the other person's (accommodating)."
+  },
+  {
+   "type": "read",
+   "md": "### Choosing a mode\nNo mode is always right. The Thomas-Kilmann model describes the modes; it does not rank them. A rule of thumb used in this course:\n- **Collaborating** when the issue matters to both sides and there is time to dig in. It takes the most effort.\n- **Compromising** when time is short and a part-answer is better than none.\n- **Competing** when a quick, firm call is needed, such as a safety or legal line.\n- **Accommodating** when the issue matters far more to the other person than to you.\n- **Avoiding** when the issue is trivial, or when people need to cool down first. Avoiding for too long lets the problem grow.\n\nSaathi's price answers affect customers, staff and the 12 complaints last month. Both sides care, and there is no launch date forcing a rushed call. That points to collaborating."
+  },
+  {
+   "type": "number",
+   "prompt": "Facts calm a conflict. Last month Pit Stop Dwarka delivered **480** services and had **12** complaints that \"the price went up at pick-up\". What percentage of services led to a price complaint?",
+   "answer": 2.5,
+   "unit": "percent",
+   "tolerance": 0.05,
+   "hint": "12 ÷ 480 × 100.",
+   "explain": "**2.5 percent**, one service in 40. Small as a share, but every one is a customer who felt misled. Both Rakesh and Kavya can agree on that number, which gives them a shared problem to solve."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A different case. On the night before a launch, Rakesh wants the word \"approx.\" before every price; Kavya would rather not. Nobody thinks it matters much, and the build closes tonight. Which mode fits best?",
+   "options": [
+    "Collaborating: book a two-hour workshop",
+    "Compromising or accommodating: settle it quickly and move on",
+    "Avoiding: launch without deciding",
+    "Competing: argue it out until one side wins"
+   ],
+   "answer": 1,
+   "explain": "Low stakes and no time. A quick settlement is right here. Avoiding does not work, because the build needs an answer tonight. Save collaborating for the issues that matter, like whether Saathi gives a range at all."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Halfway through the discussion Rakesh says: *\"We'll do it my way. It's my list.\"* Which mode is he using, and what helps most?",
+   "options": [
+    "Avoiding. Wait until he comes round",
+    "Competing. Ask what he is trying to protect, so the talk moves from positions to concerns",
+    "Collaborating. Agree with him",
+    "Accommodating. Ask Kavya to give in"
+   ],
+   "answer": 1,
+   "explain": "He is pressing his own concerns and ignoring Kavya's. Asking what the exact price protects for him (trust in his list, customers not shopping around) opens the way to collaborating. The next lesson goes into this."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the three sentences you would use to open a collaborating conversation with Rakesh and Kavya.",
+   "answer": "One good version:\n\n> \"We all want the same thing: no more customers saying the price went up at pick-up. Last month that was 12 of 480 services.\n> Rakesh, tell us what an exact price protects for you. Kavya, tell us what a range protects for you.\n> Then let's look at the last month's job cards and find an answer that covers both.\"\n\nCheck yours: a shared problem with a number, an invitation to both sides, and a next step based on evidence."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-10-c1",
+   "type": "mcq",
+   "prompt": "The two dimensions of the Thomas-Kilmann model are…",
+   "options": [
+    "Assertiveness and cooperativeness",
+    "Power and interest",
+    "Urgency and legitimacy",
+    "Speed and cost"
+   ],
+   "answer": 0,
+   "explain": "How far you satisfy your own concerns, and how far the other person's."
+  },
+  {
+   "id": "stake-10-c2",
+   "type": "mcq",
+   "prompt": "High assertiveness and high cooperativeness is…",
+   "options": [
+    "Collaborating",
+    "Competing",
+    "Compromising",
+    "Accommodating"
+   ],
+   "answer": 0,
+   "explain": "It tries to fully satisfy both sides."
+  },
+  {
+   "id": "stake-10-c3",
+   "type": "mcq",
+   "prompt": "A mode that partially satisfies both parties is…",
+   "options": [
+    "Compromising",
+    "Avoiding",
+    "Competing",
+    "Accommodating"
+   ],
+   "answer": 0,
+   "explain": "An expedient, mutually acceptable solution."
+  },
+  {
+   "id": "stake-10-c4",
+   "type": "number",
+   "prompt": "9 complaints out of 360 services. Percentage?",
+   "answer": 2.5,
+   "unit": "percent",
+   "tolerance": 0.05,
+   "explain": "9 ÷ 360 × 100 = **2.5**."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh wants Saathi to quote exact prices; Kavya wants a range, because inspection often adds parts. This lesson covers the Thomas-Kilmann model: assertiveness and cooperativeness, and the five modes of competing, collaborating, compromising, avoiding and accommodating, plus how to pick the mode that fits the stakes and the time.",
+  "mistakes": "- **One mode for everything.** Match the mode to the situation.\n- **Taking sides early.** Hear both sets of concerns first.\n- **Avoiding for too long.** The problem grows while you wait.\n- **Collaborating on trivia.** Save the effort for what matters.\n- **Arguing from opinion.** Bring a shared number.",
+  "terms": [
+   [
+    "Assertiveness",
+    "How far a person tries to satisfy their own concerns."
+   ],
+   [
+    "Cooperativeness",
+    "How far a person tries to satisfy the other person's concerns."
+   ],
+   [
+    "Competing",
+    "Pressing your own position, using whatever power seems appropriate."
+   ],
+   [
+    "Collaborating",
+    "Working together for a solution that fully satisfies both sides."
+   ],
+   [
+    "Compromising",
+    "A quick, mutually acceptable solution that partly satisfies both."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "An Overview of the Thomas-Kilmann Conflict Mode Instrument (TKI)",
+    "by": "Kilmann Diagnostics",
+    "url": "https://kilmanndiagnostics.com/overview-thomas-kilmann-conflict-mode-instrument-tki-2/",
+    "use": "The two dimensions and the definitions of the five modes; ten million copies since 1974."
+   },
+   {
+    "title": "Thomas-Kilmann Conflict Mode Instrument (TKI), product page (vendor)",
+    "by": "The Myers-Briggs Company",
+    "url": "https://www.themyersbriggs.com/en-US/Explore-Solutions/TKI",
+    "use": "The five mode names on the instrument's sales page."
+   },
+   {
+    "title": "Principled Negotiation: Focus on Interests to Create Value (3 Nov 2026)",
+    "by": "Katie Shonk, Program on Negotiation, Harvard Law School",
+    "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/",
+    "use": "Focusing on interests rather than positions, the bridge to the next lesson."
+   }
+  ]
+ }
+}

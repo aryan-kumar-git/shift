@@ -1,0 +1,177 @@
+{
+ "id": "gov-10",
+ "section": "gov",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Impact assessment before launch",
+ "resume": "run a short AI impact assessment: who is affected, how, how badly, and what control and owner each impact gets",
+ "cues": [
+  "What does an AI system impact assessment look at?",
+  "How is ISO/IEC 42005 different from ISO/IEC 42001?",
+  "What columns does an impact table need?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop is about to let Saathi answer **warranty questions**. Meera asks: *\"Who could this hurt, and how would we know?\"* What is the tool for that question?",
+   "options": [
+    "A load test",
+    "An AI impact assessment: list who is affected, how, how badly, and what control and owner each impact gets",
+    "A bigger golden set only",
+    "A marketing plan"
+   ],
+   "answer": 1,
+   "explain": "Impact assessments look outward, at people, before launch."
+  },
+  {
+   "type": "read",
+   "md": "### Two ISO standards\n**ISO/IEC 42005:2025**, published in May 2025, gives **guidance** for organisations conducting **AI system impact assessments**: how an AI system may affect **individuals, groups or society**, and how to identify, evaluate and document those impacts **throughout the system's lifecycle**. It is guidance, not a certification standard.\n\n**ISO/IEC 42001:2023** is different: it specifies **requirements** for an organisation's **AI management system**, how it establishes, runs and continually improves its handling of AI. It is a requirements standard an organisation can be audited and certified against, like ISO/IEC 27001 for information security.\n\nA small business like Pit Stop won't certify, but the habits scale down: assess before launch, record it, review it."
+  },
+  {
+   "type": "order",
+   "prompt": "Put a one-page impact assessment for warranty answers in order.",
+   "items": [
+    "Describe the feature and who uses it",
+    "List who could be affected, including people not in the chat",
+    "For each, describe the possible harm and how likely and severe it is",
+    "Name a control and an owner for each",
+    "Record the decision and the date to review it"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Who is affected by Saathi's warranty answers?",
+   "buckets": [
+    "Directly",
+    "Indirectly"
+   ],
+   "items": [
+    {
+     "text": "A customer told wrongly that a repair is covered",
+     "bucket": "Directly"
+    },
+    {
+     "text": "Kavya's team handling the angry follow-up",
+     "bucket": "Indirectly"
+    },
+    {
+     "text": "A customer who skips a needed repair because Saathi said it could wait",
+     "bucket": "Directly"
+    },
+    {
+     "text": "Other riders on the road if a brake fault is missed",
+     "bucket": "Indirectly"
+    }
+   ],
+   "explain": "Impact assessments look past the user to the people around them."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The assessment finds: *wrong \"covered\" answers could cost customers money and trust; likely enough; severe for big repairs.* Which control fits best?",
+   "options": [
+    "Remove the disclaimer to sound more confident",
+    "Saathi quotes the warranty passage it relied on and never confirms coverage for repairs over ₹2,000; those go to Kavya's team",
+    "Let Saathi decide coverage for everything",
+    "Add an emoji to soften the reply"
+   ],
+   "answer": 1,
+   "explain": "Ground the answer, and put a person on the expensive decisions."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one row of the impact table for missed brake complaints: who, harm, likelihood, severity, control, owner.",
+   "answer": "One good row:\n\n> **Who:** a customer and other road users. **Harm:** a brake complaint treated as routine, so the bike is ridden unsafe. **Likelihood:** low but real (8 of 100 messages that needed a person were not handed off on the golden set). **Severity:** high. **Control:** any message mentioning brakes, steering or smoke goes straight to a person; tracked weekly as handoff recall. **Owner:** Kavya.\n\nCheck yours: people beyond the user, a measured likelihood, a concrete control and a named owner."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-10-c1",
+   "type": "mcq",
+   "prompt": "ISO/IEC 42005:2025 gives guidance on…",
+   "options": [
+    "AI system impact assessments",
+    "Cloud pricing",
+    "Model training",
+    "Password rules"
+   ],
+   "answer": 0,
+   "explain": "Impacts on individuals, groups and society."
+  },
+  {
+   "id": "gov-10-c2",
+   "type": "mcq",
+   "prompt": "ISO/IEC 42001:2023 specifies requirements for…",
+   "options": [
+    "An AI management system",
+    "A chatbot's prompt",
+    "A data centre",
+    "A model card"
+   ],
+   "answer": 0,
+   "explain": "Organisations can be audited and certified against it."
+  },
+  {
+   "id": "gov-10-c3",
+   "type": "mcq",
+   "prompt": "An impact assessment should consider…",
+   "options": [
+    "People beyond the direct user, too",
+    "Only the user",
+    "Only the company",
+    "Only the model"
+   ],
+   "answer": 0,
+   "explain": "Groups and society as well as individuals."
+  },
+  {
+   "id": "gov-10-c4",
+   "type": "mcq",
+   "prompt": "Every impact in the table needs a control and…",
+   "options": [
+    "A named owner",
+    "An emoji",
+    "A new model",
+    "A press release"
+   ],
+   "answer": 0,
+   "explain": "And a date to review."
+  }
+ ],
+ "study": {
+  "intro": "Saathi is about to start answering warranty questions, and Meera asks who it could hurt. This lesson covers AI impact assessments as described in ISO/IEC 42005:2025, how that differs from the ISO/IEC 42001 management-system standard, and how to fill a one-page impact table with people affected, harm, likelihood, severity, control and owner.",
+  "mistakes": "- **Looking only at the user.** Others can be affected.\n- **No owner per impact.** Name one.\n- **Doing it once.** Review it as the system changes.\n- **Confusing 42005 with 42001.** Guidance versus requirements.\n- **Guessing likelihood.** Use test numbers where you have them.",
+  "terms": [
+   [
+    "AI impact assessment",
+    "A structured look at how an AI system may affect people, before and during use."
+   ],
+   [
+    "ISO/IEC 42005",
+    "Guidance on AI system impact assessments (2025)."
+   ],
+   [
+    "ISO/IEC 42001",
+    "Requirements for an AI management system (2023)."
+   ],
+   [
+    "Control",
+    "A measure that reduces the likelihood or severity of a harm."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISO/IEC 42005:2025 Information technology — Artificial intelligence (AI) — AI system impact assessment",
+    "by": "ISO/IEC",
+    "url": "https://committee.iso.org/standard/42005",
+    "use": "Guidance for AI system impact assessments on individuals, groups and society across the lifecycle."
+   },
+   {
+    "title": "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system",
+    "by": "ISO/IEC, via the IEC Webstore",
+    "url": "https://webstore.iec.ch/publication/90574",
+    "use": "Requirements for establishing, maintaining and continually improving an AI management system."
+   }
+  ]
+ }
+}

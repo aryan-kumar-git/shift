@@ -1,0 +1,197 @@
+{
+ "id": "prompt-2",
+ "section": "prompt",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Showing it examples",
+ "resume": "choose few-shot examples that are relevant, varied and consistent, and test their number and order",
+ "cues": [
+  "What do examples steer most reliably?",
+  "What makes a good set of examples?",
+  "Why can the order of examples change the results?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's status replies come out in a different shape every time: sometimes the job number first, sometimes a greeting and three lines. Kavya wants every status reply to follow one pattern. What helps most?",
+   "options": [
+    "Raise the temperature",
+    "Add a few real status messages, each paired with the ideal reply, to the prompt",
+    "Tell it \"be consistent\" in capitals",
+    "Switch to a bigger model"
+   ],
+   "answer": 1,
+   "explain": "Showing beats describing when it comes to format. This lesson covers how to choose those examples."
+  },
+  {
+   "type": "read",
+   "md": "### Few-shot examples\nPutting worked examples in the prompt is called **few-shot** prompting. Anthropic calls examples one of the **most reliable ways to steer format, tone and structure**, and says good examples are:\n- **relevant:** they mirror the real use case;\n- **diverse:** they cover edge cases and vary enough that the model doesn't pick up unintended patterns;\n- **structured:** wrapped in tags such as `<example>`, so the model can tell them from the instructions.\n\nGoogle adds that every example should share the same structure and formatting, and that **too many** examples can make the model overfit to them.\n\nHow many? The providers disagree. Anthropic suggests 3 to 5. Google recommends always including some. OpenAI's reasoning guide says to start with none and add a few only if the output misses a requirement. So the answer for Saathi comes from its own golden set."
+  },
+  {
+   "type": "read",
+   "md": "### Models copy more than you meant\nResearch shows examples teach **surface patterns** as much as the task:\n- Min et al. (EMNLP 2022) found that randomly replacing the labels in examples **barely hurt** results on classification and multiple-choice tasks. What mattered was the format, the kinds of input, and the set of possible answers. So the model learns the shape of your examples very well.\n- Zhao et al. (ICML 2021) found that the choice of format, the examples, and even their **order** could change accuracy substantially. Models leaned towards answers **near the end of the prompt**.\n\nFor Saathi, that means:\n- if every example is a Glide owner writing in English, expect Glide-shaped English replies;\n- if the last example is a handoff, watch the handoff rate."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya reorders Saathi's five examples so the handoff example comes last. On the 450-message working set, handoffs rise from **90** to **117**. By what percent did handoffs rise?",
+   "answer": 30,
+   "unit": "%",
+   "tolerance": 0.2,
+   "hint": "(117 − 90) ÷ 90.",
+   "explain": "27 more handoffs ÷ 90 = **30%** more, from changing the order alone. That is why example order is tested, not assumed."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which example set for status questions is best?",
+   "options": [
+    "Five Glide owners asking in English, all with jobs that are ready",
+    "Five messages in Hindi, English and Hinglish, from different models, with jobs that are ready, not ready, and not found, all replies in the same format",
+    "One long example covering everything",
+    "Twenty examples copied from the FAQ"
+   ],
+   "answer": 1,
+   "explain": "Varied inputs and edge cases (not ready, not found), with one consistent reply format. That is relevant, diverse and structured."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Keep each example as it is, or fix it?",
+   "buckets": [
+    "Keep",
+    "Fix"
+   ],
+   "items": [
+    {
+     "text": "A real Hinglish message, \"bhaiya 4471 kab tak\", with the ideal short reply",
+     "bucket": "Keep"
+    },
+    {
+     "text": "An example reply that quotes ₹1,200 when the price list says ₹1,199",
+     "bucket": "Fix"
+    },
+    {
+     "text": "An example with no tags, pasted in the middle of the rules",
+     "bucket": "Fix"
+    },
+    {
+     "text": "An example where the job number isn't found and Saathi asks the customer to check it",
+     "bucket": "Keep"
+    },
+    {
+     "text": "Every example reply starting \"Dear valued customer\"",
+     "bucket": "Fix"
+    }
+   ],
+   "explain": "The model copies examples closely, including their mistakes and habits. A wrong price or a stiff greeting in an example becomes a wrong price or a stiff greeting in every reply."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one example for Saathi's prompt, in tags: a customer message and the ideal reply, for a job that isn't ready yet.",
+   "answer": "One good example:\n\n> `<example>`\n> `<message>`4471 ready hai kya?`</message>`\n> `<reply>`Job 4471 abhi ready nahi hai. ServiceDesk ke hisaab se aaj 6 PM tak ready hogi. Kuch aur chahiye toh bataiye.`</reply>`\n> `</example>`\n\nCheck yours: a real-sounding message, the reply in the customer's language, the fact taken from ServiceDesk, and the same format as your other examples."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-2-c1",
+   "type": "mcq",
+   "prompt": "Few-shot examples most reliably steer…",
+   "options": [
+    "Format, tone and structure",
+    "Facts the model doesn't have",
+    "The price per token",
+    "The model's training"
+   ],
+   "answer": 0,
+   "explain": "They don't supply missing facts."
+  },
+  {
+   "id": "prompt-2-c2",
+   "type": "mcq",
+   "prompt": "Good examples are relevant, structured and…",
+   "options": [
+    "Diverse",
+    "Identical",
+    "Long",
+    "Made up"
+   ],
+   "answer": 0,
+   "explain": "Varied enough that the model doesn't learn unintended patterns."
+  },
+  {
+   "id": "prompt-2-c3",
+   "type": "number",
+   "prompt": "Handoffs go from 80 to 100 after reordering examples. Percent rise?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "20 ÷ 80 = **25%**."
+  },
+  {
+   "id": "prompt-2-c4",
+   "type": "mcq",
+   "prompt": "How many examples should a prompt have?",
+   "options": [
+    "Providers disagree, so test it on your own evaluation set",
+    "Always exactly one",
+    "At least twenty",
+    "None, ever"
+   ],
+   "answer": 0,
+   "explain": "Anthropic 3 to 5, Google always some, OpenAI start with none."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants every status reply in one shape, and describing the shape isn't working. This lesson covers few-shot examples: what they steer reliably, how to choose relevant, varied and well-tagged ones, why models copy their surface patterns and even their order, and why the right number of examples comes from testing.",
+  "mistakes": "- **Examples that all look alike.** The model learns the sameness.\n- **A mistake in an example.** It will be copied into every reply.\n- **Examples mixed into the rules.** Wrap them in tags.\n- **Assuming order doesn't matter.** Test it.\n- **Copying a provider's number.** They disagree; your golden set decides.",
+  "terms": [
+   [
+    "Few-shot prompting",
+    "Including worked examples of inputs and ideal outputs in the prompt."
+   ],
+   [
+    "Zero-shot",
+    "Asking without any examples."
+   ],
+   [
+    "Surface pattern",
+    "A feature of the examples, such as length or greeting, that the model copies."
+   ],
+   [
+    "Order effect",
+    "Results changing when the same examples are reordered."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Use examples effectively: relevant, diverse, structured in tags; 3 to 5 examples."
+   },
+   {
+    "title": "Prompt design strategies",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
+    "use": "Always include few-shot examples; consistent format; too many can overfit."
+   },
+   {
+    "title": "Reasoning models",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "use": "Start without examples and add a few if the output misses a requirement."
+   },
+   {
+    "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? (EMNLP 2022)",
+    "by": "Min, Lyu, Holtzman, Artetxe, Lewis, Hajishirzi and Zettlemoyer",
+    "url": "https://aclanthology.org/2022.emnlp-main.759/",
+    "use": "The abstract: random labels barely hurt; format and input distribution matter."
+   },
+   {
+    "title": "Calibrate Before Use: Improving Few-Shot Performance of Language Models (ICML 2021)",
+    "by": "Zhao, Wallace, Feng, Klein and Singh",
+    "url": "https://arxiv.org/abs/2102.09690",
+    "use": "The abstract: format, examples and their order change accuracy; bias towards answers near the end."
+   }
+  ]
+ }
+}

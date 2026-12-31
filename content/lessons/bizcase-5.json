@@ -1,0 +1,153 @@
+{
+ "id": "bizcase-5",
+ "section": "bizcase",
+ "gear": 2,
+ "minutes": 12,
+ "title": "ROI and payback",
+ "resume": "calculate ROI and payback period for an option and explain what each measure leaves out",
+ "cues": [
+  "What is the ROI formula?",
+  "What does the payback period measure?",
+  "What do ROI and payback both ignore?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Two options both show \"50% ROI\". One earns it in 1 year, the other over 5 years. Are they equally good?",
+   "options": [
+    "Yes, 50% is 50%",
+    "No: the one that earns it in a year is better, all else equal. Simple ROI ignores when the money arrives",
+    "The 5-year one is better",
+    "ROI can't be compared"
+   ],
+   "answer": 1,
+   "explain": "Timing matters. That is why ROI is a headline, not the whole decision."
+  },
+  {
+   "type": "read",
+   "md": "### ROI\nHarvard Business School Online gives **ROI = (Net Profit / Cost of Investment) × 100**. IE Business School notes its limits: **because ROI does not incorporate discounting, it can miss the impact of when cash flows occur**, it **does not account for holding period on its own**, and **basic ROI does not adjust for volatility or downside exposure**.\n\nThe Green Book (2026) makes a related point for public decisions: **a single summary metric of social value is not enough to make a balanced judgement about the value for money of an option**."
+  },
+  {
+   "type": "number",
+   "prompt": "The van option's whole life cost over 3 years is **2,100** thousand rupees. It brings in **3,150** thousand rupees of extra margin over the same period. What is the ROI, in percent?",
+   "answer": 50,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(3,150 − 2,100) ÷ 2,100 × 100.",
+   "explain": "**50%**. A good headline, but it says nothing about when the money arrives or how sure we are of the 31.5 lakh."
+  },
+  {
+   "type": "read",
+   "md": "### Payback\nOpenStax's *Principles of Finance* describes the payback period as how long it takes for the investment to generate enough cash to recover its cost. Its listed weaknesses: **the payback period calculation ignores the time value of money**, **there is not a clearly defined acceptance or rejection criterion**, **cash flows after the payback period are ignored**, and **no risk adjustment is made for uncertain cash flows**.\n\nIt is still popular because it is simple and favours quick wins. Just don't let it decide alone."
+  },
+  {
+   "type": "number",
+   "prompt": "A smaller option, a second wash bay, costs **2,40,000** rupees up front and then gives a net benefit of **20,000** rupees a month. What is the payback period, in months?",
+   "answer": 12,
+   "unit": "months",
+   "tolerance": 0,
+   "hint": "2,40,000 ÷ 20,000.",
+   "explain": "**12 months**. Anything it earns after month 12 doesn't change the payback, which is exactly the method's blind spot."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks: \"Which is better, the van or the partner?\" Arjun answers only with payback. Add two sentences that make the answer fair.",
+   "answer": "One good addition:\n\n> \"Payback tells us how fast we get the money back, but not what happens after, so we also compare the three-year net benefit of each option. And both figures depend on winning back about 20 customers a month, so I'll show what happens if we only win back 10.\"\n\nCheck yours: something beyond payback, and a word on how uncertain the benefit is."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-5-c1",
+   "type": "number",
+   "prompt": "Cost 100 thousand, benefit 130 thousand. ROI in percent?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "(130 − 100) ÷ 100 = **30%**."
+  },
+  {
+   "id": "bizcase-5-c2",
+   "type": "number",
+   "prompt": "Up-front cost 90 thousand, net benefit 15 thousand a month. Payback in months?",
+   "answer": 6,
+   "unit": "months",
+   "tolerance": 0,
+   "explain": "90 ÷ 15 = **6**."
+  },
+  {
+   "id": "bizcase-5-c3",
+   "type": "mcq",
+   "prompt": "Simple ROI ignores…",
+   "options": [
+    "When the cash flows occur",
+    "The cost",
+    "The benefit",
+    "Arithmetic"
+   ],
+   "answer": 0,
+   "explain": "No discounting."
+  },
+  {
+   "id": "bizcase-5-c4",
+   "type": "mcq",
+   "prompt": "The payback period ignores…",
+   "options": [
+    "Cash flows after the payback date",
+    "The up-front cost",
+    "Monthly benefits",
+    "The start date"
+   ],
+   "answer": 0,
+   "explain": "And the time value of money."
+  }
+ ],
+ "study": {
+  "intro": "Two options both show a 50% ROI, but one takes a year and the other five. This lesson covers the ROI formula and its limits (timing, holding period, risk), the payback period and its known weaknesses, and why the Green Book warns that a single summary number is not enough to judge value for money on its own.",
+  "mistakes": "- **ROI without a period.** Say over how long.\n- **Payback as the decision.** It ignores later benefits.\n- **Treating benefits as certain.** Show the risk.\n- **Comparing different horizons.** Use the same period.\n- **One number for the decision.** Give the fuller picture.",
+  "terms": [
+   [
+    "ROI",
+    "(Net benefit ÷ cost) × 100."
+   ],
+   [
+    "Payback period",
+    "Time for cumulative net benefits to recover the up-front cost."
+   ],
+   [
+    "Net benefit",
+    "Benefits minus costs over the same period."
+   ],
+   [
+    "Holding period",
+    "How long the money is invested."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "How to Calculate ROI for a Project",
+    "by": "Harvard Business School Online",
+    "url": "https://online.hbs.edu/blog/post/how-to-calculate-roi-for-a-project",
+    "use": "The ROI formula."
+   },
+   {
+    "title": "What is ROI",
+    "by": "IE Business School",
+    "url": "https://www.ie.edu/uncover-ie/what-is-roi-ie-business-school/",
+    "use": "ROI ignores discounting, holding period and downside risk."
+   },
+   {
+    "title": "Principles of Finance 2e, 16.1 Payback Period Method",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-1-payback-period-method",
+    "use": "Payback period and its weaknesses."
+   },
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "A single summary metric is not enough to judge value for money."
+   }
+  ]
+ }
+}

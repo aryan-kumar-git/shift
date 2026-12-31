@@ -1,0 +1,209 @@
+{
+ "id": "bfsi-1",
+ "section": "bfsi",
+ "gear": 1,
+ "minutes": 13,
+ "title": "How a loan works",
+ "resume": "work out an EMI on a reducing balance, see why a flat rate costs more, and read the APR on a Key Facts Statement",
+ "cues": [
+  "What do P, r and n stand for in the EMI formula?",
+  "Why does a flat rate cost more than the same reducing-balance rate?",
+  "What must a Key Facts Statement show, and what happens to a fee left out of it?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A rider's repair bill at Pit Stop Dwarka is ₹24,000. Sahaj Finance offers a loan at **18% a year on a reducing balance**, repaid in **12 monthly EMIs**. Rakesh does a quick sum: *\"18% of 24,000 is 4,320. Add it on and divide by 12: 2,360 a month.\"* What is wrong with his sum?",
+   "options": [
+    "Nothing, ₹2,360 is the EMI",
+    "On a reducing balance, interest is charged each month only on what is still owed, so the EMI is lower, about ₹2,200",
+    "The 18% is charged every month, so the EMI is much higher",
+    "EMIs repay only the principal, never the interest"
+   ],
+   "answer": 1,
+   "explain": "Rakesh charged 18% on the full ₹24,000 for the whole year, which is a flat-rate sum. The rider pays the loan down every month, so on a reducing balance the interest shrinks as the balance does."
+  },
+  {
+   "type": "read",
+   "md": "### Principal, interest, tenure, EMI\n- **Principal**: the amount borrowed, here ₹24,000.\n- **Interest**: the price of borrowing, quoted as a yearly rate.\n- **Tenure**: how long the loan runs, here 12 months.\n- **EMI** (equated monthly instalment): the same payment every month, covering that month's interest and part of the principal.\n\nKotak Mahindra Bank's explainer gives the standard formula:\n\n```\nEMI = [P × R × (1+R)^N] / [(1+R)^N - 1]\n```\n\nP is the **\"Principal loan amount\"**, R the **\"Monthly interest rate (annual rate divided by 12)\"** and N the **\"Total number of monthly instalments\"**. Watch the denominator: it is (1+R)^N minus 1. Some calculator sites print it wrongly."
+  },
+  {
+   "type": "number",
+   "prompt": "Work out the EMI on the rider's loan: **₹24,000**, **18% a year** on a reducing balance, **12** monthly instalments. Round to the nearest rupee.",
+   "answer": 2200,
+   "unit": "rupees",
+   "tolerance": 1,
+   "hint": "R = 18% ÷ 12 = 0.015. (1.015)^12 is about 1.1956. EMI = 24,000 × 0.015 × 1.1956 ÷ 0.1956.",
+   "explain": "**₹2,200** a month (₹2,200.32 before rounding). Over 12 months the rider repays about ₹26,404, so the interest is about **₹2,404**, not the ₹4,320 in Rakesh's sum."
+  },
+  {
+   "type": "read",
+   "md": "### Reducing balance vs flat rate\nOn a **reducing balance**, each month's interest is worked out on what is still owed. In month 1 the rider owes ₹24,000, so interest is 24,000 × 1.5% = **₹360**, and the other ₹1,840 of the EMI pays down the principal. In month 2 interest is charged on ₹22,160, and so on.\n\nA **flat rate** charges the yearly rate on the original ₹24,000 for the whole tenure, even though the rider owes less each month.\n\n| | Reducing balance, 18% | Flat rate, 18% |\n|---|---|---|\n| EMI | ₹2,200 | ₹2,360 |\n| Total interest | about ₹2,404 | ₹4,320 |\n\nWorked back as a reducing-balance rate, the flat offer costs about **31.7% a year** (this course's calculation). So \"18% flat\" and \"18% reducing\" are very different loans. If a lender ever quotes flat, ask for the reducing-balance equivalent."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Reducing balance or flat rate? Sort each fact about the ₹24,000 loan at 18%.",
+   "buckets": [
+    "Reducing balance",
+    "Flat rate"
+   ],
+   "items": [
+    {
+     "text": "Interest each month is charged on what is still owed",
+     "bucket": "Reducing balance"
+    },
+    {
+     "text": "Interest is worked out once, on the full ₹24,000, for the whole year",
+     "bucket": "Flat rate"
+    },
+    {
+     "text": "Month 1 interest is ₹360 and it falls every month",
+     "bucket": "Reducing balance"
+    },
+    {
+     "text": "Total interest comes to ₹4,320",
+     "bucket": "Flat rate"
+    },
+    {
+     "text": "Total interest comes to about ₹2,404",
+     "bucket": "Reducing balance"
+    }
+   ],
+   "explain": "Same headline rate, different method. The flat method keeps charging interest on money the rider has already repaid."
+  },
+  {
+   "type": "read",
+   "md": "### APR and the Key Facts Statement\nThe interest rate is not the whole cost. RBI defines the **Annual Percentage Rate (APR)** as **\"the annual cost of credit to the borrower\"**, so fees count too.\n\nRBI's KFS circular of 15 April 2024 required a **Key Facts Statement (KFS)** for **\"all new retail and MSME term loans sanctioned on or after October 1, 2024\"**. The KFS **\"shall also include a computation sheet of annual percentage rate (APR)\"**, and **\"Any fees, charges, etc. which are not mentioned in the KFS, cannot be charged\"** to the borrower **\"at any stage\"**.\n\nAs of December 2026, after RBI's November 2025 consolidation into Master Directions for each type of lender, this rule sits, for banks, in the *Commercial Banks – Responsible Business Conduct Directions, 2025*: **\"The bank shall provide a KFS to all prospective borrowers to help them take an informed view\"**. That is the bank version. NBFCs such as Sahaj have their own parallel set of Directions, so check Sahaj's version with its compliance team before you write the requirement."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Sahaj adds a **₹480 processing fee** to the ₹24,000 loan at 18% reducing. What will the APR on the KFS look like?",
+   "options": [
+    "Exactly 18%, because fees are shown separately from the APR",
+    "Higher than 18%, because the fee is part of the annual cost of credit",
+    "Lower than 18%, because the fee is paid up front",
+    "There is no APR on a loan under ₹50,000"
+   ],
+   "answer": 1,
+   "explain": "APR is the annual cost of credit to the borrower, so the fee pushes it above the 18% interest rate. The KFS computation sheet shows how the lender worked it out."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Three months into the loan, Sahaj's operations team wants to add a ₹300 \"document charge\" that is not in the rider's KFS. What should the BA say?",
+   "options": [
+    "Fine, if Saathi tells the rider by WhatsApp first",
+    "Fine, if it is under 2% of the loan",
+    "It cannot be charged: a fee missing from the KFS cannot be charged at any stage",
+    "Fine, if the rider has not missed an EMI"
+   ],
+   "answer": 2,
+   "explain": "The KFS is the full list. A charge that is not in it cannot be added later, however it is announced."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one acceptance criterion for the loan offer Saathi shows a rider with a ₹24,000 bill.",
+   "answer": "One good criterion:\n\n> **Given** a rider with a ₹24,000 repair estimate, **when** Saathi shows the Sahaj offer, **then** it shows the EMI (₹2,200), the tenure (12 months), the rate as 18% a year on a reducing balance and the APR from Sahaj's KFS, and it links to Sahaj's app, where the KFS is shown before the rider signs.\n\nCheck yours: a real EMI, the rate method named, the APR (not only the rate), and the KFS before signing. A bare \"18%\" with no method fails."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-1-c1",
+   "type": "mcq",
+   "prompt": "In the EMI formula, R is…",
+   "options": [
+    "The monthly interest rate (annual rate divided by 12)",
+    "The annual interest rate",
+    "The number of instalments",
+    "The processing fee"
+   ],
+   "answer": 0,
+   "explain": "For 18% a year, R = 0.015."
+  },
+  {
+   "id": "bfsi-1-c2",
+   "type": "number",
+   "prompt": "Month 1 interest on a ₹24,000 loan at 18% a year, reducing balance, in rupees?",
+   "answer": 360,
+   "unit": "rupees",
+   "tolerance": 0,
+   "explain": "24,000 × 0.015 = **₹360**."
+  },
+  {
+   "id": "bfsi-1-c3",
+   "type": "mcq",
+   "prompt": "RBI defines APR as…",
+   "options": [
+    "The annual cost of credit to the borrower",
+    "The interest rate before fees",
+    "The monthly EMI",
+    "The lender's profit margin"
+   ],
+   "answer": 0,
+   "explain": "Fees count, not only interest."
+  },
+  {
+   "id": "bfsi-1-c4",
+   "type": "mcq",
+   "prompt": "A fee that is not in the Key Facts Statement…",
+   "options": [
+    "Cannot be charged at any stage",
+    "Can be charged after a month",
+    "Can be charged with notice",
+    "Is added to the APR later"
+   ],
+   "answer": 0,
+   "explain": "The KFS is the full list of charges."
+  }
+ ],
+ "study": {
+  "intro": "A rider at Pit Stop Dwarka needs ₹24,000 for a repair, and Sahaj Finance offers a 12-month loan at 18%. This lesson covers principal, interest, tenure and the EMI formula, works out the ₹2,200 EMI, shows why a flat rate costs far more than the same reducing-balance rate, and explains the APR and Key Facts Statement under RBI's rules.",
+  "mistakes": "- **Treating flat and reducing rates as the same.** Ask which method.\n- **The wrong denominator.** It is (1+R)^N minus 1.\n- **Using the yearly rate as R.** Divide by 12.\n- **Quoting the rate, not the APR.** Fees are part of the cost of credit.\n- **Charges outside the KFS.** They cannot be added later.",
+  "terms": [
+   [
+    "Principal",
+    "The amount borrowed."
+   ],
+   [
+    "Tenure",
+    "How long the loan runs."
+   ],
+   [
+    "EMI",
+    "Equated monthly instalment: the same payment each month, covering interest and principal."
+   ],
+   [
+    "Reducing balance",
+    "Interest charged each month on what is still owed."
+   ],
+   [
+    "APR",
+    "Annual Percentage Rate: the annual cost of credit to the borrower, fees included."
+   ],
+   [
+    "Key Facts Statement (KFS)",
+    "The standard summary of a loan's terms, costs and APR, given before signing."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What is EMI: full form, meaning in banking and how it is calculated",
+    "by": "Kotak Mahindra Bank",
+    "url": "https://www.kotak.bank.in/en/stories-in-focus/loans/home-loan/what-is-emi-full-form-meaning-in-banking-and-how-is-it-calculated.html",
+    "use": "The EMI formula and what P, R and N mean."
+   },
+   {
+    "title": "Key Facts Statement (KFS) for Loans and Advances, RBI/2024-25/18 (15 Apr 2024; for banks now in the Responsible Business Conduct Directions, 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663",
+    "use": "KFS for all new retail and MSME term loans from 1 Oct 2024; APR definition; APR computation sheet; no charges outside the KFS."
+   },
+   {
+    "title": "Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 (updated as on 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "use": "Where the KFS and APR rules sit for banks since the Nov 2025 consolidation (paras 4(3) and 348)."
+   }
+  ]
+ }
+}

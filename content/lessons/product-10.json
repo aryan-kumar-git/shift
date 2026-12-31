@@ -1,0 +1,203 @@
+{
+ "id": "product-10",
+ "section": "product",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Profitability: why profit fell",
+ "resume": "break a profit change into price, volume, variable cost and fixed cost, and find the break-even point",
+ "cues": [
+  "What is contribution margin per unit?",
+  "How do you work out the break-even point in units?",
+  "Revenue rose but profit fell. Which four numbers do you check?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "An interviewer asks: *\"Pit Stop Dwarka's revenue rose 10% this year, but its profit fell. How would you find out why?\"* What is the strongest first move?",
+   "options": [
+    "Say the business needs more marketing",
+    "Split profit into price, volume, variable cost per service and fixed costs, and see which of them moved",
+    "Ask for a bigger price list",
+    "Say profit always falls when a business grows"
+   ],
+   "answer": 1,
+   "explain": "Profit is revenue minus costs. Break both sides into their parts and the cause usually shows itself."
+  },
+  {
+   "type": "read",
+   "md": "### The profit equation\n**Profit = revenue − costs**, and **revenue = price × volume**: the average bill per service times the number of services.\n\nOpenStax's *Managerial Accounting* splits costs in two:\n- **Variable costs** are **those costs that vary per unit of production**: for Pit Stop, oil, parts and consumables on each job.\n- **Fixed costs** are **those costs that will not change within a given range of production**: rent of the Dwarka bay, salaries, Saathi's monthly fee.\n\n**Contribution margin** is **the amount by which a product's selling price exceeds its total variable cost per unit**. Each service \"contributes\" that much towards fixed costs, and then profit.\n\n**Break-even point in units = total fixed costs ÷ contribution margin per unit.** Below it, the business loses money each month."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Fixed or variable cost for Pit Stop Dwarka?",
+   "buckets": [
+    "Fixed",
+    "Variable"
+   ],
+   "items": [
+    {
+     "text": "Monthly rent of the Dwarka bay",
+     "bucket": "Fixed"
+    },
+    {
+     "text": "Engine oil used on a periodic service",
+     "bucket": "Variable"
+    },
+    {
+     "text": "Kavya's salary",
+     "bucket": "Fixed"
+    },
+    {
+     "text": "Brake pads fitted on a job",
+     "bucket": "Variable"
+    },
+    {
+     "text": "Saathi's monthly software fee",
+     "bucket": "Fixed"
+    }
+   ],
+   "explain": "Variable costs rise with every job done; fixed costs stay the same whether Pit Stop does 400 services or 600."
+  },
+  {
+   "type": "read",
+   "md": "### Pit Stop's numbers (monthly averages; the story's numbers)\n| | Last year | This year |\n|---|---|---|\n| Services a month | 600 | 660 |\n| Average bill | ₹1,500 | ₹1,500 |\n| Revenue | ₹9,00,000 | ₹9,90,000 |\n| Variable cost per service | ₹700 | ₹900 |\n| Fixed costs | ₹3,00,000 | ₹3,00,000 |\n\nRevenue is up 10%, all of it from volume. Rakesh did not change the price list. Parts suppliers raised their prices during the year."
+  },
+  {
+   "type": "number",
+   "prompt": "What is this year's **contribution margin per service**?",
+   "answer": 600,
+   "unit": "rupees per service",
+   "tolerance": 0,
+   "hint": "Average bill minus variable cost per service.",
+   "explain": "**₹600**: ₹1,500 − ₹900. Last year it was ₹800, so each service now covers ₹200 less of the fixed costs."
+  },
+  {
+   "type": "number",
+   "prompt": "What is Pit Stop's **profit a month** this year?",
+   "answer": 96000,
+   "unit": "rupees a month",
+   "tolerance": 0,
+   "hint": "660 services × contribution per service, minus fixed costs.",
+   "explain": "**₹96,000**: 660 × ₹600 = ₹3,96,000, minus ₹3,00,000. Last year: 600 × ₹800 − ₹3,00,000 = ₹1,80,000. Revenue rose ₹90,000 while variable costs rose ₹1,74,000."
+  },
+  {
+   "type": "number",
+   "prompt": "At this year's numbers, how many services a month does Pit Stop need to **break even**?",
+   "answer": 500,
+   "unit": "services a month",
+   "tolerance": 0,
+   "hint": "Fixed costs ÷ contribution margin per service.",
+   "explain": "**500 services a month**: ₹3,00,000 ÷ ₹600. Last year, at ₹800 a service, it was 375."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Break-even rose from 375 to 500 services a month, and Pit Stop now does 660. What should Meera take from that?",
+   "options": [
+    "Nothing, Pit Stop is still above break-even",
+    "The cushion above break-even shrank from 225 services to 160, so a slow month now hurts much more",
+    "Fixed costs must have gone up",
+    "Pit Stop should cut its volume"
+   ],
+   "answer": 1,
+   "explain": "Above break-even is not the same as safe. The gap between actual volume and break-even is the buffer against a bad month."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Give the interviewer your answer in four lines: the cause, and three ways to restore last year's ₹1,80,000 profit.",
+   "answer": "One strong answer:\n\n> **Cause:** volume rose 10% at the same price, but parts pushed variable cost from ₹700 to ₹900, so contribution fell from ₹800 to ₹600 a service.\n> **Option 1, price:** at 660 services, ₹1,80,000 profit needs (₹3,00,000 + ₹1,80,000) ÷ 660 = about ₹727 contribution a service, so Rakesh raises the average bill by about ₹130, if riders will accept it.\n> **Option 2, volume:** at ₹600 a service, ₹1,80,000 profit needs (₹3,00,000 + ₹1,80,000) ÷ ₹600 = **800 services** a month.\n> **Option 3, cost:** renegotiate or switch parts suppliers to win back about ₹130 of the ₹200 rise in parts cost a service.\n\nCheck yours: the cause in numbers, and options on price, volume and cost. Also check the mix of jobs: Sequoia calls **a change in a mix over time** a \"mix shift\", and a shift towards cheaper jobs would lower the average bill too."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-10-c1",
+   "type": "mcq",
+   "prompt": "Contribution margin per unit is…",
+   "options": [
+    "Selling price minus variable cost per unit",
+    "Revenue minus fixed costs",
+    "Profit divided by volume",
+    "Price times volume"
+   ],
+   "answer": 0,
+   "explain": "OpenStax, Managerial Accounting, section 3.1."
+  },
+  {
+   "id": "product-10-c2",
+   "type": "number",
+   "prompt": "Fixed costs ₹2,40,000 a month, contribution ₹400 a service. Break-even in services a month?",
+   "answer": 600,
+   "unit": "services a month",
+   "tolerance": 0,
+   "explain": "₹2,40,000 ÷ ₹400 = **600**."
+  },
+  {
+   "id": "product-10-c3",
+   "type": "mcq",
+   "prompt": "Which is a fixed cost for a service centre?",
+   "options": [
+    "Rent of the workshop",
+    "Oil used on each job",
+    "Parts fitted on each job",
+    "Consumables per service"
+   ],
+   "answer": 0,
+   "explain": "It does not change with the number of services."
+  },
+  {
+   "id": "product-10-c4",
+   "type": "number",
+   "prompt": "700 services at ₹600 contribution each, fixed costs ₹3,00,000. Profit a month in rupees?",
+   "answer": 120000,
+   "unit": "rupees a month",
+   "tolerance": 0,
+   "explain": "700 × ₹600 − ₹3,00,000 = **₹1,20,000**."
+  }
+ ],
+ "study": {
+  "intro": "Pit Stop Dwarka's revenue rose 10% this year, yet its profit fell. This lesson covers profit as revenue minus costs, revenue as price times volume, fixed and variable costs, contribution margin per service and the break-even point from OpenStax, then uses them to find which number moved and what Meera can do.",
+  "mistakes": "- **Watching revenue only.** Profit is revenue minus costs.\n- **Lumping costs together.** Split fixed from variable.\n- **Ignoring contribution.** Check price minus variable cost per job.\n- **\"Above break-even, so fine\".** Check the size of the cushion.\n- **Skipping the mix.** Cheaper jobs can lower the average bill.",
+  "terms": [
+   [
+    "Variable cost",
+    "A cost that rises with each unit, such as parts on a job."
+   ],
+   [
+    "Fixed cost",
+    "A cost that does not change within a range of volume, such as rent."
+   ],
+   [
+    "Contribution margin",
+    "Selling price minus variable cost per unit."
+   ],
+   [
+    "Break-even point",
+    "Fixed costs divided by contribution margin per unit."
+   ],
+   [
+    "Mix shift",
+    "A change over time in the shares of different segments."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Principles of Accounting, Volume 2: Managerial Accounting, section 3.1: contribution margin (2019)",
+    "by": "Franklin, Graybeal and Cooper (OpenStax)",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+    "use": "Definitions of contribution margin, variable costs and fixed costs."
+   },
+   {
+    "title": "Principles of Accounting, Volume 2: Managerial Accounting, section 3.2: break-even point (2019)",
+    "by": "Franklin, Graybeal and Cooper (OpenStax)",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+    "use": "Break-even in units: fixed costs divided by contribution margin per unit; target profit."
+   },
+   {
+    "title": "Analyzing Metric Changes Part V: Mix Shift",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/metrics-mix-shift",
+    "use": "Mix shift: a change in a mix over time."
+   }
+  ]
+ }
+}

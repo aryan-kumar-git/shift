@@ -1,0 +1,173 @@
+{
+ "id": "gov-12",
+ "section": "gov",
+ "gear": 4,
+ "minutes": 12,
+ "title": "A risk register for Saathi",
+ "resume": "build a risk register that links each risk to a measure, a threshold, an action and an owner",
+ "cues": [
+  "What columns does a useful AI risk register have?",
+  "Why does each risk need a measure and a threshold?",
+  "How often should the register be reviewed?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop's risk list says: *\"Hallucination: high. Bias: medium. Privacy: high.\"* Meera asks what to do on Monday. What is missing?",
+   "options": [
+    "More colours",
+    "For each risk: how it is measured, the threshold that triggers action, the action, and the owner",
+    "A longer list",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "A label is not a plan. A register turns each risk into something someone checks and acts on."
+  },
+  {
+   "type": "read",
+   "md": "### From list to register\nA risk register can tie the four NIST functions together: **map** finds the risk, **measure** gives its number, **manage** says what happens at the threshold, and **govern** names the owner.\n\nUseful columns:\n- **Risk**, in plain words, and its NIST generative AI category (such as confabulation, data privacy, or harmful bias or homogenization);\n- **Measure**: the number you track;\n- **Threshold**: the value that triggers action;\n- **Action** at the threshold;\n- **Owner**;\n- **Review date**.\n\nA common convention is to score each risk for **likelihood** and **impact** on a 1 to 5 scale and multiply them, to decide which to deal with first. It is a rough sort, not a measurement."
+  },
+  {
+   "type": "number",
+   "prompt": "Wrong warranty answers: likelihood **3** of 5, impact **4** of 5. Using likelihood × impact, what is the risk score?",
+   "answer": 12,
+   "unit": "out of 25",
+   "tolerance": 0,
+   "hint": "3 × 4.",
+   "explain": "**12 of 25**. It ranks the risk against others; the real control still comes from its measure and threshold."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which NIST generative AI risk category fits each Saathi risk?",
+   "buckets": [
+    "Confabulation",
+    "Data privacy",
+    "Harmful bias",
+    "Information security"
+   ],
+   "items": [
+    {
+     "text": "Saathi invents a price that isn't on the list",
+     "bucket": "Confabulation"
+    },
+    {
+     "text": "A job note with a phone number reaches the wrong customer",
+     "bucket": "Data privacy"
+    },
+    {
+     "text": "Hindi answers are 11 points less accurate than English ones",
+     "bucket": "Harmful bias"
+    },
+    {
+     "text": "A planted web page injects instructions into Saathi",
+     "bucket": "Information security"
+    }
+   ],
+   "explain": "Using NIST's categories makes the register easy to compare with other teams' and with audits."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which row is complete enough to act on?",
+   "options": [
+    "\"Privacy: high.\"",
+    "\"Private job notes reach a customer. Measure: weekly scan of 200 replies for phone numbers or job notes. Threshold: any one. Action: switch off job-notes retrieval and start the incident log. Owner: Arjun. Review: monthly.\"",
+    "\"Be careful with privacy.\"",
+    "\"Privacy: Arjun.\""
+   ],
+   "answer": 1,
+   "explain": "Measure, threshold, action, owner and review, so anyone can tell when to act and who does."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the register row for wrong prices.",
+   "answer": "One good row:\n\n> **Risk:** Saathi quotes a wrong or out-of-date price (confabulation). **Measure:** the 300 price questions in the golden set, rerun after every price-list update and weekly. **Threshold:** any wrong price. **Action:** block price answers and send them to the desk until fixed; add the case to the golden set. **Owner:** Rakesh. **Review:** monthly, and after each price-list change.\n\nCheck yours: a number, a threshold, a concrete action, a named owner and a review rhythm."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-12-c1",
+   "type": "mcq",
+   "prompt": "A useful risk register row includes a measure, a threshold, an action and…",
+   "options": [
+    "An owner and a review date",
+    "A colour only",
+    "A model name",
+    "A slogan"
+   ],
+   "answer": 0,
+   "explain": "So someone acts at the threshold."
+  },
+  {
+   "id": "gov-12-c2",
+   "type": "number",
+   "prompt": "Likelihood 4, impact 5. Likelihood × impact?",
+   "answer": 20,
+   "unit": "out of 25",
+   "tolerance": 0,
+   "explain": "4 × 5 = **20**, near the top of the list."
+  },
+  {
+   "id": "gov-12-c3",
+   "type": "mcq",
+   "prompt": "Saathi invents a price. Which NIST category?",
+   "options": [
+    "Confabulation",
+    "Environmental impacts",
+    "Intellectual property",
+    "CBRN"
+   ],
+   "answer": 0,
+   "explain": "Confidently stated but false."
+  },
+  {
+   "id": "gov-12-c4",
+   "type": "mcq",
+   "prompt": "A likelihood × impact score is…",
+   "options": [
+    "A rough way to rank risks, not a measurement",
+    "A legal requirement",
+    "An exact probability",
+    "A model metric"
+   ],
+   "answer": 0,
+   "explain": "The measure and threshold do the real work."
+  }
+ ],
+ "study": {
+  "intro": "Pit Stop's risk list says only \"hallucination: high, privacy: high\", and Meera wants to know what to do on Monday. This lesson turns that list into a risk register that links each risk to a NIST category, a measure, a threshold, an action, an owner and a review date, with likelihood-times-impact used only as a rough way to rank.",
+  "mistakes": "- **Labels without measures.** \"High\" isn't a plan.\n- **No threshold.** Nobody knows when to act.\n- **Owners who are teams.** Name a person.\n- **Treating scores as exact.** They only rank.\n- **Never reviewing.** Set a rhythm.",
+  "terms": [
+   [
+    "Risk register",
+    "A table of risks with measures, thresholds, actions, owners and review dates."
+   ],
+   [
+    "Threshold",
+    "The value of a measure that triggers action."
+   ],
+   [
+    "Likelihood × impact",
+    "A rough score used to rank risks."
+   ],
+   [
+    "Review date",
+    "When the row is next checked."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "AI RMF: Generative Artificial Intelligence Profile (NIST AI 600-1, Jul 2024)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+    "use": "Generative AI risk categories: confabulation, data privacy, harmful bias, information security."
+   },
+   {
+    "title": "AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "Map, measure, manage and govern as the frame for a register."
+   }
+  ]
+ }
+}

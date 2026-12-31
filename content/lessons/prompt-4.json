@@ -1,0 +1,195 @@
+{
+ "id": "prompt-4",
+ "section": "prompt",
+ "gear": 2,
+ "minutes": 12,
+ "title": "JSON you can count on",
+ "resume": "choose between asking for JSON, JSON mode and schema-constrained structured outputs, and know what each guarantees",
+ "cues": [
+  "What does asking for JSON in the prompt guarantee?",
+  "What is the difference between JSON mode and structured outputs?",
+  "What does a schema still not guarantee?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "To book slots, Saathi must hand ServiceDesk the booking details as JSON. The prompt says *\"Reply only in JSON.\"* Arjun's import log shows some replies start with *\"Here is the booking:\"* and some leave out the date field. What is going on?",
+   "options": [
+    "ServiceDesk is broken",
+    "A prompt instruction is a request, not a guarantee, so some replies break the format",
+    "The customer typed JSON",
+    "The model doesn't know JSON"
+   ],
+   "answer": 1,
+   "explain": "The model usually follows the instruction, and \"usually\" is not good enough for a system that books real slots. This lesson covers the stronger options."
+  },
+  {
+   "type": "read",
+   "md": "### Three levels of \"give me JSON\"\n1. **Ask in the prompt.** No guarantee. The reply is usually JSON, sometimes with extra words or a missing field.\n2. **JSON mode** (OpenAI). The output is valid JSON, but OpenAI's docs say it **will not guarantee the output matches any specific schema**. You must still tell the model to produce JSON.\n3. **Structured outputs**, also called constrained decoding. You supply a **JSON Schema**: the fields, their types and which are required. OpenAI says this **constrains** the model's output to your schema; Anthropic (`output_config.format`, or strict tool use) and Google (`response_json_schema`) offer the same. OpenAI's summary: both ensure valid JSON, **only structured outputs ensure schema adherence**, and it recommends structured outputs over JSON mode when possible.\n\nOne older trick no longer works: Anthropic's newer models reject **prefilling** the start of the reply (such as an opening brace) to force JSON. Use structured outputs instead."
+  },
+  {
+   "type": "number",
+   "prompt": "With *\"Reply only in JSON\"*, **24** of Dwarka's **1,200** booking extractions in a month failed to import. What percent is that?",
+   "answer": 2,
+   "unit": "%",
+   "tolerance": 0.05,
+   "hint": "24 ÷ 1,200.",
+   "explain": "**2%**: about one failed booking a day, each one a customer who thinks they are booked and isn't. With a schema enforced, format failures become rare, though not impossible."
+  },
+  {
+   "type": "read",
+   "md": "### What the schema does, and doesn't, promise\nA schema controls the **shape**:\n- every required field is present;\n- each field has the right type;\n- a field with a fixed list of values (an **enum**) uses one of them. For classification, Anthropic suggests a tool with an enum field listing your labels, or structured outputs, as for Saathi's intent: status, booking, price, general or person.\n\nIt doesn't control the **truth**. Google's docs say structured output guarantees syntactically correct JSON but **does not guarantee the values are semantically correct**. Some rules aren't enforced either: Anthropic's API doesn't enforce string lengths, so check those in your code. And Anthropic notes that in rare cases a response might still not match the schema."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does a strict schema guarantee it, or is it still your job to check?",
+   "buckets": [
+    "The schema guarantees it",
+    "Still your job"
+   ],
+   "items": [
+    {
+     "text": "Every required field is present",
+     "bucket": "The schema guarantees it"
+    },
+    {
+     "text": "The model is one of Pit Stop's 10 models (an enum)",
+     "bucket": "The schema guarantees it"
+    },
+    {
+     "text": "The model is the one this customer actually owns",
+     "bucket": "Still your job"
+    },
+    {
+     "text": "The chosen slot is actually free in ServiceDesk",
+     "bucket": "Still your job"
+    },
+    {
+     "text": "The notes field is under 200 characters",
+     "bucket": "Still your job"
+    }
+   ],
+   "explain": "The schema fixes the shape and the allowed values. Whether the values are true, and limits the API doesn't enforce, such as string length, are for your code to check (next lesson)."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi must label every message as status, booking, price, general or person. How should the label be returned?",
+   "options": [
+    "A free-text field the model fills in as it likes",
+    "An enum field in the schema with exactly those five values",
+    "A number from 1 to 100",
+    "In the reply text, for Kavya to read"
+   ],
+   "answer": 1,
+   "explain": "An enum makes the label one of the five every time, so code can route the message without guessing what \"status-ish\" means."
+  },
+  {
+   "type": "reveal",
+   "prompt": "List the fields of Saathi's booking schema, with the type of each and whether it is required.",
+   "answer": "One good schema:\n\n- **intent:** enum (status, booking, price, general, person), required\n- **model:** enum of Pit Stop's 10 models, required, may be null\n- **service_type:** enum (periodic, repair, accident, warranty), required, may be null\n- **preferred_date:** string date, required, may be null\n- **preferred_time:** string, required, may be null\n- **job_number:** string of 4 digits, required, may be null\n- **notes:** string, required, may be empty\n\nCheck yours: enums where the values are fixed, and a way to say \"not given\" (prompt-6 explains why \"required, may be null\" beats leaving fields optional)."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-4-c1",
+   "type": "mcq",
+   "prompt": "\"Reply only in JSON\" in the prompt guarantees…",
+   "options": [
+    "Nothing",
+    "Valid JSON",
+    "Schema adherence",
+    "Correct values"
+   ],
+   "answer": 0,
+   "explain": "It is a request, usually followed."
+  },
+  {
+   "id": "prompt-4-c2",
+   "type": "mcq",
+   "prompt": "OpenAI's JSON mode guarantees valid JSON but not…",
+   "options": [
+    "That it matches your schema",
+    "That it is text",
+    "That it is fast",
+    "That it is in English"
+   ],
+   "answer": 0,
+   "explain": "Only structured outputs ensure schema adherence."
+  },
+  {
+   "id": "prompt-4-c3",
+   "type": "mcq",
+   "prompt": "Structured outputs guarantee the JSON's…",
+   "options": [
+    "Shape, not the truth of its values",
+    "Truth, not its shape",
+    "Both shape and truth",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Google: not semantically correct values."
+  },
+  {
+   "id": "prompt-4-c4",
+   "type": "number",
+   "prompt": "9 of 600 extractions fail to import. Percent?",
+   "answer": 1.5,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "9 ÷ 600 = **1.5%**."
+  }
+ ],
+ "study": {
+  "intro": "Saathi must hand booking details to ServiceDesk as JSON, and \"reply only in JSON\" fails about one booking a day. This lesson compares asking in the prompt, JSON mode and schema-constrained structured outputs, explains what a schema guarantees (shape, required fields, enums) and what it doesn't (the truth of the values).",
+  "mistakes": "- **Trusting a prompt instruction for a machine-read format.** Use a schema.\n- **Confusing JSON mode with structured outputs.** Only one checks the schema.\n- **Free text where values are fixed.** Use an enum.\n- **Assuming schema-valid means correct.** It only fixes the shape.\n- **Prefilling to force JSON.** Newer models reject it.",
+  "terms": [
+   [
+    "JSON",
+    "A text format for structured data that programs can read."
+   ],
+   [
+    "JSON Schema",
+    "A description of the fields, types and required parts a JSON object must have."
+   ],
+   [
+    "Structured outputs",
+    "A model setting that constrains output to a supplied schema."
+   ],
+   [
+    "JSON mode",
+    "A setting that ensures valid JSON but not a particular schema."
+   ],
+   [
+    "Enum",
+    "A field limited to a fixed list of values."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Structured model outputs",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "use": "Structured outputs versus JSON mode; schema adherence; the recommendation."
+   },
+   {
+    "title": "Structured outputs",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "use": "JSON outputs and strict tool use; rare schema mismatches; unenforced string lengths."
+   },
+   {
+    "title": "Structured outputs",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/structured-output?generate-content=true",
+    "use": "response_json_schema; syntactically valid JSON but not semantically correct values."
+   },
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Migrating away from prefilled responses; enums for classification."
+   }
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "id": "llm-12",
+ "section": "llm",
+ "gear": 4,
+ "minutes": 13,
+ "title": "The full cost, said plainly",
+ "resume": "estimate the full running cost of an AI feature beyond the model bill, and explain its limits honestly to leadership",
+ "cues": [
+  "What costs sit beyond the model bill?",
+  "What should a leadership briefing say about accuracy?",
+  "Who owns the decisions about an AI system's risks?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Farah: *\"The model costs $13.20 a month, about ₹1,200. So Saathi costs us ₹1,200 a month?\"* What do you say?",
+   "options": [
+    "Yes, that is the full cost",
+    "No. The model bill is the visible part; people's time checking and fixing it, monitoring and upkeep usually cost more",
+    "No, it is free after launch",
+    "Yes, plus the vendor's profit"
+   ],
+   "answer": 1,
+   "explain": "The model is usually the cheapest line in an AI feature's budget. This lesson finds the rest."
+  },
+  {
+   "type": "read",
+   "md": "### The costs that don't appear on the model bill\nMIT Sloan's Rama Ramakrishnan points to **less-obvious costs that can be even more significant** than licensing or API fees: the time, effort and money to bring it to the **required degree of correctness**, and to build ways to **detect and fix errors**. He adds that keeping a human in the loop can be costly. The UK Government's AI Playbook adds that these systems need **ongoing investment** to maintain.\n\nPutting those together, Saathi's running costs are:\n- **the model**, in tokens;\n- **human review**: Kavya's handoffs and Rakesh's weekly sample check;\n- **evaluation**: rerunning and growing the golden set;\n- **monitoring and upkeep**: logs, alerts, price updates, the ServiceDesk link and model retirements.\n\nAnd once, at the start: building it, and changing how people work. McKinsey senior partner Aamer Baig told MIT Sloan that **change management can cost up to three times** the technology itself. That is one practitioner's view, not a rule, but it is a warning worth repeating."
+  },
+  {
+   "type": "number",
+   "prompt": "Farah's monthly estimate:\n- model: **₹1,200**\n- Rakesh's weekly sample review: 8 hours at ₹500 = **₹4,000**\n- golden-set rerun and report: 6 hours at ₹600 = **₹3,600**\n- hosting, logs and ServiceDesk link upkeep: **₹2,200**\n\nWhat percent of the monthly total is the model bill? (One decimal place.)",
+   "answer": 10.9,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "Total = 1,200 + 4,000 + 3,600 + 2,200. Then 1,200 ÷ total.",
+   "explain": "The total is ₹11,000, and 1,200 ÷ 11,000 = **10.9%**. Nine-tenths of the running cost is people and upkeep. That is what Farah's budget, and any payback case, has to use."
+  },
+  {
+   "type": "read",
+   "md": "### Saying the limits out loud\nMeera presents Saathi to Pit Stop's leadership team next week. The UK Government's AI Playbook sets the tone:\n- AI systems are **not guaranteed to be accurate**;\n- **humans validate high-risk decisions** influenced by AI;\n- a named **senior responsible owner** is accountable for each AI project. For Saathi, that is Meera.\n\nNIST's AI Risk Management Framework puts it at the top: **executive leadership takes responsibility** for decisions about an AI system's risks. So the briefing gives leaders what they need to own the decision: measured results with their uncertainty, what Saathi does not do, how it is watched, and the switch that turns it off."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which lines belong in the leadership briefing?",
+   "buckets": [
+    "Say it",
+    "Don't say it"
+   ],
+   "items": [
+    {
+     "text": "\"No wrong prices in 300 test questions, and a code check holds any price that doesn't match the list.\"",
+     "bucket": "Say it"
+    },
+    {
+     "text": "\"Saathi never makes mistakes.\"",
+     "bucket": "Don't say it"
+    },
+    {
+     "text": "\"Safety, refunds and complaints always go to a person.\"",
+     "bucket": "Say it"
+    },
+    {
+     "text": "\"It understands customers just like a human does.\"",
+     "bucket": "Don't say it"
+    },
+    {
+     "text": "\"The model is about 11% of the running cost; most of it is people checking it.\"",
+     "bucket": "Say it"
+    },
+    {
+     "text": "\"It will replace Kavya.\"",
+     "bucket": "Don't say it"
+    }
+   ],
+   "explain": "Measured, specific claims with their safeguards build trust. Absolute claims (\"never\", \"just like a human\") are false and set up the first mistake as a scandal."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A leader asks: *\"If Saathi gives a wrong answer, whose problem is that?\"* What is the accurate answer?",
+   "options": [
+    "The model provider's",
+    "Pit Stop's: Meera is the named owner, leadership owns the risk decision, and the checks and the switch are how we manage it",
+    "Nobody's, because it is automated",
+    "The customer's, for trusting it"
+   ],
+   "answer": 1,
+   "explain": "Responsibility stays with the organisation that deploys the system. Naming the owner and showing the controls is what makes the launch defensible."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the cost-and-limits paragraph for Meera's briefing, in four or five sentences.",
+   "answer": "One good paragraph:\n\n> \"Saathi will cost about ₹11,000 a month to run, and only about ₹1,200 of that is the AI model; the rest is people checking its work and keeping it up to date. In testing it gave no wrong prices in 300 questions and sent every safety message to a person, but it is not guaranteed to be right, so a code check holds any price that doesn't match the list and safety, refunds and complaints always go to Kavya or Rakesh. We review a sample of real chats every week and rerun the full test every month. I am accountable for it, and Rakesh or Kavya can switch it off in one step if it misbehaves.\"\n\nCheck yours: full cost, measured results, what it doesn't do, how it is watched, and who owns it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-12-c1",
+   "type": "mcq",
+   "prompt": "Which is usually the smallest part of an AI feature's running cost?",
+   "options": [
+    "The model bill",
+    "People reviewing its work",
+    "Evaluation and upkeep",
+    "They are always equal"
+   ],
+   "answer": 0,
+   "explain": "Less-obvious costs can be even more significant."
+  },
+  {
+   "id": "llm-12-c2",
+   "type": "number",
+   "prompt": "Model ₹2,000 a month, people and upkeep ₹8,000. What percent is the model?",
+   "answer": 20,
+   "unit": "%",
+   "tolerance": 0.2,
+   "explain": "2,000 ÷ 10,000 = **20%**."
+  },
+  {
+   "id": "llm-12-c3",
+   "type": "mcq",
+   "prompt": "Which line is fit for a leadership briefing?",
+   "options": [
+    "\"0 wrong prices in 300 tests, with a code check on every price\"",
+    "\"It never makes mistakes\"",
+    "\"It thinks like a person\"",
+    "\"It will replace the advisor\""
+   ],
+   "answer": 0,
+   "explain": "Measured, with its safeguard."
+  },
+  {
+   "id": "llm-12-c4",
+   "type": "mcq",
+   "prompt": "Under the UK AI Playbook, who is accountable for an AI project?",
+   "options": [
+    "A named senior responsible owner",
+    "The model provider",
+    "The newest team member",
+    "Nobody, if it is automated"
+   ],
+   "answer": 0,
+   "explain": "For Saathi, Meera."
+  }
+ ],
+ "study": {
+  "intro": "The model costs about ₹1,200 a month, so Farah assumes Saathi does too. This lesson finds the costs beyond the model bill (human review, evaluation, monitoring and upkeep), works out the model's real share, and sets out how to brief leadership honestly: measured results, what Saathi doesn't do, how it is watched and who owns it.",
+  "mistakes": "- **Budgeting the model bill only.** People's time is usually the bigger cost.\n- **Leaving out change management.** New ways of working cost time and money too.\n- **Overclaiming.** \"Never wrong\" sets up the first mistake as a scandal.\n- **Leaving ownership vague.** Name the senior responsible owner.\n- **Hiding the off switch.** Leaders need to know it exists and who holds it.",
+  "terms": [
+   [
+    "Total cost of ownership",
+    "All the costs of running a system, not just its most visible bill."
+   ],
+   [
+    "Human in the loop",
+    "People reviewing or deciding parts of what an AI system does."
+   ],
+   [
+    "Senior responsible owner",
+    "The named senior person accountable for an AI project."
+   ],
+   [
+    "Change management",
+    "The work of helping people adopt a new way of working."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "How to find the right business use cases for generative AI (Jun 2025)",
+    "by": "Beth Stackpole, MIT Sloan Ideas Made to Matter",
+    "url": "https://mitsloan.mit.edu/ideas-made-to-matter/how-to-find-right-business-use-cases-generative-ai",
+    "use": "Less-obvious costs: reaching the required correctness, detecting and fixing errors, and human review."
+   },
+   {
+    "title": "7 lessons from the early days of generative AI (Jul 2024)",
+    "by": "Beth Stackpole, MIT Sloan Ideas Made to Matter",
+    "url": "https://mitsloan.mit.edu/ideas-made-to-matter/7-lessons-early-days-generative-ai",
+    "use": "A practitioner's view that change management can cost up to three times the technology."
+   },
+   {
+    "title": "Artificial Intelligence Playbook for the UK Government (Feb 2025)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "use": "Ongoing investment; not guaranteed accurate; humans validate high-risk decisions; a senior responsible owner."
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+    "by": "NIST, US Department of Commerce (Jan 2023)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "GOVERN 2.3: executive leadership takes responsibility for AI risk decisions."
+   }
+  ]
+ }
+}

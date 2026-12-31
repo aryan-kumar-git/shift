@@ -1,0 +1,97 @@
+{
+ "section": "rag",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "rag-10",
+   "type": "buckets",
+   "prompt": "Which root cause of Excessive Agency?",
+   "buckets": [
+    "Functionality",
+    "Permissions",
+    "Autonomy"
+   ],
+   "items": [
+    {
+     "text": "A tool that can run any command",
+     "bucket": "Functionality"
+    },
+    {
+     "text": "A tool that logs in as an admin",
+     "bucket": "Permissions"
+    },
+    {
+     "text": "Refunds with nobody checking",
+     "bucket": "Autonomy"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-10",
+   "type": "mcq",
+   "prompt": "The prompt says \"never cancel jobs\", but the tool's account can. What is the real fix?",
+   "options": [
+    "An account that can't cancel, enforced by ServiceDesk",
+    "A stronger prompt",
+    "A bigger model",
+    "More examples"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-11",
+   "type": "buckets",
+   "prompt": "Straight through, or pause for approval?",
+   "buckets": [
+    "Straight through",
+    "Pause for approval"
+   ],
+   "items": [
+    {
+     "text": "Read a job's status",
+     "bucket": "Straight through"
+    },
+    {
+     "text": "Refund a customer",
+     "bucket": "Pause for approval"
+    },
+    {
+     "text": "Cancel a booking",
+     "bucket": "Pause for approval"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-11",
+   "type": "mcq",
+   "prompt": "An approval request times out with no answer. What should happen?",
+   "options": [
+    "Nothing is applied, and the customer is told a person will reply",
+    "The action goes ahead",
+    "The model decides",
+    "The request is deleted"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-12",
+   "type": "number",
+   "prompt": "An agent succeeds **90%** of the time, independently. What is **pass^2**, as a percentage?",
+   "answer": 81,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "rag-12",
+   "type": "mcq",
+   "prompt": "For a customer-facing agent where every conversation must work, which measure fits?",
+   "options": [
+    "pass^k",
+    "pass@k",
+    "The best single run",
+    "Average tokens"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "section": "gov",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "gov-10",
+   "type": "mcq",
+   "prompt": "ISO/IEC 42005:2025 is about…",
+   "options": [
+    "AI system impact assessments",
+    "Encryption",
+    "Payment cards",
+    "Model training"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-10",
+   "type": "order",
+   "prompt": "Put the impact assessment steps in order.",
+   "items": [
+    "Describe the feature",
+    "List who could be affected",
+    "Assess each harm's likelihood and severity",
+    "Name a control and owner",
+    "Record the decision and review date"
+   ]
+  },
+  {
+   "lesson": "gov-11",
+   "type": "buckets",
+   "prompt": "Incident or hazard?",
+   "buckets": [
+    "Incident",
+    "Hazard"
+   ],
+   "items": [
+    {
+     "text": "A customer was given another customer's number",
+     "bucket": "Incident"
+    },
+    {
+     "text": "A test shows a fault could be missed",
+     "bucket": "Hazard"
+    },
+    {
+     "text": "A known weakness nobody has exploited yet",
+     "bucket": "Hazard"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-11",
+   "type": "number",
+   "prompt": "Under Article 73, in the event of a person's death, the report is due no later than how many days after awareness?",
+   "answer": 10,
+   "unit": "days",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-12",
+   "type": "number",
+   "prompt": "Likelihood **2**, impact **5**. Likelihood × impact?",
+   "answer": 10,
+   "unit": "out of 25",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-12",
+   "type": "mcq",
+   "prompt": "Which register row can someone act on?",
+   "options": [
+    "Risk, measure, threshold, action, owner and review date",
+    "\"Privacy: high\"",
+    "\"Be careful\"",
+    "A list of team names"
+   ],
+   "answer": 0
+  }
+ ]
+}

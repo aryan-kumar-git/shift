@@ -1,0 +1,101 @@
+{
+ "section": "agile",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "agile-7",
+   "type": "mcq",
+   "prompt": "Story points are…",
+   "options": [
+    "Relative sizes, not hours",
+    "Hours of work",
+    "Calendar days",
+    "A Scrum Guide commitment"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-7",
+   "type": "mcq",
+   "prompt": "Which is closest to what Ron Jeffries wrote in 2019?",
+   "options": [
+    "He may have invented story points, was \"sorry now\", and in the end was \"a little sorry now, but not very sorry\"",
+    "He invented story points and apologised for all of them",
+    "Every team must use story points",
+    "Story points are hours"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-7",
+   "type": "mcq",
+   "prompt": "Who sizes Product Backlog items, according to the Scrum Guide?",
+   "options": [
+    "The Developers who will do the work",
+    "The Product Owner",
+    "The business analyst",
+    "The sponsor"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-8",
+   "type": "number",
+   "prompt": "Backlog of **120** points, average velocity **20**, two-week sprints. How many weeks?",
+   "answer": 12,
+   "unit": "weeks",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-8",
+   "type": "mcq",
+   "prompt": "Velocity is best used as…",
+   "options": [
+    "A planning aid for the team's own sprints",
+    "A target set by management",
+    "A way to rank teams",
+    "A measure for bonuses"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-9",
+   "type": "buckets",
+   "prompt": "Which flow metric?",
+   "buckets": [
+    "Throughput",
+    "Work item age"
+   ],
+   "items": [
+    {
+     "text": "20 tickets closed last week",
+     "bucket": "Throughput"
+    },
+    {
+     "text": "A ticket open for five days so far",
+     "bucket": "Work item age"
+    }
+   ]
+  },
+  {
+   "lesson": "agile-9",
+   "type": "number",
+   "prompt": "Average WIP **15** jobs, average throughput **5** jobs a day. Average cycle time, in days?",
+   "answer": 3,
+   "unit": "days",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-9",
+   "type": "mcq",
+   "prompt": "Little's Law gives a useful average only when…",
+   "options": [
+    "The system is stable and every job eventually finishes",
+    "Tickets arrive faster than they are closed",
+    "Half the jobs are abandoned",
+    "The team uses story points"
+   ],
+   "answer": 0
+  }
+ ]
+}

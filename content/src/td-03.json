@@ -1,0 +1,57 @@
+{
+ "id": "td-03",
+ "title": "Saathi review: \"How will you know it works?\"",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Presenting an evaluation plan\nMeera wants to launch on the strength of the demo. Rakesh wants proof. A good evaluation plan answers five questions, in this order:\n1. **Criteria:** what good means, each with a threshold.\n2. **Graders:** who or what checks each criterion.\n3. **Sample size:** how many real cases, and why that many is enough.\n4. **Launch rule:** the results that mean go.\n5. **When a check fails:** what happens next, and who decides.\n\nInterviewers for AI product and analyst roles ask versions of this: *\"How would you judge whether it's ready to ship?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera: *\"It answered everything in the demo. Why can't we launch?\"* Write your answer in three sentences, without saying no to the deadline.",
+   "answer": "One strong answer:\n\n> \"The demo showed Saathi can answer, but you picked the questions and each one ran once, so it can't tell us how often it gets a price wrong. Give me two weeks to run it on a few hundred real messages from Kavya's WhatsApp against the targets we already agreed: under 1% wrong prices, every safety message handed to Kavya, after-hours replies within a minute. If it hits them, we launch before Diwali with numbers Rakesh trusts.\"\n\nCheck yours: did you respect the goal, say what the demo can't show, and offer a concrete, time-boxed path to yes?"
+  },
+  {
+   "type": "speak",
+   "prompt": "Rakesh: *\"Tell me how you'll catch a wrong price before a customer does.\"* Answer him out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Started from his worry (a wrong quote lands at his counter)",
+    "Said prices come from the price list, not the model",
+    "Named a code check that compares every quoted price with the list",
+    "Gave a threshold and an honest sample size (about 300 clean answers for under 1%)",
+    "Said what happens when the check fails (the reply is held or handed to Kavya)",
+    "No jargon Rakesh would not use"
+   ],
+   "model": "\"Before launch, we run Saathi on about 300 real price questions from Kavya's chats. A simple program compares every price it quotes with your price list, so nothing depends on anyone's opinion. If even a handful are wrong, we don't launch. After launch, the same check runs on every chat before the reply goes out: if the price doesn't match the list, the reply is held and Kavya gets the chat instead. And you'll get the weekly numbers, so you see it working, not just hear that it is.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Now present the evaluation plan for Saathi's first version. In about two minutes, cover **criteria, graders, sample size, the launch rule and what happens when a check fails**.",
+   "seconds": 120,
+   "rubric": [
+    "Named three or more criteria, each with a threshold",
+    "Matched each criterion to a grader (code, model judge or person)",
+    "Gave an honest sample size and why",
+    "Stated a clear launch rule",
+    "Said what happens when a check fails after launch",
+    "Finished in about two minutes"
+   ],
+   "model": "\"Here's how we'll know Saathi works. Three criteria for version one. Prices: at least 99 of every 100 quotes match the price list. Handoffs: every safety, refund or complaint message goes to Kavya. Speed: after 7 PM, the first reply arrives within a minute.\n\nPrices and speed are checked by code on every chat. Handoffs and tone are graded by a model judge using Rakesh's rubric, and we only trust it once it catches the failures Rakesh catches on 50 replies he has graded.\n\nWe test on real messages from Kavya's WhatsApp, including about 300 price questions, because that's roughly what it takes to show a wrong-price rate under 1%.\n\nWe launch when all three targets are met on that set. After launch, a failed price check holds the reply and sends the chat to Kavya, and every week Rakesh and I review the numbers and a sample of chats. If a target slips two weeks running, we pause that topic until it's fixed.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Define success criteria and build evaluations",
+   "by": "Anthropic, Claude docs",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+   "use": "Defining success criteria and choosing how to grade them."
+  },
+  {
+   "title": "Evaluation best practices",
+   "by": "OpenAI, API docs",
+   "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+   "use": "The anti-patterns, including vibe-based evals, and using human feedback to calibrate automated grading."
+  }
+ ]
+}

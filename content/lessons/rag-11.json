@@ -1,0 +1,192 @@
+{
+ "id": "rag-11",
+ "section": "rag",
+ "gear": 4,
+ "minutes": 12,
+ "title": "A person approves the risky step",
+ "resume": "decide which agent actions need human approval and specify how the pause, the approver and the record work",
+ "cues": [
+  "Which actions should pause for a person?",
+  "What does the approver need to see?",
+  "Why not approve everything?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi can now offer goodwill discounts of up to ₹500 when a job runs late. Kavya asks: *\"Do I have to approve every message Saathi sends?\"* What is the right design?",
+   "options": [
+    "Yes, every message",
+    "No. Ordinary replies go straight out; the discount pauses for Kavya's approval, with the job details in front of her",
+    "No approvals at all",
+    "Only approve messages in Hindi"
+   ],
+   "answer": 1,
+   "explain": "Approve the actions with consequences, not the chat. Approving everything trains people to click \"yes\" without reading."
+  },
+  {
+   "type": "read",
+   "md": "### Pause before side effects\nOpenAI's agent guide separates two controls:\n- **guardrails** validate input, output or tool behaviour **automatically**;\n- **human review** pauses the run so a person or policy can **approve or reject** a sensitive action.\n\nIts advice is to **pause before side effects** like cancellations, edits, shell commands or sensitive MCP actions, and to put validation **next to the tool** that creates the side effect. In OpenAI's Agents SDK, a tool can be marked `needs_approval` so the run stops until someone decides.\n\nAnthropic's framework for agents (2025) makes the same point: humans should keep control, particularly **before high-stakes decisions**, and need **visibility** into how the agent is working through the task. And the MCP specification's security principles say hosts must obtain **explicit user consent** before invoking any tool."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Straight through, or pause for a person?",
+   "buckets": [
+    "Straight through",
+    "Pause for approval"
+   ],
+   "items": [
+    {
+     "text": "Tell a customer their bike is ready",
+     "bucket": "Straight through"
+    },
+    {
+     "text": "Offer a ₹500 goodwill discount",
+     "bucket": "Pause for approval"
+    },
+    {
+     "text": "List free slots for Saturday",
+     "bucket": "Straight through"
+    },
+    {
+     "text": "Cancel a customer's booking",
+     "bucket": "Pause for approval"
+    },
+    {
+     "text": "Approve extra repair work worth ₹6,000 on the customer's behalf",
+     "bucket": "Pause for approval"
+    }
+   ],
+   "explain": "Reading and informing go straight through. Anything that costs money, removes something, or commits the customer pauses."
+  },
+  {
+   "type": "read",
+   "md": "### Designing the pause\nNIST's voluntary AI Risk Management Framework says organisations should **define and document** human oversight, including who does what in a human-AI setup. It notes that setups range from fully autonomous to fully manual, and that some systems specifically require human oversight.\n\nFor each pause, a BA writes down:\n- **the trigger**: which tool calls pause;\n- **the approver**: who, and who covers when they're away;\n- **what they see**: the customer, the job, what Saathi proposes and why;\n- **the time limit**: what happens if nobody answers, usually \"do nothing and tell the customer a person will reply\";\n- **the record**: who approved what, and when."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya is off on Sunday. A discount request comes in at 11 a.m. and nobody approves it. What should happen?",
+   "options": [
+    "Saathi gives the discount anyway after an hour",
+    "Saathi tells the customer a person will confirm on Monday; nothing is applied, and the request waits for the cover approver or Kavya",
+    "Saathi deletes the request",
+    "Saathi asks the customer to approve it"
+   ],
+   "answer": 1,
+   "explain": "No answer must mean no action. The customer is told what happens next, and the request is not lost."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the approval rule for goodwill discounts in three sentences.",
+   "answer": "One good rule:\n\n> \"Saathi may propose a goodwill discount of up to ₹500 only for a job that is past its promised time, and the discount is applied only after Kavya, or Rakesh on her days off, approves it in ServiceDesk. The approver sees the job, the delay and Saathi's proposed message. If nobody approves within 4 working hours, nothing is applied and the customer is told a person will reply; every decision is logged with who made it and when.\"\n\nCheck yours: trigger, approver and cover, what they see, the time-out, and the record."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-11-c1",
+   "type": "mcq",
+   "prompt": "OpenAI advises pausing for human review before…",
+   "options": [
+    "Side effects like cancellations and edits",
+    "Every reply",
+    "Reading data",
+    "Greeting the user"
+   ],
+   "answer": 0,
+   "explain": "Put the check next to the tool with the side effect."
+  },
+  {
+   "id": "rag-11-c2",
+   "type": "mcq",
+   "prompt": "Guardrails differ from human review because guardrails…",
+   "options": [
+    "Run automatically",
+    "Need a person",
+    "Only work offline",
+    "Replace testing"
+   ],
+   "answer": 0,
+   "explain": "Human review pauses for a person or policy."
+  },
+  {
+   "id": "rag-11-c3",
+   "type": "mcq",
+   "prompt": "If no one approves a paused action in time, the safe default is…",
+   "options": [
+    "Do nothing and tell the customer what happens next",
+    "Do it anyway",
+    "Delete the request",
+    "Ask the model"
+   ],
+   "answer": 0,
+   "explain": "No answer means no action."
+  },
+  {
+   "id": "rag-11-c4",
+   "type": "mcq",
+   "prompt": "Why not require approval for every message?",
+   "options": [
+    "People start approving without reading",
+    "It is illegal",
+    "Models refuse it",
+    "It saves tokens"
+   ],
+   "answer": 0,
+   "explain": "Save approval for actions with consequences."
+  }
+ ],
+ "study": {
+  "intro": "Saathi can now offer goodwill discounts, and Kavya wonders whether she must approve every message. This lesson covers which agent actions should pause for a person, the difference between automatic guardrails and human review, and how to specify the trigger, approver, view, time-out and record so the pause works on a busy Sunday.",
+  "mistakes": "- **Approving everything.** People stop reading.\n- **No cover approver.** Requests stall on days off.\n- **Time-outs that act.** No answer must mean no action.\n- **Approvers without context.** Show the job and the reason.\n- **No record.** Log who approved what, and when.",
+  "terms": [
+   [
+    "Human-in-the-loop",
+    "A design where a person approves or rejects certain actions before they happen."
+   ],
+   [
+    "Guardrail",
+    "An automatic check on input, output or tool behaviour."
+   ],
+   [
+    "Side effect",
+    "An action that changes something outside the conversation, such as a booking or a refund."
+   ],
+   [
+    "Approval time-out",
+    "What happens when nobody approves in time."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Guardrails and human review",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
+    "use": "Guardrails versus human review; pause before side effects; validation next to the tool."
+   },
+   {
+    "title": "Human-in-the-loop",
+    "by": "OpenAI Agents SDK docs (accessed 31 Dec 2026)",
+    "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+    "use": "needs_approval pauses a run until a person approves or rejects a tool call."
+   },
+   {
+    "title": "Our framework for developing safe and trustworthy agents (Aug 2025)",
+    "by": "Anthropic",
+    "url": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
+    "use": "Human control before high-stakes decisions; visibility into what agents do."
+   },
+   {
+    "title": "AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "GOVERN 3.2 and MAP 3.5: define and document roles and human oversight; human-AI configurations."
+   },
+   {
+    "title": "Model Context Protocol specification (version 2026-07-28)",
+    "by": "Model Context Protocol project",
+    "url": "https://modelcontextprotocol.io/specification/latest",
+    "use": "Hosts must obtain explicit user consent before invoking any tool."
+   }
+  ]
+ }
+}

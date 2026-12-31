@@ -1,0 +1,202 @@
+{
+ "id": "llm-4",
+ "section": "llm",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Text as a list of numbers",
+ "resume": "explain embeddings and what they are used for: search, clustering and classification",
+ "cues": [
+  "What is an embedding?",
+  "What does it mean when two embeddings are close together?",
+  "Name three things Saathi could use embeddings for."
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A customer writes *\"scooty ki service kitne ki hai?\"* Saathi's price lookup found nothing, because the price list says **Glide**, not \"scooty\". The lookup only matches words that appear exactly. What would fix this best?",
+   "options": [
+    "Add \"scooty\" to the price list by hand, then every other nickname as customers invent them",
+    "Match messages by meaning, so \"scooty service\" lands near \"Glide periodic service\" even with no shared words",
+    "Ask customers to type the exact model name",
+    "Use a bigger language model to write the reply"
+   ],
+   "answer": 1,
+   "explain": "Customers will always find new ways to say the same thing. Matching by meaning handles words you never listed. This lesson shows how: by turning text into numbers."
+  },
+  {
+   "type": "read",
+   "md": "### What an embedding is\nAn **embedding** turns a piece of text into a long list of numbers, a **vector**. OpenAI's guide puts it in one line: \"an embedding is a vector (list) of floating point numbers.\"\n\nThe numbers are learned so that **texts with similar meaning get similar vectors**. Picture every text as a point in a space with hundreds of directions. In Google's machine learning course, points that sit close together are \"more closely related\".\n\nSo \"scooty ki service\" and \"Glide periodic service\" can land near each other, while \"refund for last week's bill\" lands far away, even though none of them share a word.\n\n> **Close together means similar meaning.** That's the whole idea, and everything else in this gear builds on it."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Would a good embedding model put each pair **close together** or **far apart**?",
+   "buckets": [
+    "Close together",
+    "Far apart"
+   ],
+   "items": [
+    {
+     "text": "\"scooty ki service\" and \"Glide periodic service\"",
+     "bucket": "Close together"
+    },
+    {
+     "text": "\"meri bike ready hai?\" and \"is my bike ready?\"",
+     "bucket": "Close together"
+    },
+    {
+     "text": "\"brakes squeal\" and \"brake noise when stopping\"",
+     "bucket": "Close together"
+    },
+    {
+     "text": "\"Glide periodic service\" and \"refund for last week's bill\"",
+     "bucket": "Far apart"
+    },
+    {
+     "text": "\"book a slot for Saturday\" and \"what does ABS mean?\"",
+     "bucket": "Far apart"
+    }
+   ],
+   "explain": "Closeness follows meaning, not shared words. The Hinglish and English versions of \"is my bike ready?\" can sit close in a model trained on many languages. How well that works for Hinglish has to be tested, which llm-6 covers."
+  },
+  {
+   "type": "read",
+   "md": "### Directions that mean something\n3Blue1Brown's chapter on transformers shows that the space ends up with **directions that carry meaning**. The classic example was made famous by Google's word2vec paper, which credits earlier work by Mikolov, Yih and Zweig: take the vector for *king*, subtract *man* and add *woman*, and you land **near** *queen*. Not exactly on it, but close.\n\nYou don't need the maths to use this. What matters is what embeddings let a system do. OpenAI lists:\n- **search:** find the FAQ answer or price row nearest to a message;\n- **clustering:** group Kavya's 1,200 messages into topics without reading each one;\n- **classification:** sort a new message into status, booking, price or \"needs a person\";\n- **recommendations**, **anomaly detection** and **diversity measurement**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera wants to know what customers ask about most, without anyone reading all 1,200 November messages. Which use of embeddings fits?",
+   "options": [
+    "Clustering: group messages whose vectors sit close together, then read a few from each group",
+    "Search: find the one message closest to a question",
+    "Temperature: raise it to see more topics",
+    "Tokens: count which words appear most"
+   ],
+   "answer": 0,
+   "explain": "Clustering finds groups of similar messages, so you read a handful from each group instead of all 1,200. Someone still has to name the groups and check them; the numbers don't know what \"status question\" means."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Two messages have nearly identical embeddings. What can you conclude?",
+   "options": [
+    "They probably mean something similar, and you still check the details that matter",
+    "They contain exactly the same words",
+    "They need exactly the same answer, including prices and job numbers",
+    "One of them is a hallucination"
+   ],
+   "answer": 0,
+   "explain": "Close vectors mean similar meaning, not identical facts. \"Is job 4471 ready?\" and \"Is job 5102 ready?\" sit very close, yet they need different answers. llm-6 comes back to this."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Farah asks: *\"What's an embedding, and why should I care?\"* Answer in two plain sentences.",
+   "answer": "One good answer:\n\n> \"An embedding turns a message into a list of numbers so that messages meaning the same thing get similar numbers, even when they use different words. That lets Saathi find the right price or FAQ for 'scooty ki service' without us listing every nickname, and lets us group a month of messages by topic in minutes.\"\n\nCheck yours: did you say what it is (numbers for meaning) and what it buys Pit Stop?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-4-c1",
+   "type": "mcq",
+   "prompt": "What is an embedding?",
+   "options": [
+    "A list of numbers representing text, where similar meanings get similar numbers",
+    "A summary written by the model",
+    "A list of the words in a message",
+    "The model's training data"
+   ],
+   "answer": 0,
+   "explain": "A vector of floating point numbers."
+  },
+  {
+   "id": "llm-4-c2",
+   "type": "mcq",
+   "prompt": "Two messages' embeddings are close together. That suggests…",
+   "options": [
+    "Similar meaning",
+    "The same words",
+    "The same answer, facts included",
+    "The same language"
+   ],
+   "answer": 0,
+   "explain": "Similar meaning, not identical facts."
+  },
+  {
+   "id": "llm-4-c3",
+   "type": "mcq",
+   "prompt": "Grouping a month of messages into topics using embeddings is called…",
+   "options": [
+    "Clustering",
+    "Search",
+    "Tokenizing",
+    "Sampling"
+   ],
+   "answer": 0,
+   "explain": "Then a person reads a few from each group and names it."
+  },
+  {
+   "id": "llm-4-c4",
+   "type": "mcq",
+   "prompt": "king − man + woman lands…",
+   "options": [
+    "Near \"queen\", not exactly on it",
+    "Exactly on \"queen\"",
+    "Nowhere meaningful",
+    "On \"king\" again"
+   ],
+   "answer": 0,
+   "explain": "Directions in the space carry meaning, approximately."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's lookup failed on \"scooty ki service\" because it only matched exact words, and customers never use the exact words. Embeddings fix that by turning text into numbers that capture meaning. This lesson explains what an embedding is, what \"close\" means, and the jobs embeddings do: search, grouping and sorting messages.",
+  "mistakes": "- **Thinking embeddings match words.** They match meaning; texts with no shared words can be close.\n- **Treating close as identical.** Similar meaning doesn't mean the same facts: job 4471 is not job 5102.\n- **Expecting the numbers to name things.** Clusters still need a person to read and label them.\n- **Taking king − man + woman = queen literally.** It lands near, not on.",
+  "terms": [
+   [
+    "Embedding",
+    "A vector of numbers representing a text, learned so similar meanings get similar vectors."
+   ],
+   [
+    "Vector",
+    "An ordered list of numbers; here, a point in a space with many dimensions."
+   ],
+   [
+    "Embedding space",
+    "The space those points live in, where distance reflects relatedness."
+   ],
+   [
+    "Clustering",
+    "Grouping items whose vectors sit close together."
+   ],
+   [
+    "Semantic search",
+    "Finding the items whose meaning is closest to a query."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Vector embeddings",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/embeddings",
+    "use": "The definition of an embedding, distance as relatedness, and the list of uses."
+   },
+   {
+    "title": "Embeddings: Embedding space and static embeddings",
+    "by": "Google, Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space",
+    "use": "Embedding space, and close points being more closely related."
+   },
+   {
+    "title": "Transformers, the tech behind LLMs (Deep Learning, chapter 5)",
+    "by": "3Blue1Brown, Grant Sanderson",
+    "url": "https://www.3blue1brown.com/lessons/gpt",
+    "use": "The section on word embeddings: similar words land close, and directions carry meaning."
+   },
+   {
+    "title": "Efficient Estimation of Word Representations in Vector Space (2013)",
+    "by": "Mikolov, Chen, Corrado and Dean, Google",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "use": "Section 1.1: the king − man + woman ≈ queen example (credited there to earlier work)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "section": "gov",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "gov-1",
+   "type": "buckets",
+   "prompt": "Which NIST AI RMF function?",
+   "buckets": [
+    "Govern",
+    "Map",
+    "Measure",
+    "Manage"
+   ],
+   "items": [
+    {
+     "text": "Naming an owner for each risk",
+     "bucket": "Govern"
+    },
+    {
+     "text": "Listing where the system could cause harm",
+     "bucket": "Map"
+    },
+    {
+     "text": "Tracking accuracy each week",
+     "bucket": "Measure"
+    },
+    {
+     "text": "Pausing a feature until a fix ships",
+     "bucket": "Manage"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-1",
+   "type": "mcq",
+   "prompt": "Which function is cross-cutting?",
+   "options": [
+    "Govern",
+    "Map",
+    "Measure",
+    "Manage"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-2",
+   "type": "buckets",
+   "prompt": "Which EU AI Act tier is most likely?",
+   "buckets": [
+    "High risk",
+    "Transparency",
+    "Minimal"
+   ],
+   "items": [
+    {
+     "text": "AI that screens loan applicants",
+     "bucket": "High risk"
+    },
+    {
+     "text": "A booking chatbot",
+     "bucket": "Transparency"
+    },
+    {
+     "text": "A spam filter",
+     "bucket": "Minimal"
+    }
+   ]
+  },
+  {
+   "lesson": "gov-2",
+   "type": "number",
+   "prompt": "Annex III high-risk rules moved from **August 2026** to **December 2027**. How many months is that?",
+   "answer": 16,
+   "unit": "months",
+   "tolerance": 0
+  },
+  {
+   "lesson": "gov-3",
+   "type": "mcq",
+   "prompt": "What is India's position on a dedicated AI law, as of 2026?",
+   "options": [
+    "Not required at this stage; existing laws apply",
+    "Passed in 2025",
+    "Copied from the EU",
+    "Chatbots are exempt from all law"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "gov-3",
+   "type": "mcq",
+   "prompt": "Which of these is one of the seven sutras?",
+   "options": [
+    "People First",
+    "Move Fast",
+    "Profit First",
+    "Data Is Oil"
+   ],
+   "answer": 0
+  }
+ ]
+}

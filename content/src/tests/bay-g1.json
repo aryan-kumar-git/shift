@@ -1,0 +1,58 @@
+{
+ "section": "bay",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "bay-1",
+   "type": "number",
+   "prompt": "An engine makes **25 Nm at 7,000 rpm**. What power is that, in kW? Give 1 decimal.",
+   "answer": 18.3,
+   "unit": "kW",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "bay-1",
+   "type": "number",
+   "prompt": "A scooter's spec sheet says **8.0 kW**. What is that in PS (1 PS = 0.7355 kW)? Give 1 decimal.",
+   "answer": 10.9,
+   "unit": "PS",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "bay-1",
+   "type": "mcq",
+   "prompt": "Bike C makes **30 Nm at 5,000 rpm**. Bike D makes **20 Nm at 8,000 rpm**. Which makes more **power** at those speeds?",
+   "options": [
+    "Bike D",
+    "Bike C",
+    "They make the same power",
+    "You can't tell without the weight"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bay-1",
+   "type": "mcq",
+   "prompt": "Why do commuter bikes make their peak torque at **low rpm**?",
+   "options": [
+    "So they pull easily in city traffic without revving",
+    "So they reach a higher top speed on the highway",
+    "So the engine can make more power at high rpm",
+    "So they can use a smaller gearbox"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bay-1",
+   "type": "mcq",
+   "prompt": "A loaded bike pulls away up a slope in **first gear**. What is first gear doing?",
+   "options": [
+    "Multiplying torque at the wheel, trading speed for push",
+    "Making the engine produce more power than usual",
+    "Letting the engine make full torque from 0 rpm",
+    "Cutting the speed so less power is needed"
+   ],
+   "answer": 0
+  }
+ ]
+}

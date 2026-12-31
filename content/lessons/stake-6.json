@@ -1,0 +1,194 @@
+{
+ "id": "stake-6",
+ "section": "stake",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Root causes and five whys",
+ "resume": "use five whys as a conversation tool, follow more than one chain of causes, and check each against data",
+ "cues": [
+  "Where does \"ask why five times\" come from?",
+  "What is the main criticism of five whys?",
+  "How do you check a chain of whys?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"We had 12 complaints last month that the price went up at pick-up. Make Saathi quote exact prices and the problem is solved.\"* What should you do first?",
+   "options": [
+    "Build exact quotes into Saathi",
+    "Ask why the price went up, and check what the 12 job cards actually show",
+    "Stop Saathi answering price questions",
+    "Tell the mechanics to stop adding parts"
+   ],
+   "answer": 1,
+   "explain": "Meera has jumped from a symptom to a solution. If the cause is something else, exact quotes could make the complaints worse."
+  },
+  {
+   "type": "read",
+   "md": "### Where five whys comes from\nToyota's *Toyota Traditions* (March 2006) credits Taiichi Ohno, former executive vice president of Toyota Motor Corporation: **\"'Observe the production floor without preconceptions,' he would advise. 'Ask 'why' five times about every matter.'\"**\n\nThe idea is to keep asking until you reach a cause you can act on, not to stop at the first answer. Five is not a magic number: Mark Graban (Lean Blog, 2026) argues that **\"The most cited '5 Whys' example in all of Lean management isn't actually five whys.\"**"
+  },
+  {
+   "type": "order",
+   "prompt": "Put Kavya's answers in order, from the symptom down to a cause you can act on.",
+   "items": [
+    "Customers complained the price went up at pick-up",
+    "Their final bill was higher than the figure they were told",
+    "Mechanics fitted extra parts after inspection found wear",
+    "Nobody called the customer to approve the extra parts first",
+    "The job card has no step for customer approval before extra work"
+   ],
+   "explain": "Each answer explains the one above it. Stop at the job card: a missing approval step is a process gap you can fix, not a person to blame."
+  },
+  {
+   "type": "read",
+   "md": "### The criticism\nAlan Card, *\"The problem with '5 whys'\"* (*BMJ Quality and Safety*, 2017), argues against the method. AHRQ PSNet's summary: the tool **\"may be misguided as it tends to simplify complex problems and limit understanding of how processes fail.\"**\n\nSo use it carefully:\n- Treat five whys as a **conversation tool** to get past the first answer, not as proof.\n- Follow **more than one chain**. A problem often has several causes.\n- **Check each link with data**: job cards, chat logs, the price list history."
+  },
+  {
+   "type": "buckets",
+   "prompt": "You read the 12 complaint job cards. Which cause does each one show?",
+   "buckets": [
+    "Extra parts after inspection",
+    "Old price quoted",
+    "Wrong model quoted"
+   ],
+   "items": [
+    {
+     "text": "Brake shoes replaced after inspection, no call to the customer",
+     "bucket": "Extra parts after inspection"
+    },
+    {
+     "text": "Quoted from last year's list; the labour rate went up in October",
+     "bucket": "Old price quoted"
+    },
+    {
+     "text": "Chain sprocket kit fitted after the mechanic found it worn",
+     "bucket": "Extra parts after inspection"
+    },
+    {
+     "text": "Customer was told the Activa price for a Jupiter",
+     "bucket": "Wrong model quoted"
+    }
+   ],
+   "explain": "The same complaint, three different causes. A single chain of whys would have found only one of them."
+  },
+  {
+   "type": "number",
+   "prompt": "Of the **12** complaints, **9** job cards show extra parts fitted after inspection without a call. What percentage is that?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "9 ÷ 12 × 100.",
+   "explain": "**75%**. The biggest cause, but not the only one: 2 were old prices and 1 was the wrong model."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The cards show 9 extra-parts cases, 2 old prices and 1 wrong model. Which set of needs follows from the data?",
+   "options": [
+    "Saathi quotes the exact list price, nothing else",
+    "Tell customers up front that inspection can add parts, get approval before extra work, make sure Saathi reads only the current list, and confirm the model",
+    "Mechanics stop replacing worn parts",
+    "No change, since 12 complaints is normal"
+   ],
+   "answer": 1,
+   "explain": "Each cause gets its own fix. An exact quote alone would not stop a single one of the 9 extra-parts complaints."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera says: *\"So it's the mechanics' fault.\"* Reply in two sentences, using the data.",
+   "answer": "One good reply:\n\n> \"The job cards show the mechanics found real wear, so fitting the parts was right. The gap is that nobody calls the customer first, because our job card has no step for it; that is a process fix, and Saathi can help by saying up front that inspection may add parts.\"\n\nCheck yours: points to the process, not a person, and uses what the job cards showed."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-6-c1",
+   "type": "mcq",
+   "prompt": "\"Ask 'why' five times about every matter\" is credited to…",
+   "options": [
+    "Taiichi Ohno at Toyota",
+    "Barbara Minto",
+    "Jakob Nielsen",
+    "IIBA"
+   ],
+   "answer": 0,
+   "explain": "Toyota Traditions, March 2006."
+  },
+  {
+   "id": "stake-6-c2",
+   "type": "mcq",
+   "prompt": "Card (2017) criticises five whys because it…",
+   "options": [
+    "Tends to simplify complex problems",
+    "Takes too long",
+    "Needs software",
+    "Only works in factories"
+   ],
+   "answer": 0,
+   "explain": "And limits understanding of how processes fail."
+  },
+  {
+   "id": "stake-6-c3",
+   "type": "number",
+   "prompt": "20 complaints; 5 trace to an old price list. What percentage is that?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "5 ÷ 20 = **25%**."
+  },
+  {
+   "id": "stake-6-c4",
+   "type": "mcq",
+   "prompt": "Each link in a chain of whys should be…",
+   "options": [
+    "Checked against data",
+    "Agreed by the most senior person",
+    "Exactly five",
+    "Kept to one chain"
+   ],
+   "answer": 0,
+   "explain": "Job cards, chat logs, price history."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants Saathi to quote exact prices because of 12 complaints that the price went up at pick-up. This lesson covers five whys from Taiichi Ohno at Toyota, the criticism that a single chain oversimplifies how things fail (Card, 2017), and how to use it as a conversation tool, follow several chains and check each against the job cards.",
+  "mistakes": "- **Jumping to a solution.** Find the cause first.\n- **One chain only.** Problems often have several causes.\n- **Stopping at a person.** Look for the process gap.\n- **Trusting the chain without data.** Check each link in the records.\n- **Counting to five.** Stop at a cause you can act on.",
+  "terms": [
+   [
+    "Five whys",
+    "Asking \"why\" repeatedly to get from a symptom to a cause you can act on."
+   ],
+   [
+    "Root cause",
+    "A cause that, once fixed, stops the problem coming back."
+   ],
+   [
+    "Symptom",
+    "What people notice, such as a complaint."
+   ],
+   [
+    "Causal chain",
+    "A sequence of causes linking a symptom to a root cause."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Toyota Traditions: Quality, March 2006 (archived copy)",
+    "by": "Toyota Motor Corporation",
+    "url": "https://web.archive.org/web/20130508152458/http://www.toyota-global.com/company/toyota_traditions/quality/mar_apr_2006.html",
+    "use": "Ohno: \"Ask 'why' five times about every matter.\""
+   },
+   {
+    "title": "The problem with \"5 whys\" (Card, BMJ Quality and Safety, 2017): summary",
+    "by": "AHRQ PSNet",
+    "url": "https://psnet.ahrq.gov/issue/problem-5-whys",
+    "use": "Card (2017): the tool tends to simplify complex problems."
+   },
+   {
+    "title": "Even Ohno's Classic \"5 Whys\" Example Deserves Another Why (2026, secondary)",
+    "by": "Mark Graban, Lean Blog",
+    "url": "https://www.leanblog.org/2026/04/ohno-5-whys-actually-seven/",
+    "use": "Ohno's best-known example is not actually five whys."
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "section": "prompt",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "prompt-10",
+   "type": "order",
+   "prompt": "Put the prompt-change routine in order.",
+   "items": [
+    "Write the change in a branch with the reason",
+    "Run the golden set against the baseline",
+    "Second-person review",
+    "Release to a small share behind a switch",
+    "Widen and log the version"
+   ]
+  },
+  {
+   "lesson": "prompt-10",
+   "type": "number",
+   "prompt": "After a prompt change, wrong prices on the 300 golden-set price questions go from **0** to **6**. What percent of price answers are now wrong?",
+   "answer": 2,
+   "unit": "%",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "prompt-11",
+   "type": "mcq",
+   "prompt": "You have tuned the prompt for a week on the working set. What is the right final check?",
+   "options": [
+    "Run the held-out set once and report that number",
+    "Rerun the working set and report 100%",
+    "Ask the model to rate itself",
+    "Skip it, the working set is enough"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-11",
+   "type": "buckets",
+   "prompt": "Working set or held-out set?",
+   "buckets": [
+    "Working set",
+    "Held-out set"
+   ],
+   "items": [
+    {
+     "text": "Reading failures to plan changes",
+     "bucket": "Working set"
+    },
+    {
+     "text": "The number reported for the release decision",
+     "bucket": "Held-out set"
+    },
+    {
+     "text": "Rerunning after each tweak",
+     "bucket": "Working set"
+    }
+   ]
+  },
+  {
+   "lesson": "prompt-12",
+   "type": "mcq",
+   "prompt": "Which prompt order lets the fixed part be cached?",
+   "options": [
+    "Instructions, examples, FAQ, then date and time, fetched data and the message",
+    "Date and time first, then instructions",
+    "The message first, then everything else",
+    "Fetched data first, then instructions"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-12",
+   "type": "number",
+   "prompt": "A fixed prefix costs **$6.00** a month uncached. If every prefix were read from cache at 0.1×, what would it cost, in dollars a month?",
+   "answer": 0.6,
+   "unit": "dollars a month",
+   "tolerance": 0.005
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "id": "product-4",
+ "section": "product",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Primary and guardrail metrics",
+ "resume": "pick one primary metric for a new feature and add guardrail metrics for what must not get worse",
+ "cues": [
+  "What two things must an OEC be, according to Kohavi, Tang and Xu?",
+  "What is a guardrail metric for?",
+  "Why agree the metrics before the feature launches?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya: *\"Arjun is building 'your bike is ready' messages on Saathi. How will we know if it worked?\"* What is the best first move?",
+   "options": [
+    "Count how many messages Saathi sends after launch",
+    "Agree before launch on one primary metric for the outcome, plus a few metrics that must not get worse",
+    "Ask Arjun whether it shipped on time",
+    "Wait to see whether this year's revenue goes up"
+   ],
+   "answer": 1,
+   "explain": "Messages sent only shows the feature runs. Decide up front what outcome counts as success and what you will not trade away for it."
+  },
+  {
+   "type": "read",
+   "md": "### One primary metric\nRon Kohavi, Diane Tang and Ya Xu's *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020) calls the primary metric the **Overall Evaluation Criterion (OEC)**: \"A quantitative measure of the experiment's objective.\"\n\nTwo conditions: \"The OEC must be measurable in the short term (the duration of an experiment) yet believed to causally drive long-term strategic objectives\". And the book is clear that one number is better than several: \"selecting a single metric, possibly as a weighted combination of such objectives is highly desired and recommended\".\n\nFor pick-up status updates, Kavya picks:\n> **Primary metric:** share of bikes collected within 2 hours of being ready. Baseline in September 2026: **55%**.\n\nIt moves within a two-week test, and Kavya believes riders who collect quickly free the bays and are more likely to book again."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which is the best primary metric for the \"your bike is ready\" feature?",
+   "options": [
+    "Number of \"bike ready\" messages Saathi sent",
+    "Repeat bookings within 6 months",
+    "Share of bikes collected within 2 hours of being ready",
+    "How happy riders feel about Saathi"
+   ],
+   "answer": 2,
+   "explain": "Messages sent is an output, not an outcome. Repeat bookings matter but take six months to show, too slow for a test. As Amplitude puts it, \"Lagging indicators like monthly revenue or average revenue per user (ARPU) don't give you an early signal of product impact.\" A feeling is not a measure until you define one."
+  },
+  {
+   "type": "read",
+   "md": "### Guardrails\nThe book's example is a cruise ship: \"think of experimenting to improve the food or lighting on a sinking cruise ship. The weight of passenger safety term in the OEC for those experiments should be extremely high\". Its alternative to a heavy weight is a **guardrail metric**.\n\n\"Defining guardrail metrics for experiments is important for identifying what the organization is not willing to change\". \"In software, the analogy to the cruise ship passenger safety is software crashes\".\n\nFor status updates, Kavya sets two guardrails:\n- **WhatsApp opt-outs per 1,000 messages sent**. Baseline: **2**. More messages can annoy riders into blocking Saathi, and then Saathi cannot reach them for bookings either.\n- **Front-desk calls asking \"is my bike ready?\"**. Baseline: **25 a day**. This should fall. If it rises, the messages are confusing or late."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort each metric for the pick-up status update feature.",
+   "buckets": [
+    "Primary",
+    "Guardrail",
+    "Not a success metric"
+   ],
+   "items": [
+    {
+     "text": "Share of bikes collected within 2 hours of being ready",
+     "bucket": "Primary"
+    },
+    {
+     "text": "WhatsApp opt-outs per 1,000 messages sent",
+     "bucket": "Guardrail"
+    },
+    {
+     "text": "Calls to the front desk asking whether a bike is ready",
+     "bucket": "Guardrail"
+    },
+    {
+     "text": "Total messages Saathi sent this month",
+     "bucket": "Not a success metric"
+    },
+    {
+     "text": "Riders who complain the \"ready\" message was wrong",
+     "bucket": "Guardrail"
+    }
+   ],
+   "explain": "One primary metric for the outcome; guardrails for what must not get worse; a raw count of activity tells you nothing about success."
+  },
+  {
+   "type": "number",
+   "prompt": "In a two-week test, Saathi sends **4,000** \"bike ready\" messages and **12** riders opt out. What is the opt-out rate per 1,000 messages?",
+   "answer": 3,
+   "unit": "opt-outs per 1,000 messages",
+   "tolerance": 0,
+   "hint": "Divide opt-outs by messages sent, then multiply by 1,000.",
+   "explain": "**3 per 1,000**, against a baseline of 2. The guardrail has moved the wrong way, so it needs a look before anyone celebrates."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Test results: collected within 2 hours rose from 55% to 68%; front-desk \"is it ready?\" calls fell from 25 to 12 a day; opt-outs rose from 2 to 3 per 1,000. What should Kavya do?",
+   "options": [
+    "Launch to everyone: the primary metric rose",
+    "Drop the opt-out guardrail, since it is only one number",
+    "Scrap the feature",
+    "Hold the full launch, find out why riders opt out (timing, wording, repeat messages), fix it and re-test against the same guardrail"
+   ],
+   "answer": 3,
+   "explain": "A guardrail marks what the business is not willing to change. A strong primary result does not cancel it; it tells you the feature is worth fixing."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: *\"What success metrics would you set for a 'your bike is ready' message?\"* Answer in three lines.",
+   "answer": "One good answer:\n\n> **Primary:** share of bikes collected within 2 hours of being ready, now 55%. It moves within a short test and should drive bay turnover and repeat visits.\n> **Guardrails:** WhatsApp opt-outs per 1,000 messages (now 2) must not rise; \"is my bike ready?\" calls (now 25 a day) should fall.\n> **Agreed before launch,** with a target and a limit for each, so the result cannot be argued after the fact.\n\nCheck yours: one primary metric with a baseline, at least one guardrail, and the reason each was chosen."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-4-c1",
+   "type": "mcq",
+   "prompt": "Kohavi, Tang and Xu define the OEC as…",
+   "options": [
+    "A quantitative measure of the experiment's objective",
+    "The number of features shipped",
+    "A list of guardrails",
+    "A survey of the team"
+   ],
+   "answer": 0,
+   "explain": "Overall Evaluation Criterion, Chapter 1."
+  },
+  {
+   "id": "product-4-c2",
+   "type": "mcq",
+   "prompt": "Guardrail metrics identify…",
+   "options": [
+    "What the organisation is not willing to change",
+    "The single goal of the test",
+    "The most popular feature",
+    "The release date"
+   ],
+   "answer": 0,
+   "explain": "Like passenger safety on the cruise ship."
+  },
+  {
+   "id": "product-4-c3",
+   "type": "number",
+   "prompt": "A test sends 5,000 messages and 10 riders opt out. Opt-outs per 1,000 messages?",
+   "answer": 2,
+   "unit": "opt-outs per 1,000 messages",
+   "tolerance": 0,
+   "explain": "10 ÷ 5,000 × 1,000 = **2**."
+  },
+  {
+   "id": "product-4-c4",
+   "type": "mcq",
+   "prompt": "An OEC must be measurable in the short term and…",
+   "options": [
+    "Believed to causally drive long-term strategic objectives",
+    "Easy for the team to raise",
+    "Shown on the home page",
+    "Built from a single event"
+   ],
+   "answer": 0,
+   "explain": "Short-term to measure, long-term in effect."
+  }
+ ],
+ "study": {
+  "intro": "Arjun is building \"your bike is ready\" messages on Saathi, and Kavya wants to know how success will be judged. This lesson covers the Overall Evaluation Criterion from Kohavi, Tang and Xu's 2020 book, guardrail metrics for what the business will not trade away, and how to set both before launch for pick-up status updates.",
+  "mistakes": "- **Counting messages sent.** That is output, not outcome.\n- **Several primary metrics.** Pick one, or one weighted blend.\n- **A primary metric too slow for a test.** Six-month repeat bookings will not move in two weeks.\n- **No guardrails.** Name what must not get worse.\n- **Setting metrics after the results.** Agree them before launch.",
+  "terms": [
+   [
+    "Overall Evaluation Criterion (OEC)",
+    "A quantitative measure of the experiment's objective; the primary metric."
+   ],
+   [
+    "Primary metric",
+    "The one number that says whether the feature achieved its outcome."
+   ],
+   [
+    "Guardrail metric",
+    "A metric the organisation is not willing to see get worse."
+   ],
+   [
+    "Baseline",
+    "The value of a metric before the change, here September 2026."
+   ],
+   [
+    "Opt-out rate",
+    "Riders who stop WhatsApp messages, per 1,000 messages sent."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Trustworthy Online Controlled Experiments, Chapter 1 (free PDF)",
+    "by": "Ron Kohavi, Diane Tang and Ya Xu",
+    "url": "https://experimentguide.com/wp-content/uploads/TrustworthyOnlineControlledExperiments_PracticalGuideToABTesting_Chapter1.pdf",
+    "use": "OEC definition, short-term and long-term conditions, single metric, cruise ship and guardrail quotes (pp. 6-7, 21-22)."
+   },
+   {
+    "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (2020)",
+    "by": "Ron Kohavi, Diane Tang and Ya Xu (Cambridge University Press)",
+    "url": "https://experimentguide.com/",
+    "use": "Book details; no second edition listed."
+   },
+   {
+    "title": "Every Product Needs a North Star Metric",
+    "by": "Amplitude (blog)",
+    "url": "https://amplitude.com/blog/product-north-star-metric",
+    "use": "Lagging indicators such as monthly revenue give no early signal of product impact."
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "td-11",
+ "title": "Writing the warranty requirements with Kavya and Arjun",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The workshop\nSaathi will start answering warranty questions. You run a requirements workshop with Kavya (service lead) and Arjun (developer). A good set covers:\n1. **The business requirement:** why, with a number and a date.\n2. **Stories:** for customers and for staff.\n3. **Acceptance criteria:** thresholds on a fixed set, per language, and a hard limit.\n4. **Non-functional:** speed as a percentile, availability, accessibility.\n5. **AI qualities:** how users correct it, how staff switch it off, and what is monitored after launch.\n\nInterviewers ask this too: *\"How do you write requirements for an AI feature?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun's slide says: *\"70% of IT projects fail because of poor requirements.\"* Should you use it? Answer in two sentences.",
+   "answer": "One strong answer:\n\n> \"I wouldn't: claims like that often cite the Standish CHAOS reports, whose data isn't public and whose definitions of project success and failure have been criticised in IEEE Software, so we can't defend the number. Let's use our own evidence instead: the 600 status calls a month and the two wrong warranty answers in the pilot.\"\n\nCheck yours: why the number is weak, and a source you can stand behind."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the warranty requirements to Meera out loud: the business requirement, one story, the acceptance criteria, one non-functional requirement and the AI-specific requirements.",
+   "seconds": 120,
+   "rubric": [
+    "Gave a business requirement with a number and a date",
+    "Read one well-formed user story with its benefit",
+    "Stated thresholds on a fixed set, per language, plus a hard limit",
+    "Gave a non-functional requirement as a percentile",
+    "Covered correction, a staff off switch and monitoring",
+    "Spoke plainly, without jargon"
+   ],
+   "model": "\"The goal: within three months, half of warranty questions are answered by Saathi without a call, and no customer is wrongly told a repair is covered.\n\nThe main story: as a customer with a problem, I want to know quickly whether my repair is under warranty, so that I can decide whether to bring the bike in.\n\nAcceptance: on 300 real warranty questions, half English and half Hindi, at least 95% in each language are judged correct by Kavya against the booklet. And zero answers confirm cover for an excluded repair; one of those blocks release.\n\nSpeed: 95% of answers arrive within 5 seconds.\n\nAI-specific: every answer quotes the booklet clause it used. A customer can say 'that's wrong' and reach a person in one step. Kavya can switch warranty answers off in under a minute. And each week we track how many warranty answers end with a request for a person; above 10%, we rerun the tests.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Kavya: *\"Why can't we just say it must always be right?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Explained that AI answers vary and can't be proved always right",
+    "Explained a threshold on real questions in plain words",
+    "Kept a zero-tolerance line for the costly error",
+    "Mentioned her role as the judge",
+    "Mentioned the off switch and monitoring as safety nets",
+    "Respectful and clear"
+   ],
+   "model": "\"Because nobody could ever sign that off: there's always one more question we haven't tried. So instead we test it on 300 real questions customers have asked, and you judge each answer against the booklet. It has to get at least 95 in every 100 right in both languages, and it must never once tell someone a repair is covered when it isn't. If it does, it doesn't go live. And after launch, you can switch it off in a minute if anything looks wrong.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Measuring success (Managing ML Projects)",
+   "by": "Google for Developers (accessed 31 Dec 2026)",
+   "url": "https://developers.google.com/machine-learning/managing-ml-projects/success",
+   "use": "Agree success metrics and thresholds before starting."
+  },
+  {
+   "title": "Guidelines for Human-AI Interaction (CHI 2019)",
+   "by": "Amershi et al., Microsoft Research",
+   "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+   "use": "Design for correction and for when the AI is wrong."
+  },
+  {
+   "title": "Apocalypse no! (Part 2) (May 2013)",
+   "by": "Bertrand Meyer",
+   "url": "https://bertrandmeyer.com/?p=3394",
+   "use": "The CHAOS figures are not replicated and the data is not public."
+  },
+  {
+   "title": "The rise and fall of the Chaos report figures (IEEE Software, Jan 2010)",
+   "by": "J. L. Eveleens and C. Verhoef",
+   "url": "https://doi.org/10.1109/MS.2009.154",
+   "use": "Critique of the Standish CHAOS report figures."
+  }
+ ]
+}

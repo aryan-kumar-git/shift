@@ -1,0 +1,181 @@
+{
+ "id": "sql-1",
+ "section": "sql",
+ "gear": 1,
+ "title": "Your first query: SELECT and WHERE",
+ "minutes": 15,
+ "resume": "write SELECT queries that pick columns and filter rows with WHERE, AND and OR",
+ "cues": [
+  "What does each part of SELECT … FROM … WHERE do?",
+  "How do you write text values in a filter?",
+  "AND vs OR: which returns more rows?"
+ ],
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Meet Pit Stop Motors\nPit Stop Motors is a made-up group of 12 two-wheeler dealers. Its data sits in **tables**: rows and columns, like a spreadsheet tab.\n\n| dealer_id | name | city | zone | opened_year |\n|---|---|---|---|---|\n| 1 | Pit Stop Karol Bagh | Delhi | North | 2012 |\n| 2 | Pit Stop Dwarka | Delhi | North | 2018 |\n| 3 | Pit Stop Gurugram | Gurugram | North | 2015 |\n\nSQL is how you ask a database questions. Every query you write here runs on the real data, right on your device."
+  },
+  {
+   "type": "sql",
+   "prompt": "Your first query is already typed. Tap **Run query** to see the result, then **Check**.",
+   "starter": "SELECT * FROM dealers;",
+   "solution": "SELECT * FROM dealers;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "`SELECT *` means all columns. `FROM dealers` says which table. That's a complete query."
+  },
+  {
+   "type": "read",
+   "md": "### Pick columns, filter rows\n```\nSELECT name, city\nFROM dealers\nWHERE zone = 'West';\n```\n- **SELECT** lists the columns you want, separated by commas.\n- **FROM** names the table.\n- **WHERE** keeps only rows that match. Text goes in single quotes: `'West'`.\n- Numbers need no quotes: `WHERE opened_year > 2015`."
+  },
+  {
+   "type": "sql",
+   "prompt": "List the **name** and **city** of dealers in the **South** zone.",
+   "starter": "SELECT name, city\nFROM dealers\nWHERE ",
+   "solution": "SELECT name, city FROM dealers WHERE zone = 'South';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Finish the WHERE line: the column is zone and the value is 'South' in single quotes.",
+   "explain": "Three dealers: Indiranagar (Bengaluru), Chennai and Hyderabad."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Predict the result before running anything:\n```\nSELECT model_name FROM models\nWHERE price_inr > 130000;\n```\nPrices: Ridge 160 ₹1,28,000; Ridge 200 ₹1,52,000; Tourer 300 ₹2,35,000; Volt X ₹1,42,000; everything else is cheaper.",
+   "options": [
+    "Ridge 200, Tourer 300 and Volt X",
+    "Ridge 160, Ridge 200, Tourer 300 and Volt X",
+    "Only Tourer 300",
+    "An error, because the number has no commas"
+   ],
+   "answer": 0,
+   "explain": "Only prices above 1,30,000 pass. Ridge 160 (1,28,000) doesn't. In SQL, numbers are written without commas."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **model_name** and **price_inr** for every model in the **EV** segment.",
+   "starter": "SELECT ",
+   "solution": "SELECT model_name, price_inr FROM models WHERE segment = 'EV';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "The column is segment. EV is text, so it needs quotes.",
+   "explain": "Two EVs: Volt S and Volt X."
+  },
+  {
+   "type": "read",
+   "md": "### Combine conditions\n- `AND`: both conditions must be true (fewer rows).\n- `OR`: either can be true (more rows).\n```\nSELECT name FROM dealers\nWHERE zone = 'West' AND opened_year >= 2017;\n```"
+  },
+  {
+   "type": "sql",
+   "prompt": "Find dealers in the **North** zone that opened in **2016 or later**. Show **name** and **opened_year**.",
+   "starter": "SELECT name, opened_year\nFROM dealers\nWHERE ",
+   "solution": "SELECT name, opened_year FROM dealers WHERE zone = 'North' AND opened_year >= 2016;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Two conditions joined by AND. 'Or later' means >=.",
+   "explain": "Dwarka (2018), Noida (2016) and Lucknow (2021). Gurugram opened in 2015, so it's out."
+  },
+  {
+   "type": "reveal",
+   "prompt": "In plain words: what does **WHERE** do, and what's the difference between **AND** and **OR**?",
+   "answer": "WHERE keeps only the rows that meet a condition; everything else is left out. AND needs every condition to be true, so it narrows the result. OR needs at least one to be true, so it widens it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-1-c1",
+   "type": "mcq",
+   "prompt": "Which keyword keeps only the rows that match a condition?",
+   "options": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "ORDER BY"
+   ],
+   "answer": 2,
+   "explain": "WHERE filters rows."
+  },
+  {
+   "id": "sql-1-c2",
+   "type": "mcq",
+   "prompt": "How do you write the text value South in a filter?",
+   "options": [
+    "'South'",
+    "South",
+    "(South)",
+    "{South}"
+   ],
+   "answer": 0,
+   "explain": "Text values go in single quotes."
+  },
+  {
+   "id": "sql-1-c3",
+   "type": "mcq",
+   "prompt": "`WHERE zone = 'North' OR zone = 'West'` returns dealers from:",
+   "options": [
+    "Both North and West",
+    "Only dealers in both zones at once",
+    "No dealers",
+    "It's an error"
+   ],
+   "answer": 0,
+   "explain": "OR keeps a row if either condition is true."
+  },
+  {
+   "id": "sql-1-c4",
+   "type": "sql",
+   "prompt": "Write a query: the **name** of every dealer in **Delhi**.",
+   "starter": "",
+   "solution": "SELECT name FROM dealers WHERE city = 'Delhi';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "Karol Bagh and Dwarka."
+  }
+ ],
+ "study": {
+  "intro": "SQL is the single most requested skill in analyst job descriptions, and nearly every analyst interview has a live SQL round. It starts here: pick the columns you need and filter the rows you want. Everything later (joins, window functions, CTEs) builds on SELECT and WHERE.",
+  "mistakes": "- **Double quotes for text.** Use single quotes: `WHERE city = 'Delhi'`.\n- **AND vs OR confusion.** `AND` narrows, `OR` widens. When you mix them, add brackets: `WHERE zone = 'North' AND (city = 'Delhi' OR city = 'Noida')`.\n- **`= NULL`.** It never matches; use `IS NULL` or `IS NOT NULL`.\n- **`SELECT *` in real work.** Fine for a first look; list the columns you need in anything you share.",
+  "terms": [
+   [
+    "Table",
+    "Rows and columns, like a spreadsheet tab."
+   ],
+   [
+    "SELECT",
+    "Chooses the columns to return."
+   ],
+   [
+    "FROM",
+    "Names the table to read."
+   ],
+   [
+    "WHERE",
+    "Keeps only the rows that meet a condition."
+   ],
+   [
+    "Clause",
+    "One part of a query: SELECT, FROM, WHERE and so on, always in that order."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "CS50’s Introduction to Databases with SQL, Week 0: Querying",
+    "by": "Harvard University (free)",
+    "url": "https://cs50.harvard.edu/sql/notes/0/",
+    "use": "Notes on SELECT, LIMIT, WHERE, NULL, LIKE, ranges and ORDER BY. Uses SQLite, like this app."
+   },
+   {
+    "title": "Querying a Table (tutorial 2.5)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial-select.html",
+    "use": "Short official tutorial on SELECT and WHERE with AND/OR."
+   },
+   {
+    "title": "Data Base Management System",
+    "by": "IIT Kharagpur on NPTEL (free)",
+    "url": "https://nptel.ac.in/courses/106105175",
+    "use": "Week 2, Lectures 6 to 8, Introduction to SQL."
+   },
+   {
+    "title": "SELECT",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "Section 2, how a simple SELECT is processed, step by step."
+   }
+  ]
+ }
+}

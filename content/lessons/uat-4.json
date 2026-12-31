@@ -1,0 +1,181 @@
+{
+ "id": "uat-4",
+ "section": "uat",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Who accepts, and how",
+ "resume": "tell apart user, operational, contractual, regulatory, alpha and beta acceptance testing, and say who should do each",
+ "cues": [
+  "What question does acceptance testing answer?",
+  "Who should ideally perform acceptance testing?",
+  "How do alpha and beta testing differ?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's team has finished the new booking app. Arjun: *\"We tested it ourselves, all green. Can Meera just sign?\"* What is the problem?",
+   "options": [
+    "Nothing, the developers know it best",
+    "The people who will use it, Kavya's advisors and some customers, haven't tried it on their real work, so nobody knows if they can accept it",
+    "The colours are wrong",
+    "It needs more developers"
+   ],
+   "answer": 1,
+   "explain": "Acceptance asks whether the people it is for can accept it. Only they can answer that."
+  },
+  {
+   "type": "read",
+   "md": "### Acceptance testing\nThe ISTQB Glossary calls acceptance testing **a test level that focuses on determining whether to accept the system**. The Foundation syllabus adds: **ideally, acceptance testing should be performed by the intended users**.\n\nThe main forms it lists:\n- **User acceptance testing (UAT)**: whether intended users accept the system;\n- **Operational acceptance testing**: whether the people who run it, backups, monitoring, support, can accept it;\n- **Contractual** and **regulatory** acceptance testing: against a contract, or against laws and standards;\n- **Alpha testing**: by people outside the development organization, in the developer's test environment;\n- **Beta testing**: by people outside the development organization, at their own sites."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which form of acceptance testing is each one?",
+   "buckets": [
+    "User",
+    "Operational",
+    "Beta"
+   ],
+   "items": [
+    {
+     "text": "Kavya's advisors book real-looking jobs on the new app for a morning",
+     "bucket": "User"
+    },
+    {
+     "text": "The support contractor checks the nightly backup restores and the alerts reach them",
+     "bucket": "Operational"
+    },
+    {
+     "text": "40 regular customers use the app on their own phones for two weeks",
+     "bucket": "Beta"
+    },
+    {
+     "text": "Rakesh checks he can update the price list without calling Arjun",
+     "bucket": "User"
+    },
+    {
+     "text": "The support contractor tests that a failed server comes back within the agreed hour",
+     "bucket": "Operational"
+    }
+   ],
+   "explain": "Users ask \"can I do my work with it?\"; operations ask \"can we run it?\"; beta brings in real users at their own sites."
+  },
+  {
+   "type": "read",
+   "md": "### Vendor-only testing\nThe Victorian Government's digital guide, written for project managers, program managers and business analysts, is blunt about relying on the vendor to do all the testing: **\"This is extremely risky, and not acceptable.\"** It says an independent third party should test, and that UAT **helps to objectively measure the release readiness of the product**.\n\nIn this course's view, the BA's job is to set up UAT so it really is the users: real tasks, realistic data, the advisors' own phones and the noisy service floor, not a demo run by the developer."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which UAT setup is strongest?",
+   "options": [
+    "Arjun demonstrates the app to Meera on his laptop",
+    "Two advisors work through the test cases on the shop tablets during a normal morning, with Kavya recording results",
+    "The test team runs the scripts overnight",
+    "Customers are told to report anything odd after launch"
+   ],
+   "answer": 1,
+   "explain": "Intended users, real devices, real conditions, recorded results."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Saathi will start answering in Hindi. Name who should do UAT for that, and one condition they should test in.",
+   "answer": "One good answer:\n\n> **Who:** Kavya and two advisors who speak Hindi with customers every day, plus a small beta group of Hindi-speaking regular customers.\n> **Condition:** on their own phones, typing the way customers really do, including Hinglish and Roman-script Hindi, not only textbook Devanagari.\n\nCheck yours: intended users, and a realistic condition."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-4-c1",
+   "type": "mcq",
+   "prompt": "Acceptance testing focuses on…",
+   "options": [
+    "Determining whether to accept the system",
+    "Finding every defect",
+    "Unit code quality",
+    "Load limits only"
+   ],
+   "answer": 0,
+   "explain": "ISTQB Glossary."
+  },
+  {
+   "id": "uat-4-c2",
+   "type": "mcq",
+   "prompt": "Ideally, acceptance testing is performed by…",
+   "options": [
+    "The intended users",
+    "The developers",
+    "An AI tool",
+    "The project sponsor alone"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CTFL v4.0.1."
+  },
+  {
+   "id": "uat-4-c3",
+   "type": "mcq",
+   "prompt": "Beta testing happens…",
+   "options": [
+    "At sites outside the developer's test environment",
+    "In the developer's test environment",
+    "Only in production by developers",
+    "Before any code exists"
+   ],
+   "answer": 0,
+   "explain": "Alpha is in the developer's environment."
+  },
+  {
+   "id": "uat-4-c4",
+   "type": "mcq",
+   "prompt": "Operational acceptance testing asks whether…",
+   "options": [
+    "The people who run the system can accept it",
+    "Customers like the colours",
+    "The contract is signed",
+    "The code compiles"
+   ],
+   "answer": 0,
+   "explain": "Backups, monitoring, recovery, support."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's team tested the new booking app themselves and asked Meera to sign. This lesson covers what acceptance testing decides, why the intended users should do it, the main forms (user, operational, contractual, regulatory, alpha and beta) and why vendor-only testing is a risk the BA should not accept.",
+  "mistakes": "- **Developers testing alone.** Users must try it.\n- **A demo instead of a test.** Use recorded test cases.\n- **Ideal conditions.** Use real devices and real noise.\n- **Forgetting operations.** Someone has to run it.\n- **Beta as the only acceptance test.** Beta is not systematic or measurable; pair it with UAT against acceptance criteria.",
+  "terms": [
+   [
+    "Acceptance testing",
+    "A test level that determines whether to accept the system."
+   ],
+   [
+    "User acceptance testing",
+    "Testing whether intended users accept the system."
+   ],
+   [
+    "Operational acceptance testing",
+    "Testing whether those who run the system can accept it."
+   ],
+   [
+    "Alpha and beta testing",
+    "Acceptance testing by outsiders: alpha in the developer's environment, beta at external sites."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of acceptance, user acceptance, operational acceptance, alpha and beta testing."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Acceptance testing ideally performed by the intended users; its main forms."
+   },
+   {
+    "title": "Test a product or service: digital guide (updated Aug 2025)",
+    "by": "State Government of Victoria, Australia",
+    "url": "https://www.vic.gov.au/test-product-or-service",
+    "use": "Vendor-only testing \"extremely risky, and not acceptable\"; UAT measures release readiness."
+   }
+  ]
+ }
+}

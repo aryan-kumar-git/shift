@@ -1,0 +1,57 @@
+{
+ "id": "td-08",
+ "title": "Reviewing a prompt change with Arjun and Rakesh",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Reviewing a prompt change\nArjun wants to ship prompt v9: shorter instructions, two new examples, and the FAQ moved up for caching. You chair the review. A good review covers:\n1. **The reason:** what problem the change fixes.\n2. **The evidence:** the golden set against the current version, on every blocker and target, and the held-out result.\n3. **Side effects:** handoffs, languages, prices, injection tests.\n4. **The rollout:** a small share first, behind a switch, with the version logged.\n5. **The decision:** ship, ship with a condition, or not yet.\n\nInterviewers ask for this too: *\"How do you manage prompts in production?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh: *\"The new examples are all in English. Does that matter?\"* Answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"It might: models copy the surface of their examples, so all-English examples can nudge Saathi towards English replies to Hindi and Hinglish customers. I'd check the golden set's Hindi and Hinglish messages for reply language before we ship, and swap in one Hindi and one Hinglish example either way.\"\n\nCheck yours: the copying risk, a measurable check, and a fix."
+  },
+  {
+   "type": "speak",
+   "prompt": "Chair the review out loud: state the reason, the evidence, the side effects you checked, the rollout and your decision on prompt v9.",
+   "seconds": 120,
+   "rubric": [
+    "Stated what the change is for",
+    "Compared against the current version on blockers and targets",
+    "Gave the held-out result, not only the working set",
+    "Named side effects checked: handoffs, languages, prices, injection",
+    "Described a staged rollout with the version logged",
+    "Ended with a clear decision and any condition"
+   ],
+   "model": "\"Prompt v9 does two things: it shortens the instructions so replies come back faster, and it moves the fixed FAQ up so it can be cached.\n\nOn the working set it matches v8 on prices, no wrong prices in 300, and on handoffs, 92 of 100. On the held-out set it scores the same as v8 within two messages. Replies start about a second sooner.\n\nSide effects: we reran the 40 attack messages and none got further than before. The one concern is language: the two new examples are both English, and Hindi replies to Hindi messages dropped from 97% to 93%. So I'd swap one example for a Hindi one and rerun.\n\nDecision: ship v9 once that rerun holds, to 10% of chats for a week, with the version logged on every reply, then everyone.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Arjun: *\"The golden set takes twenty minutes. Can't we skip it for small wording changes?\"* Answer him out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Said no, with a reason rooted in side effects",
+    "Gave a concrete example (the warmer-tone change that cut handoffs)",
+    "Offered a way to make the check cheaper or automatic",
+    "Kept the rule simple: every prompt change runs the set",
+    "Stayed collaborative, not lecturing",
+    "No jargon"
+   ],
+   "model": "\"I get it, twenty minutes feels a lot for one word. But small wording changes are exactly what bit us: the warmer-tone tweak cut safety handoffs by eleven points, and it looked tiny. Let's make it painless instead: the golden set runs automatically on every change, and you only look at it if a number moves. Every prompt change runs it, no exceptions, and then nobody has to judge what counts as small.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Prompt engineering (section \"Version prompts in code\")",
+   "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "use": "Version prompts in code and run evals on every prompt or snapshot change."
+  },
+  {
+   "title": "Define success criteria and build evaluations",
+   "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "use": "Iterate on test cases, then confirm on held-out evaluations."
+  }
+ ]
+}

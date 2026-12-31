@@ -1,0 +1,186 @@
+{
+ "id": "gov-1",
+ "section": "gov",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Govern, map, measure, manage",
+ "resume": "use the NIST AI RMF's four functions to organise an AI system's risks, and name generative AI risks from NIST's profile",
+ "cues": [
+  "What are the four functions of the NIST AI RMF?",
+  "Why is GOVERN different from the other three?",
+  "Name three risks from NIST's generative AI profile."
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks: *\"Saathi has a golden set and a monitoring dashboard. Isn't that governance done?\"* What is missing?",
+   "options": [
+    "Nothing, testing is governance",
+    "Who is accountable, what the risks are and what we do about each one: testing measures risk, but someone has to own it and decide",
+    "A bigger golden set",
+    "A new model"
+   ],
+   "answer": 1,
+   "explain": "Measuring is one part. Governance also covers who decides, what could go wrong, and what happens when it does."
+  },
+  {
+   "type": "read",
+   "md": "### A common frame\nThe US National Institute of Standards and Technology (NIST) published the **AI Risk Management Framework (AI RMF 1.0)** in January 2023. It is **voluntary**, not a law, and gives teams a shared vocabulary for AI risk.\n\nIts core has four functions:\n- **GOVERN**: the culture, policies, roles and accountability. NIST calls it **cross-cutting**: it is infused throughout the other three.\n- **MAP**: understand the context and identify the risks.\n- **MEASURE**: assess, analyse and track those risks.\n- **MANAGE**: prioritise them and act on them.\n\nIn December 2026 NIST published a draft successor, the \"Super Intelligence Risk Management Framework\" (SI RMF 2.0), with comments due by 8 February 2027. AI RMF 1.0 is still the published framework."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which function does each Saathi activity belong to?",
+   "buckets": [
+    "Govern",
+    "Map",
+    "Measure",
+    "Manage"
+   ],
+   "items": [
+    {
+     "text": "Meera names Kavya as the owner of Saathi's safety handoffs",
+     "bucket": "Govern"
+    },
+    {
+     "text": "Listing where Saathi could cause harm: wrong prices, missed brake complaints, private job notes",
+     "bucket": "Map"
+    },
+    {
+     "text": "Running the golden set and tracking handoff recall each week",
+     "bucket": "Measure"
+    },
+    {
+     "text": "Deciding to block price answers until the February price list is indexed",
+     "bucket": "Manage"
+    },
+    {
+     "text": "A written policy on what Saathi may and may not do",
+     "bucket": "Govern"
+    }
+   ],
+   "explain": "Govern sets who and how; map finds the risks; measure tracks them; manage acts on them."
+  },
+  {
+   "type": "read",
+   "md": "### Risks specific to generative AI\nIn July 2024 NIST added a **Generative AI Profile** (NIST AI 600-1). It lists **12 risks** that are unique to or made worse by generative AI. Among them:\n- **confabulation**: confidently stated but false content, known colloquially as \"hallucinations\";\n- **data privacy**;\n- **harmful bias or homogenisation**, which includes performance gaps between sub-groups or **languages**;\n- **information security**;\n- **human-AI configuration**: problems in how people and the system work together, such as over-trusting it.\n\nFor a BA, the list works as a checklist when mapping a new AI feature."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Saathi answers Hindi messages less accurately than English ones. Which NIST generative AI risk is that closest to?",
+   "options": [
+    "Harmful bias or homogenisation (performance gaps between languages)",
+    "Environmental impacts",
+    "Intellectual property",
+    "CBRN information"
+   ],
+   "answer": 0,
+   "explain": "NIST names performance disparities between sub-groups or languages under harmful bias. Gear 3 covers testing for it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Answer Meera's \"isn't that governance done?\" in two or three sentences, using the four functions.",
+   "answer": "One good answer:\n\n> \"The golden set and dashboard are the measuring part, and they're good. Governance also needs an owner for each risk and a written rule for what Saathi may do (govern), a list of where it could cause harm (map), and an agreed action when a number goes wrong (manage). I can draft that on one page this week.\"\n\nCheck yours: measuring is one of four, and a concrete next step."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-1-c1",
+   "type": "mcq",
+   "prompt": "The NIST AI RMF's four functions are…",
+   "options": [
+    "Govern, map, measure, manage",
+    "Plan, do, check, act",
+    "Build, test, ship, monitor",
+    "Collect, clean, train, deploy"
+   ],
+   "answer": 0,
+   "explain": "Govern is cross-cutting."
+  },
+  {
+   "id": "gov-1-c2",
+   "type": "mcq",
+   "prompt": "Is the NIST AI RMF a law?",
+   "options": [
+    "No, it is voluntary",
+    "Yes, in the US",
+    "Yes, worldwide",
+    "Only for banks"
+   ],
+   "answer": 0,
+   "explain": "A voluntary framework and shared vocabulary."
+  },
+  {
+   "id": "gov-1-c3",
+   "type": "mcq",
+   "prompt": "NIST's word for confidently stated but false content is…",
+   "options": [
+    "Confabulation",
+    "Homogenisation",
+    "Drift",
+    "Leakage"
+   ],
+   "answer": 0,
+   "explain": "Colloquially, \"hallucinations\"."
+  },
+  {
+   "id": "gov-1-c4",
+   "type": "number",
+   "prompt": "How many risks does NIST's Generative AI Profile list?",
+   "answer": 12,
+   "unit": "risks",
+   "tolerance": 0,
+   "explain": "NIST AI 600-1, July 2024."
+  }
+ ],
+ "study": {
+  "intro": "Meera thinks Saathi's golden set and dashboard mean governance is done. This lesson introduces NIST's voluntary AI Risk Management Framework: its four functions (govern, map, measure and manage), why govern runs through the other three, and the generative AI risks NIST lists, which a BA can use as a checklist when mapping a new feature.",
+  "mistakes": "- **Treating testing as governance.** Measuring is one of four functions.\n- **Risks without owners.** Each needs a named person.\n- **Calling the RMF a law.** It is voluntary.\n- **Ignoring language gaps.** NIST lists them under bias.\n- **Citing the draft as final.** AI RMF 1.0 is still the published version.",
+  "terms": [
+   [
+    "AI RMF",
+    "NIST's voluntary AI Risk Management Framework (1.0, January 2023)."
+   ],
+   [
+    "Govern",
+    "Policies, roles and accountability; runs through the other functions."
+   ],
+   [
+    "Map",
+    "Understanding context and identifying risks."
+   ],
+   [
+    "Measure",
+    "Assessing and tracking risks."
+   ],
+   [
+    "Manage",
+    "Prioritising risks and acting on them."
+   ],
+   [
+    "Confabulation",
+    "NIST's term for confidently stated but false output."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "use": "Four functions; govern is cross-cutting; voluntary."
+   },
+   {
+    "title": "AI RMF: Generative Artificial Intelligence Profile (NIST AI 600-1, Jul 2024)",
+    "by": "NIST",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+    "use": "Twelve generative AI risks, including confabulation and performance gaps between languages."
+   },
+   {
+    "title": "SI Risk Management Framework (draft, Dec 2026)",
+    "by": "NIST (accessed 31 Dec 2026)",
+    "url": "https://www.nist.gov/itl/si-risk-management-framework",
+    "use": "Draft successor (SI RMF 2.0), comments due by 8 February 2027."
+   }
+  ]
+ }
+}

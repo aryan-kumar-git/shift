@@ -1,0 +1,174 @@
+{
+ "id": "process-6",
+ "section": "process",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Pools, messages and decisions",
+ "resume": "model collaboration between organisations with pools and message flow, and link decision logic to DMN",
+ "cues": [
+  "How does a pool differ from a lane?",
+  "Can sequence flow cross a pool boundary?",
+  "What does DMN model that BPMN does not?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun draws the customer as a lane inside Pit Stop's process, with solid arrows into the customer's steps. Is that right?",
+   "options": [
+    "Yes",
+    "Usually not: the customer is a separate participant Pit Stop doesn't control, so BPMN practice gives them their own pool, and Pit Stop talks to them by message flow",
+    "Customers are never drawn",
+    "Only if the customer is a fleet"
+   ],
+   "answer": 1,
+   "explain": "Pit Stop does not control the customer's steps. Separate participants are separate pools."
+  },
+  {
+   "type": "read",
+   "md": "### Pools and lanes\nIn BPMN, a **pool** represents a **participant**, such as Pit Stop Dwarka, a customer or a parts dealer. **Lanes** divide a pool by role, system or department.\n\nThe spec's rules:\n- **Sequence flow** (solid) **can cross lanes but cannot cross the boundaries of a pool**. A process is fully contained within its pool.\n- **Message flow** (dashed) **must connect two separate pools** and must not connect two objects in the same pool.\n- A pool **need not show its process**: it can be a **\"black box\"**, such as the parts dealer, whose inner steps you don't know."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sequence flow or message flow?",
+   "buckets": [
+    "Sequence flow",
+    "Message flow"
+   ],
+   "items": [
+    {
+     "text": "Desk: open job card, then Mechanic: inspect bike",
+     "bucket": "Sequence flow"
+    },
+    {
+     "text": "Pit Stop sends the quote to the customer",
+     "bucket": "Message flow"
+    },
+    {
+     "text": "Pit Stop orders a clutch plate from the parts dealer",
+     "bucket": "Message flow"
+    },
+    {
+     "text": "Mechanic: repair, then Mechanic: test ride",
+     "bucket": "Sequence flow"
+    },
+    {
+     "text": "The customer replies \"approved\" on WhatsApp",
+     "bucket": "Message flow"
+    }
+   ],
+   "explain": "Inside one participant: sequence flow, across lanes too. Between participants: message flow."
+  },
+  {
+   "type": "read",
+   "md": "### Decisions in DMN\nComplex rules clutter a process map. The OMG's **DMN** (Decision Model and Notation, current version **1.6**, September 2026) provides **a graphical notation and an expression language** for decision-making, designed to be **usable alongside BPMN**.\n\nThe pattern: BPMN shows **when** a decision is made, with a task such as \"Decide warranty cover\". A DMN decision table holds **the rules**: model, age of bike, kilometres, part, and the outcome. Rakesh or Kavya can update the table without redrawing the process."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The warranty rules have 14 conditions. Where should they go?",
+   "options": [
+    "As 14 exclusive gateways in a row on the process map",
+    "In a DMN decision table, linked from a single \"Decide warranty cover\" task",
+    "In a text box on the map",
+    "Nowhere: Kavya knows them"
+   ],
+   "answer": 1,
+   "explain": "Keep the process readable; keep the rules where they can be checked and changed."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Describe a collaboration diagram for ordering a part: which pools, and which message flows?",
+   "answer": "One good answer:\n\n> **Pools:** Pit Stop Dwarka (with Desk and Mechanic lanes) and the parts dealer (a black box).\n> **Message flows:** \"Part order\" from Pit Stop's \"Order part\" task to the dealer pool; \"Delivery note\" back from the dealer to an intermediate message event \"Part received\" in Pit Stop's pool.\n> **Inside Pit Stop:** sequence flow from \"Part received\" to \"Fit part\".\n\nCheck yours: two pools, dashed messages between them, solid flow only inside a pool."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-6-c1",
+   "type": "mcq",
+   "prompt": "A pool represents…",
+   "options": [
+    "A participant in a collaboration",
+    "A role inside a company",
+    "A decision",
+    "A data store"
+   ],
+   "answer": 0,
+   "explain": "Lanes divide a pool."
+  },
+  {
+   "id": "process-6-c2",
+   "type": "mcq",
+   "prompt": "Sequence flow can cross…",
+   "options": [
+    "Lanes but not pool boundaries",
+    "Pool boundaries but not lanes",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Message flow connects pools."
+  },
+  {
+   "id": "process-6-c3",
+   "type": "mcq",
+   "prompt": "Message flow must…",
+   "options": [
+    "Connect two separate pools",
+    "Stay inside one pool",
+    "Connect two lanes",
+    "Start at a start event"
+   ],
+   "answer": 0,
+   "explain": "BPMN 2.0.2, 9.4."
+  },
+  {
+   "id": "process-6-c4",
+   "type": "mcq",
+   "prompt": "DMN is used to model…",
+   "options": [
+    "Decision logic, often as decision tables",
+    "Network cables",
+    "Process timing",
+    "Org charts"
+   ],
+   "answer": 0,
+   "explain": "Alongside BPMN."
+  }
+ ],
+ "study": {
+  "intro": "Arjun put the customer in a lane inside Pit Stop's process. This lesson covers BPMN pools (one per participant) and lanes (roles within one), why sequence flow stays inside a pool while message flow connects pools, black-box pools, and how DMN decision tables keep complex rules like warranty cover off the process map.",
+  "mistakes": "- **Customers as lanes.** Separate participants usually get their own pools.\n- **Solid arrows between pools.** Use message flow.\n- **Messages inside one pool.** Use sequence flow.\n- **Rules as gateway chains.** Use a decision table.\n- **Guessing a partner's steps.** Show a black box.",
+  "terms": [
+   [
+    "Pool",
+    "A participant in a collaboration."
+   ],
+   [
+    "Message flow",
+    "A dashed arrow carrying messages between pools."
+   ],
+   [
+    "Black-box pool",
+    "A pool whose internal process is not shown."
+   ],
+   [
+    "DMN",
+    "Decision Model and Notation, the OMG standard for decision logic."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Business Process Model and Notation (BPMN) 2.0.2",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+    "use": "Pools, lanes, sequence flow and message flow rules (9.3, 9.4)."
+   },
+   {
+    "title": "About the DMN specification, version 1.6 (Sep 2026)",
+    "by": "Object Management Group",
+    "url": "https://www.omg.org/spec/DMN/1.6/About-DMN",
+    "use": "DMN 1.6: a graphical notation and expression language, usable alongside BPMN."
+   }
+  ]
+ }
+}

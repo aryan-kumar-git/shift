@@ -1,0 +1,182 @@
+{
+ "id": "solve-1",
+ "section": "solve",
+ "gear": 1,
+ "title": "Define the problem before you solve it",
+ "minutes": 13,
+ "resume": "turn vague requests into clear, measurable problem statements",
+ "cues": [
+  "What five things make a problem statement well defined?",
+  "What are Polya's four steps?",
+  "What's the first useful split for a revenue problem?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Your manager says: \"Sales at Pit Stop Dwarka are down. Fix it.\" What should you do **first**?",
+   "options": [
+    "Launch a discount campaign",
+    "Pull every report you can find",
+    "Agree what \"down\" means: which metric, compared with what, since when, and what success looks like",
+    "Ask the sales team why"
+   ],
+   "answer": 2,
+   "explain": "Jumping to solutions (discounts) or data (every report) wastes days. Five minutes clarifying the problem saves the rest of the week."
+  },
+  {
+   "type": "read",
+   "md": "### A problem statement that works\nA good one is **specific**, **measurable**, has a **deadline**, a clear **scope** and a reason it **matters**.\n\n> Raise [metric] from [X] to [Y] by [date] for [scope], because [impact].\n\n**Vague:** \"Sales are down at Dwarka.\"\n\n**Clear:** \"Raise Dwarka's lead-to-sale conversion from 18% to 22% by 31 March, without increasing discounts, because each point is worth about 15 extra bikes a month.\""
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort each statement.",
+   "buckets": [
+    "Well defined",
+    "Too vague"
+   ],
+   "items": [
+    {
+     "text": "Sales are bad.",
+     "bucket": "Too vague"
+    },
+    {
+     "text": "Raise Dwarka's conversion from 18% to 22% by 31 March without bigger discounts.",
+     "bucket": "Well defined"
+    },
+    {
+     "text": "Fix marketing.",
+     "bucket": "Too vague"
+    },
+    {
+     "text": "Cut average service waiting time at Noida from 3 days to 1 day by June.",
+     "bucket": "Well defined"
+    },
+    {
+     "text": "Make customers happier.",
+     "bucket": "Too vague"
+    },
+    {
+     "text": "Find why EV leads at Pune fell 30% from October to December and recommend fixes by 15 January.",
+     "bucket": "Well defined"
+    }
+   ],
+   "explain": "Each well-defined one names a metric, a target or change, a scope and a date."
+  },
+  {
+   "type": "order",
+   "prompt": "Put mathematician George Pólya's four problem-solving steps in order.",
+   "items": [
+    "Understand the problem",
+    "Make a plan",
+    "Carry out the plan",
+    "Look back and check"
+   ],
+   "explain": "Most people skip the first and last steps. Interviewers notice when you don't."
+  },
+  {
+   "type": "read",
+   "md": "### Break the problem into smaller questions\nBig questions become answerable when you split them with a simple formula:\n\n> Revenue = number of sales × average price\n> Number of sales = leads × conversion rate\n\nNow \"revenue fell\" becomes three questions you can check with data: did leads fall, did conversion fall, or did the average price fall?"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Revenue fell 12% at a dealer. Which first split is most useful?",
+   "options": [
+    "Revenue = number of sales × average price",
+    "Revenue = good months + bad months",
+    "Revenue = marketing + team morale",
+    "Revenue = sales + service + ideas"
+   ],
+   "answer": 0,
+   "explain": "A formula-based split is complete and each part can be measured. The others mix causes, overlap or can't be measured."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write a problem statement for a real issue at **your own work**, using the template: raise or cut [metric] from [X] to [Y] by [date] for [scope], because [impact].",
+   "answer": "Check yours against this list:\n- Is there one metric?\n- Is there a starting value and a target?\n- Is there a date?\n- Is the scope clear (which team, region, product)?\n- Does it say why it matters?\n\nIf any is missing, add it. Example: \"Cut the weekly reporting cycle from 1 day to 2 hours by end of February for the campaign team, so insights reach managers before Monday's review.\""
+  }
+ ],
+ "cards": [
+  {
+   "id": "solve-1-c1",
+   "type": "mcq",
+   "prompt": "Which is the best problem statement?",
+   "options": [
+    "Improve service.",
+    "Cut average service wait at Noida from 3 days to 1 day by June.",
+    "Service is slow, fix it.",
+    "Make service great again."
+   ],
+   "answer": 1,
+   "explain": "Metric, start, target, scope and date."
+  },
+  {
+   "id": "solve-1-c2",
+   "type": "mcq",
+   "prompt": "In Pólya's method, what comes right after \"make a plan\"?",
+   "options": [
+    "Carry out the plan",
+    "Look back and check",
+    "Understand the problem",
+    "Present the answer"
+   ],
+   "answer": 0,
+   "explain": "Understand, plan, carry out, look back."
+  },
+  {
+   "id": "solve-1-c3",
+   "type": "mcq",
+   "prompt": "The most useful first split of \"revenue fell\" is:",
+   "options": [
+    "Sales × average price",
+    "Good months vs bad months",
+    "Marketing vs sales",
+    "Online vs feelings"
+   ],
+   "answer": 0,
+   "explain": "Complete and measurable."
+  }
+ ],
+ "study": {
+  "intro": "Most failed projects solved the wrong problem well. Consulting firms and product teams spend real time writing the problem statement before any analysis, and case interviews reward candidates who clarify the goal, the metric and the scope first. This lesson gives you a template you can use in meetings and interviews.\n\n### Polya's four steps\nThe mathematician George Polya's *How to Solve It* (1945) gives a sequence that still works for any problem:\n1. **Understand the problem:** what is unknown, what data do you have, what are the conditions?\n2. **Devise a plan:** find a formula, a similar solved problem, or a way to split it.\n3. **Carry out the plan,** checking each step.\n4. **Look back:** check the answer makes sense and ask what you would reuse next time.\n\nThis lesson is about step 1, which most people rush.",
+  "mistakes": "- **Starting with a solution.** \"We need a new CRM\" is a solution; the problem is what the CRM is meant to fix.\n- **No number.** \"Improve conversion\" cannot be judged; \"from 18% to 22% by 31 March\" can.\n- **Unclear scope.** Say which dealers, products and channels are in, and what is out of bounds (for example, no extra discounts).\n- **Skipping the why.** Without the impact, nobody can prioritise it.",
+  "terms": [
+   [
+    "Problem statement",
+    "One sentence with metric, current and target value, deadline, scope and impact."
+   ],
+   [
+    "Scope",
+    "What is inside the problem and what is not."
+   ],
+   [
+    "Constraint",
+    "A limit the solution must respect, such as budget or no extra discounts."
+   ],
+   [
+    "Driver formula",
+    "An equation that splits an outcome into parts you can measure, such as revenue = sales × average price."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Most Underrated Skill in Management",
+    "by": "MIT Sloan Management Review (Repenning, Kieffer and Astor, 2017)",
+    "url": "https://sloanreview.mit.edu/article/the-most-underrated-skill-in-management/",
+    "use": "Rules for a problem statement: state the gap, measure it, and don’t presuppose the cause or the fix."
+   },
+   {
+    "title": "PDIA Toolkit",
+    "by": "Harvard Kennedy School, Building State Capability",
+    "url": "https://bsc.hks.harvard.edu/tools/toolkit/",
+    "use": "Section 1, Constructing the Problem, and Section 2, Deconstructing the Problem (fishbone, asking why)."
+   },
+   {
+    "title": "Interviewing: case interviews",
+    "by": "Harvard FAS Mignone Center for Career Success",
+    "url": "https://careerservices.fas.harvard.edu/resources/interviewing/#case",
+    "use": "Repeat the question, clarify, then structure: the same habit in an interview."
+   }
+  ]
+ }
+}

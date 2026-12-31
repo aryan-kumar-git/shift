@@ -1,0 +1,174 @@
+{
+ "id": "uat-7",
+ "section": "uat",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Writing a defect report",
+ "resume": "tell errors, defects and failures apart and write a defect report a developer can act on",
+ "cues": [
+  "How do an error, a defect and a failure differ?",
+  "Name four things a defect report should contain.",
+  "Is every reported anomaly a defect?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "An advisor messages Arjun during UAT: *\"booking broken pls fix\"*. Arjun spends an hour and can't find anything wrong. What would have helped?",
+   "options": [
+    "A more polite message",
+    "A report with what was being done, the exact steps, what was expected, what happened, and a screenshot",
+    "Calling Arjun",
+    "Waiting a day"
+   ],
+   "answer": 1,
+   "explain": "A defect report exists so someone else can reproduce and fix the problem."
+  },
+  {
+   "type": "read",
+   "md": "### Error, defect, failure\nThe ISTQB Foundation syllabus gives the chain: **human beings make errors (mistakes), which produce defects (faults, bugs), which in turn may result in failures**.\n- **Error**: Arjun misreads the rule and codes \"less than 10 bikes\" instead of \"10 or fewer\".\n- **Defect**: the wrong comparison sitting in the code.\n- **Failure**: Pit Stop's largest fleet customer books 10 bikes and is refused.\n\nThe syllabus adds that failures can also be caused by **environmental conditions**, and that a reported anomaly may turn out to be **something else, such as a false positive or a change request**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Error, defect or failure?",
+   "buckets": [
+    "Error",
+    "Defect",
+    "Failure"
+   ],
+   "items": [
+    {
+     "text": "Rakesh types the clutch price as 450 instead of 4,500 in the price table Saathi reads from",
+     "bucket": "Error"
+    },
+    {
+     "text": "The price table row now holds 450",
+     "bucket": "Defect"
+    },
+    {
+     "text": "Saathi tells a customer a clutch job costs 450 rupees",
+     "bucket": "Failure"
+    },
+    {
+     "text": "Arjun forgets that some customers have no email address",
+     "bucket": "Error"
+    },
+    {
+     "text": "The app crashes when a customer with no email books",
+     "bucket": "Failure"
+    }
+   ],
+   "explain": "Error is the human slip, defect is what it leaves behind, failure is what users see."
+  },
+  {
+   "type": "read",
+   "md": "### The report\nThe syllabus says a defect report typically includes:\n- a **unique identifier** and a **title** with a short summary;\n- the **date**, and the **author** with their role;\n- the **test object and environment**;\n- the **context**, such as the test case being run;\n- a **description to enable reproduction**: the test steps, logs, screenshots;\n- **expected and actual results**;\n- **severity** and **priority to fix**;\n- the **status**;\n- **references**, for example to the test case.\n\nIts purpose: give the people fixing it **sufficient information to resolve the issue**."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the core of the defect report in order.",
+   "items": [
+    "Title: fleet booking for 10 bikes refused",
+    "Context: UAT case TC-041, build 2.3, shop tablet 2",
+    "Steps: log in as fleet customer F-07, choose 10 bikes, pick Tuesday 10:00, tap Book",
+    "Expected: booking confirmed (10 is within 2 to 10)",
+    "Actual: \"Fleet bookings allow up to 9 bikes\" shown; no booking made"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite \"booking broken pls fix\" as a defect title and expected-versus-actual pair.",
+   "answer": "One good version:\n\n> **Title:** booking a slot 30 days ahead is refused.\n> **Expected:** a slot 30 days ahead can be booked (the rule is 1 to 30 days).\n> **Actual:** the app shows \"Choose a date within 29 days\" and the slot is greyed out.\n\nCheck yours: a title that names the behaviour, an expected result tied to the rule, and the actual result in the user's words."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-7-c1",
+   "type": "mcq",
+   "prompt": "In ISTQB terms, errors produce…",
+   "options": [
+    "Defects, which may result in failures",
+    "Failures, which produce defects",
+    "Test cases",
+    "Change requests"
+   ],
+   "answer": 0,
+   "explain": "Error, defect, failure."
+  },
+  {
+   "id": "uat-7-c2",
+   "type": "mcq",
+   "prompt": "Which is a defect report field?",
+   "options": [
+    "Expected and actual results",
+    "The tester's salary",
+    "The sprint name only",
+    "The developer's opinion"
+   ],
+   "answer": 0,
+   "explain": "With steps, severity, priority and status."
+  },
+  {
+   "id": "uat-7-c3",
+   "type": "mcq",
+   "prompt": "A reported anomaly may turn out to be…",
+   "options": [
+    "A false positive or a change request",
+    "Always a defect",
+    "Always the tester's fault",
+    "A failure of the test tool"
+   ],
+   "answer": 0,
+   "explain": "Triage decides."
+  },
+  {
+   "id": "uat-7-c4",
+   "type": "mcq",
+   "prompt": "Failures can also be caused by…",
+   "options": [
+    "Environmental conditions",
+    "Good test cases",
+    "Exit criteria",
+    "Sign-off"
+   ],
+   "answer": 0,
+   "explain": "Not only defects."
+  }
+ ],
+ "study": {
+  "intro": "An advisor reported \"booking broken pls fix\" during UAT and Arjun couldn't find the problem. This lesson covers the ISTQB chain from error to defect to failure, the fields a good defect report contains (steps, expected and actual results, severity, priority, status), and why some reported anomalies turn out to be change requests.",
+  "mistakes": "- **Vague titles.** Name the behaviour.\n- **No steps.** Others must reproduce it.\n- **No expected result.** Tie it to the rule.\n- **Mixing several problems.** One defect per report.\n- **Assuming every anomaly is a defect.** Some are change requests.",
+  "terms": [
+   [
+    "Error",
+    "A human action that results in a defect."
+   ],
+   [
+    "Defect",
+    "An imperfection in a work product where it does not meet its requirements or impairs its use."
+   ],
+   [
+    "Failure",
+    "An event in which a system does not meet its requirements during execution."
+   ],
+   [
+    "Defect report",
+    "Documentation of the occurrence, nature and status of a defect."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "The error, defect, failure chain; defect report contents and purpose."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of error, defect, failure and defect report."
+   }
+  ]
+ }
+}

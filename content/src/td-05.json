@@ -1,0 +1,57 @@
+{
+ "id": "td-05",
+ "title": "Incident review: \"Saathi promised free pickup\"",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Running an incident review\nWhen an AI assistant gets something wrong in front of a customer, the review answers six questions, without blame:\n1. **What happened**, in plain words.\n2. **Impact:** who was affected, and how many.\n3. **Cause:** which step failed, from the logs, not guesses.\n4. **Fix:** what changes now.\n5. **Check:** how you'll know the fix worked, measured on the golden set.\n6. **Follow-up:** the customer, handled by a person.\n\nThe pickup promise came from a missing service list. Nothing told Saathi what Dwarka does and doesn't offer."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks: *\"What happened with the pickup promise?\"* Answer in three sentences, without blaming the customer or the model's \"personality\".",
+   "answer": "One strong answer:\n\n> \"Saathi told a customer we offer free pickup, which we don't. It had never been given our service list, so when asked, it wrote the kind of answer dealers often give, and our checks showed about 7% of replies contained at least one claim like that. We've added the service list with a rule to say 'I'll check with the team' when something isn't in it, and the claim-by-claim check now runs on every version before release.\"\n\nCheck yours: plain words, the measured rate with its unit, the cause, and the fix plus the check."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the incident review to Meera and Rakesh out loud, covering **what happened, impact, cause, fix, check and follow-up**.",
+   "seconds": 120,
+   "rubric": [
+    "Described what happened in plain words",
+    "Gave the impact with a measured rate and its unit",
+    "Named the cause from the logs (no service list in the data)",
+    "Described the fix (service list, plus \"I'll check\" when missing)",
+    "Said how the fix will be checked on the golden set",
+    "Said a person will follow up with the customer"
+   ],
+   "model": "\"On Tuesday, a customer came to the counter expecting a free pickup that Saathi had promised. We don't offer pickup.\n\nWhen we checked 200 of Saathi's replies claim by claim, 14, or 7% of replies, had at least one claim our data doesn't support, like pickup or warranty cover.\n\nThe cause wasn't a bad model. Saathi had never been given our service list, so it filled the gap with a likely answer.\n\nWe've added the service list, and a rule: if something isn't in our data, Saathi says it will check with the team. Before this version goes live, it has to pass the claim-by-claim check on the held-back test set, and that check now runs on every release.\n\nRakesh, Kavya has already called the customer to apologise, and we've offered a priority slot. I'll share next week's numbers with you both.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Farah: *\"Would the biggest model fix both the mistakes and the speed?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Said this mistake came from missing data, not the model",
+    "Explained that accuracy, speed and cost trade against each other",
+    "Proposed a fair test: the golden set for accuracy and hallucination, plus timing against the SLO",
+    "Mentioned the cost per chat",
+    "Gave a clear next step",
+    "No jargon Farah would not use"
+   ],
+   "model": "\"Probably not both, and maybe neither. The pickup mistake came from data we hadn't given Saathi, and six of the ten wrong prices were our lookup, so a bigger model would have made the same mistakes. A bigger model may answer some questions better, but it could also be slower and cost more per chat. So here's what I'd do: run it on our golden set for accuracy and made-up claims, time it against our target of 95% of replies within a minute, and price it per chat. If it wins on all three, we switch.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Reduce hallucinations",
+   "by": "Anthropic, Claude docs",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "use": "Ways to reduce hallucinations, and why they reduce rather than eliminate them."
+  },
+  {
+   "title": "Site Reliability Engineering, chapter 4: Service Level Objectives",
+   "by": "Google (Jones, Wilkes, Murphy and Smith)",
+   "url": "https://sre.google/sre-book/service-level-objectives/",
+   "use": "SLOs, and percentiles over averages."
+  }
+ ]
+}

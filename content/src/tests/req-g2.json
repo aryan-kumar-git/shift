@@ -1,0 +1,90 @@
+{
+ "section": "req",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "req-4",
+   "type": "buckets",
+   "prompt": "Which kind of requirement?",
+   "buckets": [
+    "Business",
+    "Functional",
+    "Non-functional",
+    "Transition"
+   ],
+   "items": [
+    {
+     "text": "Cut desk calls by half in three months",
+     "bucket": "Business"
+    },
+    {
+     "text": "Create a job when a booking is confirmed",
+     "bucket": "Functional"
+    },
+    {
+     "text": "Page loads in 2 seconds on 4G",
+     "bucket": "Non-functional"
+    },
+    {
+     "text": "Move existing phone bookings before launch",
+     "bucket": "Transition"
+    }
+   ]
+  },
+  {
+   "lesson": "req-5",
+   "type": "buckets",
+   "prompt": "BRD or PRD?",
+   "buckets": [
+    "BRD",
+    "PRD"
+   ],
+   "items": [
+    {
+     "text": "The business case and scope",
+     "bucket": "BRD"
+    },
+    {
+     "text": "User stories and design",
+     "bucket": "PRD"
+    },
+    {
+     "text": "Stakeholders and constraints",
+     "bucket": "BRD"
+    }
+   ]
+  },
+  {
+   "lesson": "req-5",
+   "type": "mcq",
+   "prompt": "Where do most BRD templates in use come from?",
+   "options": [
+    "Companies and training firms; no single template is official",
+    "The Scrum Guide",
+    "The BABOK Guide",
+    "The Agile Manifesto"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-6",
+   "type": "number",
+   "prompt": "Musts are **30** days of a **40**-day release. What percentage is that?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "req-6",
+   "type": "mcq",
+   "prompt": "At 75% Must Have effort, what should you do?",
+   "options": [
+    "Move some Musts to Should, or add time, to get near 60%",
+    "Nothing",
+    "Add more Musts",
+    "Remove all Coulds"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "section": "bizcase",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "bizcase-7",
+   "type": "number",
+   "prompt": "Present value of **1,05,000** rupees in one year at **5%**, in rupees?",
+   "answer": 100000,
+   "unit": "rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-7",
+   "type": "mcq",
+   "prompt": "Raising the discount rate makes benefits in year 5…",
+   "options": [
+    "Worth less today",
+    "Worth more today",
+    "Unchanged",
+    "Negative"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-8",
+   "type": "number",
+   "prompt": "Present values **60**, **50** and **40** thousand rupees; up-front cost **130** thousand. NPV in thousands?",
+   "answer": 20,
+   "unit": "thousand rupees",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-8",
+   "type": "mcq",
+   "prompt": "An option has NPV minus 30 thousand rupees at Pit Stop's rate. By the NPV rule?",
+   "options": [
+    "Reject",
+    "Accept",
+    "Accept if the ROI is positive",
+    "Accept if payback is short"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-9",
+   "type": "mcq",
+   "prompt": "Two options: IRR 60% with NPV 2 lakh, and IRR 35% with NPV 8 lakh. Which adds more value?",
+   "options": [
+    "The one with NPV 8 lakh",
+    "The one with IRR 60%",
+    "They are equal",
+    "Neither"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-9",
+   "type": "mcq",
+   "prompt": "What discount rate should Pit Stop use for its van?",
+   "options": [
+    "Its own cost of money, such as its loan rate",
+    "The UK Green Book rate",
+    "Zero",
+    "India's 1994 norm of 12%"
+   ],
+   "answer": 0
+  }
+ ]
+}

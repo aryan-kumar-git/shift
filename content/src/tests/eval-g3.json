@@ -1,0 +1,100 @@
+{
+ "section": "eval",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "eval-7",
+   "type": "number",
+   "prompt": "On the held-back test set, **150** replies were checked claim by claim. **6** had at least one unsupported claim. What is the per-reply hallucination rate, in percent?",
+   "answer": 4,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "eval-7",
+   "type": "buckets",
+   "prompt": "Intrinsic or extrinsic? ServiceDesk shows job 5102 as **ready**, and the price list has no EV battery check.",
+   "buckets": [
+    "Intrinsic",
+    "Extrinsic"
+   ],
+   "items": [
+    {
+     "text": "Says job 5102 is still in progress",
+     "bucket": "Intrinsic"
+    },
+    {
+     "text": "Offers a free EV battery health check",
+     "bucket": "Extrinsic"
+    },
+    {
+     "text": "Says Dwarka opens at 8 AM on weekdays",
+     "bucket": "Intrinsic"
+    },
+    {
+     "text": "Says the Volt S warranty covers the charger",
+     "bucket": "Extrinsic"
+    }
+   ]
+  },
+  {
+   "lesson": "eval-8",
+   "type": "buckets",
+   "prompt": "Retrieval failure or generation failure?",
+   "buckets": [
+    "Retrieval failure",
+    "Generation failure"
+   ],
+   "items": [
+    {
+     "text": "Ridge 200 question; the Ridge 160 row was fetched",
+     "bucket": "Retrieval failure"
+    },
+    {
+     "text": "The right job record was fetched, and the reply gave another job's ready time",
+     "bucket": "Generation failure"
+    },
+    {
+     "text": "Nothing was fetched, because the customer typed the job number as \"44 71\"",
+     "bucket": "Retrieval failure"
+    },
+    {
+     "text": "The right row was fetched, and the reply quoted half the price \"for festive season\"",
+     "bucket": "Generation failure"
+    }
+   ]
+  },
+  {
+   "lesson": "eval-8",
+   "type": "mcq",
+   "prompt": "A run shows **100% faithfulness**: every claim in every price reply is supported by the fetched data. Yet 5 price answers are wrong. What is the most likely cause?",
+   "options": [
+    "Retrieval: the wrong rows were fetched, and Saathi faithfully quoted them",
+    "Generation: the model ignored the data",
+    "Latency: the replies were too slow",
+    "The faithfulness score is broken"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-9",
+   "type": "number",
+   "prompt": "Sorted first-reply times, in seconds, for 20 messages: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 10, 11, 13, 16, 22, 41, 70. What is the 95th percentile by nearest rank?",
+   "answer": 41,
+   "unit": "s",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "eval-9",
+   "type": "mcq",
+   "prompt": "Which is the best speed target for Saathi?",
+   "options": [
+    "95% of after-hours first replies within 60 seconds, measured weekly, with the slowest read one by one",
+    "Average reply under 60 seconds",
+    "Replies as fast as possible",
+    "No reply ever over 60 seconds"
+   ],
+   "answer": 0
+  }
+ ]
+}

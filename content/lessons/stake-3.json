@@ -1,0 +1,207 @@
+{
+ "id": "stake-3",
+ "section": "stake",
+ "gear": 1,
+ "minutes": 12,
+ "title": "RACI and decision rights",
+ "resume": "build a RACI matrix that shows who does, approves, advises on and hears about each task, with one Accountable per task",
+ "cues": [
+  "What do R, A, C and I stand for?",
+  "Why is one Accountable per task good practice?",
+  "Who should be Accountable for how Saathi words a price?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Rakesh changed the general service price for the Activa. Arjun loaded it into Saathi. Kavya found out from a customer. Meera asks who approved it, and Rakesh and Kavya each say they thought the other had. What would have prevented this?",
+   "options": [
+    "A longer price list",
+    "Agreeing in advance who does each task, who approves it, who is asked first and who is told afterwards",
+    "Letting Arjun approve all prices",
+    "Removing price answers from Saathi"
+   ],
+   "answer": 1,
+   "explain": "The work was done; the approval was nobody's. A RACI matrix makes those roles explicit before anything changes."
+  },
+  {
+   "type": "read",
+   "md": "### R, A, C and I\nThe BABOK glossary describes a RACI matrix as a tool to identify the responsibilities of roles in each activity or deliverable, by being **\"responsible (doing the work), accountable (approving the results), consulted (providing input) or informed of the completed item after it has been completed.\"**\n\n- **R** does the work.\n- **A** approves the result and answers for it.\n- **C** gives input **before** the work is done.\n- **I** is told **after**.\n\nIts origin is unclear: no authoritative source has been traced, so don't credit it to any one body."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Task: *load a new price into Saathi*. Which RACI role is each person playing?",
+   "buckets": [
+    "R",
+    "A",
+    "C",
+    "I"
+   ],
+   "items": [
+    {
+     "text": "Arjun enters the new figure in Saathi",
+     "bucket": "R"
+    },
+    {
+     "text": "Rakesh signs off the price before it goes live",
+     "bucket": "A"
+    },
+    {
+     "text": "Kavya is asked beforehand whether inspection usually adds parts to this service",
+     "bucket": "C"
+    },
+    {
+     "text": "Pooja gets a note on the day it changes",
+     "bucket": "I"
+    }
+   ],
+   "explain": "C is asked before; I is told after. Mixing them up is the usual mistake."
+  },
+  {
+   "type": "read",
+   "md": "### One Accountable: a strong convention\nNHS Education for Scotland's guide says: **\"Each task should normally have only one accountable person.\"** and **\"More than one person may be responsible for a task.\"** Wikipedia hedges: **\"According to some theories of project management, there must be only one accountable stakeholder\"**. The BABOK definition does not state the rule at all.\n\nSo treat it as a widely taught convention, not a standard's rule. It is a good one: many people can be R, but if two people are A, each assumes the other approved, as Rakesh and Kavya did."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun's draft RACI for Saathi's price answers has **4** tasks. Counting the A's in each row, he gets **1**, **2**, **0** and **1**. How many rows break the one-Accountable convention?",
+   "answer": 2,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "A row with no A breaks it just as a row with two does.",
+   "explain": "**2 rows**: one has two A's and one has none. Both leave approval unclear."
+  },
+  {
+   "type": "mcq",
+   "prompt": "For the row \"Approve the Activa price list\", both Rakesh and Kavya are marked A. What should you do?",
+   "options": [
+    "Leave it: two approvers are safer",
+    "Remove the row",
+    "Mark both of them as I",
+    "Make one of them A and the other C, so one person answers for it and the other is asked first"
+   ],
+   "answer": 3,
+   "explain": "Rakesh owns the list, so he is A; Kavya's inspection knowledge makes her C. She still shapes the result, before it is approved."
+  },
+  {
+   "type": "read",
+   "md": "### A RACI for approving Saathi's price answers\nYou, the BA, draft the options; Meera settles the open question of exact price or range, because she owns the business and the complaints.\n\n| Task | Meera | Rakesh | Kavya | Arjun | Pooja | You (BA) |\n|---|---|---|---|---|---|---|\n| Decide: exact price or range | A | C | C | C | C | R |\n| Keep the price list current | I | A, R | C | I | I | |\n| Load approved prices into Saathi | I | A | C | R | I | |\n| Test price answers before launch | I | A | R | R | C | C |\n\nRakesh covers for Kavya, so note that he takes her R when she is away. A RACI does not settle exact versus range; it settles **who decides**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Who should be Accountable for deciding whether Saathi quotes an exact price or a range?",
+   "options": [
+    "Arjun, because he builds Saathi",
+    "Meera: she owns the business and the complaints, and can settle the disagreement between Rakesh and Kavya",
+    "Both Rakesh and Kavya, as joint owners",
+    "The parts supplier"
+   ],
+   "answer": 1,
+   "explain": "Rakesh and Kavya disagree, so neither should approve alone. They are C; Meera is A; the BA is R for preparing the options."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the RACI row for \"Tell the desk and the mechanics what Saathi will say about price\", with a reason for each role.",
+   "answer": "One good row:\n\n> **R:** Kavya, who briefs Imran and the mechanics and Pooja at the morning meeting.\n> **A:** Meera, who answers for what customers are told.\n> **C:** Rakesh, asked first so the figures match his list.\n> **I:** Arjun, told once the briefing is done, so Saathi and the desk say the same thing.\n\nCheck yours: exactly one A, at least one R, C before and I after."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-3-c1",
+   "type": "mcq",
+   "prompt": "In RACI, C means someone who…",
+   "options": [
+    "Gives input before the work is done",
+    "Is told after it is done",
+    "Does the work",
+    "Approves the result"
+   ],
+   "answer": 0,
+   "explain": "Consulted: before. Informed: after."
+  },
+  {
+   "id": "stake-3-c2",
+   "type": "mcq",
+   "prompt": "In RACI, A means someone who…",
+   "options": [
+    "Approves the result and answers for it",
+    "Does the work",
+    "Gives advice",
+    "Is told afterwards"
+   ],
+   "answer": 0,
+   "explain": "BABOK: accountable (approving the results)."
+  },
+  {
+   "id": "stake-3-c3",
+   "type": "mcq",
+   "prompt": "\"One Accountable per task\" is…",
+   "options": [
+    "A widely taught convention, not in the BABOK definition",
+    "A BABOK rule",
+    "A law",
+    "Never followed"
+   ],
+   "answer": 0,
+   "explain": "NHS Education for Scotland: \"should normally have only one\"."
+  },
+  {
+   "id": "stake-3-c4",
+   "type": "number",
+   "prompt": "A task has R: Arjun and Kavya; A: Rakesh; C: Pooja; I: Meera. How many people are Responsible?",
+   "answer": 2,
+   "unit": "people",
+   "tolerance": 0,
+   "explain": "Many can be R; only one should be A."
+  }
+ ],
+ "study": {
+  "intro": "Rakesh and Kavya each thought the other had approved a new Activa price. This lesson covers the RACI matrix as BABOK defines it (responsible, accountable, consulted, informed), why one Accountable per task is a strong convention rather than a standard rule, and a RACI that sets who decides how Saathi quotes a price.",
+  "mistakes": "- **Two A's on one task.** Each assumes the other approved.\n- **No A at all.** Approval falls between people.\n- **Mixing up C and I.** C is before; I is after.\n- **Calling one-A a BABOK rule.** It is a convention.\n- **Expecting RACI to settle the argument.** It names who decides.",
+  "terms": [
+   [
+    "RACI matrix",
+    "A table of who is responsible, accountable, consulted and informed for each task."
+   ],
+   [
+    "Responsible (R)",
+    "Does the work."
+   ],
+   [
+    "Accountable (A)",
+    "Approves the result and answers for it."
+   ],
+   [
+    "Consulted (C)",
+    "Gives input before the work is done."
+   ],
+   [
+    "Informed (I)",
+    "Is told after the work is done."
+   ],
+   [
+    "Decision rights",
+    "Who has the final say on a given question."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "BABOK Guide v3 glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "BABOK v3 glossary definition of the RACI matrix."
+   },
+   {
+    "title": "RACI matrix",
+    "by": "NHS Education for Scotland (Turas Learn)",
+    "url": "https://learn.nes.nhs.scot/39904",
+    "use": "\"Each task should normally have only one accountable person\"; more than one may be responsible."
+   },
+   {
+    "title": "Responsibility assignment matrix (secondary)",
+    "by": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Responsibility_assignment_matrix",
+    "use": "One accountable stakeholder is \"according to some theories of project management\"; no single origin."
+   }
+  ]
+ }
+}

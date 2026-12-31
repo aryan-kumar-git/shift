@@ -1,0 +1,176 @@
+{
+ "id": "uat-1",
+ "section": "uat",
+ "gear": 1,
+ "minutes": 12,
+ "title": "From criterion to test case",
+ "resume": "derive test conditions and test cases from acceptance criteria, with preconditions, steps and expected results",
+ "cues": [
+  "What is the difference between a test condition and a test case?",
+  "What does a test case contain?",
+  "What is a test oracle?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The acceptance criterion says: *\"Customers who opted out of WhatsApp get no message when the job is ready.\"* Kavya tests it by opening the app and \"having a look around\". What is missing?",
+   "options": [
+    "Nothing, she is the expert",
+    "A written test case: the starting state (an opted-out customer), the action (mark the job ready), and the expected result (no message), so anyone gets the same answer",
+    "A faster phone",
+    "A developer watching"
+   ],
+   "answer": 1,
+   "explain": "A test case makes the check repeatable. \"Having a look\" depends on who looks and what they happen to try."
+  },
+  {
+   "type": "read",
+   "md": "### The words\nThe ISTQB Glossary defines:\n- **test basis**: the body of knowledge used as the basis for test analysis and test design, such as the acceptance criteria;\n- **test condition**: a testable aspect of a component or system, the \"what\";\n- **test case**: a set of **preconditions, inputs, actions (where applicable), expected results and postconditions**, developed based on test conditions;\n- **test oracle**: a source to determine an expected result, such as the warranty booklet.\n\nThe ISTQB acceptance testing syllabus puts it simply: **acceptance criteria represent the test conditions**, what to test, and **acceptance test cases are derived from them**. Criteria don't contain the detailed steps; test cases do."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the parts of the opt-out test case in order.",
+   "items": [
+    "Precondition: job 4480 is in progress; the customer has opted out of WhatsApp",
+    "Action: the advisor marks job 4480 ready",
+    "Expected result: no WhatsApp message is sent and the job card shows \"customer to be called\"",
+    "Postcondition: job 4480 status is Ready"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Test condition or test case?",
+   "buckets": [
+    "Test condition",
+    "Test case"
+   ],
+   "items": [
+    {
+     "text": "Opted-out customers get no ready message",
+     "bucket": "Test condition"
+    },
+    {
+     "text": "Given job 4480 for an opted-out customer, mark it ready; expect no message and a \"call\" flag",
+     "bucket": "Test case"
+    },
+    {
+     "text": "Delayed jobs tell the customer the new time",
+     "bucket": "Test condition"
+    },
+    {
+     "text": "Set job 4471 due 17:00 to 19:00; expect a WhatsApp with \"19:00\" within 1 minute",
+     "bucket": "Test case"
+    }
+   ],
+   "explain": "The condition says what to check. The case says exactly how, with data and an expected result."
+  },
+  {
+   "type": "mcq",
+   "prompt": "For a warranty answer test, what is the test oracle?",
+   "options": [
+    "Whatever Saathi says",
+    "The current warranty booklet, which says what the right answer is",
+    "The developer's opinion",
+    "The customer's mood"
+   ],
+   "answer": 1,
+   "explain": "An oracle is the source of the expected result. Without one, you can't say pass or fail."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one test case for \"a delayed job sends the customer the new time\".",
+   "answer": "One good test case:\n\n> **Precondition:** job 4471 is due at 17:00; the customer opted in to WhatsApp.\n> **Action:** the advisor changes the due time to 19:00 and saves.\n> **Expected:** within 1 minute the customer gets a WhatsApp message containing \"19:00\" and the job number.\n> **Postcondition:** the job card shows due 19:00 and \"customer notified\".\n\nCheck yours: a real starting state, a clear action, observable results with numbers, and the end state."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-1-c1",
+   "type": "mcq",
+   "prompt": "A test case contains preconditions, inputs, actions, expected results and…",
+   "options": [
+    "Postconditions",
+    "Opinions",
+    "Prices",
+    "Screenshots only"
+   ],
+   "answer": 0,
+   "explain": "ISTQB Glossary."
+  },
+  {
+   "id": "uat-1-c2",
+   "type": "mcq",
+   "prompt": "Acceptance criteria are best seen as…",
+   "options": [
+    "Test conditions: what to test",
+    "Detailed test steps",
+    "Defect reports",
+    "A test plan"
+   ],
+   "answer": 0,
+   "explain": "Test cases are derived from them."
+  },
+  {
+   "id": "uat-1-c3",
+   "type": "mcq",
+   "prompt": "A test oracle is…",
+   "options": [
+    "A source to determine the expected result",
+    "A senior tester",
+    "A test tool",
+    "A database"
+   ],
+   "answer": 0,
+   "explain": "Such as the warranty booklet."
+  },
+  {
+   "id": "uat-1-c4",
+   "type": "mcq",
+   "prompt": "The test basis is…",
+   "options": [
+    "The body of knowledge used for test analysis and design, such as requirements",
+    "The test environment",
+    "The defect log",
+    "The release date"
+   ],
+   "answer": 0,
+   "explain": "For UAT, often the acceptance criteria."
+  }
+ ],
+ "study": {
+  "intro": "Kavya tested the opt-out rule by \"having a look around\", so nobody could repeat her check. This lesson covers the ISTQB terms test basis, test condition, test case and test oracle, and how to derive repeatable test cases from acceptance criteria, with preconditions, actions, expected results and postconditions.",
+  "mistakes": "- **\"Having a look\".** Write the case down.\n- **No expected result.** Then you can't pass or fail.\n- **Vague data.** Use real job numbers and times.\n- **No oracle.** Name the source of the right answer.\n- **Several checks in one case.** Keep each case to one behaviour.",
+  "terms": [
+   [
+    "Test basis",
+    "The body of knowledge used as the basis for test analysis and test design."
+   ],
+   [
+    "Test condition",
+    "A testable aspect of a system: what to test."
+   ],
+   [
+    "Test case",
+    "Preconditions, inputs, actions, expected results and postconditions."
+   ],
+   [
+    "Test oracle",
+    "A source to determine an expected result."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of test basis, test condition, test case and test oracle."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus: Acceptance Testing (2019)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+    "use": "Acceptance criteria represent the test conditions; acceptance test cases are derived from them."
+   }
+  ]
+ }
+}

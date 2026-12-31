@@ -1,0 +1,210 @@
+{
+ "id": "sql-12",
+ "section": "sql",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Checking your own answer",
+ "resume": "sanity-check a result with row counts, matching totals and NULL checks, then write it up for a stakeholder",
+ "cues": [
+  "What should you compare before and after a join?",
+  "Name a total that should match when you split a report.",
+  "How do you count NULLs in a column?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Your report of revenue and service jobs per dealer shows Karol Bagh with revenue of **₹6,79,41,54,000**. Total revenue across all 12 dealers is ₹20,39,68,000. What most likely happened?",
+   "options": [
+    "Karol Bagh had an excellent year",
+    "SUM is unreliable on large numbers",
+    "price_paid is stored in paise",
+    "Joining sales to service_jobs on dealer_id repeated each sale once per service job"
+   ],
+   "answer": 3,
+   "explain": "One dealer can't earn more than the whole group. Karol Bagh's 183 sales each matched its 414 service jobs, so its revenue was counted 414 times."
+  },
+  {
+   "type": "read",
+   "md": "### Check before you send\nSQLite's SELECT page explains why joins can multiply rows: **\"All joins in SQLite are based on the cartesian product of the left and right-hand datasets.\"** The ON clause then keeps matching pairs, so one sale can pair with many jobs.\n\nFour checks catch most mistakes:\n1. **Row counts before and after a join.** A lookup join (sales to dealers) should not change the count.\n2. **Totals that should match.** Revenue split by zone should add back to total revenue.\n3. **NULL checks.** `count(X)` returns **\"a count of the number of times that X is not NULL in a group\"**, so `COUNT(*) - COUNT(col)` is the number of NULLs.\n4. **Ranges and categories.** MIN and MAX of dates and amounts, and DISTINCT on category columns."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **before_join** (rows in sales) and **after_join** (rows in sales joined to dealers on dealer_id), in that order, in one row.",
+   "starter": "SELECT (SELECT COUNT(*) FROM sales) AS before_join,\n       (SELECT COUNT(*) FROM sales s JOIN dealers d ON d.dealer_id = s.dealer_id) AS after_join;",
+   "solution": "SELECT (SELECT COUNT(*) FROM sales) AS before_join, (SELECT COUNT(*) FROM sales s JOIN dealers d ON d.dealer_id = s.dealer_id) AS after_join;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "The query is typed for you; run it and read the two numbers.",
+   "explain": "**2,165 and 2,165.** Each sale matches exactly one dealer, so the join neither drops nor repeats rows."
+  },
+  {
+   "type": "number",
+   "prompt": "Karol Bagh has **183** sales and **414** service jobs. Joining sales to service_jobs on dealer_id alone, how many rows does Karol Bagh get?",
+   "answer": 75762,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "Every sale pairs with every job at the same dealer.",
+   "explain": "**75,762 rows**: 183 × 414. Across all dealers the same join gives 8,01,276 rows from 2,165 sales."
+  },
+  {
+   "type": "sql",
+   "prompt": "Fix the report: aggregate each table **first**, then join. Show the top **3** dealers by revenue: **name**, **revenue** (SUM of price_paid) and **jobs** (count of service jobs), biggest revenue first.",
+   "starter": "WITH r AS (SELECT dealer_id, SUM(price_paid) AS revenue FROM sales GROUP BY dealer_id),\n     j AS (SELECT dealer_id, COUNT(*) AS jobs FROM service_jobs GROUP BY dealer_id)\nSELECT ",
+   "solution": "WITH r AS (SELECT dealer_id, SUM(price_paid) AS revenue FROM sales GROUP BY dealer_id), j AS (SELECT dealer_id, COUNT(*) AS jobs FROM service_jobs GROUP BY dealer_id) SELECT d.name, r.revenue, j.jobs FROM dealers d JOIN r ON r.dealer_id = d.dealer_id JOIN j ON j.dealer_id = d.dealer_id ORDER BY r.revenue DESC LIMIT 3;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "Join dealers to r and to j on dealer_id, ORDER BY r.revenue DESC, LIMIT 3.",
+   "explain": "Chennai **₹2,31,76,000** (506 jobs), Ahmedabad ₹2,28,03,500 (484), Lucknow ₹2,25,73,500 (495). The fanned-out join shows more than ₹1,000 crore for each of these three and even swaps Ahmedabad and Lucknow."
+  },
+  {
+   "type": "sql",
+   "prompt": "Totals check: show **total** (SUM of price_paid in sales) and **sum_of_zones** (the sum of the four zone revenues from a GROUP BY zone query), in that order.",
+   "starter": "SELECT (SELECT SUM(price_paid) FROM sales) AS total,\n       (SELECT SUM(revenue) FROM (\n          SELECT d.zone, SUM(s.price_paid) AS revenue\n          FROM sales s JOIN dealers d ON d.dealer_id = s.dealer_id\n          \n       )) AS sum_of_zones;",
+   "solution": "SELECT (SELECT SUM(price_paid) FROM sales) AS total, (SELECT SUM(revenue) FROM (SELECT d.zone, SUM(s.price_paid) AS revenue FROM sales s JOIN dealers d ON d.dealer_id = s.dealer_id GROUP BY d.zone)) AS sum_of_zones;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Add GROUP BY d.zone inside the inner query.",
+   "explain": "**₹20,39,68,000 both times.** If the zone split added up to more or less, a join would have repeated or dropped sales."
+  },
+  {
+   "type": "sql",
+   "prompt": "NULL check on service_jobs: show **jobs** (all rows), **with_hours** (rows where hours is recorded) and **missing_hours**, in that order.",
+   "starter": "SELECT COUNT(*) AS jobs,\n       ",
+   "solution": "SELECT COUNT(*) AS jobs, COUNT(hours) AS with_hours, COUNT(*) - COUNT(hours) AS missing_hours FROM service_jobs;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "COUNT(hours) skips NULLs, so missing_hours is COUNT(*) - COUNT(hours).",
+   "explain": "**4,170 jobs, 4,143 with hours, 27 missing.** `WHERE hours = NULL` finds 0 rows, because nothing equals NULL; `IS NULL` finds the 27."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For Pit Stop data, should each pair of numbers be equal, or do you expect them to differ?",
+   "buckets": [
+    "Should be equal",
+    "Expect a difference"
+   ],
+   "items": [
+    {
+     "text": "Sales rows before and after joining dealers",
+     "bucket": "Should be equal"
+    },
+    {
+     "text": "Total revenue and the sum of revenue by zone",
+     "bucket": "Should be equal"
+    },
+    {
+     "text": "COUNT(*) and COUNT(DISTINCT job_id) on service_jobs",
+     "bucket": "Should be equal"
+    },
+    {
+     "text": "COUNT(*) and COUNT(hours) on service_jobs",
+     "bucket": "Expect a difference"
+    },
+    {
+     "text": "Rows in sales, and rows after joining sales to service_jobs on dealer_id",
+     "bucket": "Expect a difference"
+    }
+   ],
+   "explain": "Lookup joins, totals and keys should match. NULLs and many-to-many joins are where numbers move, and where you look first."
+  },
+  {
+   "type": "read",
+   "md": "### Two last habits\n**A light look at the plan.** Putting `EXPLAIN QUERY PLAN` before a query asks SQLite for **\"a high-level description of the strategy or plan that SQLite uses to implement a specific SQL query.\"** A line starting `SCAN` means a full-table scan; `SEARCH` means only some rows are visited. SQLite warns the output format may change between releases, so read it, don't build on it. You won't need more than that in an analyst interview.\n\n**Write the answer, not the query.** A stakeholder wants the number, what it means, and how sure you are:\n> \"Lucknow's service jobs take longest on average, 2.29 hours, against 2.0 to 2.26 elsewhere. 27 of 4,170 jobs have no hours recorded and are left out; including them as zero would not change the top two.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks: *\"Which dealer made the most money this year, and how busy is its workshop?\"* Write a three-line answer, including one line on how you checked it.",
+   "answer": "One good answer:\n\n> **Chennai** made the most: ₹2,31,76,000 from 245 sales, about ₹3.7 lakh ahead of Ahmedabad.\n> Its workshop is the busiest too: 506 service jobs, the most of any branch.\n> **Checked:** revenue and jobs were totalled separately before joining, and the dealer totals add back to group revenue of ₹20,39,68,000.\n\nCheck yours: the number, the comparison, and one sentence that says why it can be trusted."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-12-c1",
+   "type": "mcq",
+   "prompt": "Revenue jumps after you join sales to service_jobs on dealer_id. Why?",
+   "options": [
+    "Each sale repeats once per matching service job",
+    "The join drops rows",
+    "SUM rounds up",
+    "Service jobs add revenue"
+   ],
+   "answer": 0,
+   "explain": "Aggregate each table first, then join."
+  },
+  {
+   "id": "sql-12-c2",
+   "type": "mcq",
+   "prompt": "How do you count the NULLs in column x?",
+   "options": [
+    "COUNT(*) - COUNT(x)",
+    "COUNT(x)",
+    "WHERE x = NULL",
+    "SUM(x IS 0)"
+   ],
+   "answer": 0,
+   "explain": "COUNT(x) skips NULLs."
+  },
+  {
+   "id": "sql-12-c3",
+   "type": "mcq",
+   "prompt": "EXPLAIN QUERY PLAN gives…",
+   "options": [
+    "A high-level description of how SQLite will run the query",
+    "The query result, faster",
+    "A list of errors",
+    "A fixed format to build tools on"
+   ],
+   "answer": 0,
+   "explain": "SCAN is a full-table scan; SEARCH visits only some rows."
+  },
+  {
+   "id": "sql-12-c4",
+   "type": "number",
+   "prompt": "sales has 2,165 rows and every sale matches exactly one dealer. How many rows does sales INNER JOIN dealers return?",
+   "answer": 2165,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": "A lookup join keeps the count: **2,165**."
+  }
+ ],
+ "study": {
+  "intro": "A Karol Bagh revenue figure bigger than the whole group is a sign the query, not the business, went wrong. This lesson covers the checks that catch it: row counts before and after a join, totals that must add back, NULL counts, and ranges. It mentions EXPLAIN QUERY PLAN lightly and ends with writing the answer for a stakeholder.",
+  "mistakes": "- **Sending the first result.** Compare row counts before and after each join.\n- **Joining two \"many\" tables directly.** Aggregate each first, then join.\n- **Ignoring NULLs.** Count them with COUNT(*) - COUNT(col) and say how you treated them.\n- **`= NULL`.** It never matches; use `IS NULL`.\n- **Pasting the query to a stakeholder.** Give the number, the comparison and the check.",
+  "terms": [
+   [
+    "Fan-out",
+    "A join that repeats rows because one row matches many."
+   ],
+   [
+    "Sanity check",
+    "A quick test that a result is plausible before you share it."
+   ],
+   [
+    "Reconciliation",
+    "Checking that parts add back to the known total."
+   ],
+   [
+    "EXPLAIN QUERY PLAN",
+    "Shows how SQLite will run a query: SCAN or SEARCH per table."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "SELECT",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "All joins are based on the cartesian product; the ON clause keeps matching rows."
+   },
+   {
+    "title": "Built-in Aggregate Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "use": "count(X) counts non-NULL values; count(*) counts every row."
+   },
+   {
+    "title": "EXPLAIN QUERY PLAN",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/eqp.html",
+    "use": "What EXPLAIN QUERY PLAN reports, SCAN versus SEARCH, and the warning that the format may change."
+   }
+  ]
+ }
+}

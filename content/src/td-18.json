@@ -1,0 +1,105 @@
+{
+ "id": "td-18",
+ "title": "Reviewing the Sahaj repair-loan journey with Meera",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The review\nMeera wants your review of the repair-loan journey before Pit Stop signs with Sahaj Finance. What you found:\n- **Role:** showing Sahaj's offer makes Pit Stop Sahaj's **lending service provider**. Sahaj, an NBFC, is the lender.\n- **Offer:** ₹24,000 at 18% reducing balance for 12 months is an EMI of **₹2,200**, about ₹2,404 of interest. Arjun's draft shows only the EMI.\n- **KFS:** the draft lets riders sign before seeing the Key Facts Statement. It must come first, with the APR and every fee.\n- **Money:** Arjun wants EMIs collected at the counter. Repayments must go straight to Sahaj's account, with no pass-through.\n- **Income check:** PDFs on WhatsApp in the draft; an account aggregator consent is the better route.\n- **AI model:** Sahaj's planned model gives no reasons for declines.\n\nInterviewers ask this too: *\"Walk me through how you would review a digital lending journey.\"*"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera: *\"Collecting EMIs at the counter is easier for our riders. Why not?\"* Which answer is right?",
+   "options": [
+    "It is fine if we give receipts",
+    "RBI's digital lending rules say repayment goes directly into the lender's account without a pass-through or pool account, so Pit Stop should not handle EMIs",
+    "It is fine for loans under ₹50,000",
+    "Only banks can collect UPI payments"
+   ],
+   "answer": 1,
+   "explain": "Pit Stop can remind riders and show them how to pay Sahaj; it should not hold their money."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present your review of the repair-loan journey to Meera out loud: the role Pit Stop takes on, the three biggest gaps, and what you need from Sahaj.",
+   "seconds": 120,
+   "rubric": [
+    "Explained that Pit Stop becomes Sahaj's lending service provider",
+    "Put the KFS with APR and all fees before signing",
+    "Kept repayments flowing straight to Sahaj's account",
+    "Replaced PDFs on WhatsApp with account aggregator consent",
+    "Separated RBI rules from good practice",
+    "Named what to confirm with Sahaj's compliance team"
+   ],
+   "model": "\"By showing Sahaj's loan offer in Saathi, Pit Stop becomes Sahaj's lending service provider, so RBI's digital lending rules shape our part of the journey.\n\nThree gaps. First, riders can sign before they see the Key Facts Statement. The KFS, with the APR and every fee, has to come before the Sign button, and nothing outside it can be charged later. Second, the draft has us collecting EMIs at the counter. Repayments must go straight to Sahaj's account, so we remind and guide, but we never hold the money. Third, income proof as PDFs on WhatsApp. I'd use an account aggregator consent instead: only the months Sahaj needs, a named purpose and an expiry date.\n\nI've tagged every requirement as an RBI rule or good practice, so the rules can't be traded away in a sprint.\n\nFrom Sahaj I need three answers: which Master Direction they follow as an NBFC, how the repair bill is settled under the disbursal rule, and what their cooling-off period and grievance contact are.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh: *\"A rival says pay later in three parts, no interest, ₹500 fee. Ours looks expensive.\"* Answer him in two sentences.",
+   "answer": "One strong answer:\n\n> \"A ₹500 fee on a short pay-later plan is still a cost of credit, and over three months it can be a high APR, so the fair comparison is the APR on each Key Facts Statement, not the word 'interest'. If Sahaj's APR comes out lower, Saathi can say so plainly.\"\n\nCheck yours: the fee as a cost of credit, and APR as the comparison."
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera: *\"Sahaj says its new AI model will approve riders in ten seconds. That's great, isn't it?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Welcomed the speed without overpromising",
+    "Asked for plain reasons on every decline",
+    "Asked for a human review route",
+    "Asked for a regular fairness check across rider groups",
+    "Described FREE-AI accurately as a committee report RBI is assessing",
+    "Kept it short and respectful"
+   ],
+   "model": "\"Speed is great for riders waiting at the counter. But when the model says no, Kavya needs a reason she can give, like 'income too irregular in the last three months', and the rider needs a way to ask a person to look again. I'd also ask Sahaj for a monthly check that delivery partners and salaried riders are being approved fairly. RBI's FREE-AI committee report on responsible AI is worth reading here, but it is a report RBI is still assessing, not a binding rule, so I'd ask Sahaj what it has committed to.\""
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera: *\"Do we need to apply to RBI's sandbox for this?\"* What is the right answer?",
+   "options": [
+    "Yes, all new loans need it",
+    "No: Pit Stop only shows Sahaj's loan, and repair loans on standard terms are not a new product to test; the sandbox is on tap for genuinely new ideas",
+    "Yes, in the next themed cohort",
+    "No, because the sandbox only covers payments"
+   ],
+   "answer": 1,
+   "explain": "Know what the sandbox is for: testing genuinely new products, not running ordinary ones."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Digital Lending Directions, 2025, RBI/2025-26/36 (8 May 2025)",
+   "by": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848",
+   "use": "LSP role, flow of funds and the cooling-off exit."
+  },
+  {
+   "title": "Key Facts Statement (KFS) for Loans and Advances, RBI/2024-25/18 (15 Apr 2024)",
+   "by": "Reserve Bank of India",
+   "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663",
+   "use": "KFS before signing; APR; no charges outside the KFS."
+  },
+  {
+   "title": "Commercial Banks – Responsible Business Conduct Directions, 2025 (updated as on 1 Oct 2026)",
+   "by": "Reserve Bank of India",
+   "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+   "use": "Where the KFS rule sits for banks as of December 2026."
+  },
+  {
+   "title": "NBFCs – Account Aggregator Directions, 2025 (28 Nov 2025)",
+   "by": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12936",
+   "use": "Account aggregator roles and the consent artefact."
+  },
+  {
+   "title": "Report of the Committee to develop a Framework for Responsible and Ethical Enablement of AI (FREE-AI) (press release, 13 Aug 2025)",
+   "by": "Reserve Bank of India",
+   "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61018",
+   "use": "FREE-AI committee report, Aug 2025."
+  },
+  {
+   "title": "Annual Report 2025–26 (29 May 2026)",
+   "by": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1466",
+   "use": "RBI assessing FREE-AI; the sandbox now theme neutral."
+  }
+ ]
+}

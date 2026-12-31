@@ -1,0 +1,178 @@
+{
+ "id": "sql-3",
+ "section": "sql",
+ "gear": 1,
+ "title": "GROUP BY: totals per dealer, per source",
+ "minutes": 16,
+ "resume": "group and rank data with GROUP BY, ORDER BY and LIMIT, and spot messy category labels",
+ "cues": [
+  "What does GROUP BY do to the rows?",
+  "How do you sort from biggest to smallest and keep the top 3?",
+  "How do you merge labels that differ only in capital letters?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "You want the number of sales **per dealer**. What's missing from this query?\n```\nSELECT dealer_id, COUNT(*) FROM sales;\n```",
+   "options": [
+    "GROUP BY dealer_id",
+    "ORDER BY dealer_id",
+    "WHERE dealer_id",
+    "Nothing, it works"
+   ],
+   "answer": 0,
+   "explain": "Without GROUP BY, COUNT(*) collapses the whole table into one number. GROUP BY makes one row per dealer, with a count for each."
+  },
+  {
+   "type": "read",
+   "md": "### One row per group\n```\nSELECT payment, COUNT(*) AS sales\nFROM sales\nGROUP BY payment\nORDER BY sales DESC;\n```\n- **GROUP BY** puts rows with the same value in one bucket; aggregates are then calculated per bucket.\n- **ORDER BY … DESC** sorts biggest first (ASC is smallest first, the default).\n- **LIMIT 3** keeps only the first three rows."
+  },
+  {
+   "type": "sql",
+   "prompt": "Count sales **per payment type**. Show **payment** and the count.",
+   "starter": "SELECT payment, COUNT(*)\nFROM sales\n",
+   "solution": "SELECT payment, COUNT(*) FROM sales GROUP BY payment;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Add GROUP BY payment.",
+   "explain": "Loans are the most common way customers pay."
+  },
+  {
+   "type": "sql",
+   "prompt": "For each lead **source**, show the number of **leads** and the **conversion rate %** (rounded to 1 decimal), **highest conversion first**.",
+   "starter": "SELECT source,\n       COUNT(*) AS leads,\n       ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct\nFROM leads\n",
+   "solution": "SELECT source, COUNT(*) AS leads, ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct FROM leads GROUP BY source ORDER BY conv_pct DESC;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Add GROUP BY source, then ORDER BY conv_pct DESC.",
+   "explain": "Look closely at the result: **whatsapp** and **Whatsapp** appear as two different sources. Real data is messy like this."
+  },
+  {
+   "type": "read",
+   "md": "### Clean the labels before you group\nSQL treats `'Whatsapp'` and `'whatsapp'` as different values. `LOWER(source)` turns every label into lower case, so they merge:\n```\nSELECT LOWER(source) AS source, COUNT(*)\nFROM leads\nGROUP BY LOWER(source);\n```\nAlways scan category columns for spelling variants before reporting numbers."
+  },
+  {
+   "type": "sql",
+   "prompt": "Repeat the source report with the spellings merged: **LOWER(source) AS source**, leads, conv_pct, highest conversion first.",
+   "starter": "",
+   "solution": "SELECT LOWER(source) AS source, COUNT(*) AS leads, ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct FROM leads GROUP BY LOWER(source) ORDER BY conv_pct DESC;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Same query as before, with LOWER(source) in SELECT and GROUP BY.",
+   "explain": "Four clean sources now. Referrals convert best and website leads worst."
+  },
+  {
+   "type": "sql",
+   "prompt": "Top **3** dealers by revenue: show **dealer_id** and **revenue** (SUM of price_paid), biggest first.",
+   "starter": "",
+   "solution": "SELECT dealer_id, SUM(price_paid) AS revenue FROM sales GROUP BY dealer_id ORDER BY revenue DESC LIMIT 3;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "GROUP BY dealer_id, ORDER BY revenue DESC, LIMIT 3.",
+   "explain": "GROUP BY, then ORDER BY, then LIMIT: that order never changes."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Your top-3 result shows dealer **IDs**, but your manager wants dealer **names**. The names are in a different table. What would you need to do?",
+   "answer": "Connect the sales table to the dealers table using the column they share, dealer_id. That's called a **JOIN**, and it's the next gear."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-3-c1",
+   "type": "mcq",
+   "prompt": "Which clause makes one result row per category?",
+   "options": [
+    "GROUP BY",
+    "ORDER BY",
+    "WHERE",
+    "LIMIT"
+   ],
+   "answer": 0,
+   "explain": "GROUP BY creates the buckets."
+  },
+  {
+   "id": "sql-3-c2",
+   "type": "mcq",
+   "prompt": "How do you sort from biggest to smallest?",
+   "options": [
+    "ORDER BY x DESC",
+    "ORDER BY x ASC",
+    "SORT x DOWN",
+    "GROUP BY x DESC"
+   ],
+   "answer": 0,
+   "explain": "DESC means descending."
+  },
+  {
+   "id": "sql-3-c3",
+   "type": "mcq",
+   "prompt": "'Whatsapp' and 'whatsapp' show as two groups. The quickest fix is:",
+   "options": [
+    "GROUP BY LOWER(source)",
+    "Delete one of them",
+    "ORDER BY source",
+    "Use COUNT(DISTINCT source)"
+   ],
+   "answer": 0,
+   "explain": "LOWER() merges case variants."
+  },
+  {
+   "id": "sql-3-c4",
+   "type": "sql",
+   "prompt": "Write a query: the number of **service_jobs** per **job_type**.",
+   "starter": "",
+   "solution": "SELECT job_type, COUNT(*) FROM service_jobs GROUP BY job_type;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "GROUP BY job_type."
+  }
+ ],
+ "study": {
+  "intro": "GROUP BY turns a single total into a table: sales per dealer, leads per source, revenue per month. It is the backbone of every report and the core of most interview SQL questions. Pair it with ORDER BY and LIMIT to answer \"top 3\" questions, and HAVING to filter groups.",
+  "mistakes": "- **Selecting a column that is not grouped or aggregated.** Every column in SELECT must be in GROUP BY or inside an aggregate.\n- **WHERE vs HAVING.** WHERE filters rows before grouping; HAVING filters groups after, e.g. `HAVING COUNT(*) > 100`.\n- **Grouping dirty labels.** 'Whatsapp' and 'whatsapp' become two groups; clean with `LOWER()` or `TRIM()` first.\n- **Forgetting ORDER BY** and assuming the output is sorted.",
+  "terms": [
+   [
+    "GROUP BY",
+    "Puts rows with the same value into one bucket; aggregates are calculated per bucket."
+   ],
+   [
+    "HAVING",
+    "A filter on groups, applied after aggregation."
+   ],
+   [
+    "ORDER BY ... DESC",
+    "Sorts largest first. ASC (the default) is smallest first."
+   ],
+   [
+    "LIMIT",
+    "Keeps only the first n rows of the result."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "CS50’s Introduction to Databases with SQL, Week 1: Relating",
+    "by": "Harvard University (free)",
+    "url": "https://cs50.harvard.edu/sql/notes/1/",
+    "use": "The Groups section: GROUP BY, and HAVING compared with WHERE."
+   },
+   {
+    "title": "Aggregate Functions (tutorial 2.7)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+    "use": "WHERE filters rows before grouping; HAVING filters groups after."
+   },
+   {
+    "title": "The GROUP BY and HAVING Clauses (7.2.3)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+    "use": "Why a column that is not grouped must sit inside an aggregate."
+   },
+   {
+    "title": "Data Base Management System",
+    "by": "IIT Kharagpur on NPTEL (free)",
+    "url": "https://nptel.ac.in/courses/106105175",
+    "use": "Week 2, Lectures 9 and 10, Intermediate SQL."
+   }
+  ]
+ }
+}

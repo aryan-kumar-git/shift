@@ -1,0 +1,81 @@
+{
+ "section": "process",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "process-4",
+   "type": "buckets",
+   "prompt": "Event or task?",
+   "buckets": [
+    "Event",
+    "Task"
+   ],
+   "items": [
+    {
+     "text": "Service booked",
+     "bucket": "Event"
+    },
+    {
+     "text": "Open job card",
+     "bucket": "Task"
+    }
+   ]
+  },
+  {
+   "lesson": "process-4",
+   "type": "mcq",
+   "prompt": "Which BPMN element can never have outgoing sequence flow?",
+   "options": [
+    "End event",
+    "Start event",
+    "Task",
+    "Gateway"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-5",
+   "type": "number",
+   "prompt": "A parallel split into tasks of **5**, **30** and **18** minutes, then a parallel join. Minutes until the join continues?",
+   "answer": 30,
+   "unit": "minutes",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-5",
+   "type": "mcq",
+   "prompt": "Warranty, paid or goodwill: exactly one applies. Which gateway?",
+   "options": [
+    "Exclusive",
+    "Parallel",
+    "Inclusive",
+    "Event-based"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-6",
+   "type": "mcq",
+   "prompt": "Pit Stop sends a quote to the customer, drawn as a separate pool. Which flow?",
+   "options": [
+    "Message flow",
+    "Sequence flow",
+    "No flow",
+    "Association only"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-6",
+   "type": "mcq",
+   "prompt": "Where do 14 warranty conditions belong?",
+   "options": [
+    "In a decision table linked from one task",
+    "In 14 gateways",
+    "In the pool name",
+    "In a lane"
+   ],
+   "answer": 0
+  }
+ ]
+}

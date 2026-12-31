@@ -1,0 +1,182 @@
+{
+ "id": "gov-8",
+ "section": "gov",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Telling people it's an AI",
+ "resume": "write an AI disclosure that meets the EU AI Act's Article 50 and India's guidelines, at the right moment and in the right language",
+ "cues": [
+  "When must a chatbot tell people it is an AI under the EU AI Act?",
+  "Who carries that duty?",
+  "What makes a disclosure useful, not just legal?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun wants Saathi to introduce itself as *\"Hi, I'm Saathi from Pit Stop\"*, with \"AI assistant\" mentioned only in the terms and conditions. What is the problem?",
+   "options": [
+    "None, the terms mention it",
+    "People should be told clearly, at the latest at the first interaction, that they are talking to an AI, not in small print",
+    "The name is too short",
+    "It should be in English only"
+   ],
+   "answer": 1,
+   "explain": "A disclosure only works if people see it when it matters."
+  },
+  {
+   "type": "read",
+   "md": "### What Article 50 says\nThe EU AI Act's **Article 50(1)** says providers must design AI systems that interact directly with people so that those people are **informed that they are interacting with an AI system**, unless that is obvious to a reasonably well-informed, observant and circumspect person, given the circumstances and context of use.\n\n**Article 50(5)** adds that the information must be given **in a clear and distinguishable manner at the latest at the time of the first interaction**. This has applied since **2 August 2026**; the 2026 Omnibus didn't delay it.\n\nThe duty sits with the **provider**: whoever develops the system, or has it developed, and places it on the market or puts it into service under its own name. Article 50 is EU law. It covers systems placed on the EU market or whose output is used in the EU, so it does not directly bind a chatbot that serves only customers in Delhi. It is still a clear standard to design to, and India's guidelines name **Understandable by Design** among their seven sutras."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Does each disclosure meet \"clear, at the first interaction\"?",
+   "buckets": [
+    "Meets it",
+    "Falls short"
+   ],
+   "items": [
+    {
+     "text": "First message: \"Hi, I'm Saathi, Pit Stop's AI assistant. Type PERSON any time to talk to Kavya's team.\"",
+     "bucket": "Meets it"
+    },
+    {
+     "text": "\"AI assistant\" in paragraph 14 of the terms",
+     "bucket": "Falls short"
+    },
+    {
+     "text": "A small grey \"AI\" label that appears only after the fifth message",
+     "bucket": "Falls short"
+    },
+    {
+     "text": "The same first message in Hindi for customers who write in Hindi",
+     "bucket": "Meets it"
+    }
+   ],
+   "explain": "Clear, at the start, in the customer's language, with a way to reach a person."
+  },
+  {
+   "type": "read",
+   "md": "### Beyond the minimum\nA disclosure is more useful when it tells people what to do with it:\n- say it is an **AI** in the first message, in the customer's language;\n- say how to reach a **person**;\n- say what it **can't** do, such as approve repair costs;\n- keep it short enough to read.\n\nThe DPDP notice from gov-4 can sit next to it, so one opening message covers both: who they're talking to, and how their data is used."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A customer has been chatting for 10 minutes and asks: *\"Am I talking to a real person?\"* What should Saathi say?",
+   "options": [
+    "\"I'm here to help\" and move on",
+    "A clear yes or no: \"No, I'm an AI assistant. I can connect you to Kavya's team now if you'd like.\"",
+    "Say yes, to keep the customer happy",
+    "Ignore the question"
+   ],
+   "answer": 1,
+   "explain": "Never dodge or deny. Answer plainly and offer a person."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's opening message in two sentences, covering the AI disclosure and a route to a person.",
+   "answer": "One good opening:\n\n> \"Namaste, I'm Saathi, Pit Stop Dwarka's AI assistant: I can check job status, prices and free slots. Type PERSON at any time to talk to our service team, who also approve any repair costs.\"\n\nCheck yours: AI stated plainly, at the start, what it can do, and how to reach a person. Offer a Hindi version too."
+  }
+ ],
+ "cards": [
+  {
+   "id": "gov-8-c1",
+   "type": "mcq",
+   "prompt": "Under Article 50, people must be told they are interacting with an AI…",
+   "options": [
+    "At the latest at the first interaction",
+    "Only if they ask",
+    "In the terms",
+    "After a week"
+   ],
+   "answer": 0,
+   "explain": "In a clear and distinguishable manner."
+  },
+  {
+   "id": "gov-8-c2",
+   "type": "mcq",
+   "prompt": "Article 50's chatbot disclosure has applied since…",
+   "options": [
+    "2 August 2026",
+    "2 December 2027",
+    "1 August 2024",
+    "It was delayed to 2028"
+   ],
+   "answer": 0,
+   "explain": "The Omnibus did not delay it."
+  },
+  {
+   "id": "gov-8-c3",
+   "type": "mcq",
+   "prompt": "Who carries the Article 50(1) duty to design for disclosure?",
+   "options": [
+    "The provider of the AI system",
+    "The customer",
+    "The phone maker",
+    "Nobody"
+   ],
+   "answer": 0,
+   "explain": "Whoever develops it, or has it developed, and offers it under its own name."
+  },
+  {
+   "id": "gov-8-c4",
+   "type": "mcq",
+   "prompt": "A customer asks if they are talking to a person. Saathi should…",
+   "options": [
+    "Say plainly that it is an AI and offer a person",
+    "Say yes",
+    "Change the subject",
+    "End the chat"
+   ],
+   "answer": 0,
+   "explain": "Never deny being an AI."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants Saathi to sound human and mention \"AI\" only in the terms. This lesson covers the EU AI Act's Article 50 duty to tell people clearly, at the latest at the first interaction, that they are talking to an AI; who carries that duty; India's Understandable by Design sutra; and how to write a disclosure that helps.",
+  "mistakes": "- **Hiding it in the terms.** Say it in the first message.\n- **Denying being an AI when asked.** Answer plainly.\n- **English-only disclosure.** Use the customer's language.\n- **No route to a person.** Always offer one.\n- **Thinking it was delayed.** It applies from 2 August 2026.",
+  "terms": [
+   [
+    "Article 50",
+    "The EU AI Act's transparency duties, including chatbot disclosure."
+   ],
+   [
+    "Provider",
+    "Whoever develops an AI system, or has one developed, and places it on the market or puts it into service under its own name or trademark."
+   ],
+   [
+    "Disclosure",
+    "Telling people clearly that they are dealing with an AI."
+   ],
+   [
+    "Understandable by Design",
+    "One of the seven sutras in India's AI governance guidelines."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Article 50: Transparency obligations (consolidated text as at 27 Jul 2026)",
+    "by": "European Commission, AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+    "use": "Article 50(1) and 50(5): informed they are interacting with an AI, at the latest at the first interaction."
+   },
+   {
+    "title": "AI Act",
+    "by": "European Commission, Shaping Europe's digital future (accessed 31 Dec 2026)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "use": "Transparency rules in effect from August 2026; chatbots must make people aware."
+   },
+   {
+    "title": "India AI Governance Guidelines: Enabling Safe and Trusted AI Innovation (backgrounder, 15 Feb 2026)",
+    "by": "Press Information Bureau, Government of India",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026215790801.pdf",
+    "use": "The seven sutras, including Understandable by Design."
+   },
+   {
+    "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+    "by": "Gazette of India, via MeitY",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+    "use": "Section 5: notice in English or an Eighth Schedule language."
+   }
+  ]
+ }
+}

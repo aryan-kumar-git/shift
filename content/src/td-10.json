@@ -1,0 +1,63 @@
+{
+ "id": "td-10",
+ "title": "The governance review before Hindi launch",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The review\nPit Stop wants Saathi to reply fully in Hindi from February. Meera has asked you to chair a governance review. A good review covers:\n1. **The change:** what is new, and who it affects.\n2. **The evidence:** results broken down by language, against thresholds agreed in advance.\n3. **Disclosure and data:** a clear AI disclosure (good practice here, and EU law where it applies) and data notices in Hindi, ready for the May 2027 DPDP duties.\n4. **The register:** new or changed risks, owners and actions.\n5. **The decision:** go, go with conditions, or not yet.\n\nInterviewers ask this too: *\"How would you govern an AI feature launch?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun: *\"Hindi accuracy is 84%, English is 95%. That's close enough, isn't it?\"* Answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"An 11-point gap means Hindi-speaking customers get noticeably worse answers, and launching fully in Hindi would make that the main experience for many of them. Let's agree a bar now, say Hindi within 3 points of English with no wrong prices and handoff recall at least 92 of 100, and launch when the Hindi golden set meets it.\"\n\nCheck yours: why the gap matters, a bar set in advance, and the safety numbers."
+  },
+  {
+   "type": "speak",
+   "prompt": "Chair the review out loud: the change, the evidence, the duties, the register and your decision on the Hindi launch.",
+   "seconds": 120,
+   "rubric": [
+    "Stated the change and who it affects",
+    "Gave results broken down by language against agreed thresholds",
+    "Covered the AI disclosure and data notices in Hindi",
+    "Named new risks with owners in the register",
+    "Mentioned incident logging for the launch",
+    "Ended with a clear decision and its conditions"
+   ],
+   "model": "\"The change: from February, Saathi replies fully in Hindi to customers who write in Hindi. That affects roughly a third of our chats.\n\nThe evidence: on the golden set, Hindi is at 84% against 95% for English. That misses the bar we agreed of within 3 points. Wrong prices are zero in both. Hindi handoff recall is 90 of 100, against our bar of 92.\n\nDisclosure and data: the opening message says Saathi is an AI assistant, in Hindi, with a way to reach a person, and the data notice is in Hindi too. That also prepares us for the data protection duties that start in May 2027.\n\nRegister: two new rows. Hindi accuracy, owned by Arjun, reviewed weekly. Hindi handoffs, owned by Kavya. Anything missed goes into the incident and hazard log.\n\nDecision: not yet. We fix the Hindi failures and rerun. If Hindi is within 3 points and handoffs reach 92, we launch to 20% of Hindi chats for two weeks, then everyone.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera: *\"This all sounds like paperwork. Why does a small workshop need it?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Tied governance to real harms (safety, money, trust)",
+    "Gave a concrete example from Saathi",
+    "Kept it small: one page, a few owners",
+    "Mentioned the duties that are coming (DPDP in May 2027)",
+    "Stayed respectful, not lecturing",
+    "No jargon without explaining it"
+   ],
+   "model": "\"Because Saathi talks to our customers about their brakes and their money when nobody is watching. The paperwork is how we know it's doing that well. We caught it nearly telling someone a brake fault could wait, and we caught it showing one customer another's number. Both were found because someone owned the check. It's one page: each risk, the number we watch, who acts, and when. And from May 2027 the data protection rules require us to protect customer data and report breaches, so it's cheaper to build the habit now.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+   "by": "NIST",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+   "use": "Govern, map, measure and manage; disaggregated results."
+  },
+  {
+   "title": "ISO/IEC 42005:2025 Information technology — Artificial intelligence (AI) — AI system impact assessment",
+   "by": "ISO/IEC",
+   "url": "https://committee.iso.org/standard/42005",
+   "use": "Impact assessment before a change."
+  },
+  {
+   "title": "Name it to tame it: Defining AI incidents and hazards (May 2024)",
+   "by": "Aranda and Perset, OECD.AI",
+   "url": "https://oecd.ai/en/wonk/defining-ai-incidents-and-hazards",
+   "use": "Logging incidents and hazards."
+  }
+ ]
+}

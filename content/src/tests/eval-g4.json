@@ -1,0 +1,81 @@
+{
+ "section": "eval",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "eval-10",
+   "type": "number",
+   "prompt": "Saathi resolved **90** of **100** after-hours questions in the test half. What is the 95% margin of error, in percentage points? (One decimal place.)",
+   "answer": 5.9,
+   "unit": "percentage points",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "eval-10",
+   "type": "mcq",
+   "prompt": "Saathi v4 passes every target, but on the 300 price questions it quoted **4** wrong prices (1.3%). What is the decision?",
+   "options": [
+    "No-go: wrong prices under 1% is a blocker, and 1.3% misses it",
+    "Go: it passed every target",
+    "Go, and lower the price bar to 1.5%",
+    "Average the blockers and targets"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-11",
+   "type": "buckets",
+   "prompt": "For an online test of a new Saathi version, main metric or guardrail?",
+   "buckets": [
+    "Main metric",
+    "Guardrail metric"
+   ],
+   "items": [
+    {
+     "text": "After-hours questions resolved without waiting until morning",
+     "bucket": "Main metric"
+    },
+    {
+     "text": "Complaints per 100 chats",
+     "bucket": "Guardrail metric"
+    },
+    {
+     "text": "Reply time",
+     "bucket": "Guardrail metric"
+    }
+   ]
+  },
+  {
+   "lesson": "eval-11",
+   "type": "mcq",
+   "prompt": "Which rollout is safest for adding Saathi to the Pune dealership?",
+   "options": [
+    "Half of Pune's after-hours customers for two weeks, compared with the other half, with a written stop rule",
+    "All Pune customers from day one, since it worked at Dwarka",
+    "Pune staff only, forever",
+    "Only customers who ask for it by name"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-12",
+   "type": "number",
+   "prompt": "This week's sample has **3** replies with unsupported claims out of **60**. What percent is that?",
+   "answer": 5,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "eval-12",
+   "type": "order",
+   "prompt": "The provider announces it will retire the model version Saathi uses. Put the steps in order.",
+   "items": [
+    "Pick the replacement version and note the retirement date",
+    "Run the full golden set on the replacement",
+    "Compare against the blockers and targets",
+    "Roll it out to half of after-hours chats first",
+    "Switch fully before the retirement date if it holds up"
+   ]
+  }
+ ]
+}

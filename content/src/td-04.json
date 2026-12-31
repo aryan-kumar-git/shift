@@ -1,0 +1,57 @@
+{
+ "id": "td-04",
+ "title": "Test set for a service bot, out loud",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Answering \"How would you build a test set?\"\nInterviewers for AI analyst and product roles ask this in many forms. A strong answer covers, in order:\n1. **Real data first:** what users actually send, with generated cases only for gaps.\n2. **Stratified and sized:** groups by kind, each big enough for the claim it supports, rare risky groups oversampled.\n3. **Edge cases:** missing details, very long, harmful, genuinely ambiguous.\n4. **Labels:** expected behaviour written by a domain expert, dated.\n5. **A held-back test set:** for decisions only.\n6. **Privacy:** personal details removed before anyone works on it.\n7. **Reruns:** on every change, and the set keeps growing with new failures."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun Nair from IT stops by: *\"Why is customer data in a spreadsheet on your laptop?\"* Write your answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"Fair question, and it shouldn't be on my laptop. Names and phone numbers are removed before anyone works on the set, the file lives on Pit Stop's shared drive with access only for Rakesh, Kavya and me, and it keeps only what we need to test Saathi. Could you check that setup and tell us what else IT needs?\"\n\nCheck yours: did you take the concern seriously, say what was removed and where the data lives, and invite IT to check it? The governance section covers the law in detail later."
+  },
+  {
+   "type": "speak",
+   "prompt": "An interviewer asks: *\"How would you build a test set for a customer service chatbot?\"* Answer out loud, using Saathi as your example.",
+   "seconds": 120,
+   "rubric": [
+    "Started from real customer messages, with generated cases only for gaps",
+    "Stratified by kind of message, with each group sized for its claim",
+    "Oversampled the rare, risky group",
+    "Mentioned edge cases and expected behaviour written by a domain expert",
+    "Kept a held-back test set for decisions",
+    "Mentioned removing personal details and rerunning on every change"
+   ],
+   "model": "\"I'd start from real messages, not generated ones. For a dealership's WhatsApp assistant, I took two months of the service number's chats, because customers write in Hinglish, skip job numbers and ask two things at once, and a neat generated set misses all of that.\n\nI'd group them by kind: status, booking, prices, general, and the ones that need a person. Then I'd size each group for the claim it has to support. To show wrong prices under 1%, I need about 300 price questions. Only 8% of messages need a person, so I'd take all of them rather than a random handful.\n\nI'd add edge cases, like missing details, long complaints and abuse. The service manager writes the expected behaviour for each message: the facts that must appear, the action, and what must never be said. Names and numbers come out first.\n\nFinally, I'd hold back a quarter of the set for launch decisions only, and rerun everything after every change, adding each new real failure to the set.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Rakesh, looking at the results: *\"95% right. Why are you still worried?\"* Explain it to him out loud, without the words precision or recall.",
+   "seconds": 90,
+   "rubric": [
+    "Acknowledged that 95% sounds good",
+    "Explained that most messages don't need a person, so the 95% hides the misses",
+    "Gave the real numbers: 20 of 100 people who needed a person didn't reach one",
+    "Named the brake complaint",
+    "Said what happens next and what would make it safe to launch",
+    "No jargon"
+   ],
+   "model": "\"It does sound good. The catch is that most messages don't need you at all, so Saathi gets a high score just by answering those. The 95% hides the ones that matter: out of 100 customers who needed a person, 20 never reached one, and one of them had a brake that pulls to one side. Even a Saathi that never sent you anything would score 83%. So we're reading all 20 misses, fixing the handoff rules, and we don't launch until every safety message in the held-back test reaches you or Kavya.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Define success criteria and build evaluations",
+   "by": "Anthropic, Claude docs",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+   "use": "Eval design principles: mirror the real distribution, include edge cases, prioritise volume."
+  },
+  {
+   "title": "Classification: Accuracy, recall, precision, and related metrics",
+   "by": "Google, Machine Learning Crash Course",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+   "use": "Precision, recall and why accuracy misleads on imbalanced data."
+  }
+ ]
+}

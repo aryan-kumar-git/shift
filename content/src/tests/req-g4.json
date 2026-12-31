@@ -1,0 +1,85 @@
+{
+ "section": "req",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "req-10",
+   "type": "buckets",
+   "prompt": "Testable AI acceptance criterion, or not?",
+   "buckets": [
+    "Testable",
+    "Not testable"
+   ],
+   "items": [
+    {
+     "text": "At least 95% judged correct on 300 real questions",
+     "bucket": "Testable"
+    },
+    {
+     "text": "Answers accurately",
+     "bucket": "Not testable"
+    },
+    {
+     "text": "Zero answers confirm excluded repairs",
+     "bucket": "Testable"
+    }
+   ]
+  },
+  {
+   "lesson": "req-10",
+   "type": "number",
+   "prompt": "**276** of **300** judged correct. What percentage?",
+   "answer": 92,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "req-11",
+   "type": "buckets",
+   "prompt": "Which phase of the human-AI guidelines?",
+   "buckets": [
+    "Initially",
+    "When wrong",
+    "Over time"
+   ],
+   "items": [
+    {
+     "text": "Say what the assistant can do",
+     "bucket": "Initially"
+    },
+    {
+     "text": "Hand over when unsure",
+     "bucket": "When wrong"
+    },
+    {
+     "text": "Tell users when behaviour changes",
+     "bucket": "Over time"
+    }
+   ]
+  },
+  {
+   "lesson": "req-12",
+   "type": "mcq",
+   "prompt": "Staff can switch a feature off within a minute. Which 25059 sub-characteristic?",
+   "options": [
+    "Intervenability",
+    "Robustness",
+    "Functional adaptability",
+    "Compatibility"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-12",
+   "type": "mcq",
+   "prompt": "What does a monitoring requirement need?",
+   "options": [
+    "A measure, a threshold and an action",
+    "Only a dashboard",
+    "Only a launch date",
+    "A new model"
+   ],
+   "answer": 0
+  }
+ ]
+}

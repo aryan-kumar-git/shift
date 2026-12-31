@@ -1,0 +1,223 @@
+{
+ "id": "product-5",
+ "section": "product",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Leading, lagging and retention",
+ "resume": "tell leading from lagging indicators, read a retention cohort, and choose a stickiness window that fits how often customers need you",
+ "cues": [
+  "Which tells you sooner, a leading or a lagging indicator?",
+  "What does a retention curve that flattens suggest?",
+  "Why is DAU/MAU the wrong lens for a service centre?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya cares most about whether status updates bring riders back for their next service: repeat bookings within 6 months. The test runs for two weeks. What can she watch in the meantime?",
+   "options": [
+    "Nothing: wait six months",
+    "Last year's revenue",
+    "Earlier numbers that move first, such as the message read rate, while the six-month figure builds up",
+    "Total WhatsApp messages to Saathi"
+   ],
+   "answer": 2,
+   "explain": "Some numbers move early and point to the result; others only report it once it has happened. You need both."
+  },
+  {
+   "type": "read",
+   "md": "### Leading and lagging\nKaplan and Norton's balanced scorecard pairs the two. Oracle's documentation of the scorecard puts it simply: \"Performance drivers (leading indicators) and outcomes (lagging indicators).\"\n\nAmplitude's product blog: \"Leading indicators help predict future performance, whereas lagging indicators give insight into past outcomes.\" And on why lagging ones alone are not enough: \"by the time you determine last month's MRR, it's too late to change it\".\n\nFor pick-up status updates:\n- **Leading:** message read rate. If riders don't read the message, nothing else will move.\n- **Lagging:** repeat bookings within 6 months.\n\nThe scorecard needs both: \"An effective balanced scorecard needs a combination of both performance drivers and outcome measures.\""
+  },
+  {
+   "type": "buckets",
+   "prompt": "Against Pit Stop's goal of repeat business, is each number leading or lagging?",
+   "buckets": [
+    "Leading",
+    "Lagging"
+   ],
+   "items": [
+    {
+     "text": "Share of \"bike ready\" messages read",
+     "bucket": "Leading"
+    },
+    {
+     "text": "Repeat bookings within 6 months",
+     "bucket": "Lagging"
+    },
+    {
+     "text": "Bikes collected within 2 hours this week",
+     "bucket": "Leading"
+    },
+    {
+     "text": "Last quarter's service revenue",
+     "bucket": "Lagging"
+    },
+    {
+     "text": "Riders who tapped \"book next service\" in the ready message",
+     "bucket": "Leading"
+    }
+   ],
+   "explain": "Leading numbers move this week and you can still act on them. Lagging ones report the result after it has happened."
+  },
+  {
+   "type": "read",
+   "md": "### Retention cohorts\nSequoia's data science team defines retention as \"a measure of the people who tried your product and liked it enough to return.\" You track it with a cohort chart: \"Each row of the chart corresponds to a temporal cohort\", for example all riders whose first Saathi booking was in January.\n\nTwo shapes matter:\n- A curve that **flattens** shows that \"a percentage of users who sampled the product found value in it and continued to return to it over time.\" Sequoia treats this as a sign of product-market fit.\n- Without it, \"the retention curve will continuously decline, eventually reaching very few or zero users.\"\n\na16z, looking at AI and B2B revenue cohorts in 2025, found: \"Most often, the curve begins to flatten around M3.\" That is a benchmark for software subscriptions, not a rule for a service centre."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Two cohorts of riders who first booked through Saathi (the story's numbers). Share who booked again in each later four-month window: **Cohort A** 45%, 34%, 31%, 30%. **Cohort B** 45%, 30%, 15%, 5%. What do they suggest?",
+   "options": [
+    "Both are fine, since both start at 45%",
+    "A has a core of riders who keep finding value; B keeps falling towards zero, so its riders are not finding enough reason to return",
+    "B is better because it changed faster",
+    "Cohorts cannot be compared"
+   ],
+   "answer": 1,
+   "explain": "Same start, different shape. A flattens; B keeps declining. The shape matters more than the first number."
+  },
+  {
+   "type": "number",
+   "prompt": "In April 2026, **250** riders had their first service booked through Saathi. By the end of August, **90** of them had booked another service. What share of the April cohort came back, in percent?",
+   "answer": 36,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "Returning riders divided by the cohort size, times 100.",
+   "explain": "90 ÷ 250 = **36%**. Track the same number for every monthly cohort and compare the curves."
+  },
+  {
+   "type": "read",
+   "md": "### Stickiness: DAU/MAU\nGoogle Analytics defines DAU as \"the number of active users in the last 24 hours\", WAU \"in the last 7 days\" and MAU \"in the last 30 days\". DAU/MAU is the share of monthly users who are active on a given day.\n\nMixpanel: \"the DAU/MAU ratio popularized by Facebook is far and beyond the most popular.\" And a warning: \"It's also one of the most misleading metrics there is if you don't know exactly how it works.\" It says 20% is \"widely considered to be a strong stickiness value in the industry\", without giving a source.\n\nOur reasoning, not a quoted rule: a two-wheeler is serviced every few months, so a rider who is perfectly loyal to Pit Stop will still look \"inactive\" on almost every day. Pick a window that matches how often customers really need you."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun proposes DAU/MAU as the headline metric for status updates, with a 20% target. What is the best reply?",
+   "options": [
+    "Agreed: 20% is the industry figure",
+    "Use weekly active users instead",
+    "Use total Saathi downloads",
+    "Riders need a service every few months, so a daily ratio will look low whatever we do; track repeat-service retention by cohort over a window that fits the service interval"
+   ],
+   "answer": 3,
+   "explain": "DAU/MAU suits daily apps. For a service centre, the natural window is the service interval."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: *\"Six months from now, how would you know whether status updates improved retention?\"*",
+   "answer": "One good answer:\n\n> **Compare cohorts:** riders who got the messages against a holdout group who did not during the test, or failing that, cohorts from before launch, over the same window.\n> **Watch leading numbers meanwhile:** read rate and collection within 2 hours. If they don't move, retention won't either.\n> **Judge on the lagging number:** repeat bookings within 6 months, compared like with like, since season and festivals shift bookings.\n\nCheck yours: a comparison group, early signals, and the outcome measured over the right window."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-5-c1",
+   "type": "mcq",
+   "prompt": "A leading indicator…",
+   "options": [
+    "Helps predict future performance",
+    "Reports past outcomes",
+    "Is always revenue",
+    "Cannot be acted on"
+   ],
+   "answer": 0,
+   "explain": "Lagging indicators report past outcomes."
+  },
+  {
+   "id": "product-5-c2",
+   "type": "mcq",
+   "prompt": "A retention curve that keeps falling towards zero suggests…",
+   "options": [
+    "Users are not finding enough value to return",
+    "Strong product-market fit",
+    "A logging error",
+    "A good DAU/MAU"
+   ],
+   "answer": 0,
+   "explain": "A flattening curve is the healthy shape."
+  },
+  {
+   "id": "product-5-c3",
+   "type": "number",
+   "prompt": "DAU is 300 and MAU is 1,500. What is DAU/MAU, in percent?",
+   "answer": 20,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "300 ÷ 1,500 = **20%**."
+  },
+  {
+   "id": "product-5-c4",
+   "type": "mcq",
+   "prompt": "In a retention cohort chart, each row is…",
+   "options": [
+    "A temporal cohort",
+    "One customer",
+    "One product",
+    "One day of revenue"
+   ],
+   "answer": 0,
+   "explain": "For example, everyone who first booked in January."
+  }
+ ],
+ "study": {
+  "intro": "Repeat bookings take six months to show, so Kavya needs earlier signals for pick-up status updates. This lesson covers leading and lagging indicators as the balanced scorecard uses them, retention cohorts and why a curve that flattens matters, and why DAU/MAU stickiness suits daily apps but not a two-wheeler service centre.",
+  "mistakes": "- **Only lagging numbers.** You learn too late to act.\n- **Only leading numbers.** You never check the result.\n- **Reading the first month only.** Look at the shape of the curve.\n- **Copying DAU/MAU from daily apps.** Match the window to the service interval.\n- **Treating 20% or M3 as laws.** They are vendor and VC benchmarks.",
+  "terms": [
+   [
+    "Leading indicator",
+    "A number that moves early and helps predict future performance."
+   ],
+   [
+    "Lagging indicator",
+    "A number that reports past outcomes."
+   ],
+   [
+    "Cohort",
+    "A group of users who started in the same period, tracked over time."
+   ],
+   [
+    "Retention",
+    "The share of a cohort that comes back."
+   ],
+   [
+    "DAU/MAU",
+    "Daily active users divided by monthly active users; a stickiness ratio."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Balanced Scorecard Theory (PeopleSoft documentation)",
+    "by": "Oracle",
+    "url": "https://docs.oracle.com/cd/E41507_01/epm91pbr3/eng/epm/pbsc/task_BalancedScorecardTheory-991810.html",
+    "use": "Leading indicators as performance drivers, lagging as outcomes; a scorecard needs both."
+   },
+   {
+    "title": "Leading vs. Lagging Indicators",
+    "by": "Amplitude (blog)",
+    "url": "https://amplitude.com/blog/leading-lagging-indicators",
+    "use": "Leading indicators predict, lagging ones report; \"too late to change it\"."
+   },
+   {
+    "title": "What Is Retention?",
+    "by": "Sequoia Data Science",
+    "url": "https://articles.sequoiacap.com/retention",
+    "use": "Retention definition, temporal cohorts, flattening versus declining curves."
+   },
+   {
+    "title": "Retention Is All You Need (2025)",
+    "by": "Rodriguez and Immerman, a16z",
+    "url": "https://a16z.com/ai-retention-benchmarks/",
+    "use": "Curves most often flatten around M3, for AI and B2B revenue cohorts."
+   },
+   {
+    "title": "User stickiness",
+    "by": "Google Analytics Help",
+    "url": "https://support.google.com/analytics/answer/12993725",
+    "use": "DAU, WAU and MAU windows."
+   },
+   {
+    "title": "What is your stickiness metrics really saying? (2022, edited 2024)",
+    "by": "Joseph Pacheco, Mixpanel blog",
+    "url": "https://mixpanel.com/blog/what-is-a-good-stickiness-metric/",
+    "use": "DAU/MAU is popular and can mislead; 20% is an unsourced industry view."
+   }
+  ]
+ }
+}

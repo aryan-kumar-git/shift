@@ -1,0 +1,215 @@
+{
+ "id": "agile-4",
+ "section": "agile",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Refining the backlog",
+ "resume": "refine backlog items so the Developers can size them, check stories against INVEST, and keep readiness light",
+ "cues": [
+  "What does the Scrum Guide say refinement is?",
+  "Who sizes a Product Backlog item?",
+  "Is a Definition of Ready part of Scrum?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "At Sprint Planning Kavya reads out a backlog item: *\"Hindi replies.\"* Neha asks which messages, for which riders, and how anyone would know it works. Nobody can size it and the meeting stalls. What should have happened before planning?",
+   "options": [
+    "Kavya should have assigned it to Neha",
+    "Refinement: breaking the item down and adding detail, so the Developers could size it before planning",
+    "A longer Sprint Planning",
+    "Arjun should have estimated it alone"
+   ],
+   "answer": 1,
+   "explain": "Planning goes smoothly when the top of the backlog has already been broken down and described. That work is refinement."
+  },
+  {
+   "type": "read",
+   "md": "### Refinement\nThe 2020 Scrum Guide, still the current edition, says: \"Product Backlog refinement is the act of breaking down and further defining Product Backlog items into smaller more precise items. This is an ongoing activity to add details, such as a description, order, and size.\"\n\nThree things follow:\n- It is an **activity, not an event**. The guide sets no refinement meeting, though many teams hold one.\n- It never stops: during the Sprint, \"The Product Backlog is refined as needed\".\n- \"The Developers who will be doing the work are responsible for the sizing.\" For Saathi that is Arjun, Neha and Farhan, not Kavya and not you.\n\nScrum.org's glossary calls refinement \"the activity in a Sprint through which the Product Owner and the Developers add granularity to the Product Backlog.\" The Scrum Guide has no BA role, so as the BA you support Kavya: you bring the rules, examples and open questions (often for Rakesh) that let the Developers size the item."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya wants \"Hindi replies\" sized at 3 points, because Meera expects it this sprint. Arjun, Neha and Farhan say 8. Whose size goes on the item?",
+   "options": [
+    "Kavya's, because she is the Product Owner",
+    "The Developers' size, because the people doing the work are responsible for sizing",
+    "Meera's, because she is the sponsor",
+    "Yours, as a neutral party"
+   ],
+   "answer": 1,
+   "explain": "Kavya owns the order and the value. If 8 points is too big for what Meera expects, the answer is to split the item or reorder the backlog, not to shrink the number."
+  },
+  {
+   "type": "read",
+   "md": "### INVEST\nIn 2003 Bill Wake proposed **INVEST** as a check for a good story:\n- **Independent**: can be built and released without waiting for another story.\n- **Negotiable**: \"It is not an explicit contract for features\". The details are worked out in conversation.\n- **Valuable**: worth something to a rider, to Kavya or to the business.\n- **Estimable**: the Developers can size it.\n- **Small**: Wake says stories \"typically represent at most a few person-weeks worth of work\". For Kavya's team, small enough to finish well inside one two-week Sprint.\n- **Testable**: everyone can tell when it is done.\n\nWake later warned: \"Estimability is the most-abused aspect of INVEST (that is, the most energy spent for the least value).\" If the Developers can't size an item, don't argue about the number. Find the missing question, or split the item."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which INVEST letter does each draft Saathi story break?",
+   "buckets": [
+    "Independent",
+    "Negotiable",
+    "Valuable",
+    "Small",
+    "Testable"
+   ],
+   "items": [
+    {
+     "text": "Booking reminders, which can't start until the payment-links story is finished",
+     "bucket": "Independent"
+    },
+    {
+     "text": "A story that fixes the exact table design and message wording, leaving nothing to discuss",
+     "bucket": "Negotiable"
+    },
+    {
+     "text": "Upgrade the message database, with no change a rider, Kavya or Meera would ever notice",
+     "bucket": "Valuable"
+    },
+    {
+     "text": "Every Saathi message in Hindi, for every service, in one go",
+     "bucket": "Small"
+    },
+    {
+     "text": "Saathi should reply nicely",
+     "bucket": "Testable"
+    }
+   ],
+   "explain": "Each story fails one check. Database work with no visible change may still be needed, but fold it into a story that delivers something."
+  },
+  {
+   "type": "read",
+   "md": "### Ready, but no Definition of Ready\nThe Scrum Guide makes the **Definition of Done** a formal commitment: \"The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product.\"\n\nIt has **no Definition of Ready**, as an artifact or a commitment. It does talk about readiness: \"Product Backlog items that can be Done by the Scrum Team within one Sprint are deemed ready for selection in a Sprint Planning event. They usually acquire this degree of transparency after refining activities.\"\n\nScrum.org's glossary describes ready as \"a shared understanding by the Product Owner and the Developers regarding the preferred level of description\". The 2026 Scrum Guide Expansion Pack, an optional companion, has no Definition of Ready either.\n\nMany teams add a short readiness checklist. If Kavya's team uses one, keep it light so it doesn't become a gate that stops work."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Farhan says: *\"The Scrum Guide requires a Definition of Ready, so we can't take an item until all ten boxes on our checklist are ticked.\"* Which correction is accurate?",
+   "options": [
+    "He is right: it is one of the three commitments",
+    "The Scrum Guide bans readiness checklists",
+    "The Definition of Ready replaced the Definition of Done in 2020",
+    "The Scrum Guide has no Definition of Ready. It says items that can be Done within one Sprint are deemed ready for selection, so any checklist is the team's own choice and should stay light"
+   ],
+   "answer": 3,
+   "explain": "The three commitments are the Product Goal, the Sprint Goal and the Definition of Done. A readiness checklist is optional practice."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Refine \"Hindi replies\" into one backlog item that the Developers could size: a short description and two acceptance criteria.",
+   "answer": "One good answer:\n\n> **Description:** as a rider who writes to Saathi in Hindi, I want the price answer in Hindi, so that I understand the cost before I book.\n> **Acceptance criteria:**\n> 1. When a rider asks the price of a periodic service in Hindi, Saathi replies in Hindi with the list price, the \"about one bike in three needs extra parts\" line, and the promise of a call before anything is added.\n> 2. Every price in a Hindi reply matches Rakesh's current list.\n> **Size:** left to Arjun, Neha and Farhan.\n\nCheck yours: one slice of Hindi (price answers only, not every message), criteria anyone could test, and no number you made up yourself."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-4-c1",
+   "type": "mcq",
+   "prompt": "In the 2020 Scrum Guide, Product Backlog refinement is…",
+   "options": [
+    "An ongoing activity",
+    "A required event with a timebox",
+    "The Scrum Master's task",
+    "Done once at the start"
+   ],
+   "answer": 0,
+   "explain": "Breaking down and further defining items, adding description, order and size."
+  },
+  {
+   "id": "agile-4-c2",
+   "type": "mcq",
+   "prompt": "Who is responsible for sizing backlog items?",
+   "options": [
+    "The Developers who will do the work",
+    "The Product Owner",
+    "The business analyst",
+    "The sponsor"
+   ],
+   "answer": 0,
+   "explain": "2020 Scrum Guide."
+  },
+  {
+   "id": "agile-4-c3",
+   "type": "mcq",
+   "prompt": "In INVEST, the T stands for…",
+   "options": [
+    "Testable",
+    "Timeboxed",
+    "Technical",
+    "Tracked"
+   ],
+   "answer": 0,
+   "explain": "Independent, Negotiable, Valuable, Estimable, Small, Testable (Wake, 2003)."
+  },
+  {
+   "id": "agile-4-c4",
+   "type": "mcq",
+   "prompt": "A Definition of Ready is…",
+   "options": [
+    "Not in the Scrum Guide; an optional team practice",
+    "One of the three Scrum commitments",
+    "The commitment for the Increment",
+    "Required before every Daily Scrum"
+   ],
+   "answer": 0,
+   "explain": "The Definition of Done is the commitment; \"ready for selection\" is only a description."
+  }
+ ],
+ "study": {
+  "intro": "Kavya brought \"Hindi replies\" to Sprint Planning as two words, and nobody could size it. This lesson covers refinement as the 2020 Scrum Guide describes it (an ongoing activity, with sizing left to the Developers), Bill Wake's INVEST checks for a good story, and why a Definition of Ready is an optional team practice, not a Scrum commitment.",
+  "mistakes": "- **Treating refinement as a one-off meeting.** It is ongoing.\n- **Sizing on the Developers' behalf.** The people doing the work size it.\n- **Shrinking an estimate to fit a deadline.** Split or reorder instead.\n- **Arguing over the estimate.** Find the missing question.\n- **A heavy readiness gate.** Keep any checklist light.",
+  "terms": [
+   [
+    "Refinement",
+    "Breaking down and further defining backlog items, adding description, order and size."
+   ],
+   [
+    "INVEST",
+    "Independent, Negotiable, Valuable, Estimable, Small, Testable."
+   ],
+   [
+    "Definition of Done",
+    "The Scrum commitment for the Increment: its required quality."
+   ],
+   [
+    "Ready",
+    "Items that can be Done within one Sprint, deemed ready for selection."
+   ],
+   [
+    "Definition of Ready",
+    "An optional team checklist; not part of the Scrum Guide."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "Refinement as an ongoing activity; Developers size; \"deemed ready for selection\"; the Definition of Done."
+   },
+   {
+    "title": "Scrum Glossary",
+    "by": "Scrum.org",
+    "url": "https://www.scrum.org/resources/scrum-glossary",
+    "use": "Refinement and \"Ready\" glossary entries."
+   },
+   {
+    "title": "INVEST in Good Stories, and SMART Tasks (2003)",
+    "by": "Bill Wake (XP123)",
+    "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+    "use": "The six INVEST letters (17 Aug 2003)."
+   },
+   {
+    "title": "Estimable Stories in the INVEST Model (2015)",
+    "by": "Bill Wake (XP123)",
+    "url": "https://xp123.com/estimable-stories-in-the-invest-model/",
+    "use": "Estimability as the most-abused letter."
+   },
+   {
+    "title": "Scrum Guide Expansion Pack, v2026.1 (optional companion to the 2020 Guide)",
+    "by": "John Coleman, Ralph Jocham and Jeff Sutherland",
+    "url": "https://scrumexpansion.org/scrum-guide-expanded/",
+    "use": "Refinement as a key element; no Definition of Ready."
+   }
+  ]
+ }
+}

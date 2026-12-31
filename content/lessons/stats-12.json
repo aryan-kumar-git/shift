@@ -1,0 +1,216 @@
+{
+ "id": "stats-12",
+ "section": "stats",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Over-claiming",
+ "resume": "spot over-claiming in an A/B readout: novelty effects, regression to the mean, Twyman's law and Simpson's paradox",
+ "cues": [
+  "Why can a new message's lift fade after the first week?",
+  "Why did Dwarka's lead conversion jump from April to May 2026 with nothing changed?",
+  "What does Twyman's law tell you to do with a surprising result?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun reruns the Saathi test at full size over two weeks (illustrative numbers). The lift is **5 points** in week 1 and **1 point** in week 2. What is the most likely reading?",
+   "options": [
+    "A novelty effect: riders reacted to something new, and the effect is fading",
+    "The message is improving with time",
+    "Week 2 must have a logging bug",
+    "Average the weeks and announce 3 points"
+   ],
+   "answer": 0,
+   "explain": "A lift that shrinks as riders get used to a change is the classic sign of novelty. Look at the trend before you average it away."
+  },
+  {
+   "type": "read",
+   "md": "### Novelty and primacy\nLarsen and co-authors: **\"A novelty effect exists when a novel change is initially intriguing, leading to increased engagement, but that diminishes over time.\"** The reverse is a **primacy effect**, **\"when the initial reaction to a change is not positive, but over time as users get used to the change their engagement increases\"**.\n\nKohavi and colleagues (2014): **\"we recommend running experiments for two weeks and looking for such effects. In practice, novelty and primacy effects are uncommon\"**. So don't assume one, but do check: plot the lift by day or by week since each rider first saw the message."
+  },
+  {
+   "type": "read",
+   "md": "### Regression to the mean\nGalton (1886) measured parents and children and found **\"the height-deviate of the offspring is, on the average, two-thirds of the height-deviate of its mid-parentage.\"** Extreme results tend to be followed by less extreme ones, with nothing changed.\n\nDwarka's own 2026 lead conversion (all sources) shows it:\n\n| Month | Leads | Converted | Rate |\n|---|---|---|---|\n| April | 51 | 9 | 17.6% |\n| May | 57 | 19 | 33.3% |\n| July | 49 | 21 | 42.9% |\n| August | 39 | 8 | 20.5% |\n| Full year | 666 | 195 | 29.3% |\n\nApril was the worst month and July the best. Each was followed by a month nearer the year's 29.3%. A fix launched in May after the April slump would have looked like a triumph."
+  },
+  {
+   "type": "number",
+   "prompt": "From the table, how many **percentage points** did Dwarka's conversion rise from April to May 2026? One decimal place.",
+   "answer": 15.7,
+   "unit": "percentage points",
+   "tolerance": 0.2,
+   "hint": "19/57 − 9/51.",
+   "explain": "33.3% − 17.6% = **15.7 points**, with no change made. That is why an A/B test needs a control group running over the same weeks: both groups regress together."
+  },
+  {
+   "type": "read",
+   "md": "### Twyman's law\nKohavi, Tang and Xu: **\"We believe in the skepticism implied by Twyman's Law: Any figure that looks interesting or different is usually wrong; we encourage readers to double-check results and run validity tests, especially for breakthrough positive results.\"**\n\nThe law is named after Tony Twyman, a UK TV-audience researcher who, as far as Kohavi could find, never published it himself. The earliest printed reference Kohavi found is A. S. C. Ehrenberg in 1975. Kohavi made it a working rule for A/B testers.\n\nIf Saathi's new message seems to double bookings overnight, look for the bug first: a logging change, a broken split, a holiday. Kohavi's group notes it can be explained with Bayes' rule. Big real wins are rare, so a huge apparent win is more often an error."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which trap is this?",
+   "buckets": [
+    "Novelty effect",
+    "Regression to the mean",
+    "Twyman's law"
+   ],
+   "items": [
+    {
+     "text": "A lift that is large on day 1 and shrinks every day after",
+     "bucket": "Novelty effect"
+    },
+    {
+     "text": "Launching a fix right after the worst month, then crediting the rebound",
+     "bucket": "Regression to the mean"
+    },
+    {
+     "text": "Bookings double overnight on the day the logging code changed",
+     "bucket": "Twyman's law"
+    },
+    {
+     "text": "Picking the three weakest branches for a pilot and praising their next quarter",
+     "bucket": "Regression to the mean"
+    },
+    {
+     "text": "Riders tap the new booking button for a week, then stop",
+     "bucket": "Novelty effect"
+    }
+   ],
+   "explain": "Novelty fades over time. Regression to the mean follows extreme starting points. Twyman's law says check the surprising number for errors first."
+  },
+  {
+   "type": "read",
+   "md": "### Simpson's paradox, briefly\nThe Stanford Encyclopedia of Philosophy: **\"Simpson's Paradox is a statistical phenomenon where an association between two variables in a population emerges, disappears or reverses when the population is divided into subpopulations.\"** It was first pointed out by Karl Pearson (1899) and George Yule (1903). Kohavi's slides on Twyman's law list **\"Multiple cases of Simpson's paradox\"** in real experiments.\n\nFor now, one habit: before you trust a total, check that the direction holds within the main segments, such as branches or new and returning riders. The Product section works through a full example."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which line is the honest readout of the two-week rerun?",
+   "options": [
+    "\"The lift was 5 points in week 1 and 1 point in week 2; we will run two more weeks to see where it settles before deciding\"",
+    "\"The new message lifts bookings 5 points, proven\"",
+    "\"Week 1 shows the true effect and week 2 was noise\"",
+    "\"Bookings went up after launch, so the message caused it\""
+   ],
+   "answer": 0,
+   "explain": "It reports the trend, does not pick the best week, and says what happens next."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun's draft Slack post: *\"New Saathi message = +13.6% bookings, rolling out to all branches tomorrow.\"* Rewrite it honestly.",
+   "answer": "One good version:\n\n> \"Quick test of the new Saathi message: 25.0% of 1,000 new riders booked against 22.0% for the old message. The gap is 3.0 points, but the 95% interval runs from −0.7 to +6.7, so we can't yet rule out no effect. Next: a full-size test (about 3,051 riders per group) over at least two weeks, with an SRM check and a look at the lift week by week. No rollout until then.\"\n\nCheck yours: points not a relative lift, the interval, no rollout on a test too small to show the effect, and a check for novelty."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-12-c1",
+   "type": "mcq",
+   "prompt": "A novelty effect is…",
+   "options": [
+    "A lift that is high at first and fades over time",
+    "A lift that grows as users adapt",
+    "A logging error",
+    "A difference between branches"
+   ],
+   "answer": 0,
+   "explain": "The reverse, growth as users adapt, is a primacy effect."
+  },
+  {
+   "id": "stats-12-c2",
+   "type": "mcq",
+   "prompt": "After an unusually bad month, the next month is usually…",
+   "options": [
+    "Closer to the average, with nothing changed",
+    "Even worse",
+    "Exactly the same",
+    "Impossible to predict at all"
+   ],
+   "answer": 0,
+   "explain": "Regression to the mean, as Galton found with heights."
+  },
+  {
+   "id": "stats-12-c3",
+   "type": "mcq",
+   "prompt": "Twyman's law says a figure that looks interesting or different is…",
+   "options": [
+    "Usually wrong",
+    "Usually a breakthrough",
+    "Always significant",
+    "Never worth checking"
+   ],
+   "answer": 0,
+   "explain": "Double-check it before celebrating."
+  },
+  {
+   "id": "stats-12-c4",
+   "type": "number",
+   "prompt": "Dwarka 2026: July converted 21 of 49 leads, August 8 of 39. Drop in percentage points, one decimal place?",
+   "answer": 22.3,
+   "unit": "percentage points",
+   "tolerance": 0.2,
+   "explain": "21/49 = 42.86% and 8/39 = 20.51%, a drop of **22.3 points** (22.4 if you round the rates first): the best month, followed by a less extreme one."
+  }
+ ],
+ "study": {
+  "intro": "A result that survives the test can still be over-claimed. This lesson covers four traps for the Saathi readout: novelty effects that fade, regression to the mean (seen in Dwarka's own 2026 lead conversion), Twyman's law for results that look too good, and a pointer to Simpson's paradox, which the Product section covers.",
+  "mistakes": "- **Averaging away a trend.** Look at the lift week by week.\n- **Crediting the rebound.** Extremes drift back without help.\n- **Celebrating a surprise.** Check for bugs first.\n- **Trusting only the total.** Check the main segments.\n- **Relative lifts on small tests.** Give points and the interval.",
+  "terms": [
+   [
+    "Novelty effect",
+    "A lift that is high at first and fades as the change stops being new."
+   ],
+   [
+    "Primacy effect",
+    "A response that starts low and grows as users get used to a change."
+   ],
+   [
+    "Regression to the mean",
+    "Extreme results tend to be followed by less extreme ones."
+   ],
+   [
+    "Twyman's law",
+    "Any figure that looks interesting or different is usually wrong."
+   ],
+   [
+    "Simpson's paradox",
+    "An association that reverses or disappears within subgroups."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology (The American Statistician, 2024; arXiv version)",
+    "by": "Larsen, Stallrich, Sengupta, Deng, Kohavi and Stevens",
+    "url": "https://arxiv.org/pdf/2212.11366v1",
+    "use": "Definitions of novelty and primacy effects."
+   },
+   {
+    "title": "Seven Rules of Thumb for Web Site Experimenters (KDD 2014)",
+    "by": "Ron Kohavi, Alex Deng, Roger Longbotham and Ya Xu",
+    "url": "https://exp-platform.com/Documents/2014%20experimentersRulesOfThumb.pdf",
+    "use": "Run for two weeks and look for novelty; such effects are uncommon; Twyman's law and Bayes."
+   },
+   {
+    "title": "Regression towards Mediocrity in Hereditary Stature (Journal of the Anthropological Institute, 1886)",
+    "by": "Francis Galton",
+    "url": "https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf",
+    "use": "Regression towards mediocrity: offspring deviate about two-thirds as much."
+   },
+   {
+    "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (Cambridge University Press, 2020): contents and preface",
+    "by": "Ron Kohavi, Diane Tang and Ya Xu",
+    "url": "https://assets.cambridge.org/97811087/24265/frontmatter/9781108724265_frontmatter.pdf",
+    "use": "Twyman's law as stated in the preface."
+   },
+   {
+    "title": "Twyman's Law (slides, 2013, updated 2017)",
+    "by": "Ron Kohavi",
+    "url": "https://exp-platform.com/Documents/TwymansLaw.pdf",
+    "use": "Attribution: Twyman never published it; Ehrenberg 1975 is the earliest print reference."
+   },
+   {
+    "title": "Simpson's Paradox (Stanford Encyclopedia of Philosophy, revised 2026)",
+    "by": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+    "use": "Definition and history of Simpson's paradox."
+   }
+  ]
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "id": "stats-7",
+ "section": "stats",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Null, alternative and errors",
+ "resume": "state a null and an alternative hypothesis, and weigh Type I and Type II errors, the significance level and power",
+ "cues": [
+  "What does the null hypothesis claim?",
+  "Which error is a false alarm, and which is a miss?",
+  "What is power, and how does it relate to β?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks: *\"Did periodic-service bills at Dwarka go up in the second half of 2026?\"* The mean bill was ₹1,196 from January to June and ₹1,190 from July to December. Before any test, which statement is the null hypothesis?",
+   "options": [
+    "The second-half mean bill is higher",
+    "The mean periodic bill is the same in both halves of the year",
+    "The bills were entered wrongly",
+    "There were more jobs in the second half"
+   ],
+   "answer": 1,
+   "explain": "The null is the \"nothing is going on\" claim: no difference. The test then asks whether the data rule it out."
+  },
+  {
+   "type": "read",
+   "md": "### Two hypotheses\nOpenStax *Introductory Statistics 2e* (9.1) defines the **null hypothesis, H0**, as **\"a statement of no difference between the variables—they are not related.\"** The **alternative, Ha**, is **\"a claim about the population that is contradictory to H0 and what we conclude when we reject H0.\"**\n\nA quick check from the same section: **\"H0 always has a symbol with an equal in it. Ha never has a symbol with an equal in it.\"**\n\nFor Meera's question:\n\n> **H0:** mean periodic bill, Jan–Jun = mean periodic bill, Jul–Dec.\n> **Ha:** mean periodic bill, Jul–Dec > mean periodic bill, Jan–Jun.\n\nWrite both down before you look at the result."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Null hypothesis or alternative?",
+   "buckets": [
+    "H0",
+    "Ha"
+   ],
+   "items": [
+    {
+     "text": "Website and walk-in leads convert at the same rate",
+     "bucket": "H0"
+    },
+    {
+     "text": "Referral leads convert at a higher rate than walk-in leads",
+     "bucket": "Ha"
+    },
+    {
+     "text": "The new reminder message does not change the no-show rate",
+     "bucket": "H0"
+    },
+    {
+     "text": "Lead source and conversion are not related",
+     "bucket": "H0"
+    },
+    {
+     "text": "The mean repair bill has changed since January",
+     "bucket": "Ha"
+    }
+   ],
+   "explain": "No difference or no relationship is H0. A difference, a direction or a relationship is Ha."
+  },
+  {
+   "type": "read",
+   "md": "### Two ways to be wrong\nOpenStax (9.2) names them:\n- **Type I error**: **\"a true null hypothesis is rejected\"**. A false alarm.\n- **Type II error**: **\"we fail to reject a false null hypothesis\"**. A miss.\n\n| | H0 is true | H0 is false |\n|---|---|---|\n| Reject H0 | Type I error, probability α | Correct, probability 1 − β (power) |\n| Do not reject H0 | Correct | Type II error, probability β |\n\nThe **significance level α** is the **\"probability of rejecting the null hypothesis when the null hypothesis is true.\"** β is the probability of not rejecting it when it is false, and **\"The Power of the Test is 1 – β.\"** OpenIntro puts power plainly: **\"the probability of rejecting the null claim when the alternative claim is true.\"**"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Type I or Type II error?",
+   "buckets": [
+    "Type I",
+    "Type II"
+   ],
+   "items": [
+    {
+     "text": "You conclude Saathi's new greeting lifts bookings, but it does nothing",
+     "bucket": "Type I"
+    },
+    {
+     "text": "The new greeting really lifts bookings, but your test finds no difference",
+     "bucket": "Type II"
+    },
+    {
+     "text": "You report that Dwarka's periodic bills rose when they did not",
+     "bucket": "Type I"
+    },
+    {
+     "text": "A real drop in website conversion goes unnoticed because the sample was small",
+     "bucket": "Type II"
+    }
+   ],
+   "explain": "Seeing an effect that is not there is Type I. Missing one that is there is Type II."
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya plans a test of Saathi's booking message with α = **0.05** and β = **0.20** for the smallest lift she cares about. What is the power of the test, in percent?",
+   "answer": 80,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "Power = 1 − β.",
+   "explain": "**80%**: if the lift is real and at least that size, the test catches it about 80% of the time and misses it about 20% of the time."
+  },
+  {
+   "type": "read",
+   "md": "### Meera's answer\nThe periodic bills at Dwarka, split by half-year:\n\n```sql\nSELECT CASE WHEN job_date < '2026-07-01' THEN 'Jan-Jun' ELSE 'Jul-Dec' END AS half,\n       COUNT(*) AS jobs,\n       ROUND(AVG(labour_inr + parts_inr)) AS mean_bill\nFROM service_jobs\nWHERE dealer_id = 2 AND job_type = 'periodic'\nGROUP BY half;\n```\n\n| Half | Jobs | Mean bill |\n|---|---|---|\n| Jan–Jun | 112 | ₹1,196 |\n| Jul–Dec | 114 | ₹1,190 |\n\nA Welch two-sample t-test of this one-sided Ha (stats-9 covers why a t-test) gives **t = −0.17, p = 0.57**: the second-half mean is ₹5 lower, not higher. We **do not reject H0**: no sign that bills went up.\n\nThat is not proof the means are equal. The 2019 *American Statistician* editorial says: **\"Don't believe that an association or effect is absent just because it was not statistically significant.\"**"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera wants to re-price all periodic services if bills \"really\" changed. How should you choose α for that test?",
+   "options": [
+    "Always 0.05, because everyone uses it",
+    "From what a false alarm and a miss would each cost Pit Stop, decided before seeing the data",
+    "After seeing the p-value, so the result comes out clearly",
+    "Set it to 0.5 so the test catches more changes"
+   ],
+   "answer": 1,
+   "explain": "The 2021 ASA task force: if thresholds are needed, **\"they should be explicitly defined based on study goals, considering the consequences of incorrect decisions.\"**"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya asks: *\"Do WhatsApp leads convert worse than walk-in leads at Dwarka?\"* Write H0, Ha, and what a Type I and a Type II error would mean here.",
+   "answer": "One good answer:\n\n> **H0:** WhatsApp and walk-in leads convert at the same rate.\n> **Ha:** WhatsApp leads convert at a lower rate than walk-in leads.\n> **Type I:** we conclude WhatsApp converts worse when it does not, and Kavya moves budget away from WhatsApp for nothing.\n> **Type II:** WhatsApp really converts worse, but the test misses it, and the weak channel keeps its budget.\n\nCheck yours: an equals sign in H0 only, and each error stated as a business consequence."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-7-c1",
+   "type": "mcq",
+   "prompt": "A Type I error is…",
+   "options": [
+    "Rejecting a true null hypothesis",
+    "Failing to reject a false null hypothesis",
+    "Choosing the wrong test",
+    "A typing mistake in the data"
+   ],
+   "answer": 0,
+   "explain": "A false alarm, with probability α."
+  },
+  {
+   "id": "stats-7-c2",
+   "type": "mcq",
+   "prompt": "The power of a test is…",
+   "options": [
+    "1 − β",
+    "α",
+    "β",
+    "1 − α"
+   ],
+   "answer": 0,
+   "explain": "The chance of rejecting H0 when the alternative is true."
+  },
+  {
+   "id": "stats-7-c3",
+   "type": "number",
+   "prompt": "A test has β = 0.10. What is its power, in percent?",
+   "answer": 90,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "Power = 1 − 0.10 = **90%**."
+  },
+  {
+   "id": "stats-7-c4",
+   "type": "mcq",
+   "prompt": "Which hypothesis always has an equals sign (=, ≤ or ≥) in it?",
+   "options": [
+    "The null hypothesis, H0",
+    "The alternative, Ha",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 9.1: Ha never has one."
+  }
+ ],
+ "study": {
+  "intro": "Meera asks whether periodic bills at Dwarka rose in the second half of 2026. This lesson covers writing a null and an alternative hypothesis, the two ways a test can be wrong (Type I false alarms and Type II misses), the significance level α, power as 1 − β, and why \"not rejected\" is not proof that nothing changed.",
+  "mistakes": "- **Writing Ha with an equals sign.** The equals sign belongs in H0.\n- **Reading \"not rejected\" as \"proved equal\".** It means the data did not rule H0 out.\n- **Mixing up the errors.** Type I is a false alarm; Type II is a miss.\n- **Choosing α by habit.** Weigh what each error would cost.\n- **Ignoring power.** A small test can miss a real effect.",
+  "terms": [
+   [
+    "Null hypothesis (H0)",
+    "A statement of no difference or no relationship."
+   ],
+   [
+    "Alternative hypothesis (Ha)",
+    "The claim you conclude if the data rule H0 out."
+   ],
+   [
+    "Type I error",
+    "Rejecting a true H0; probability α."
+   ],
+   [
+    "Type II error",
+    "Failing to reject a false H0; probability β."
+   ],
+   [
+    "Power",
+    "1 − β: the chance of catching a real effect."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 9.1 Null and Alternative Hypotheses (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-1-null-and-alternative-hypotheses",
+    "use": "Definitions of H0 and Ha; H0 always has a symbol with an equal in it."
+   },
+   {
+    "title": "Introductory Statistics 2e, 9.2 Outcomes and the Type I and Type II Errors (2023)",
+    "by": "Illowsky & Dean, OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors",
+    "use": "Type I and Type II errors, α, β and power = 1 − β."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, ch. 14 Decision errors (2024)",
+    "by": "Çetinkaya-Rundel & Hardin, OpenIntro",
+    "url": "https://openintro-ims.netlify.app/foundations-errors",
+    "use": "Decision errors and the definition of power."
+   },
+   {
+    "title": "Moving to a World Beyond \"p < 0.05\", The American Statistician 73(sup1), 2019, DOI 10.1080/00031305.2019.1583913 (published PDF)",
+    "by": "Wasserstein, Schirm & Lazar",
+    "url": "https://sites.pitt.edu/~bertsch/Moving%20to%20a%20World%20Beyond%20p%200%2005.pdf",
+    "use": "\"Don't believe that an association or effect is absent just because it was not statistically significant.\""
+   },
+   {
+    "title": "The ASA President's Task Force Statement on Statistical Significance and Replicability, Annals of Applied Statistics 15(3), 2021, DOI 10.1214/21-AOAS1501 (PDF copy)",
+    "by": "Benjamini et al.",
+    "url": "https://www.stat.cmu.edu/~brian/valerie/617-2022/617-2021/0%20-%20pvalues/p-values-ASA.pdf",
+    "use": "Thresholds, if needed, set from study goals and the consequences of incorrect decisions."
+   }
+  ]
+ }
+}

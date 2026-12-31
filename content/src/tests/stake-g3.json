@@ -1,0 +1,92 @@
+{
+ "section": "stake",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "stake-7",
+   "type": "number",
+   "prompt": "A **60**-minute workshop has items of **10**, **15**, **20** and **5** minutes. How many minutes are left for the last item?",
+   "answer": 10,
+   "unit": "minutes",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stake-7",
+   "type": "mcq",
+   "prompt": "Which agenda item is written best?",
+   "options": [
+    "Which three services go into Saathi first? (20 min)",
+    "Pricing",
+    "Saathi discussion",
+    "Any other business"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-8",
+   "type": "buckets",
+   "prompt": "Process or content?",
+   "buckets": [
+    "Process",
+    "Content"
+   ],
+   "items": [
+    {
+     "text": "Timebox for each question",
+     "bucket": "Process"
+    },
+    {
+     "text": "Exact price or a range",
+     "bucket": "Content"
+    }
+   ]
+  },
+  {
+   "lesson": "stake-8",
+   "type": "order",
+   "prompt": "Put the zones of Kaner's Diamond in order.",
+   "items": [
+    "Divergent zone",
+    "Groan zone",
+    "Convergent zone",
+    "Closure zone"
+   ]
+  },
+  {
+   "lesson": "stake-8",
+   "type": "mcq",
+   "prompt": "As facilitator you need to add a fact only you know. What do you do first?",
+   "options": [
+    "Say you are stepping out of the facilitator role",
+    "Use it to settle the argument",
+    "Keep it to yourself",
+    "Ask the sponsor"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-9",
+   "type": "mcq",
+   "prompt": "Meera hears everyone, then chooses. Which decision rule is that?",
+   "options": [
+    "Person-in-charge decides after discussion",
+    "Majority vote",
+    "Unanimity",
+    "Delegation"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-9",
+   "type": "mcq",
+   "prompt": "What is the safest way to use dot voting?",
+   "options": [
+    "Vote silently, junior people first, and treat it as input to the decision",
+    "Let the boss vote first",
+    "Treat the dots as final",
+    "Skip agreeing a decision rule"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "id": "prompt-5",
+ "section": "prompt",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Valid is not the same as right",
+ "resume": "validate structured model output in code: stop reasons, refusals, truncation and business rules, with a safe fallback",
+ "cues": [
+  "What should code check before it trusts a structured reply?",
+  "What is a refusal or a truncated reply, and how do you spot one?",
+  "What happens when a check fails?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi now uses a strict schema, and every booking imports cleanly. Then Rakesh finds a Glide owner booked as a **Glide Max**, and one booking for **31 November**. What does this show?",
+   "options": [
+    "The schema is broken",
+    "A reply can match the schema perfectly and still hold wrong or impossible values, so code has to check them",
+    "The customer lied",
+    "JSON can't store dates"
+   ],
+   "answer": 1,
+   "explain": "\"Glide Max\" is a valid enum value, and \"2026-11-31\" is a valid string. Neither is true. Validation is your code's job."
+  },
+  {
+   "type": "read",
+   "md": "### What the providers tell you to check\n- Google: **always validate values in your application**, and handle schema-compliant but semantically incorrect outputs.\n- OpenAI: structured outputs **can still contain mistakes**, and your application still has to handle **refusals, incomplete responses and API errors**. Input unrelated to the schema can produce hallucinated values.\n- Anthropic: parse the JSON only when the stop reason is `end_turn`. A **refusal** comes back with a normal 200 status and `stop_reason: \"refusal\"`, and may not match the schema. A reply cut off at the token limit (`max_tokens`) may be short, empty or incomplete. If schema enforcement fails, discard the reply and **log it or send it to a person** instead of dropping it.\n\nSo a structured reply passes through two kinds of check:\n1. **Is this a complete, normal reply?** Stop reason, refusal, truncation, parse.\n2. **Is it true and allowed?** Pit Stop's business rules."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's checks on a booking reply in order.",
+   "items": [
+    "Check the stop reason: a normal finish, not a refusal or a cut-off",
+    "Parse the JSON and confirm it matches the schema",
+    "Check the business rules: a real date, the customer's model in ServiceDesk, the slot free",
+    "If every check passes, book the slot and confirm to the customer",
+    "If any check fails, don't book: ask the customer or pass it to Kavya, and log why"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which kind of check catches each problem?",
+   "buckets": [
+    "Reply check (stop reason, parse)",
+    "Business rule"
+   ],
+   "items": [
+    {
+     "text": "The reply was cut off at the token limit",
+     "bucket": "Reply check (stop reason, parse)"
+    },
+    {
+     "text": "The date is 31 November",
+     "bucket": "Business rule"
+    },
+    {
+     "text": "The model refused and returned a short message instead of the JSON",
+     "bucket": "Reply check (stop reason, parse)"
+    },
+    {
+     "text": "The customer owns a Glide, but the booking says Glide Max",
+     "bucket": "Business rule"
+    },
+    {
+     "text": "The slot is on a Sunday, when Dwarka is closed",
+     "bucket": "Business rule"
+    }
+   ],
+   "explain": "Reply checks ask whether you got a proper answer at all. Business rules ask whether that answer fits Pit Stop's world: real dates, opening days, the customer's own bike, free slots."
+  },
+  {
+   "type": "number",
+   "prompt": "On the 450-message working set, the business rules stopped **12** schema-valid bookings that were wrong. What percent of the working set is that? (One decimal place.)",
+   "answer": 2.7,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "12 ÷ 450.",
+   "explain": "12 ÷ 450 ≈ **2.7%**. Without the rules, about 3 in every 100 bookings would have been wrong while looking perfectly valid."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A booking reply comes back with `stop_reason: \"refusal\"`. What should Saathi's code do?",
+   "options": [
+    "Parse whatever JSON is there and book it",
+    "Not parse it as a booking; log it and pass the conversation to Kavya with the customer's message",
+    "Retry forever until it works",
+    "Tell the customer the booking is confirmed"
+   ],
+   "answer": 1,
+   "explain": "Anthropic warns a refusal may not match the schema. Treat it as \"no answer\": log it and hand it to a person."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain to Arjun, in two or three sentences, why a strict schema doesn't remove the need for validation code.",
+   "answer": "One good explanation:\n\n> \"The schema makes sure the reply has the right fields and types, so it always imports. It can't know that 31 November doesn't exist, that this customer rides a Glide and not a Glide Max, or that the slot is already taken. Our code checks those against ServiceDesk before booking, and anything that fails goes to Kavya instead of into the diary.\"\n\nCheck yours: shape versus truth, examples of each, and the safe fallback."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-5-c1",
+   "type": "mcq",
+   "prompt": "A schema-valid booking for \"31 November\" is caught by…",
+   "options": [
+    "A business-rule check in code",
+    "The schema",
+    "The temperature",
+    "The stop reason"
+   ],
+   "answer": 0,
+   "explain": "Valid shape, impossible value."
+  },
+  {
+   "id": "prompt-5-c2",
+   "type": "mcq",
+   "prompt": "Anthropic says to parse JSON output only when the stop reason is…",
+   "options": [
+    "end_turn",
+    "refusal",
+    "max_tokens",
+    "any value"
+   ],
+   "answer": 0,
+   "explain": "Other stop reasons may not match the schema."
+  },
+  {
+   "id": "prompt-5-c3",
+   "type": "mcq",
+   "prompt": "When a check fails, Saathi should…",
+   "options": [
+    "Not book, and ask the customer or pass it to a person, with a log",
+    "Book it anyway",
+    "Drop it silently",
+    "Guess the right value"
+   ],
+   "answer": 0,
+   "explain": "Never drop it; never guess."
+  },
+  {
+   "id": "prompt-5-c4",
+   "type": "number",
+   "prompt": "9 of 450 valid-looking bookings fail the business rules. Percent?",
+   "answer": 2,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "9 ÷ 450 = **2%**."
+  }
+ ],
+ "study": {
+  "intro": "With a strict schema every booking imports, yet one Glide owner was booked as a Glide Max and another for 31 November, a date that doesn't exist. This lesson covers validating structured output in code: checking stop reasons, refusals and cut-off replies, then Pit Stop's business rules, and what to do when a check fails.",
+  "mistakes": "- **Trusting schema-valid output.** Check the values.\n- **Parsing a refusal or a cut-off reply.** Check the stop reason first.\n- **Dropping failures silently.** Log them and pass them to a person.\n- **Guessing a fix in code.** Ask the customer instead.\n- **Checking only format.** Business rules catch the costly errors.",
+  "terms": [
+   [
+    "Validation",
+    "Code checking that output is complete, well-formed and true to the business rules."
+   ],
+   [
+    "Stop reason",
+    "Why the model stopped, such as a normal finish (end_turn), a refusal or the token limit (max_tokens)."
+   ],
+   [
+    "Refusal",
+    "The model declining to answer, returned instead of the expected output."
+   ],
+   [
+    "Truncation",
+    "A reply cut off at the token limit, possibly incomplete."
+   ],
+   [
+    "Business rule",
+    "A fact about the business that output must respect, such as opening days."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Structured outputs",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/structured-output?generate-content=true",
+    "use": "Always validate values; handle schema-compliant but incorrect outputs."
+   },
+   {
+    "title": "Structured model outputs",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "use": "Structured outputs can still contain mistakes; handle refusals, incomplete responses and errors."
+   },
+   {
+    "title": "Troubleshooting structured outputs",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+    "use": "Parse only on end_turn; refusals with a 200 status; max_tokens truncation; discard and send to a person."
+   }
+  ]
+ }
+}

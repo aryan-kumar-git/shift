@@ -1,0 +1,104 @@
+{
+ "id": "td-15",
+ "title": "Agreeing Saathi's price answers with Rakesh and Kavya",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The meeting\nMeera has given you 30 minutes with Rakesh and Kavya to agree how Saathi answers price questions. She will decide after the discussion if they cannot agree. What you know:\n- **The question:** \"How much for a general service on my Activa?\"\n- **Rakesh's position:** quote the exact list price, ₹1,200.\n- **Kavya's position:** quote a range, \"₹1,200 to ₹1,800, final after inspection\".\n- **The problem:** 12 complaints last month that \"the price went up at pick-up\", out of 480 services.\n- **The evidence:** of the last 200 general services, 70 (35%) needed extra parts after inspection.\n- **Your BATNA:** if there is no agreement, Saathi passes price questions to Pooja at the desk until Meera decides.\n\nInterviewers ask this too: *\"Tell me about a time two stakeholders wanted different things.\"*"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh opens: *\"My list is the price. Anything else makes us look like we're hiding something.\"* What is your best first response?",
+   "options": [
+    "\"Kavya is right, inspection changes the price.\"",
+    "\"That matters. What would a range cost us, in your view?\"",
+    "\"Let's leave prices out of Saathi.\"",
+    "\"Meera will decide anyway.\""
+   ],
+   "answer": 1,
+   "explain": "Acknowledge him and ask about the interest behind the position. He has already named one: not looking as if Pit Stop hides things. That is something Kavya can agree with."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya says: *\"Last week a bike booked for a service needed brake shoes. If Saathi had said ₹1,200, that customer would have shouted at Pooja.\"* Restate both sides' interests in one or two sentences, without blaming anyone.",
+   "answer": "One strong answer:\n\n> \"So we all want customers to trust the price they are given. Rakesh, you want it to match the list; Kavya, you want it to allow for what inspection finds, so Pooja and the mechanics aren't blamed.\"\n\nCheck yours: a shared goal first, each person's interest in their own terms, and no judgement of either side."
+  },
+  {
+   "type": "speak",
+   "prompt": "Propose an answer for Saathi out loud to Rakesh and Kavya, and back it with the evidence.",
+   "seconds": 90,
+   "rubric": [
+    "Opened with the shared problem: the 12 pick-up complaints",
+    "Kept the exact list price that Rakesh owns",
+    "Was honest that inspection can add parts, as Kavya needs",
+    "Used the job-card figure as an objective standard",
+    "Offered a call before any extra work, so there are no surprises at pick-up",
+    "Asked both of them to test the wording rather than announcing it"
+   ],
+   "model": "\"We had 12 customers last month say the price went up at pick-up, and none of us wants that.\n\nHere is an answer that uses both of your points. Saathi says: a general service on an Activa is ₹1,200 from our price list. That is Rakesh's list, unchanged.\n\nThen it says about one bike in three needs extra parts after inspection, which can take it up to about ₹1,800. That isn't a guess: 70 of our last 200 general services needed parts.\n\nAnd it promises we will call before adding anything, so nobody is surprised at the counter.\n\nRakesh, does that protect your list? Kavya, does that protect Pooja and the mechanics? What would you change?\""
+  },
+  {
+   "type": "mcq",
+   "prompt": "Both agree. Rakesh asks: *\"Who signs off the wording, and who changes it when my prices change?\"* What do you propose?",
+   "options": [
+    "Kavya approves, because she deals with customers",
+    "Rakesh is accountable and approves the prices and wording, Arjun updates Saathi, Kavya is consulted on the inspection line, and Meera is informed",
+    "Everyone approves every change",
+    "Arjun decides, because he builds it"
+   ],
+   "answer": 1,
+   "explain": "One person is accountable for each task, by strong convention. Rakesh owns the price list, so he approves. Kavya is consulted on the part she knows best."
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera joins at the end: *\"So what have you agreed?\"* Give her the answer first, in under a minute.",
+   "seconds": 60,
+   "rubric": [
+    "Gave the decision in the first sentence",
+    "Gave two or three reasons, including the evidence",
+    "Said who approves and who builds it",
+    "Gave a next step with a date or time frame",
+    "Said how you will know it worked",
+    "Kept it under a minute"
+   ],
+   "model": "\"We've agreed Saathi will quote the list price, say that about one bike in three needs extra parts, and promise a call before anything is added.\n\nRakesh and Kavya both support it. It keeps Rakesh's list as the price, and the job cards show 35% of general services needed parts, so it's honest.\n\nRakesh approves the wording and Arjun builds it this week. Before launch, Kavya will brief Imran's team, and I'd ask you to call Mr Sethi about his fleet rate.\n\nWe'll count pick-up price complaints for a month and compare them with last month's 12.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the follow-up message that records the decision, sent the same day to Meera, Rakesh, Kavya and Arjun.",
+   "answer": "One good version:\n\n> **Agreed by Rakesh and Kavya, approved by Meera:** Saathi quotes the list price for a general service, says about one bike in three needs extra parts (up to about ₹1,800 for an Activa), and promises a call before adding anything.\n> **Owners:** Rakesh approves wording and each price change; Arjun updates Saathi by Friday; Kavya briefs the mechanics; Meera calls Mr Sethi.\n> **Check:** pick-up price complaints for one month, against last month's 12.\n\nCheck yours: the decision in writing, an owner for each action, and a measure to review."
+  }
+ ],
+ "sources": [
+  {
+   "title": "An Overview of the Thomas-Kilmann Conflict Mode Instrument (TKI)",
+   "by": "Kilmann Diagnostics",
+   "url": "https://kilmanndiagnostics.com/overview-thomas-kilmann-conflict-mode-instrument-tki-2/",
+   "use": "Conflict modes: moving from competing to collaborating."
+  },
+  {
+   "title": "Getting to Yes: Negotiating Agreement Without Giving In, 2nd ed. (1991), excerpts",
+   "by": "Roger Fisher, William Ury and Bruce Patton",
+   "url": "https://www.uwo.ca/sci/correct/csi_cat/2023resources/getting-to-yes-excerpts-6-12-23-25.pdf",
+   "use": "People, interests, options and objective criteria."
+  },
+  {
+   "title": "Principled Negotiation: Focus on Interests to Create Value (3 Nov 2026)",
+   "by": "Katie Shonk, Program on Negotiation, Harvard Law School",
+   "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/",
+   "use": "Interests behind positions; BATNA."
+  },
+  {
+   "title": "The Minto Pyramid Principle (home page)",
+   "by": "Barbara Minto, Minto Books International",
+   "url": "https://www.barbaraminto.com/",
+   "use": "The answer first, under a single main point."
+  },
+  {
+   "title": "Task card: Plan Stakeholder Engagement, v2.0 (BABOK v3, task 3.2)",
+   "by": "International Institute of Business Analysis",
+   "url": "https://www.iiba.org/contentassets/68282b0837a84197a67ff3aa7c828488/task-card-plan-stakeholder-engagement.pdf",
+   "use": "Planning how to communicate with each stakeholder."
+  }
+ ]
+}

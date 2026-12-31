@@ -1,0 +1,160 @@
+{
+ "id": "uat-9",
+ "section": "uat",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Traceability and coverage",
+ "resume": "build a traceability matrix from requirements to tests and defects, and read coverage and defect clusters from it",
+ "cues": [
+  "What does a traceability matrix link?",
+  "What does bi-directional traceability make possible?",
+  "What do \"defects cluster together\" and \"tests wear out\" mean for UAT?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks: *\"Did we test the opt-out rule?\"* Kavya has 120 test cases in a spreadsheet with no link to the requirements. How long will the answer take?",
+   "options": [
+    "Seconds",
+    "Ages: she has to read every test case. A matrix linking each requirement to its tests would answer it at a glance",
+    "It can't be answered",
+    "Ask Arjun"
+   ],
+   "answer": 1,
+   "explain": "Traceability turns \"did we test it?\" into a lookup."
+  },
+  {
+   "type": "read",
+   "md": "### The matrix\nThe ISTQB Glossary defines a **traceability matrix** as **a matrix which correlates work products** to determine the coverage achieved. The BABOK glossary says requirements traceability **supports change control**: you can see what else a change might affect.\n\nThe acceptance testing syllabus: traceability **between requirements or user stories, acceptance criteria, test cases and defects facilitates acceptance testing**, and if it is **bi-directional**, you can do **a systematic coverage analysis**.\n\n| Requirement | Criteria | Test cases | Open defects |\n|---|---|---|---|\n| R-1 Booking window | AC-1, AC-2 | TC-010 to TC-015 | none |\n| R-2 Fleet limit | AC-3 | TC-040, TC-041 | D-17 |\n| R-3 Opt-out | AC-4 | none | none |\n| R-4 Delay message | AC-5 | TC-060 | none |"
+  },
+  {
+   "type": "mcq",
+   "prompt": "What does the matrix tell Meera about R-3, opt-out?",
+   "options": [
+    "It passed",
+    "It has no test cases, so it is untested: a coverage gap to close before sign-off",
+    "It has a defect",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "\"No open defects\" on an untested requirement means nothing. The matrix shows the gap."
+  },
+  {
+   "type": "number",
+   "prompt": "A release has **40** requirements. The matrix shows **34** have at least one test case and the rest have none. What percentage of requirements are covered?",
+   "answer": 85,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "34 ÷ 40 × 100.",
+   "explain": "**85%**. The 6 uncovered ones go in the completion report as risks unless they get tested."
+  },
+  {
+   "type": "read",
+   "md": "### Three principles worth knowing\nThe Foundation syllabus's seven testing principles include:\n- **Defects cluster together**: a small number of components usually contain most of the defects. If 9 of the 14 UAT defects are in fleet booking, test fleet booking harder.\n- **Tests wear out**: if the same tests are repeated many times, they become **increasingly ineffective in detecting new defects**. Modify or add UAT cases when repeats stop finding defects; repeated regression tests still have value.\n- **Absence-of-defects fallacy**: it is a fallacy (a misconception) to expect that software verification will ensure the success of a system; validation is needed too. Zero defects in a booking app nobody wants is still a failure."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera changes the booking window from 30 to 45 days. Using the matrix, what do you do?",
+   "answer": "One good answer:\n\n> **Trace forward:** R-1 links to AC-1 and AC-2 and test cases TC-010 to TC-015. Update the criteria to 45 days, and update the boundary tests to 44, 45 and 46.\n> **Trace sideways:** check whether anything else depends on 30 days, such as reminder messages or the slot calendar, and add them to the regression set.\n\nCheck yours: the linked criteria and tests found from the matrix, boundaries moved, and dependants checked."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-9-c1",
+   "type": "mcq",
+   "prompt": "A traceability matrix is used to…",
+   "options": [
+    "Correlate work products and determine coverage",
+    "Schedule the team",
+    "Store passwords",
+    "Write code"
+   ],
+   "answer": 0,
+   "explain": "ISTQB Glossary."
+  },
+  {
+   "id": "uat-9-c2",
+   "type": "mcq",
+   "prompt": "Bi-directional traceability makes possible…",
+   "options": [
+    "Systematic coverage analysis",
+    "Faster code",
+    "Fewer users",
+    "Skipping UAT"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AcT."
+  },
+  {
+   "id": "uat-9-c3",
+   "type": "mcq",
+   "prompt": "\"Tests wear out\" means…",
+   "options": [
+    "Repeated tests find fewer new defects",
+    "Test tools break",
+    "Testers get tired",
+    "Tests expire legally"
+   ],
+   "answer": 0,
+   "explain": "Formerly the \"pesticide paradox\"."
+  },
+  {
+   "id": "uat-9-c4",
+   "type": "number",
+   "prompt": "25 requirements, 20 with at least one test case. Coverage in percent?",
+   "answer": 80,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "20 ÷ 25 = **80%**."
+  }
+ ],
+ "study": {
+  "intro": "Meera asks whether the opt-out rule was tested, and nobody can answer quickly. This lesson covers the traceability matrix linking requirements, acceptance criteria, test cases and defects, how it shows coverage gaps and the impact of a change, and three testing principles that shape UAT: defects cluster, tests wear out, and the absence-of-defects fallacy.",
+  "mistakes": "- **Tests with no link to requirements.** Coverage is invisible.\n- **\"No defects\" on untested items.** Check coverage first.\n- **Forgetting the matrix on change.** Trace forward and sideways.\n- **Never changing the tests.** Add new ones when repeats stop finding defects.\n- **Testing evenly.** Look harder where defects cluster.",
+  "terms": [
+   [
+    "Traceability",
+    "Explicit relationships between related work products."
+   ],
+   [
+    "Traceability matrix",
+    "A matrix correlating work products to determine coverage."
+   ],
+   [
+    "Defects cluster together",
+    "A few components usually hold most of the defects."
+   ],
+   [
+    "Tests wear out",
+    "Repeated tests become less effective at finding new defects."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of traceability and traceability matrix."
+   },
+   {
+    "title": "BABOK Guide Appendix A: Glossary",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "Requirements traceability supports change control."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus: Acceptance Testing (2019)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+    "use": "Traceability facilitates acceptance testing; bi-directional traceability allows coverage analysis."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Testing principles: defects cluster together, tests wear out, absence-of-defects fallacy."
+   }
+  ]
+ }
+}

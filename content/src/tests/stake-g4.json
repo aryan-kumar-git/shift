@@ -1,0 +1,81 @@
+{
+ "section": "stake",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "stake-10",
+   "type": "mcq",
+   "prompt": "Low assertiveness and high cooperativeness is…",
+   "options": [
+    "Accommodating",
+    "Avoiding",
+    "Competing",
+    "Collaborating"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-10",
+   "type": "number",
+   "prompt": "**15** price complaints out of **600** services. What percentage?",
+   "answer": 2.5,
+   "unit": "percent",
+   "tolerance": 0.05
+  },
+  {
+   "lesson": "stake-11",
+   "type": "mcq",
+   "prompt": "\"Mechanics should not be blamed when inspection adds parts\" is…",
+   "options": [
+    "An interest",
+    "A position",
+    "A BATNA",
+    "A decision rule"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-11",
+   "type": "mcq",
+   "prompt": "Which is NOT one of the four principles of Getting to Yes?",
+   "options": [
+    "Split the difference",
+    "Separate the people from the problem",
+    "Invent options for mutual gain",
+    "Insist on objective criteria"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-11",
+   "type": "number",
+   "prompt": "**250** general services, **160** needed no extra parts. Percentage that needed extra parts?",
+   "answer": 36,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stake-12",
+   "type": "order",
+   "prompt": "Put the parts of an SCQ opening in order.",
+   "items": [
+    "Situation",
+    "Complication",
+    "Question",
+    "Answer"
+   ]
+  },
+  {
+   "lesson": "stake-12",
+   "type": "mcq",
+   "prompt": "Which columns make a simple stakeholder communication plan?",
+   "options": [
+    "Who, what, when, channel and owner",
+    "Only the stakeholder names",
+    "Cost and payback",
+    "Risk and impact"
+   ],
+   "answer": 0
+  }
+ ]
+}

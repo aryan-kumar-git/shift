@@ -1,0 +1,191 @@
+{
+ "id": "rag-3",
+ "section": "rag",
+ "gear": 1,
+ "minutes": 12,
+ "title": "A second look: reranking",
+ "resume": "explain two-stage retrieval with a reranker, read retrieval-failure results correctly, and weigh the extra latency",
+ "cues": [
+  "What does a reranker do that the first search doesn't?",
+  "What does \"top-20 retrieval failure rate\" measure?",
+  "What does reranking cost?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "For *\"Ridge 200 ki chain kab badalni chahiye?\"* the right manual section is retrieved, but it comes **14th** of 20, behind sections about the Ridge 160 and chain lubrication. The reply step only uses the top 5. What would help most?",
+   "options": [
+    "Retrieve fewer results in the first place",
+    "A second step that rescores the candidates against the question and puts the best first",
+    "Remove the Ridge 160 from the manual",
+    "Raise the temperature"
+   ],
+   "answer": 1,
+   "explain": "The first search is fast but rough. A second, more careful scoring of a shortlist can move the right section to the top."
+  },
+  {
+   "type": "read",
+   "md": "### Two stages\n1. **First stage:** a fast search (embeddings, keywords or both) finds a broad shortlist.\n2. **Second stage:** a **reranker** scores each candidate against the question and reorders them.\n\nAWS describes it plainly: a reranker calculates the relevance of chunks to a query and reorders them, so you can **retrieve fewer, but more relevant, results**. Microsoft's semantic ranker works the same way, adding a secondary ranking over an initial result set (only the top 50 go through it).\n\nWhy is the second stage better? A first-stage embedding turns the question and each chunk into vectors separately. A common reranker design, the cross-encoder, reads the **question and the passage together**, which is slower but more precise; an early, influential example is Nogueira and Cho's BERT passage reranker (2019). That is why it runs only on a shortlist."
+  },
+  {
+   "type": "read",
+   "md": "### What it bought in one test\nAnthropic's Contextual Retrieval post (2024) measured the **top-20-chunk retrieval failure rate**: the share of relevant chunks that were **not** retrieved in the top 20 (1 minus recall at 20). On its own datasets:\n- baseline: **5.7%**;\n- adding a short context to each chunk before embedding: **3.7%** (a 35% reduction);\n- also adding contextual keyword search (BM25): **2.9%** (49%);\n- also reranking: **1.9%** (67%).\n\nIt fetched the top **150** candidates, reranked them and kept 20. The cost: reranking adds a small amount of latency, and another model call to pay for.\n\nThese are Anthropic's results on its data. They show what to test, not what you will get."
+  },
+  {
+   "type": "number",
+   "prompt": "The failure rate fell from **5.7%** to **1.9%**. What is that as a **relative** reduction? (One decimal place.)",
+   "answer": 66.7,
+   "unit": "%",
+   "tolerance": 0.1,
+   "hint": "(5.7 − 1.9) ÷ 5.7.",
+   "explain": "3.8 ÷ 5.7 ≈ **66.7%**, which Anthropic reports as 67%. In absolute terms it is 3.8 percentage points. Say which one you mean."
+  },
+  {
+   "type": "buckets",
+   "prompt": "First stage or reranker?",
+   "buckets": [
+    "First stage",
+    "Reranker"
+   ],
+   "items": [
+    {
+     "text": "Searches all of Dwarka's chunks in milliseconds",
+     "bucket": "First stage"
+    },
+    {
+     "text": "Reads the question and each candidate together",
+     "bucket": "Reranker"
+    },
+    {
+     "text": "Returns a broad shortlist of 50 to 150",
+     "bucket": "First stage"
+    },
+    {
+     "text": "Reorders the shortlist so the best few come first",
+     "bucket": "Reranker"
+    },
+    {
+     "text": "Too slow to run on every chunk",
+     "bucket": "Reranker"
+    }
+   ],
+   "explain": "Fast and broad, then slow and precise. Each stage does what it is good at."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Farah asks whether reranking is worth it for Saathi. What do you check?",
+   "options": [
+    "Nothing, 67% is guaranteed",
+    "On the golden set: how often the right chunk reaches the top 5 with and without reranking, and how much time and cost it adds against the 60-second target",
+    "Only the cost",
+    "Whether the reranker is the newest one"
+   ],
+   "answer": 1,
+   "explain": "Measure the gain on your own questions, and weigh it against the extra call. A big gain on price questions may be worth a second of delay; a tiny one may not."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Explain reranking to Rakesh in two sentences, without the word \"vector\".",
+   "answer": "One good explanation:\n\n> \"First Saathi does a quick search that pulls out about fifty sections that might be relevant, the way you'd flick through the manual's index. Then a second, slower check reads each of those against the customer's exact question and puts the best few on top, like actually reading the pages before you answer.\"\n\nCheck yours: a quick shortlist, then a careful reorder."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-3-c1",
+   "type": "mcq",
+   "prompt": "A reranker…",
+   "options": [
+    "Rescores a shortlist against the question and reorders it",
+    "Searches every chunk",
+    "Writes the reply",
+    "Creates the chunks"
+   ],
+   "answer": 0,
+   "explain": "Fewer, more relevant results."
+  },
+  {
+   "id": "rag-3-c2",
+   "type": "mcq",
+   "prompt": "\"Top-20 retrieval failure rate\" means…",
+   "options": [
+    "Share of relevant chunks not retrieved in the top 20",
+    "Share of wrong replies",
+    "Share of chunks that are 20 tokens",
+    "Time to retrieve 20 chunks"
+   ],
+   "answer": 0,
+   "explain": "1 minus recall at 20."
+  },
+  {
+   "id": "rag-3-c3",
+   "type": "number",
+   "prompt": "Failure rate falls from 8% to 6%. Relative reduction in percent?",
+   "answer": 25,
+   "unit": "%",
+   "tolerance": 0.1,
+   "explain": "2 ÷ 8 = **25%** (2 percentage points)."
+  },
+  {
+   "id": "rag-3-c4",
+   "type": "mcq",
+   "prompt": "Why does the reranker run only on a shortlist?",
+   "options": [
+    "It reads question and passage together, which is slower",
+    "It is less accurate",
+    "It can't read long text",
+    "It is free only for short lists"
+   ],
+   "answer": 0,
+   "explain": "Slow and precise, so it gets a small set."
+  }
+ ],
+ "study": {
+  "intro": "The right manual section was found but ranked 14th, and the reply only used the top five. This lesson covers two-stage retrieval: a fast first search for a shortlist, then a reranker that reads the question with each candidate. It walks through Anthropic's measured results, what \"failure rate\" means there, and the latency the second stage adds.",
+  "mistakes": "- **Using the first ranking as final.** The right chunk may sit too low.\n- **Reranking everything.** It is slow; give it a shortlist.\n- **Quoting someone else's gain as yours.** Test on your own questions.\n- **Mixing relative and absolute.** 67% fewer failures is 3.8 points here.\n- **Ignoring the delay.** Check it against the speed target.",
+  "terms": [
+   [
+    "Two-stage retrieval",
+    "A fast broad search followed by a slower, precise reordering."
+   ],
+   [
+    "Reranker",
+    "A model that scores candidates against the query and reorders them."
+   ],
+   [
+    "Cross-encoder",
+    "A reranker design that reads the query and passage together."
+   ],
+   [
+    "Recall at k",
+    "The share of relevant items that appear in the top k results."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Improve the relevance of query responses with a reranker model (Amazon Bedrock)",
+    "by": "AWS documentation (accessed 31 Dec 2026)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+    "use": "A reranker calculates relevance and reorders; fewer but more relevant results."
+   },
+   {
+    "title": "Semantic ranking overview (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 17 Nov 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+    "use": "Secondary ranking over an initial result set; the top 50 go through it."
+   },
+   {
+    "title": "Passage Re-ranking with BERT (2019)",
+    "by": "Nogueira and Cho",
+    "url": "https://arxiv.org/abs/1901.04085",
+    "use": "An early, influential BERT passage reranker."
+   },
+   {
+    "title": "Introducing Contextual Retrieval (Sep 2024)",
+    "by": "Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+    "use": "Top-20-chunk retrieval failure rates: 5.7% baseline, 3.7%, 2.9%, 1.9%; top 150 reranked to 20; latency."
+   }
+  ]
+ }
+}

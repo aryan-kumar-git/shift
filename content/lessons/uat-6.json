@@ -1,0 +1,183 @@
+{
+ "id": "uat-6",
+ "section": "uat",
+ "gear": 2,
+ "minutes": 12,
+ "title": "The completion report and sign-off",
+ "resume": "write a test completion report and frame the sign-off decision: release as is, with reservations, or rejected",
+ "cues": [
+  "What goes in a test completion report?",
+  "What are the three release outcomes?",
+  "Who makes the sign-off decision?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "UAT is over. 115 of 120 cases passed; two medium defects are open, with a workaround. Arjun emails Meera: *\"UAT passed, OK to go?\"* What is missing?",
+   "options": [
+    "Nothing",
+    "A short report Meera can decide from: what was tested, results against the exit criteria, the open defects and their workarounds, the risks, and a recommendation",
+    "A longer email",
+    "The source code"
+   ],
+   "answer": 1,
+   "explain": "Sign-off is a business decision. Meera needs the facts in her language, not \"passed\"."
+  },
+  {
+   "type": "read",
+   "md": "### The test completion report\nThe ISTQB Foundation syllabus says a **test completion report** is prepared when a project, test level or test type is complete and, ideally, its exit criteria have been met. It typically includes:\n- a **test summary**;\n- testing and product quality **evaluated against the test plan** (objectives and exit criteria);\n- **deviations** from the test plan;\n- **impediments and workarounds**;\n- **test metrics**;\n- **unmitigated risks and defects not fixed**;\n- **lessons learned**.\n\nThe acceptance testing syllabus adds that reporting should be **without technical details, in the language of the target audience**."
+  },
+  {
+   "type": "read",
+   "md": "### Three outcomes\nThe ISTQB acceptance testing syllabus: from the test summary report, decision makers should be able to decide whether the system **may be released to production or not**. It lists three possible outcomes:\n1. Released **\"as is\"** and rolled out without restrictions.\n2. Released **with reservations**.\n3. **Rejected** until critical defects have been fixed and re-tested.\n\nIn the Victorian guide, **the Senior User and Senior Supplier review and sign off** the test summary report, and usually a project control board has the final sign-off on readiness for release."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which outcome fits each situation?",
+   "buckets": [
+    "As is",
+    "With reservations",
+    "Rejected"
+   ],
+   "items": [
+    {
+     "text": "All exit criteria met, no open defects above low",
+     "bucket": "As is"
+    },
+    {
+     "text": "Two medium defects open with a workaround the advisors have agreed to use for two weeks",
+     "bucket": "With reservations"
+    },
+    {
+     "text": "A critical defect: fleet bookings are charged the walk-in price",
+     "bucket": "Rejected"
+    },
+    {
+     "text": "Hindi screens untested, so launch English-only first",
+     "bucket": "With reservations"
+    }
+   ],
+   "explain": "Reservations must be named, with workarounds and dates. A critical defect means fix, re-test, then decide."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Who should make the release decision for the booking app?",
+   "options": [
+    "Arjun, since he built it",
+    "Meera, as the business owner, with Kavya for the users and Arjun for the supplier, using the report",
+    "The test tool",
+    "Whoever is in the office"
+   ],
+   "answer": 1,
+   "explain": "The business decides and owns the risk. The BA makes sure the report lets them."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the recommendation paragraph for the report: 115 of 120 passed; two medium defects open with workarounds.",
+   "answer": "One good paragraph:\n\n> **Recommendation: release with reservations.** 115 of 120 test cases passed (96%), above the 95% exit criterion, and no critical defects are open. Two medium defects remain: reminder messages show the time in 24-hour format, and the fleet report cannot be exported. Advisors will read times aloud to customers and Kavya will copy the report by hand until the fix on 20 January. Risk if these slip: extra desk time, no customer harm.\n\nCheck yours: the outcome first, results against criteria, each open defect with its workaround and date, and the risk in business terms."
+  }
+ ],
+ "cards": [
+  {
+   "id": "uat-6-c1",
+   "type": "mcq",
+   "prompt": "Which is NOT one of the release outcomes the ISTQB acceptance testing syllabus lists?",
+   "options": [
+    "Released after the developer approves alone",
+    "Released as is",
+    "Released with reservations",
+    "Rejected until critical defects are fixed and re-tested"
+   ],
+   "answer": 0,
+   "explain": "The business decides."
+  },
+  {
+   "id": "uat-6-c2",
+   "type": "mcq",
+   "prompt": "A test completion report includes…",
+   "options": [
+    "Unmitigated risks and defects not fixed",
+    "Only the pass count",
+    "The source code",
+    "Team holiday plans"
+   ],
+   "answer": 0,
+   "explain": "Plus summary, evaluation, deviations, metrics, lessons."
+  },
+  {
+   "id": "uat-6-c3",
+   "type": "mcq",
+   "prompt": "Acceptance reports should be written…",
+   "options": [
+    "In the language of the target audience, without technical details",
+    "In code",
+    "As raw logs",
+    "Only as charts"
+   ],
+   "answer": 0,
+   "explain": "ISTQB CT-AcT."
+  },
+  {
+   "id": "uat-6-c4",
+   "type": "mcq",
+   "prompt": "A test completion report is prepared…",
+   "options": [
+    "When a test level is complete, ideally with exit criteria met",
+    "Daily",
+    "Before testing",
+    "Only if tests fail"
+   ],
+   "answer": 0,
+   "explain": "Progress reports are the periodic ones."
+  }
+ ],
+ "study": {
+  "intro": "UAT on the booking app is over and Arjun wants a quick \"OK to go\". This lesson covers what a test completion report contains, why it is written in the business's language, the three release outcomes ISTQB lists (as is, with reservations, rejected) and why the sign-off decision and its risk belong to the business.",
+  "mistakes": "- **\"UAT passed\" emails.** Give the facts and a recommendation.\n- **Hiding open defects.** Name each, with its workaround.\n- **Technical jargon.** Write for Meera.\n- **Developer sign-off.** The business decides.\n- **Vague reservations.** Give owners and dates.",
+  "terms": [
+   [
+    "Test completion report",
+    "A report at completion evaluating the test items against exit criteria. Also called a test summary report."
+   ],
+   [
+    "Released with reservations",
+    "Released with named, accepted limitations."
+   ],
+   [
+    "Sign-off",
+    "The recorded business decision to accept, accept with reservations or reject."
+   ],
+   [
+    "Test progress report",
+    "A periodic report on progress against the plan."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Certified Tester Foundation Level Syllabus v4.0.1 (2024)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    "use": "Contents of a test completion report."
+   },
+   {
+    "title": "Certified Tester Foundation Level Syllabus: Acceptance Testing (2019)",
+    "by": "ISTQB",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+    "use": "Reporting in the audience's language; the three release outcomes."
+   },
+   {
+    "title": "Test a product or service: digital guide (updated Aug 2025)",
+    "by": "State Government of Victoria, Australia",
+    "url": "https://www.vic.gov.au/test-product-or-service",
+    "use": "Senior User and Senior Supplier sign off the test summary report; a project control board usually has final sign-off."
+   },
+   {
+    "title": "ISTQB Glossary",
+    "by": "ISTQB (accessed 31 Dec 2026)",
+    "url": "https://glossary.istqb.org/",
+    "use": "Definitions of test completion report and test progress report."
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "td-19",
+ "title": "Presenting the Saathi message test to Kavya",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The meeting\nKavya, Saathi's Product Owner, has ten minutes before planning. Arjun wants to roll the new booking message out to all branches. You are the analyst. The numbers are illustrative.\n\n| | Old message | New message |\n|---|---|---|\n| New riders | 1,000 | 1,000 |\n| Booked within 7 days | 220 | 250 |\n| Booking rate | 22.0% | 25.0% |\n\n- **Difference:** +3.0 points; Arjun's draft says \"+13.6%\".\n- **95% interval for the difference:** −0.7 to +6.7 points.\n- **Two-proportion z-test:** z ≈ 1.58, two-sided p ≈ 0.11.\n- **Split:** exactly 50/50, so no sample ratio mismatch.\n- **Planned size for a 3-point lift:** about 3,051 riders per group (16σ²/δ²). This test had 1,000.\n- **Peeking:** Arjun checked daily but did not stop early.\n- **Traffic:** about 3,000 new riders a week across all branches.\n\nInterviewers ask this too: *\"Tell me about an A/B test result you had to explain to a stakeholder.\"*"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya opens with: *\"So, does the new message work?\"* What is the best first line?",
+   "options": [
+    "\"It might: bookings were 3 points higher, but this test was too small to tell a real 3-point lift from noise.\"",
+    "\"Yes, bookings went up 13.6%.\"",
+    "\"No, p was above 0.05, so it does nothing.\"",
+    "\"Statistics can't really say.\""
+   ],
+   "answer": 0,
+   "explain": "A non-significant result from an underpowered test is \"not shown yet\", not \"shown to be zero\"."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the result to Kavya out loud: what was tested, what you found with its uncertainty, what it does and doesn't show, and what you recommend.",
+   "seconds": 120,
+   "rubric": [
+    "Said what was tested and on whom",
+    "Gave the gap in points, not only the relative lift",
+    "Gave the confidence interval and what it includes",
+    "Explained that the test was smaller than planned",
+    "Confirmed the split check and no early stopping",
+    "Recommended a clear next step with a size and duration"
+   ],
+   "model": "\"We tested Arjun's new booking message on new riders, 1,000 on each version, assigned at random by rider.\n\nWith the new message, 25% booked within a week, against 22% with the old one: a gap of 3 points. But a test this size is noisy. The 95% interval for the gap runs from about minus 0.7 to plus 6.7 points, so it is consistent with no effect and with quite a useful one. The p-value is about 0.11.\n\nThe set-up was clean: the split was exactly 50/50 and we didn't stop early. The problem is size. To detect a 3-point lift reliably we need about 3,000 riders per group, and we had 1,000.\n\nMy recommendation: run it again at about 3,051 riders per group, for at least two weeks so we can see whether any lift fades, and decide once, at the end, against the 3-point bar we've already agreed.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Kavya: *\"Arjun says it's 13.6% better, and a competitor has just launched something similar. Can't we just ship it?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Explained that 13.6% is relative and the gap is 3 points",
+    "Said the result does not yet rule out no effect",
+    "Named the cost of shipping on a false alarm",
+    "Offered a faster option without peeking",
+    "Stayed respectful of Arjun's work",
+    "Avoided overclaiming in either direction"
+   ],
+   "model": "\"The 13.6% is real arithmetic: 3 points on a base of 22. But the honest range is anywhere from slightly worse to about 7 points better, so we don't know yet whether it helps. If we ship and it does nothing, we lose the chance to learn and we'll credit it for whatever happens next month. If speed matters, we can put more riders into the test, across more branches, and reach the planned size sooner, without checking the result early. Arjun's message may well be better. Two to three weeks would tell us.\""
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya agrees to a rerun. Write the two-line decision note for the planning board.",
+   "answer": "One good version:\n\n> **Decision:** rerun the Saathi message test at about 3,051 new riders per group, randomised by rider, across branches, for at least two weeks; analyse once at the planned size.\n> **Ship rule:** ship if the 95% interval for the lift is clear of zero and there is no sample ratio mismatch; check the lift week by week for novelty.\n\nCheck yours: size, unit, duration, one analysis, and a rule written down before the data come in."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Trustworthy Online Controlled Experiments (2020), chapter 1 excerpt",
+   "by": "Ron Kohavi, Diane Tang and Ya Xu",
+   "url": "https://assets.cambridge.org/97811087/24265/excerpt/9781108724265_excerpt.pdf",
+   "use": "Users as the randomisation unit."
+  },
+  {
+   "title": "Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology (The American Statistician, 2024; arXiv version)",
+   "by": "Larsen, Stallrich, Sengupta, Deng, Kohavi and Stevens",
+   "url": "https://arxiv.org/pdf/2212.11366v1",
+   "use": "The 16σ²/δ² sample size, peeking and novelty effects."
+  },
+  {
+   "title": "Introductory Statistics 2e, 8.1 A Single Population Mean Using the Normal Distribution (OpenStax, 2023)",
+   "by": "Barbara Illowsky and Susan Dean",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+   "use": "How to read a 95% confidence interval."
+  },
+  {
+   "title": "Diagnosing Sample Ratio Mismatch in Online Controlled Experiments: A Taxonomy and Rules of Thumb for Practitioners (KDD 2019, authors' version)",
+   "by": "Aleksander Fabijan and co-authors",
+   "url": "https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf",
+   "use": "Sample ratio mismatch and the chi-square check."
+  },
+  {
+   "title": "The ASA's Statement on p-Values: Context, Process, and Purpose (The American Statistician 70(2), 2016; DOI 10.1080/00031305.2016.1154108; copy of the published PDF)",
+   "by": "Ronald L. Wasserstein and Nicole A. Lazar",
+   "url": "https://www.stat.berkeley.edu/%7Ealdous/Real_World/ASA_statement.pdf",
+   "use": "A p-value does not measure the size or importance of an effect."
+  }
+ ]
+}

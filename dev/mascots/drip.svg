@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+<g id="drip-handle" class="i-line" stroke="#222831" stroke-width="6" stroke-linecap="round" fill="none">
+<path fill="none" d="M42 76q-18 0-18-16t14-14"/>
+</g>
+<g id="drip-handle-fill" class="i-sstroke" stroke="#15466E" stroke-width="2" stroke-linecap="round" fill="none">
+<path fill="none" d="M42 76q-18 0-18-16t14-14"/>
+</g>
+<g id="drip-spout" class="i-line" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<path class="i-shade" fill="#15466E" d="M74 70l26-30 4.5 3.5-24 32z"/>
+</g>
+<g id="drip-can" class="i-line" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<path class="i-acc" fill="#2479BD" d="M36 106l6-42h36l6 42z"/>
+<path class="i-shade" fill="#15466E" d="M36 106l1.5-11h45l1.5 11z"/>
+<path class="i-acc" fill="#2479BD" d="M44 64q16-22 32 0z"/>
+<rect class="i-shade" fill="#15466E" x="55" y="42" width="10" height="9" rx="2"/>
+</g>
+<g id="drip-shine" class="i-hi i-detail" fill="#FFFFFF" opacity=".55"><path d="M46 70h4l-3 20h-4z"/></g>
+<g id="drip-eyes" fill="#222831"><circle cx="53" cy="78" r="3.4"/><circle cx="67" cy="78" r="3.4"/></g>
+<g id="drip-mouth" stroke="#222831" stroke-width="2.5" stroke-linecap="round" fill="none"><path class="i-line" d="M55 85q5 4 10 0"/></g>
+<g id="drip-drop" class="i-acc" fill="#2479BD" stroke="#222831" stroke-width="2.5" stroke-linejoin="round">
+<path class="i-line" d="M104 50c0 0-5 6.5-5 10a5 5 0 0 0 10 0c0-3.5-5-10-5-10z"/>
+</g>
+</svg>

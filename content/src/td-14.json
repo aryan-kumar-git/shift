@@ -1,0 +1,69 @@
+{
+ "id": "td-14",
+ "title": "The business case for AI-drafted repair quotes",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### The meeting\nMeera has asked for a short business case on AI-drafted repair quotes before Arjun builds anything. Your numbers:\n- **Need:** quotes take advisors about 8 minutes each; 600 a month; customers wait for the call.\n- **Options:** business as usual; a do-minimum template library; AI drafts with an advisor check.\n- **Benefit:** about 5 minutes saved per quote, worth 25 rupees.\n- **Running costs:** about 7,500 rupees a month (model usage, re-testing and Kavya's weekly review; the advisor's check is already taken off the 5 minutes), with prices dated.\n- **Switching value:** 300 quotes a month, against a central estimate of 600.\n- **Optimism check:** Arjun's past integrations took about twice his estimates.\n\nInterviewers ask this too: *\"How would you build a business case for an AI feature?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh says: *\"MIT says 95% of AI pilots fail, so why risk it?\"* Answer in two sentences.",
+   "answer": "One strong answer:\n\n> \"That headline comes from a preliminary 2025 study built on 52 interviews and conference surveys, and its main claim was about organisations seeing zero return, so it doesn't tell us much about one well-scoped feature. What it does tell us is to agree our success measures and stop rule before we start, so our own 8-week pilot gives a clear answer.\"\n\nCheck yours: what the study really was, and what you do instead."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present the business case to Meera out loud: the need, the options, the numbers with their uncertainty, and the pilot.",
+   "seconds": 120,
+   "rubric": [
+    "Started from the need, in numbers",
+    "Compared against business as usual and a do-minimum option",
+    "Counted usage, testing and review costs, not only the licence",
+    "Gave the switching value against the central estimate",
+    "Adjusted for optimism with past evidence",
+    "Proposed a pilot with measures and a stop rule agreed in advance"
+   ],
+   "model": "\"Our advisors spend about 8 minutes on each of 600 repair quotes a month, and customers wait for that call.\n\nWe looked at three options. Carrying on as now costs us that time every month. A library of quote templates is cheap but saves only a minute or two. AI drafts, checked by an advisor before sending, save about 5 minutes a quote.\n\nThat is worth about 25 rupees a quote. The running costs, including the model, re-testing and the checks, are about 7,500 rupees a month, priced as of today. So it pays for itself above 300 quotes a month; we do 600. Even if usage halves, it breaks even.\n\nArjun estimates two weeks to connect it, but our last integrations took about twice as long, so I've planned for four to five weeks.\n\nI propose an 8-week pilot. We scale if we save at least 3 minutes a quote with under 30% of drafts changed. We stop if more than 40% need changing, or if any quote goes out unchecked.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Meera: *\"Why not just let the AI send quotes directly and save the advisor time too?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Named the harm of a wrong quote",
+    "Explained that AI output can be wrong",
+    "Kept the advisor check as the safety bar",
+    "Offered evidence that could relax the rule later",
+    "Kept it short and respectful",
+    "Avoided overpromising"
+   ],
+   "model": "\"Because a wrong quote costs a customer money and costs us their trust, and AI drafts will sometimes be wrong. The check takes about two minutes; a bad quote can cost us the customer. If after the pilot the drafts are almost never changed for certain simple jobs, like an oil change, we can look at sending those directly, with the numbers in front of us.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Green Book 2026 (PDF)",
+   "by": "HM Treasury",
+   "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+   "use": "Switching values and optimism bias."
+  },
+  {
+   "title": "From Nobel Prize to Project Management: Getting Risks Right (Project Management Journal, 2006)",
+   "by": "Bent Flyvbjerg",
+   "url": "https://arxiv.org/abs/1302.3642",
+   "use": "Reference class forecasting."
+  },
+  {
+   "title": "The GenAI Divide: State of AI in Business 2025 (Preliminary Findings), July 2025",
+   "by": "MIT Project NANDA (Challapally, Pease, Raskar, Chari); copy hosted on SlideShare by a third party",
+   "url": "https://www.slideshare.net/slideshow/state-of-ai-in-business-2025-mit-nanda/282804851",
+   "use": "The method and caveats behind the \"95%\" headline."
+  },
+  {
+   "title": "Good practice guide for organisations using AI (May 2026)",
+   "by": "UK National Audit Office",
+   "url": "https://www.nao.org.uk/wp-content/uploads/2026/05/good-practice-guide-for-organisations-using-ai.pdf",
+   "use": "Rigorous testing and controls before AI goes live."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "id": "bizcase-8",
+ "section": "bizcase",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Net present value",
+ "resume": "calculate the NPV of an option and use the NPV rule to accept, reject and compare options",
+ "cues": [
+  "What is net present value?",
+  "What is the NPV decision rule?",
+  "What formula mistake subtracts the up-front cost twice?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The van option has a 50% ROI over three years, and its benefits arrive over three years. A partner deal has a lower ROI but pays from month one. How can you compare them fairly?",
+   "options": [
+    "Pick the higher ROI",
+    "Discount every year's net benefit to today and subtract the up-front cost: compare net present values",
+    "Pick the cheaper one",
+    "Toss a coin"
+   ],
+   "answer": 1,
+   "explain": "NPV puts every rupee on the same footing: today's value."
+  },
+  {
+   "type": "read",
+   "md": "### NPV\nOpenStax's *Principles of Finance* defines NPV as **the difference between the present value of the cash inflows and the present value of cash outflows**. The rule: **projects with a positive NPV should be accepted, and projects with a negative NPV should be rejected**. Its section on choosing between projects adds that **the rule is to take the project with the highest NPV**, as long as the options cover the same period.\n\n**NPV = (sum of each year's net benefit × its discount factor) − up-front cost.**\n\nA common slip: if you write the up-front cost as a negative \"year 0\" amount inside the sum, don't subtract it again outside. That counts it twice."
+  },
+  {
+   "type": "read",
+   "md": "### The van option at 12%\nUp-front cost **120** thousand rupees. Net benefit **390** thousand a year (extra margin minus running costs) for three years.\n\n| Year | Net benefit | Factor at 12% | Present value |\n|---|---|---|---|\n| 1 | 390 | 0.893 | 348.3 |\n| 2 | 390 | 0.797 | 310.8 |\n| 3 | 390 | 0.712 | 277.7 |\n\nAll figures in thousands of rupees."
+  },
+  {
+   "type": "number",
+   "prompt": "Using the table, what is the NPV of the van option, in thousands of rupees? (Round to the nearest whole number.)",
+   "answer": 817,
+   "unit": "thousand rupees",
+   "tolerance": 2,
+   "hint": "Add the three present values, then subtract 120.",
+   "explain": "348.3 + 310.8 + 277.7 = 936.8; minus 120 = **about 817 thousand rupees**. Positive, so by the NPV rule the van option is worth doing at a 12% rate."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Accept or reject by the NPV rule?",
+   "buckets": [
+    "Accept",
+    "Reject"
+   ],
+   "items": [
+    {
+     "text": "NPV of plus 2 lakh at 12%",
+     "bucket": "Accept"
+    },
+    {
+     "text": "NPV of minus 40 thousand at 12%",
+     "bucket": "Reject"
+    },
+    {
+     "text": "Benefits of 5 lakh in year 4, cost of 4 lakh today, NPV minus 82 thousand at 12%",
+     "bucket": "Reject"
+    },
+    {
+     "text": "NPV of plus 15 thousand at 12%",
+     "bucket": "Accept"
+    }
+   ],
+   "explain": "Positive NPV: it earns more than the discount rate. Negative: it earns less, even if the raw totals look good."
+  },
+  {
+   "type": "reveal",
+   "prompt": "The partner option has an NPV of 6.5 lakh and the van 8.2 lakh at 12%. Write the recommendation in two sentences, with a caveat.",
+   "answer": "One good answer:\n\n> \"At our 12% cost of money, the van option is worth about 8.2 lakh today against 6.5 lakh for the partner, so I recommend the van. Both figures assume we win back about 20 customers a month; if we only win back 10, the gap narrows, so I'll show that case next.\"\n\nCheck yours: the comparison in today's money, the rate used, and the key assumption."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-8-c1",
+   "type": "mcq",
+   "prompt": "NPV is…",
+   "options": [
+    "PV of inflows minus PV of outflows",
+    "Total benefits minus total costs",
+    "ROI times years",
+    "The discount rate"
+   ],
+   "answer": 0,
+   "explain": "OpenStax."
+  },
+  {
+   "id": "bizcase-8-c2",
+   "type": "mcq",
+   "prompt": "By the NPV rule, a negative-NPV project should be…",
+   "options": [
+    "Rejected",
+    "Accepted",
+    "Delayed a year",
+    "Rounded up"
+   ],
+   "answer": 0,
+   "explain": "It earns less than the discount rate."
+  },
+  {
+   "id": "bizcase-8-c3",
+   "type": "number",
+   "prompt": "Present values 50, 45 and 40 thousand; up-front cost 100 thousand. NPV in thousands?",
+   "answer": 35,
+   "unit": "thousand rupees",
+   "tolerance": 0,
+   "explain": "135 − 100 = **35**."
+  },
+  {
+   "id": "bizcase-8-c4",
+   "type": "mcq",
+   "prompt": "Writing the up-front cost as a negative year-0 amount and subtracting it again…",
+   "options": [
+    "Counts it twice",
+    "Is correct",
+    "Discounts it",
+    "Removes it"
+   ],
+   "answer": 0,
+   "explain": "Use one form or the other."
+  }
+ ],
+ "study": {
+  "intro": "The van and partner options pay out at different times, so their ROIs can't be compared fairly. This lesson covers net present value as OpenStax defines it, the decision rule (accept positive NPV, reject negative, prefer the higher), a worked NPV for the van option at 12%, and the formula slip that counts the up-front cost twice.",
+  "mistakes": "- **Comparing raw totals.** Discount them.\n- **Counting the up-front cost twice.** Use one form.\n- **No stated rate.** Say which rate you used.\n- **Positive NPV as certainty.** It rests on assumptions.\n- **Different horizons.** Compare like with like.",
+  "terms": [
+   [
+    "Net present value",
+    "Present value of inflows minus present value of outflows."
+   ],
+   [
+    "NPV rule",
+    "Accept positive NPV, reject negative, prefer the higher."
+   ],
+   [
+    "Net benefit",
+    "A year's benefits minus that year's costs."
+   ],
+   [
+    "Up-front cost",
+    "The cost at the start, not discounted."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Principles of Finance 2e, 16.2 Net Present Value (NPV) Method",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-2-net-present-value-npv-method",
+    "use": "NPV definition and accept or reject rule."
+   },
+   {
+    "title": "Principles of Finance 2e, 16.5 Choosing between Projects",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-5-choosing-between-projects",
+    "use": "Take the project with the highest NPV, for options of the same life."
+   }
+  ]
+ }
+}

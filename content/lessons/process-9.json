@@ -1,0 +1,171 @@
+{
+ "id": "process-9",
+ "section": "process",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Bottlenecks and the constraint",
+ "resume": "find the constraint in a process and apply Goldratt's five focusing steps",
+ "cues": [
+  "What limits the output of a whole process?",
+  "Name the five focusing steps in order.",
+  "Why doesn't speeding up a non-constraint step help?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Pit Stop's mechanics can finish 6 bikes an hour, but the single wash bay can wash only 4. Meera buys faster tools for the mechanics. What happens to the bikes leaving per hour?",
+   "options": [
+    "It rises to 6",
+    "It stays at about 4: the wash bay limits the whole process, and more bikes now queue before it",
+    "It falls to 2",
+    "It doubles"
+   ],
+   "answer": 1,
+   "explain": "A process can go no faster than its slowest step. Improving anything else just grows a queue."
+  },
+  {
+   "type": "read",
+   "md": "### The constraint\nEliyahu Goldratt and Jeff Cox's novel *The Goal* (1984) set out the ideas behind the **Theory of Constraints**: every system has a **constraint** that limits its output. The **five focusing steps**, spelled out in the 1992 revised edition, as the Theory of Constraints Institute phrases them:\n1. **Identify** the system's constraint.\n2. **Exploit** the constraint: make sure it is never idle or wasted.\n3. **Subordinate** everything else to the constraint.\n4. **Elevate** the constraint: add capacity.\n5. **Prevent inertia** from becoming the constraint: go back to step 1."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the five focusing steps in order.",
+   "items": [
+    "Identify the constraint",
+    "Exploit the constraint",
+    "Subordinate everything else to it",
+    "Elevate the constraint",
+    "Go back to step 1, without inertia"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Capacity per hour: reception **10** bikes, inspection **7**, repair **6**, wash **4**, invoicing **12**. What is the most bikes per hour the whole process can deliver?",
+   "answer": 4,
+   "unit": "bikes an hour",
+   "tolerance": 0,
+   "hint": "The slowest step.",
+   "explain": "**4 bikes an hour**, set by the wash bay. That is the constraint to work on."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which focusing step is each action at the wash bay?",
+   "buckets": [
+    "Exploit",
+    "Subordinate",
+    "Elevate"
+   ],
+   "items": [
+    {
+     "text": "Keep a bike always ready next to the wash bay so it never stands empty",
+     "bucket": "Exploit"
+    },
+    {
+     "text": "Mechanics release bikes in the order the wash bay needs, not the order they finish",
+     "bucket": "Subordinate"
+    },
+    {
+     "text": "Install a second pressure washer",
+     "bucket": "Elevate"
+    },
+    {
+     "text": "Wash during the lunch break by rotating staff",
+     "bucket": "Exploit"
+    }
+   ],
+   "explain": "Exploit first, cheaply. Subordinate the rest. Spend money to elevate only after that."
+  },
+  {
+   "type": "reveal",
+   "prompt": "After a second washer, wash capacity is 8 an hour. What should Meera do next?",
+   "answer": "One good answer:\n\n> **Go back to step 1.** With wash at 8, the new constraint is repair at 6 bikes an hour. Identify it on the map, then exploit it: parts trays ready at each bay, no mechanic waiting for approvals.\n\nCheck yours: the constraint moves, so the cycle starts again."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-9-c1",
+   "type": "mcq",
+   "prompt": "The first focusing step is…",
+   "options": [
+    "Identify the constraint",
+    "Elevate the constraint",
+    "Buy more equipment",
+    "Speed up every step"
+   ],
+   "answer": 0,
+   "explain": "Then exploit, subordinate, elevate, repeat."
+  },
+  {
+   "id": "process-9-c2",
+   "type": "number",
+   "prompt": "Step capacities per hour: 9, 5, 7, 11. Most units per hour the process can deliver?",
+   "answer": 5,
+   "unit": "units an hour",
+   "tolerance": 0,
+   "explain": "The slowest step: **5**."
+  },
+  {
+   "id": "process-9-c3",
+   "type": "mcq",
+   "prompt": "\"Exploit the constraint\" means…",
+   "options": [
+    "Make sure it is never idle or wasted",
+    "Replace it",
+    "Ignore it",
+    "Speed up other steps"
+   ],
+   "answer": 0,
+   "explain": "Before spending money."
+  },
+  {
+   "id": "process-9-c4",
+   "type": "mcq",
+   "prompt": "Speeding up a non-constraint step usually…",
+   "options": [
+    "Grows a queue in front of the constraint",
+    "Raises total output",
+    "Removes the constraint",
+    "Cuts lead time a lot"
+   ],
+   "answer": 0,
+   "explain": "Output is set by the constraint."
+  }
+ ],
+ "study": {
+  "intro": "Meera bought faster tools for the mechanics, yet no more bikes leave per hour. This lesson covers the Theory of Constraints from Goldratt and Cox's The Goal: why the slowest step limits the whole process, and the five focusing steps, identify, exploit, subordinate, elevate and repeat, applied to Pit Stop's wash bay.",
+  "mistakes": "- **Improving every step.** Find the constraint first.\n- **Buying before exploiting.** Use the constraint fully first.\n- **Letting it sit idle.** An idle constraint loses output for all.\n- **Forgetting to repeat.** The constraint moves.\n- **Local speed targets.** They grow queues.",
+  "terms": [
+   [
+    "Constraint",
+    "The step that limits the output of the whole system."
+   ],
+   [
+    "Exploit",
+    "Get the most from the constraint without spending."
+   ],
+   [
+    "Subordinate",
+    "Align every other step to the constraint's pace."
+   ],
+   [
+    "Elevate",
+    "Add capacity to the constraint."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The five focusing steps",
+    "by": "Theory of Constraints Institute",
+    "url": "https://www.tocinstitute.org/five-focusing-steps.html",
+    "use": "The five focusing steps, in the Theory of Constraints Institute's wording."
+   },
+   {
+    "title": "Introducing in-between decision points to TOC's five focusing steps",
+    "by": "L. Pretorius, University of Pretoria repository",
+    "url": "https://repository.up.ac.za/server/api/core/bitstreams/27a91d35-9d8f-4f16-8112-f7580ee3504f/content",
+    "use": "The five focusing steps as set out in the revised edition of The Goal (Goldratt and Cox, 1992)."
+   }
+  ]
+ }
+}

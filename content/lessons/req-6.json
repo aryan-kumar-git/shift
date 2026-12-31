@@ -1,0 +1,163 @@
+{
+ "id": "req-6",
+ "section": "req",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Must, should, could, won't",
+ "resume": "prioritise requirements with MoSCoW and keep Must Have effort at or below about 60%",
+ "cues": [
+  "What do the four MoSCoW categories mean?",
+  "What share of effort should Must Haves stay under?",
+  "Why is \"Won't have this time\" useful?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Everyone marks every online-booking feature \"must have\". The team has 50 days of effort available, and the Musts add up to 48 days. What is the risk?",
+   "options": [
+    "None, the team is fully booked",
+    "No room to absorb surprises: if anything takes longer, a Must is missed and the release fails",
+    "The team will finish early",
+    "The Shoulds will be done first"
+   ],
+   "answer": 1,
+   "explain": "Priorities only work if some things can give."
+  },
+  {
+   "type": "read",
+   "md": "### MoSCoW\nThe Agile Business Consortium (formerly the DSDM Consortium) defines:\n- **Must Have**: the **Minimum Usable SubseT** of requirements the project guarantees to deliver;\n- **Should Have**: important but not vital;\n- **Could Have**: wanted or desirable but less important;\n- **Won't Have this time**: agreed **not** to be delivered in this timeframe.\n\nIts guidance: keep **Must Have effort to no more than 60%** of the total, with a pool of Could Haves of about **20%**. Above 60% there is a risk of failure, unless all of these are true: estimates are known to be accurate, the approach is very well understood, the team is \"performing\" (in Tuckman's terms), and the environment is understood and low-risk. Won't Haves are left out of the effort sum."
+  },
+  {
+   "type": "number",
+   "prompt": "The release has **50** days of effort. The Musts add up to **34** days. What percentage of effort is Must Have?",
+   "answer": 68,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "34 ÷ 50 × 100.",
+   "explain": "**68%**, above the 60% guide. Move about 4 days of Musts to Should, or add time, before you commit."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sort the online-booking features. The test for Must: does the release fail without it?",
+   "buckets": [
+    "Must",
+    "Should",
+    "Could",
+    "Won't this time"
+   ],
+   "items": [
+    {
+     "text": "Pick a free slot and get a confirmation",
+     "bucket": "Must"
+    },
+    {
+     "text": "A reminder message the day before",
+     "bucket": "Should"
+    },
+    {
+     "text": "Choose a favourite mechanic",
+     "bucket": "Could"
+    },
+    {
+     "text": "Pay online",
+     "bucket": "Won't this time"
+    },
+    {
+     "text": "No double bookings of the same slot",
+     "bucket": "Must"
+    }
+   ],
+   "explain": "Must means the release is unusable, unsafe or illegal without it. Everything else can give."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Why write down \"Won't have this time\"?",
+   "options": [
+    "It is a polite way of saying never",
+    "It records an agreement, so nobody expects it in this release and it can be planned later",
+    "It makes the list longer",
+    "It is required by law"
+   ],
+   "answer": 1,
+   "explain": "\"This time\" matters: it is a decision about now, not a rejection forever."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Kavya insists the day-before reminder is a Must. Reply in two sentences.",
+   "answer": "One good reply:\n\n> \"The reminder matters, but customers can still book and come in without it, so the release works; that makes it a strong Should. If our Musts come in under 60% of the effort, it will very likely make this release, and if no-shows rise we'll move it up.\"\n\nCheck yours: the \"fails without it\" test, the 60% guide, and a way back up."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-6-c1",
+   "type": "mcq",
+   "prompt": "In MoSCoW, Must Have means…",
+   "options": [
+    "The minimum usable subset the project guarantees",
+    "Anything important",
+    "The developer's favourite",
+    "Optional extras"
+   ],
+   "answer": 0,
+   "explain": "MUST: Minimum Usable SubseT."
+  },
+  {
+   "id": "req-6-c2",
+   "type": "number",
+   "prompt": "Must Have effort should be no more than what percentage of total effort?",
+   "answer": 60,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "With about 20% Could Haves."
+  },
+  {
+   "id": "req-6-c3",
+   "type": "number",
+   "prompt": "Musts are 27 days of a 45-day release. Percentage?",
+   "answer": 60,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "27 ÷ 45 = **60%**, right at the limit."
+  },
+  {
+   "id": "req-6-c4",
+   "type": "mcq",
+   "prompt": "\"Won't have this time\" means…",
+   "options": [
+    "Agreed not to deliver in this timeframe",
+    "Rejected forever",
+    "Must have",
+    "Unknown"
+   ],
+   "answer": 0,
+   "explain": "It can return later."
+  }
+ ],
+ "study": {
+  "intro": "Every online-booking feature is marked \"must have\", and the Musts fill almost all of the team's time. This lesson covers MoSCoW as the Agile Business Consortium defines it, its guide to keep Must Have effort at or below 60% with about 20% Could Haves, the \"does it fail without it?\" test, and why \"Won't have this time\" helps.",
+  "mistakes": "- **Everything is a Must.** Then nothing can give.\n- **Counting items, not effort.** The 60% is effort.\n- **\"Won't\" as \"never\".** It means not this time.\n- **No Could pool.** Leave about 20% to absorb surprises.\n- **Priorities set by the loudest voice.** Use the fail test.",
+  "terms": [
+   [
+    "MoSCoW",
+    "Must, Should, Could, Won't have this time."
+   ],
+   [
+    "Minimum Usable SubseT",
+    "The Musts: what the project guarantees."
+   ],
+   [
+    "Contingency",
+    "Effort held back (Shoulds and Coulds) to absorb surprises."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What is MoSCoW Prioritization?",
+    "by": "Agile Business Consortium (May 2026)",
+    "url": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/",
+    "use": "Definitions of the four categories; no more than 60% Must Have effort; about 20% Could Haves; Won't Haves excluded."
+   }
+  ]
+ }
+}

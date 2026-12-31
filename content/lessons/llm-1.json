@@ -1,0 +1,186 @@
+{
+ "id": "llm-1",
+ "section": "llm",
+ "gear": 1,
+ "minutes": 12,
+ "title": "What an LLM actually does",
+ "resume": "explain how an LLM produces text, what tokens are, and estimate what a chatbot costs to run",
+ "cues": [
+  "What does a language model do each time it adds to its answer?",
+  "About how many English words is 1,000 tokens, and why can Hindi cost more?",
+  "What two token counts decide what one chat costs?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera Iyer, who runs customer experience at Pit Stop Motors, is planning **Saathi**, a WhatsApp assistant for Pit Stop Dwarka's service desk. A vendor tells her the model behind it \"understands your customers\".\n\nA customer types: *\"My Glide's front brake is making a…\"* What does the language model actually do with this?",
+   "options": [
+    "Looks the problem up in Pit Stop's service records",
+    "Predicts a likely next piece of text, adds it, and repeats",
+    "Works out the fault the way a mechanic would",
+    "Searches the internet for the answer"
+   ],
+   "answer": 1,
+   "explain": "A language model continues text. At every step it scores every possible next piece of text, picks one, adds it and repeats. It has no access to Pit Stop's records unless someone gives them to it."
+  },
+  {
+   "type": "read",
+   "md": "### One piece at a time\nA large language model (LLM) does one thing, very well: given some text, it predicts what comes next. It outputs a probability for every possible next piece of text, one is picked, it is added to the text, and the whole thing runs again. A long, helpful reply is that loop run a few hundred times.\n\nIt learned which continuations are likely from a huge amount of training text. That is why it writes fluent, confident sentences about brakes, servicing and bikes.\n\n> Fluent is not the same as correct. The model produces what is **likely**, not what it has **checked**."
+  },
+  {
+   "type": "mcq",
+   "prompt": "In the vendor demo, the bot tells a customer: *\"Your Glide's first free service is due at 1,000 km.\"* It sounds specific and sure. What should Meera do with this answer?",
+   "options": [
+    "Trust it, because a specific number means the model knew it",
+    "Check it against Pit Stop's real service schedule before anyone relies on it",
+    "Ask the bot whether it is sure, and trust it if it says yes",
+    "Ignore it, because language models are always wrong about numbers"
+   ],
+   "answer": 1,
+   "explain": "Specific and confident is exactly what a likely-sounding answer looks like, right or wrong. Asking the model if it is sure just produces more likely text. The fix is a real source: Pit Stop's own schedule."
+  },
+  {
+   "type": "read",
+   "md": "### Tokens: the pieces it predicts\nModels don't read letters or whole words. Text is cut into **tokens**: a short word, part of a longer word, or a punctuation mark.\n\nFor English, a common rule of thumb is **1 token ≈ 4 characters ≈ ¾ of a word**, so 100 tokens is about 75 words.\n\nOther languages split differently. Hindi in Devanagari usually takes **more tokens** than the same meaning in English, and how many depends on the model's tokenizer. When OpenAI changed its tokenizer in 2024, its sample Hindi text dropped from 90 tokens to 31. A 2023 study found the same text can take up to 15 times more tokens in some languages than in others.\n\nCounts also change between models from the same company. The safe rule: **measure with your own messages**, on the model you will actually use."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Mr Bhatia, a regular at Dwarka, writes to the service number in Hindi. Farah Siddiqui in finance wants a monthly budget for Saathi. What should the estimate assume about his messages?",
+   "options": [
+    "Same tokens as English, because the meaning is the same",
+    "Fewer tokens, because Hindi sentences are often shorter",
+    "Probably more tokens than English; measure real messages on the chosen model",
+    "Tokens don't matter for cost, only the number of chats does"
+   ],
+   "answer": 2,
+   "explain": "Token counts depend on the language and on the tokenizer, and Indic scripts usually cost more. A budget built only on English examples will come in low. Sample real Hindi and Hinglish messages and count them on the model you plan to use."
+  },
+  {
+   "type": "read",
+   "md": "### What a chat costs\nAPI providers charge **per token**, with separate prices for tokens you send (**input**) and tokens the model writes (**output**). Output usually costs more.\n\n> Cost = input tokens × input price + output tokens × output price\n\nInput is bigger than it looks. Every time the customer sends a message, the assistant sends the model its instructions, the reference facts and the **whole conversation so far**. A short WhatsApp chat can easily mean a few thousand input tokens.\n\nPrices are quoted **per million tokens** and change often, so always note the date you checked them."
+  },
+  {
+   "type": "number",
+   "prompt": "Farah asks: *\"What does Saathi cost us a month?\"* Use these figures:\n\n- **40** chats a day, **30** days\n- Each chat: **3,000** input tokens and **500** output tokens\n- Example prices from one provider's price list on 30 Dec 2026: **$2** per million input tokens, **$10** per million output tokens\n\nWhat is the monthly model cost, in dollars?",
+   "answer": 13.2,
+   "unit": "$ a month",
+   "tolerance": 0.05,
+   "hint": "Chats a month = 40 × 30. Then input tokens × $2 per million, plus output tokens × $10 per million.",
+   "explain": "40 × 30 = **1,200 chats**.\n\nInput: 1,200 × 3,000 = 36,00,000 tokens = 3.6 million × $2 = **$7.20**.\n\nOutput: 1,200 × 500 = 6,00,000 tokens = 0.6 million × $10 = **$6.00**.\n\nTotal **$13.20 a month**. At an assumed ₹90 to the dollar, that is about ₹1,190, close to the price of one periodic service bill at Dwarka. The model is rarely the big cost; building, testing and running the system around it is."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh Malik, Dwarka's service manager, asks you: *\"So does this thing understand bikes or not?\"* Answer him in two plain sentences.",
+   "answer": "One good answer:\n\n> \"It doesn't understand bikes the way you do. It has read so much text that it can write very convincing answers about them, but it is predicting likely words, not checking facts, so anything that matters, like prices, slots or whether a bike is safe, has to come from our own records or from you.\"\n\nCheck yours: did you avoid jargon, say what it does (predicts text), and say what must come from real sources?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-1-c1",
+   "type": "mcq",
+   "prompt": "Each time a language model adds to its reply, what is it doing?",
+   "options": [
+    "Predicting a likely next token and adding it",
+    "Looking the answer up in a database",
+    "Copying a stored answer",
+    "Checking the facts, then writing"
+   ],
+   "answer": 0,
+   "explain": "Score the possible next tokens, pick one, add it, repeat."
+  },
+  {
+   "id": "llm-1-c2",
+   "type": "mcq",
+   "prompt": "In English, about how many words is 1,000 tokens?",
+   "options": [
+    "About 750",
+    "About 1,000",
+    "About 250",
+    "About 4,000"
+   ],
+   "answer": 0,
+   "explain": "Rule of thumb: 1 token ≈ ¾ of an English word. Other languages differ."
+  },
+  {
+   "id": "llm-1-c3",
+   "type": "number",
+   "prompt": "A month of chats uses **10,00,000** input tokens at **$2** per million and **2,00,000** output tokens at **$10** per million. Total cost in dollars?",
+   "answer": 4,
+   "unit": "$",
+   "tolerance": 0.01,
+   "explain": "1 million × $2 = $2, plus 0.2 million × $10 = $2. Total **$4**."
+  },
+  {
+   "id": "llm-1-c4",
+   "type": "mcq",
+   "prompt": "Why should a chatbot budget measure real Hindi and Hinglish messages?",
+   "options": [
+    "Indic text usually takes more tokens, and counts depend on the tokenizer",
+    "Hindi messages are always shorter",
+    "Providers charge extra per language",
+    "Only English is billed per token"
+   ],
+   "answer": 0,
+   "explain": "Same meaning, different token count. Measure on the model you will use."
+  }
+ ],
+ "study": {
+  "intro": "Every AI business analyst gets asked some version of Rakesh's question: what is this thing actually doing? If you can answer it plainly, you can explain its limits, estimate its cost and spot where it needs real data. Saathi, the WhatsApp assistant Pit Stop Dwarka is planning, runs through the whole AI track, and this is where it starts.",
+  "mistakes": "- **Treating fluent as true.** A confident, specific answer is what likely text looks like, right or wrong.\n- **1 token = 1 word.** In English it is closer to ¾ of a word; in Hindi it can be several tokens per word.\n- **Budgeting from English examples only.** Indic and mixed-language messages usually cost more.\n- **Forgetting the resent context.** Input tokens include the instructions and the whole conversation each turn, not just the latest message.\n- **Quoting prices as permanent.** Prices change; write down the date you checked.",
+  "terms": [
+   [
+    "Large language model (LLM)",
+    "A model trained on very large amounts of text to predict the next token."
+   ],
+   [
+    "Token",
+    "The unit a model reads and writes: a short word, part of a word, or punctuation."
+   ],
+   [
+    "Tokenizer",
+    "The rule set that splits text into tokens. Different models use different tokenizers."
+   ],
+   [
+    "Input tokens",
+    "Everything sent to the model: instructions, reference facts, the conversation so far."
+   ],
+   [
+    "Output tokens",
+    "What the model writes back. Usually priced higher than input."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Transformers, the tech behind LLMs (Deep Learning, chapter 5)",
+    "by": "3Blue1Brown, Grant Sanderson",
+    "url": "https://www.3blue1brown.com/lessons/gpt",
+    "use": "The opening sections on predicting the next token, and what a token is."
+   },
+   {
+    "title": "Understanding and counting tokens",
+    "by": "OpenAI Help Center",
+    "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+    "use": "The rules of thumb for English, and the note that other languages differ."
+   },
+   {
+    "title": "Hello GPT-4o (13 May 2024), language tokenization table",
+    "by": "OpenAI",
+    "url": "https://openai.com/index/hello-gpt-4o/",
+    "use": "The language tokenization table: Hindi, Gujarati and Telugu token counts against English."
+   },
+   {
+    "title": "Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023)",
+    "by": "Petrov, La Malfa, Torr and Bibi, University of Oxford",
+    "url": "https://arxiv.org/abs/2305.15425",
+    "use": "The abstract: the same text can take up to 15 times more tokens in some languages."
+   },
+   {
+    "title": "Pricing",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "use": "How per-million-token input and output prices are listed. Prices change; note the date."
+   }
+  ]
+ }
+}

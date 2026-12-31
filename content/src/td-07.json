@@ -1,0 +1,57 @@
+{
+ "id": "td-07",
+ "title": "Saathi in front of the leadership team",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Briefing leaders on an AI feature\nMeera has asked you to present Saathi to Pit Stop's leadership team with her. Leaders need to own the decision, so give them:\n1. **The problem:** customers waiting until 9:30 the next morning.\n2. **What Saathi does, and what it doesn't:** facts from ServiceDesk and the price list, the model for understanding messages, a person for anything risky.\n3. **The full cost:** the model, and the people and upkeep around it.\n4. **The evidence and the limits:** measured results with their uncertainty.\n5. **How it is watched, and who owns it:** checks, the switch, the owner.\n6. **The decision you want.**\n\nInterviewers ask for the same story: *\"How did you decide which approach to use, and how did you explain the risks?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "A leader asks: *\"Why not just train our own model on all our data, so it knows everything?\"* Answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"Our prices and services change about 38 times a year, and research and Google's own guidance both point the same way: models pick up new facts poorly from training, and we couldn't show which price row an answer came from. So facts stay in a lookup we can update in minutes and check, and the model only reads messages and writes around those facts. If tone ever needs it, we'd test fine-tuning against our golden set first.\"\n\nCheck yours: facts change, training is poor at facts, traceability, and when fine-tuning would be considered."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present Saathi to the leadership team out loud, covering **the problem, what it does and doesn't do, the full cost, the evidence, how it is watched and the decision you want**.",
+   "seconds": 120,
+   "rubric": [
+    "Opened with the customer problem, not the technology",
+    "Said what code, the model and people each handle",
+    "Gave the full monthly cost, not just the model bill",
+    "Gave measured results, with a limit stated honestly",
+    "Named the checks, the off switch and the owner",
+    "Ended with a clear decision request"
+   ],
+   "model": "\"About a third of Dwarka's WhatsApp messages arrive after 7 PM, and today those customers wait until 9:30 the next morning. Saathi answers them that night.\n\nIt works in three parts. Job status, bookings and prices come straight from ServiceDesk and the price list, so the facts are exact; that covers most messages. The AI model reads messages like 'bhaiya 4471 kab tak' and works out what is being asked. Safety questions, refunds and complaints always go to Kavya or Rakesh.\n\nIt costs about ₹11,000 a month. Only about ₹1,200 of that is the AI model; the rest is people checking its work and keeping it current.\n\nIn testing it gave no wrong prices in 300 questions and passed every safety message to a person. It is not guaranteed to be right, so a code check holds any price that doesn't match, and we review real chats every week.\n\nMeera owns it, and Rakesh or Kavya can switch it off in one step.\n\nWe're asking for approval to start with half of Dwarka's after-hours customers for two weeks.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Farah: *\"₹11,000 a month is a lot more than ₹1,200. Why should we pay for all that checking?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Agreed the cost is real, without defending the model bill alone",
+    "Linked the checking to what it prevents (wrong prices, safety misses, complaints)",
+    "Compared it with something concrete, such as a night shift or lost customers",
+    "Said which checks could shrink once the evidence builds",
+    "Offered to track cost per resolved chat",
+    "No jargon"
+   ],
+   "model": "\"You're right that the checking is most of the cost, and I'd rather show you that now than after launch. It's what stops a wrong price or a missed brake complaint reaching a customer, which Rakesh tells us ends up as an angry customer at his counter. It is still far less than a night shift. As the weekly samples stay clean, we can review fewer chats, so the people cost should fall. I'll report the cost per resolved chat every month, so you can see whether it's paying its way.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Artificial Intelligence Playbook for the UK Government (Feb 2025)",
+   "by": "UK Government Digital Service",
+   "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+   "use": "Accuracy not guaranteed, human validation of high-risk decisions, and the senior responsible owner."
+  },
+  {
+   "title": "How to find the right business use cases for generative AI (Jun 2025)",
+   "by": "Beth Stackpole, MIT Sloan Ideas Made to Matter",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/how-to-find-right-business-use-cases-generative-ai",
+   "use": "The less-obvious costs of bringing AI to the required correctness and catching its errors."
+  }
+ ]
+}

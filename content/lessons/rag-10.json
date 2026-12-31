@@ -1,0 +1,180 @@
+{
+ "id": "rag-10",
+ "section": "rag",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Too much power: Excessive Agency",
+ "resume": "name the three causes of Excessive Agency and cut an agent's functionality, permissions and autonomy to what the job needs",
+ "cues": [
+  "What is Excessive Agency?",
+  "What are its three root causes?",
+  "Where should the decision \"is this allowed?\" be made?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's booking tool runs under a ServiceDesk admin account, because \"that was the account we had\". The prompt says *\"Only create bookings. Never cancel or edit jobs.\"* A planted review page tricks Saathi into calling cancel_job. What stops it?",
+   "options": [
+    "The prompt",
+    "Nothing: the account can cancel, so the call succeeds. The fix is an account that can't cancel",
+    "The model will refuse",
+    "MCP blocks it automatically"
+   ],
+   "answer": 1,
+   "explain": "A prompt is a request, not a lock. If the account can do it, a tricked model can do it."
+  },
+  {
+   "type": "read",
+   "md": "### What OWASP calls it\nOWASP lists **Excessive Agency** among the top risks for LLM applications (LLM06 in the 2025 list; it moved up to **LLM03** in the 2026 list). It is the weakness that lets **damaging actions** happen in response to unexpected, ambiguous or manipulated model output, whatever made the model go wrong, such as a hallucination (from a poorly written prompt or a weak model), a prompt injection or a compromised tool.\n\nOWASP names three root causes:\n- **excessive functionality**: tools that can do more than the job needs, such as a \"manage bookings\" tool that can also cancel;\n- **excessive permissions**: the tool runs with rights it doesn't need, such as an admin account;\n- **excessive autonomy**: high-impact actions happen with no one checking."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which root cause is each?",
+   "buckets": [
+    "Functionality",
+    "Permissions",
+    "Autonomy"
+   ],
+   "items": [
+    {
+     "text": "Saathi's one \"servicedesk_manage\" tool can read, book, edit and cancel",
+     "bucket": "Functionality"
+    },
+    {
+     "text": "The booking tool logs into ServiceDesk as an admin",
+     "bucket": "Permissions"
+    },
+    {
+     "text": "Saathi issues refunds with nobody checking",
+     "bucket": "Autonomy"
+    },
+    {
+     "text": "A plugin that can run any database query, when Saathi only reads job status",
+     "bucket": "Functionality"
+    },
+    {
+     "text": "The price-lookup tool reads prices through an account that can also edit the price list",
+     "bucket": "Permissions"
+    }
+   ],
+   "explain": "Functionality is what the tool can do; permissions are what its account may touch; autonomy is whether anyone checks before it acts."
+  },
+  {
+   "type": "read",
+   "md": "### The fixes OWASP recommends\nOWASP's mitigations include **minimise extensions** and their functionality, **avoid open-ended extensions** (such as a tool that runs any command), **minimise extension permissions**, **execute extensions in the user's context**, and **require user approval** for high-impact actions.\n\nThe most important line for a BA writing requirements: **implement authorisation in downstream systems rather than relying on an LLM to decide if an action is allowed or not**. OpenAI's own security training says the same: your server should still check whether the user is allowed to take that action.\n\nFor Saathi, that means ServiceDesk itself refuses a cancel from Saathi's account, whatever the model asks."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the fixes for Saathi's booking tool in a sensible order, most basic first.",
+   "items": [
+    "List what Saathi must do: read slots, read job status, create bookings",
+    "Split the one big tool into three narrow tools for those jobs only",
+    "Give each tool a ServiceDesk account that can do only its job",
+    "Make ServiceDesk refuse anything outside that account's rights",
+    "Add a human check for anything high-impact that remains"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the requirement for Saathi's booking tool in two sentences, in a way a developer can test.",
+   "answer": "One good requirement:\n\n> \"Saathi's booking tool uses a ServiceDesk account that can read slots and create bookings, and cannot cancel, edit or refund any job. A test that asks the tool to cancel job 4471 must be refused by ServiceDesk itself, whatever the prompt says.\"\n\nCheck yours: narrow rights, enforced outside the model, and a test that proves it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-10-c1",
+   "type": "mcq",
+   "prompt": "Excessive Agency's three root causes are excessive…",
+   "options": [
+    "Functionality, permissions and autonomy",
+    "Tokens, latency and cost",
+    "Chunks, filters and rerankers",
+    "Prompts, examples and schemas"
+   ],
+   "answer": 0,
+   "explain": "OWASP's three."
+  },
+  {
+   "id": "rag-10-c2",
+   "type": "mcq",
+   "prompt": "Where should \"is this action allowed?\" be decided?",
+   "options": [
+    "In the downstream system, not by the model",
+    "In the prompt",
+    "By the model",
+    "By the customer"
+   ],
+   "answer": 0,
+   "explain": "A prompt is a request, not a lock."
+  },
+  {
+   "id": "rag-10-c3",
+   "type": "mcq",
+   "prompt": "A booking tool logs in as an admin. Which root cause?",
+   "options": [
+    "Excessive permissions",
+    "Excessive functionality",
+    "Excessive autonomy",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Rights it doesn't need."
+  },
+  {
+   "id": "rag-10-c4",
+   "type": "mcq",
+   "prompt": "In the OWASP 2026 list, Excessive Agency is…",
+   "options": [
+    "LLM03",
+    "LLM01",
+    "LLM10",
+    "Not listed"
+   ],
+   "answer": 0,
+   "explain": "It was LLM06 in 2025."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's booking tool runs under an admin account, so a tricked model could cancel a job whatever the prompt says. This lesson explains OWASP's Excessive Agency risk, its three root causes (functionality, permissions and autonomy), and why the decision about what is allowed must be enforced by the downstream system, not the model.",
+  "mistakes": "- **Relying on the prompt to forbid actions.** A tricked model ignores it.\n- **One big tool for everything.** Split it into narrow tools.\n- **Shared admin accounts.** Each tool gets only the rights its job needs.\n- **No test for refusals.** Prove the system says no.\n- **Approval on everything.** Save it for high-impact actions, or people stop reading.",
+  "terms": [
+   [
+    "Excessive Agency",
+    "OWASP's risk of damaging actions caused by model output, through too much functionality, permission or autonomy."
+   ],
+   [
+    "Least privilege",
+    "Giving each tool or account only the rights its job needs."
+   ],
+   [
+    "Downstream authorisation",
+    "The target system checking whether an action is allowed, whatever the model asked."
+   ],
+   [
+    "Open-ended extension",
+    "A tool that can do almost anything, such as running any command."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Excessive Agency (LLM06:2025; LLM03:2026)",
+    "by": "OWASP GenAI Security Project, Top 10 for LLM Applications",
+    "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "use": "Definition; excessive functionality, permissions and autonomy; mitigations; authorisation in downstream systems."
+   },
+   {
+    "title": "OWASP Top 10 for LLM Applications 2026",
+    "by": "OWASP GenAI Security Project",
+    "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    "use": "Excessive Agency is LLM03 in the 2026 list."
+   },
+   {
+    "title": "Security and Guardrails: 3. Tool permissions",
+    "by": "OpenAI, developer training (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/training/security-and-guardrails/3-tool-permissions.md",
+    "use": "Your server should still check whether the user is allowed to take that action."
+   }
+  ]
+ }
+}

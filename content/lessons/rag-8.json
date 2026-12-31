@@ -1,0 +1,183 @@
+{
+ "id": "rag-8",
+ "section": "rag",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Workflow or agent",
+ "resume": "tell a workflow from an agent, choose the simplest design that works, and set stopping conditions for loops",
+ "cues": [
+  "What is the difference between a workflow and an agent?",
+  "When is an agent worth its cost?",
+  "Why does an agent need stopping conditions?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun: *\"Let's make Saathi a fully autonomous agent. Give it all the tools and let it decide what to do for every message.\"* Most of Saathi's jobs follow the same few steps every time. What do you say?",
+   "options": [
+    "Yes, agents are always better",
+    "Start with the fixed workflow we have; add agent-style freedom only for a job where fixed steps measurably fall short",
+    "No, AI should never use tools",
+    "Yes, but only for prices"
+   ],
+   "answer": 1,
+   "explain": "Freedom costs time, money and predictability. Spend it only where fixed steps don't work."
+  },
+  {
+   "type": "read",
+   "md": "### Two kinds of system\nAnthropic's \"Building effective agents\" (2024) draws the line:\n- **Workflows** are systems where models and tools are orchestrated through **predefined code paths**. Saathi's booking chain from prompt-8 is a workflow.\n- **Agents** are systems where the model **dynamically directs its own process** and tool use: it decides the next step from what happened in the last one.\n\nIts advice: find the **simplest solution possible**, and add multi-step agentic systems **only when simpler solutions fall short**. Agentic systems often **trade latency and cost for better task performance**, and their autonomy brings higher costs and the potential for **compounding errors**.\n\nThe post itself now notes that much of the tooling it describes has changed since 2024; the design advice still holds."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Fixed workflow, or does it need an agent?",
+   "buckets": [
+    "Fixed workflow",
+    "Agent may be worth testing"
+   ],
+   "items": [
+    {
+     "text": "Answer \"is job 4471 ready?\"",
+     "bucket": "Fixed workflow"
+    },
+    {
+     "text": "Book a periodic service on a chosen date",
+     "bucket": "Fixed workflow"
+    },
+    {
+     "text": "Plan a fleet customer's visit: 6 delivery bikes, different jobs, spread across the week around their shifts and the courtesy bike",
+     "bucket": "Agent may be worth testing"
+    },
+    {
+     "text": "Quote a price from the price list",
+     "bucket": "Fixed workflow"
+    },
+    {
+     "text": "Investigate why one customer's three bookings keep clashing, across several systems",
+     "bucket": "Agent may be worth testing"
+    }
+   ],
+   "explain": "If you can write the steps down in advance, write them down. An agent earns its place when the steps depend on what each one finds."
+  },
+  {
+   "type": "read",
+   "md": "### If you do build an agent\nThe same post sets out what an agent needs:\n- **ground truth from the environment at each step**: real tool results, not the model's guesses;\n- the chance to **pause for human feedback** at **checkpoints**, or when it hits a blocker;\n- **stopping conditions**, such as a maximum number of steps, to keep control;\n- extensive testing in **sandboxed environments**, with guardrails.\n\nAnd a cost to plan for. Anthropic reported in 2025 that in its own research work, agents typically used **about 4 times** the tokens of a chat, and multi-agent systems **about 15 times**. Those are its observations, not constants, but the direction is reliable: every step is another model call."
+  },
+  {
+   "type": "number",
+   "prompt": "A Saathi chat costs about **₹1** in tokens, and Dwarka has **1,200** chats a month. If an agent design used about **4 times** the tokens per chat, what would the monthly token cost be, in rupees?",
+   "answer": 4800,
+   "unit": "rupees a month",
+   "tolerance": 0,
+   "hint": "1,200 × ₹1 × 4.",
+   "explain": "**₹4,800** instead of ₹1,200, before any extra review time, and with replies that take longer. Worth it for a hard job that needs it; wasteful for \"is my bike ready?\"."
+  },
+  {
+   "type": "mcq",
+   "prompt": "You test an agent for the fleet-planning job. Which stopping condition matters most?",
+   "options": [
+    "None; let it run until it is happy",
+    "A maximum number of steps, and a hand-off to Kavya if it hasn't produced a valid plan by then",
+    "Stop when the customer stops replying",
+    "Stop after the first tool call"
+   ],
+   "answer": 1,
+   "explain": "Without a limit, a confused agent can loop, costing money and time. A cap plus a human fallback keeps it under control."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Reply to Arjun's \"make it fully autonomous\" in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Almost everything Saathi does follows the same steps every time, so a fixed workflow is faster, cheaper and easier to test, and we can see exactly where it fails. An agent could cost about four times as much per chat and make errors that build on each other. Let's keep the workflow, and test an agent only for the fleet-planning job, with a step limit and a hand-off to Kavya.\"\n\nCheck yours: simplest first, the cost, and a bounded place to try it."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-8-c1",
+   "type": "mcq",
+   "prompt": "A workflow is…",
+   "options": [
+    "Models and tools orchestrated through predefined code paths",
+    "A model directing its own steps",
+    "A single prompt",
+    "A training run"
+   ],
+   "answer": 0,
+   "explain": "Agents direct their own process."
+  },
+  {
+   "id": "rag-8-c2",
+   "type": "mcq",
+   "prompt": "Anthropic's advice on agents is to…",
+   "options": [
+    "Use the simplest solution, and add agentic systems only when simpler ones fall short",
+    "Always start with an agent",
+    "Never use tools",
+    "Use as many agents as possible"
+   ],
+   "answer": 0,
+   "explain": "They often trade latency and cost for better task performance."
+  },
+  {
+   "id": "rag-8-c3",
+   "type": "number",
+   "prompt": "1,000 chats at ₹1 each, with an agent using 4× the tokens. Monthly rupees?",
+   "answer": 4000,
+   "unit": "rupees a month",
+   "tolerance": 0,
+   "explain": "1,000 × 1 × 4 = **₹4,000**."
+  },
+  {
+   "id": "rag-8-c4",
+   "type": "mcq",
+   "prompt": "Why give an agent a maximum number of steps?",
+   "options": [
+    "To keep control and stop costly loops",
+    "To make it smarter",
+    "Because tools require it",
+    "To save on training"
+   ],
+   "answer": 0,
+   "explain": "Plus a human fallback."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants Saathi to become a fully autonomous agent with every tool. This lesson separates workflows (fixed code paths) from agents (the model directs its own steps), explains why the simplest design that works should win, what an agent costs in tokens and time, and the checkpoints and stopping conditions an agent needs.",
+  "mistakes": "- **Building an agent for fixed steps.** A workflow is faster and easier to test.\n- **No stopping condition.** Loops cost money and time.\n- **Ignoring compounding errors.** Each step builds on the last.\n- **Testing on live customers first.** Use a sandbox.\n- **Quoting 4× as a law.** It is one company's observation.",
+  "terms": [
+   [
+    "Workflow",
+    "Models and tools run through predefined code paths."
+   ],
+   [
+    "Agent",
+    "A system where the model directs its own process and tool use."
+   ],
+   [
+    "Stopping condition",
+    "A rule that ends an agent's loop, such as a step limit."
+   ],
+   [
+    "Checkpoint",
+    "A point where an agent pauses for human input."
+   ],
+   [
+    "Compounding error",
+    "A mistake early in a chain that later steps build on."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Building effective agents (Dec 2024)",
+    "by": "Erik S. and Barry Zhang, Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "use": "Workflows versus agents; simplest solution; latency and cost; ground truth, checkpoints, stopping conditions, sandbox testing."
+   },
+   {
+    "title": "How we built our multi-agent research system (Jun 2025)",
+    "by": "Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "use": "Agents about 4× and multi-agent systems about 15× the tokens of chat, in Anthropic's research work."
+   }
+  ]
+ }
+}

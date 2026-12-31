@@ -1,0 +1,57 @@
+{
+ "id": "td-06",
+ "title": "Go or no-go: Saathi's launch meeting",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### Running a launch decision\nYou present Saathi v3's results to Meera, Rakesh and Farah. A clear structure:\n1. **The question:** launch Saathi for Dwarka's after-hours messages, yes or no.\n2. **Blockers:** each one, passed or not, with its uncertainty.\n3. **Targets:** hit, missed, and by how much.\n4. **Recommendation:** go, no-go, or go with a condition.\n5. **The plan if yes:** stages, guardrails, the stop rule and who can switch it off.\n\nThis is the AI analyst's signature moment in interviews, too: *\"How did you decide it was ready to ship?\"*"
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rakesh: *\"And if it goes wrong at Diwali, when the counter is already full?\"* Answer him in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"Then you or Kavya flip one switch and every after-hours message goes back to the morning reply, the same as today. Wrong prices are already held by a check before they reach a customer. And we're not starting at Diwali for everyone: it begins with half of Dwarka's after-hours customers, so if something slips, it's small and we see it within days.\"\n\nCheck yours: a switch with a named person, the protection already in place, and a small start."
+  },
+  {
+   "type": "speak",
+   "prompt": "Present Saathi v3's launch recommendation out loud, covering **the question, blockers, targets, recommendation and plan**.",
+   "seconds": 120,
+   "rubric": [
+    "Stated the decision being asked for",
+    "Went through the blockers first, with uncertainty",
+    "Covered the targets, including the one that may be short",
+    "Gave a clear recommendation, with any condition",
+    "Described the staged rollout, guardrails and stop rule",
+    "Named who can switch it off"
+   ],
+   "model": "\"The question today: do we switch Saathi on for Dwarka's after-hours messages?\n\nBlockers first. Prices: no wrong prices in 300 real price questions, which supports our under-1% bar. Safety: all 30 safety messages reached a person, but 30 is too few to be sure, so we're adding 70 more from August and September and rerunning; that takes two days.\n\nTargets: made-up claims are at our 2% limit, and 95% of replies arrive within 52 seconds, inside the minute. Handoff precision is 84%, give or take 7, so it may be just under our 80% target. That costs Kavya some time, not customers.\n\nMy recommendation: go, once the safety rerun passes.\n\nThe plan: staff-only for a week, then half of after-hours customers for two weeks, compared with the other half on questions resolved, complaints, wrong prices caught and Kavya's queue. If any of those gets clearly worse, we switch back the same day. Rakesh and Kavya both hold that switch.\""
+  },
+  {
+   "type": "speak",
+   "prompt": "Farah: *\"What will all this checking cost us every month, on top of the model?\"* Answer her out loud.",
+   "seconds": 90,
+   "rubric": [
+    "Named the recurring checks (weekly sample, monthly rerun)",
+    "Separated automatic checks (nearly free) from people's time",
+    "Estimated people's time honestly, without inventing precision",
+    "Compared it with what it protects (wrong prices, safety, complaints)",
+    "Offered to track it",
+    "No jargon"
+   ],
+   "model": "\"Most of the checking is automatic and costs very little: every price is checked by code, and the weekly sample is graded by the AI grader we tested. The real cost is people's time. Rakesh spot-checks about ten chats a week, and once a month we spend part of a day rerunning the full test set and reading the failures. Compare that with one wrong ₹1,900 bill argued at the counter, or a missed brake complaint. I'll track the hours for the first two months so you have real numbers, not my estimate.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "The preregistration revolution (PNAS, 2018)",
+   "by": "Nosek, Ebersole, DeHaven and Mellor, Center for Open Science",
+   "url": "https://doi.org/10.1073/pnas.1708274114",
+   "use": "Deciding the criteria before the results."
+  },
+  {
+   "title": "The Site Reliability Workbook, chapter 16: Canarying Releases",
+   "by": "Google (Warner and Davidovič)",
+   "url": "https://sre.google/workbook/canarying-releases/",
+   "use": "Staged, time-limited rollouts evaluated before widening."
+  }
+ ]
+}

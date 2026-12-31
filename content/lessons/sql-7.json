@@ -1,0 +1,200 @@
+{
+ "id": "sql-7",
+ "section": "sql",
+ "gear": 3,
+ "minutes": 13,
+ "title": "CTEs for readable queries",
+ "resume": "name each step of a query with WITH, chain two CTEs, and build conversion rate by source per dealer",
+ "cues": [
+  "How long does a CTE exist?",
+  "Can a second CTE read from the first one?",
+  "Why clean the source labels before grouping by dealer and source?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya wants the months where revenue beat the **average month**. You need monthly revenue twice: once to list it and once to average it. What is the tidiest way?",
+   "options": [
+    "Paste the same GROUP BY subquery into the query twice",
+    "Write the monthly revenue query once, give it a name with WITH, and use that name twice",
+    "Copy the results into a spreadsheet and average them there",
+    "Add LIMIT 12 to the sales query"
+   ],
+   "answer": 1,
+   "explain": "A named step is written once and read twice. That is what WITH gives you, and it is the subject of this lesson."
+  },
+  {
+   "type": "read",
+   "md": "### WITH gives a step a name\n```\nWITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue\nFROM monthly\nWHERE revenue > (SELECT AVG(revenue) FROM monthly);\n```\n- `monthly` is a **common table expression** (CTE). The SQLite docs say CTEs \"act like temporary views that exist only for the duration of a single SQL statement\".\n- After the brackets close, the main query uses `monthly` like a table, here twice.\n- `strftime('%Y-%m', sale_date)` turns `2026-10-14` into `2026-10`, so sales group by month."
+  },
+  {
+   "type": "sql",
+   "prompt": "Finish the query: show **month** and **revenue** for the months whose revenue is **above the average monthly revenue**.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT ",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue FROM monthly WHERE revenue > (SELECT AVG(revenue) FROM monthly);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "FROM monthly, then WHERE revenue > (SELECT AVG(revenue) FROM monthly).",
+   "explain": "Three months: October (₹2,51,35,000), November (₹2,30,54,000) and December (₹1,74,57,000). The average month is about ₹1,69,97,333."
+  },
+  {
+   "type": "sql",
+   "prompt": "Put revenue per dealer in a CTE called **dealer_rev** (dealer_id, and revenue as the SUM of price_paid). Then join it to **dealers** and show **name** and **revenue** for the **top 3**, biggest first.",
+   "starter": "WITH dealer_rev AS (\n  SELECT dealer_id, SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY dealer_id\n)\nSELECT ",
+   "solution": "WITH dealer_rev AS (SELECT dealer_id, SUM(price_paid) AS revenue FROM sales GROUP BY dealer_id) SELECT d.name, r.revenue FROM dealer_rev AS r JOIN dealers AS d ON d.dealer_id = r.dealer_id ORDER BY r.revenue DESC LIMIT 3;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "JOIN dealers ON dealers.dealer_id = dealer_rev.dealer_id, then ORDER BY revenue DESC LIMIT 3.",
+   "explain": "Pit Stop Chennai (₹2,31,76,000), Ahmedabad (₹2,28,03,500) and Lucknow (₹2,25,73,500). The CTE does the grouping; the main query only joins and sorts."
+  },
+  {
+   "type": "read",
+   "md": "### Chain two CTEs\nOne `WITH`, then CTEs separated by **commas**. A later CTE can read an earlier one. The PostgreSQL docs put the point plainly: \"The basic value of SELECT in WITH is to break down complicated queries into simpler parts.\"\n```\nWITH clean AS (\n  SELECT dealer_id, LOWER(TRIM(source)) AS source, converted\n  FROM leads\n),\nrates AS (\n  SELECT dealer_id, source, COUNT(*) AS leads,\n         ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct\n  FROM clean\n  GROUP BY dealer_id, source\n)\nSELECT dealer_id, source, leads, conv_pct FROM rates;\n```\n`clean` fixes the \"Whatsapp\"/\"whatsapp\" split once; `rates` never sees the messy labels. There is no comma before the final SELECT."
+  },
+  {
+   "type": "number",
+   "prompt": "Pit Stop has **12** dealers and **4** clean lead sources, and every dealer has leads from every source. How many rows should **rates** return?",
+   "answer": 48,
+   "unit": "rows",
+   "tolerance": 0,
+   "hint": "One row per dealer and source.",
+   "explain": "**48 rows**, 12 × 4. Predicting the row count is a quick check. Group the raw `source` column instead and you get **57**: nine dealers also have a few leads labelled \"Whatsapp\" with a capital W."
+  },
+  {
+   "type": "sql",
+   "prompt": "Write the two-CTE query: show **dealer_id**, **source** (cleaned with LOWER and TRIM), **leads** and **conv_pct** (the percentage of leads converted, on a 0 to 100 scale, rounded to 1 decimal) for every dealer and source.",
+   "starter": "WITH clean AS (\n  SELECT dealer_id, LOWER(TRIM(source)) AS source, converted\n  FROM leads\n),\nrates AS (\n  \n)\nSELECT dealer_id, source, leads, conv_pct FROM rates;",
+   "solution": "WITH clean AS (SELECT dealer_id, LOWER(TRIM(source)) AS source, converted FROM leads), rates AS (SELECT dealer_id, source, COUNT(*) AS leads, ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct FROM clean GROUP BY dealer_id, source) SELECT dealer_id, source, leads, conv_pct FROM rates;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Inside rates: SELECT dealer_id, source, COUNT(*) AS leads, ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct FROM clean GROUP BY dealer_id, source.",
+   "explain": "48 rows. The best single figure is Pit Stop Dwarka's referrals: 57.4% of 61 leads converted."
+  },
+  {
+   "type": "sql",
+   "prompt": "Keep both CTEs and change the final SELECT: join **rates** to **dealers** and show **name** and **conv_pct** for dealers whose **website** leads convert **below 10%**.",
+   "starter": "WITH clean AS (\n  SELECT dealer_id, LOWER(TRIM(source)) AS source, converted\n  FROM leads\n),\nrates AS (\n  SELECT dealer_id, source, COUNT(*) AS leads,\n         ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct\n  FROM clean\n  GROUP BY dealer_id, source\n)\nSELECT ",
+   "solution": "WITH clean AS (SELECT dealer_id, LOWER(TRIM(source)) AS source, converted FROM leads), rates AS (SELECT dealer_id, source, COUNT(*) AS leads, ROUND(100.0 * SUM(converted) / COUNT(*), 1) AS conv_pct FROM clean GROUP BY dealer_id, source) SELECT d.name, r.conv_pct FROM rates AS r JOIN dealers AS d ON d.dealer_id = r.dealer_id WHERE r.source = 'website' AND r.conv_pct < 10;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "FROM rates JOIN dealers ON the dealer_id, WHERE source = 'website' AND conv_pct < 10.",
+   "explain": "Two dealers: Pit Stop Andheri (9.0%) and Pit Stop Chennai (9.4%). Chennai has the highest revenue in the group, yet its website leads convert at 9.4%, the second-lowest rate."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the parts of a two-CTE query in the order you write them.",
+   "items": [
+    "WITH clean AS (the tidied leads)",
+    "A comma, then rates AS (rates that read from clean)",
+    "The main SELECT, which reads rates and joins dealers",
+    "ORDER BY, last of all"
+   ],
+   "explain": "One WITH at the top, commas between CTEs, then the main query. Each CTE can use the ones above it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An Uber business analyst candidate reports being asked: *\"What is the difference between a CTE and a subquery?\"* Answer in two or three sentences.",
+   "answer": "One strong answer:\n\n> \"A CTE is a subquery written up front with a name, using WITH, and it lasts only for that one statement. It lets me read the logic top to bottom, use the same step more than once, as I did with monthly revenue, and chain steps like clean, then rates. For a one-off filter such as `WHERE revenue > (SELECT AVG(revenue) ...)`, a plain subquery is fine.\"\n\nCheck yours: named and up front, one statement only, reuse and chaining, and when a subquery is enough."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-7-c1",
+   "type": "mcq",
+   "prompt": "An ordinary CTE exists for…",
+   "options": [
+    "Only the single statement it belongs to",
+    "The whole session",
+    "Until you drop it",
+    "Forever, like a table"
+   ],
+   "answer": 0,
+   "explain": "SQLite: \"only for the duration of a single SQL statement\"."
+  },
+  {
+   "id": "sql-7-c2",
+   "type": "mcq",
+   "prompt": "Two CTEs in one query are separated by…",
+   "options": [
+    "A comma, under one WITH",
+    "A second WITH keyword",
+    "A semicolon",
+    "UNION ALL"
+   ],
+   "answer": 0,
+   "explain": "WITH a AS (…), b AS (…) SELECT …"
+  },
+  {
+   "id": "sql-7-c3",
+   "type": "mcq",
+   "prompt": "Can a later CTE read from an earlier one in the same WITH?",
+   "options": [
+    "Yes",
+    "No",
+    "Only in PostgreSQL",
+    "Only with RECURSIVE"
+   ],
+   "answer": 0,
+   "explain": "rates reads clean; that is chaining."
+  },
+  {
+   "id": "sql-7-c4",
+   "type": "number",
+   "prompt": "12 dealers, 4 clean sources, every dealer has every source. How many rows does a per-dealer, per-source CTE return?",
+   "answer": 48,
+   "unit": "rows",
+   "tolerance": 0,
+   "explain": "12 × 4. The raw labels give 57."
+  }
+ ],
+ "study": {
+  "intro": "Kavya needs monthly revenue twice in one question, and conversion by source for every dealer. This lesson covers WITH: naming a step once and using it twice, joining a CTE to dealers, and chaining two CTEs so the WhatsApp label split is cleaned before rates are grouped by dealer and source, with a row-count check.",
+  "mistakes": "- **A comma before the main SELECT.** Commas go only between CTEs.\n- **Writing WITH twice.** One WITH, then a list of CTEs.\n- **Grouping raw labels.** Clean `source` in the first CTE, or you get 57 rows, not 48.\n- **Using a CTE in the next statement.** It lasts only for the statement it belongs to.\n- **Not checking the row count.** Predict it first: dealers × sources.",
+  "terms": [
+   [
+    "CTE (common table expression)",
+    "A named query in a WITH clause, used like a table by the rest of the statement."
+   ],
+   [
+    "WITH",
+    "The keyword that starts one or more CTEs."
+   ],
+   [
+    "Chained CTEs",
+    "CTEs where a later one reads from an earlier one."
+   ],
+   [
+    "Subquery",
+    "A query inside another query, in brackets."
+   ],
+   [
+    "strftime('%Y-%m', date)",
+    "Turns a date into year and month, for grouping by month."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The WITH Clause",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_with.html",
+    "use": "CTEs \"act like temporary views that exist only for the duration of a single SQL statement\"; ordinary CTEs factor out subqueries."
+   },
+   {
+    "title": "WITH Queries (Common Table Expressions), section 7.8",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/queries-with.html",
+    "use": "\"break down complicated queries into simpler parts\"; the example where a second CTE reads the first."
+   },
+   {
+    "title": "Date And Time Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_datefunc.html",
+    "use": "strftime() and the %Y and %m formats."
+   },
+   {
+    "title": "Uber Business Analyst interview experience (candidate report, secondary)",
+    "by": "Aced",
+    "url": "https://www.aced.io/experiences/uber-business-analyst-interview-1cc527",
+    "use": "A candidate's report of \"What is the difference between a CTE and a subquery?\" in a live SQL round."
+   }
+  ]
+ }
+}

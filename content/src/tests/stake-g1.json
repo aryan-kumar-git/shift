@@ -1,0 +1,101 @@
+{
+ "section": "stake",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "stake-1",
+   "type": "mcq",
+   "prompt": "Customers show Pooja Saathi's quotes at pick-up, but she has no say in its design. Is she a stakeholder?",
+   "options": [
+    "Yes: she is affected by the change",
+    "No: she cannot affect it",
+    "Only if she is senior",
+    "Only if she approves prices"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-1",
+   "type": "buckets",
+   "prompt": "Internal or external to Pit Stop Dwarka?",
+   "buckets": [
+    "Internal",
+    "External"
+   ],
+   "items": [
+    {
+     "text": "Imran and the mechanics",
+     "bucket": "Internal"
+    },
+    {
+     "text": "The parts supplier",
+     "bucket": "External"
+    },
+    {
+     "text": "Mr Sethi's delivery fleet",
+     "bucket": "External"
+    },
+    {
+     "text": "Pooja at the front desk",
+     "bucket": "Internal"
+    }
+   ]
+  },
+  {
+   "lesson": "stake-2",
+   "type": "mcq",
+   "prompt": "Mr Sethi could move 40 scooters elsewhere but rarely thinks about the chatbot. Where does he sit on the power/interest grid?",
+   "options": [
+    "Context setter: keep satisfied",
+    "Player: manage closely",
+    "Subject: keep informed",
+    "Crowd: monitor"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-2",
+   "type": "mcq",
+   "prompt": "Which date and source are correct for the power/interest grid?",
+   "options": [
+    "After Mendelow (1981) and Eden and Ackermann (1998)",
+    "Mendelow (1991) alone",
+    "BABOK v3 (2015)",
+    "Mitchell, Agle and Wood (1997)"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-2",
+   "type": "number",
+   "prompt": "A stakeholder has power and legitimacy but no urgent claim. How many of the three salience attributes do they hold?",
+   "answer": 2,
+   "unit": "attributes",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stake-3",
+   "type": "mcq",
+   "prompt": "Kavya is asked for her view before a price goes live. Her RACI role for that task is…",
+   "options": [
+    "Consulted",
+    "Informed",
+    "Accountable",
+    "Responsible"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stake-3",
+   "type": "mcq",
+   "prompt": "Why is one Accountable per task good practice?",
+   "options": [
+    "With two, each can assume the other approved",
+    "BABOK makes it a legal requirement",
+    "It means fewer people do the work",
+    "Accountable people cannot also be consulted"
+   ],
+   "answer": 0
+  }
+ ]
+}

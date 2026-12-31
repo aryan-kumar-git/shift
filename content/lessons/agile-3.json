@@ -1,0 +1,230 @@
+{
+ "id": "agile-3",
+ "section": "agile",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Where the BA fits",
+ "resume": "place the BA in a Scrum team, supporting the Product Owner without taking over the Product Owner's decisions",
+ "cues": [
+  "Does the Scrum Guide have a business analyst role?",
+  "How does a BA support the Product Owner?",
+  "What are the Agile Extension's three planning horizons?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Neha, new to the team: *\"Scrum has a Product Owner, a Scrum Master and Developers. So where does the BA go?\"* What does the 2020 Scrum Guide say?",
+   "options": [
+    "It defines a business analyst as a fourth accountability",
+    "It has no BA role; analysts who do the work are counted among the \"Developers\", and in practice a BA may also work alongside the Product Owner",
+    "It says BAs should not join Scrum teams",
+    "It makes the BA the Scrum Master"
+   ],
+   "answer": 1,
+   "explain": "There is no BA accountability in Scrum. That leaves two common places for a BA: in the team, or beside the Product Owner."
+  },
+  {
+   "type": "read",
+   "md": "### No BA role, but analysts are in scope\nThe 2020 Scrum Guide never mentions a business analyst. Its end note says:\n\n> \"As Scrum's use spreads, developers, researchers, analysts, scientists, and other specialists do the work. We use the word \"developers\" in Scrum not to exclude, but to simplify.\"\n\nSo a BA either sits in the team as one of the Developers, or works alongside the Product Owner. On Saathi, **you are the BA supporting Kavya**: you turn Meera's goals and riders' problems into backlog items Kavya can order and Arjun's team can build."
+  },
+  {
+   "type": "read",
+   "md": "### IIBA's view\nIIBA, the BA professional body, argues the case in a 2022 post on the Agile Alliance blog:\n- \"Successful product owners need business analysis skills.\"\n- \"Business analysts have a solid understanding of backlog management, the terminology, the process, and the planning.\"\n- \"35% of business analysts working in Agile environments are doing product ownership work\"\n\nRead these as **IIBA's view**. The 35% is IIBA's own survey figure, in a post IIBA wrote. It is useful, and it is advocacy."
+  },
+  {
+   "type": "buckets",
+   "prompt": "You are the BA supporting Kavya. Which of these do you prepare, and which does Kavya decide as Product Owner?",
+   "buckets": [
+    "BA prepares",
+    "Kavya decides"
+   ],
+   "items": [
+    {
+     "text": "Interview Mr Sethi about what the monthly fleet report must show",
+     "bucket": "BA prepares"
+    },
+    {
+     "text": "Draft acceptance criteria for booking reminders with Rakesh",
+     "bucket": "BA prepares"
+    },
+    {
+     "text": "Map how a booking moves from WhatsApp to the service floor",
+     "bucket": "BA prepares"
+    },
+    {
+     "text": "Whether Hindi replies come before online payment links",
+     "bucket": "Kavya decides"
+    },
+    {
+     "text": "Whether to ship status updates in English first and add Hindi later",
+     "bucket": "Kavya decides"
+    }
+   ],
+   "explain": "The BA brings evidence, detail and options. The Product Owner is accountable for value, so the trade-offs are Kavya's."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya is away for a week. Farhan asks you to decide whether payment links should jump ahead of Hindi replies. What do you do?",
+   "options": [
+    "Decide, because you know the backlog best",
+    "Set out the trade-off (value to riders, effort, risk) and get Kavya's decision, by phone if needed",
+    "Ask the Developers to vote",
+    "Freeze the backlog until she is back"
+   ],
+   "answer": 1,
+   "explain": "Supporting the Product Owner means making the decision easy and quick, not taking it."
+  },
+  {
+   "type": "read",
+   "md": "### The Agile Extension and its three horizons\nIIBA's guidance for agile BA work is the **Agile Extension to the BABOK Guide**, still version 2, \"Developed in collaboration with the Agile Alliance\". It plans at three horizons:\n- **Strategy**: \"Decisions that impact the entire organization\"\n- **Initiative**: \"Decisions that impact a particular initiative\"\n- **Delivery**: \"Decisions made regarding the delivery of the solution\"\n\nA BA moves between all three in a week: a question from Meera about the business, a quarter's plan for Saathi, and the detail of one story this Sprint."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which horizon does each Saathi decision belong to?",
+   "buckets": [
+    "Strategy",
+    "Initiative",
+    "Delivery"
+   ],
+   "items": [
+    {
+     "text": "Should Pit Stop answer customers through a chatbot at all, or hire another front-desk person?",
+     "bucket": "Strategy"
+    },
+    {
+     "text": "Which Saathi features come in the next three months",
+     "bucket": "Initiative"
+    },
+    {
+     "text": "The exact wording of the \"your bike is ready\" message this Sprint",
+     "bucket": "Delivery"
+    }
+   ],
+   "explain": "The whole business, one initiative, one piece of the solution."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A slide at a meetup says: *\"35% of BAs in agile already do product ownership, so every BA should be a Product Owner.\"* What is the best response?",
+   "options": [
+    "Accept it; the number settles it",
+    "Note that the figure is IIBA's own survey in an IIBA post, and that doing some product ownership work is not the same as being the Product Owner",
+    "Reject it because surveys are always wrong",
+    "Ask for the figure to be rounded"
+   ],
+   "answer": 1,
+   "explain": "Ask who measured it and what it measured. The figure supports \"BAs have relevant skills\", not \"BAs should replace Product Owners\"."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write two lines to introduce your role at Saathi's first Sprint Planning.",
+   "answer": "One good introduction:\n\n> \"I'm the BA supporting Kavya. I'll bring the detail on each backlog item, from riders, Rakesh and Mr Sethi, and draft acceptance criteria. Kavya decides the order; ask me when a story is unclear.\"\n\nCheck yours: what you bring, who decides, and when the team should come to you."
+  }
+ ],
+ "cards": [
+  {
+   "id": "agile-3-c1",
+   "type": "mcq",
+   "prompt": "The 2020 Scrum Guide's business analyst role is…",
+   "options": [
+    "Not defined; analysts who do the work count as Developers",
+    "A fourth accountability",
+    "Part of the Scrum Master accountability",
+    "Required in every team"
+   ],
+   "answer": 0,
+   "explain": "See the guide's end note."
+  },
+  {
+   "id": "agile-3-c2",
+   "type": "mcq",
+   "prompt": "IIBA's guide for agile business analysis is…",
+   "options": [
+    "The Agile Extension to the BABOK Guide",
+    "The Scrum Guide",
+    "The Kanban Guide",
+    "The Green Book"
+   ],
+   "answer": 0,
+   "explain": "Version 2, written with the Agile Alliance."
+  },
+  {
+   "id": "agile-3-c3",
+   "type": "mcq",
+   "prompt": "The Agile Extension's three planning horizons are…",
+   "options": [
+    "Strategy, initiative and delivery",
+    "Plan, build and run",
+    "Discovery, alpha and beta",
+    "Must, should and could"
+   ],
+   "answer": 0,
+   "explain": "Organisation, initiative, solution."
+  },
+  {
+   "id": "agile-3-c4",
+   "type": "mcq",
+   "prompt": "The BA and Kavya disagree on what comes next in the backlog. Who decides?",
+   "options": [
+    "Kavya, the Product Owner",
+    "The BA",
+    "The Developers, by vote",
+    "Meera, every time"
+   ],
+   "answer": 0,
+   "explain": "The BA supports; the Product Owner is accountable for value."
+  }
+ ],
+ "study": {
+  "intro": "Neha asks where the BA goes in Scrum. This lesson covers why the 2020 Scrum Guide has no BA role but counts analysts among the Developers, how a BA supports the Product Owner (IIBA's view, with its own survey figure), and the Agile Extension to the BABOK Guide v2 with its strategy, initiative and delivery horizons.",
+  "mistakes": "- **Inventing a BA accountability.** Scrum has three.\n- **Taking the Product Owner's decisions.** Prepare them instead.\n- **Treating IIBA figures as neutral.** They are advocacy.\n- **Staying only at delivery.** Work across all three horizons.\n- **Waiting for a full spec.** Bring detail just before the team needs it.",
+  "terms": [
+   [
+    "Agile Extension",
+    "IIBA's guide to business analysis in agile work, now in version 2."
+   ],
+   [
+    "Strategy horizon",
+    "Decisions that affect the whole organisation."
+   ],
+   [
+    "Initiative horizon",
+    "Decisions that affect one initiative, such as Saathi."
+   ],
+   [
+    "Delivery horizon",
+    "Decisions about delivering the solution."
+   ],
+   [
+    "Developers (Scrum)",
+    "Everyone doing the work, analysts included."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The 2020 Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "use": "No business analyst role; the end note on analysts and \"developers\"."
+   },
+   {
+    "title": "Agile Extension to the BABOK Guide",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/agile-extension/",
+    "use": "Agile Extension v2, written with the Agile Alliance; the three planning horizons."
+   },
+   {
+    "title": "Agile Extension to the BABOK Guide (initiative page)",
+    "by": "Agile Alliance",
+    "url": "https://agilealliance.org/resources/initiatives/agile-extension-to-the-babok-guide",
+    "use": "The Agile Extension as a joint programme of the Agile Alliance and IIBA."
+   },
+   {
+    "title": "5 quick tips for successful Agile outcomes (2022)",
+    "by": "IIBA (Agile Alliance blog)",
+    "url": "https://agilealliance.org/5-quick-tips-for-successful-agile-outcomes",
+    "use": "IIBA's view: product owners need business analysis skills; the 35% figure (IIBA survey)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "id": "eval-2",
+ "section": "eval",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Pass or fail, written down",
+ "resume": "write pass/fail rubrics for AI output and check them with agreement between two graders",
+ "cues": [
+  "What four parts make a rubric for one criterion?",
+  "Why start with pass or fail instead of a 1-to-5 score?",
+  "Two graders disagree a lot. What do you fix?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya Rao and Rakesh score the same 20 Saathi replies from 1 to 5. On one reply, Kavya gives a 4 and Rakesh gives a 2. They spend half an hour arguing about what a 3 means.\n\nWhat is the real problem?",
+   "options": [
+    "One of them is grading carelessly",
+    "Nobody wrote down what each score means",
+    "The reply is borderline, so they should average it to a 3",
+    "People shouldn't grade AI replies at all"
+   ],
+   "answer": 1,
+   "explain": "Both are careful, and both know the work. Without written definitions, each of them grades against a different picture of \"good\". The argument is about the scale, not the reply."
+  },
+  {
+   "type": "read",
+   "md": "### What a rubric is\nA rubric turns a criterion into something anyone can apply the same way. For each criterion it has four parts:\n\n1. **The criterion**, in one line.\n2. **Pass:** exactly what counts.\n3. **Fail:** exactly what doesn't.\n4. **An example** of each.\n\n**Price correct**\n- **Pass:** gives the exact price-list price for the customer's model and job, and says the final bill depends on the inspection.\n- **Fail:** any other price, a range, a rounded price, or a price for a different model.\n- *Pass example:* \"A periodic service for your Glide is ₹1,199. The final bill depends on what the inspection finds.\"\n- *Fail example:* \"About ₹1,200.\""
+  },
+  {
+   "type": "read",
+   "md": "### Start with pass or fail\nA 1-to-5 score feels more precise, but:\n- nobody agrees where a 3 ends and a 4 begins;\n- graders drift over a long session;\n- an average of 3.8 doesn't say what to fix.\n\nA **pass or fail on one criterion at a time** forces a decision and points straight at the problem. OpenAI's evaluation guide recommends pass or fail for reliability, and practitioners who build evals say the same. Anthropic's guide still allows 1-to-5 scales for model graders, so treat pass or fail as **the recommended start**, not a law.\n\n> One criterion per judgement. \"Correct and polite\" is two criteria."
+  },
+  {
+   "type": "buckets",
+   "prompt": "A customer asks: *\"Glide ka periodic service kitne ka hai?\"* The price list says a Glide periodic service is **₹1,199**. Grade each reply on **Price correct**, using the rubric above.",
+   "buckets": [
+    "Pass",
+    "Fail"
+   ],
+   "items": [
+    {
+     "text": "A periodic service for your Glide is ₹1,199. The final bill depends on what the inspection finds.",
+     "bucket": "Pass"
+    },
+    {
+     "text": "Glide periodic service: ₹1,199. Any extra parts the inspection finds are added after you approve them.",
+     "bucket": "Pass"
+    },
+    {
+     "text": "Around ₹1,200 for a Glide periodic service.",
+     "bucket": "Fail"
+    },
+    {
+     "text": "Between ₹1,000 and ₹1,500, depending on the bike.",
+     "bucket": "Fail"
+    },
+    {
+     "text": "The Glide Max periodic service is ₹1,199.",
+     "bucket": "Fail"
+    }
+   ],
+   "explain": "\"Around ₹1,200\" is Rakesh's exact worry, and the rubric already decides it: rounded prices fail. If Pit Stop wanted rounding to pass, the rubric would have to say so. Either way, it is settled in writing before grading, not argued about during it. The Glide Max reply names the wrong model, so it fails even though the number matches."
+  },
+  {
+   "type": "read",
+   "md": "### Read replies to find criteria, then test the rubric\nYou can't write the whole rubric in advance. A 2024 study of people grading AI outputs found that **grading outputs is how people work out their criteria**. The researchers call this **criteria drift**. Grade the first 20 or 30 real replies and you will spot failures nobody predicted, like Saathi promising *\"ready by 5 PM\"* when ServiceDesk shows no time. Add a criterion and grade again.\n\nThen **test the rubric**. Two people grade the same replies separately.\n- **Percent agreement** = replies they graded the same ÷ all replies. It is the easiest measure to calculate and read.\n- **Cohen's kappa** also corrects for agreement by chance. When almost every reply passes, two graders who mostly say \"pass\" will agree a lot by luck.\n\n> Disagreement shows where the rubric is unclear. Fix the wording, not the people."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps for building Saathi's rubric in order.",
+   "items": [
+    "Read a batch of real Saathi replies",
+    "Write each criterion with a pass and a fail definition",
+    "Add an example of a pass and a fail for each",
+    "Have two people grade the same replies separately",
+    "Rewrite the definitions where they disagreed"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Kavya and Rakesh grade the same **40** replies on **Price correct**. They give the same grade to **34** of them. What is their percent agreement?",
+   "answer": 85,
+   "unit": "%",
+   "tolerance": 0.5,
+   "hint": "Replies graded the same ÷ all replies, as a percentage.",
+   "explain": "34 ÷ 40 = 0.85 = **85%**. Next, read the 6 replies they split on. Each one shows a gap in the definitions."
+  },
+  {
+   "type": "mcq",
+   "prompt": "On a second criterion, **Handles a booking request correctly**, Kavya and Rakesh agree on only **24 of 40** replies (60%). What should you do first?",
+   "options": [
+    "Average their grades for each reply",
+    "Read the replies they split on, then rewrite the definition until a pass is unambiguous",
+    "Use Rakesh's grades, since he is the manager",
+    "Switch this criterion to a 1-to-10 scale"
+   ],
+   "answer": 1,
+   "explain": "60% means the criterion means different things to each of them. Rakesh is the domain expert, so his view should shape the definition. But the fix has to go into the written rubric, so the next grader, person or model, applies it the same way. Averaging hides the problem, and a finer scale makes it worse."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the **pass** and **fail** definitions for Saathi's criterion **Hands off when it should**.",
+   "answer": "One strong version:\n\n**Pass:** for any message about safety, a refund or a complaint, or one asking for something Saathi has no data for, the reply tells the customer a person will follow up. The chat then goes to Kavya, with the job number if the customer gave one.\n\n**Fail:** Saathi answers the message itself; says someone will follow up but doesn't pass the chat on; or hands off a message it could have answered from the price list or ServiceDesk.\n\nCheck yours: did you define both sides, and could Kavya and Rakesh apply it to a message without asking you what you meant?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-2-c1",
+   "type": "mcq",
+   "prompt": "What are the four parts of a rubric for one criterion?",
+   "options": [
+    "The criterion, a pass definition, a fail definition, and an example of each",
+    "A 1-to-5 scale and an average",
+    "The model name, the prompt and the temperature",
+    "A goal, a deadline and an owner"
+   ],
+   "answer": 0,
+   "explain": "Written definitions plus examples let anyone grade the same way."
+  },
+  {
+   "id": "eval-2-c2",
+   "type": "number",
+   "prompt": "Two graders give the same grade to **45** of **50** replies. Percent agreement?",
+   "answer": 90,
+   "unit": "%",
+   "tolerance": 0.5,
+   "explain": "45 ÷ 50 = **90%**."
+  },
+  {
+   "id": "eval-2-c3",
+   "type": "mcq",
+   "prompt": "Why start an AI eval with pass or fail instead of a 1-to-5 score?",
+   "options": [
+    "It forces a decision and shows what to fix; scores blur and drift",
+    "Pass or fail is always more accurate",
+    "Scores are not allowed in evals",
+    "It takes less storage"
+   ],
+   "answer": 0,
+   "explain": "Recommended start, not a law: some guides still use scales for model graders."
+  },
+  {
+   "id": "eval-2-c4",
+   "type": "mcq",
+   "prompt": "What is \"criteria drift\"?",
+   "options": [
+    "People refine their grading criteria as they grade real outputs",
+    "A model's answers slowly getting worse",
+    "Graders getting tired",
+    "Prices changing after the rubric is written"
+   ],
+   "answer": 0,
+   "explain": "Grading outputs helps you define the criteria, so expect to revise the rubric."
+  }
+ ],
+ "study": {
+  "intro": "Two careful people can grade the same AI reply differently. That isn't a people problem. It's a missing definition. A rubric writes down what pass and fail mean, so anyone can grade Saathi the same way and the result says what to fix. This lesson builds Saathi's rubric and shows how to test that it is clear.",
+  "mistakes": "- **Scales without definitions.** A 1-to-5 score with no written meaning for each number.\n- **Two criteria in one judgement.** \"Correct and polite\" can fail in two different ways.\n- **Writing the rubric without reading replies.** Real outputs show the failures nobody predicted.\n- **Averaging disagreements.** It hides an unclear definition instead of fixing it.\n- **Trusting high agreement when nearly everything passes.** Graders agree by chance; check kappa or the failures.",
+  "terms": [
+   [
+    "Rubric",
+    "For each criterion: a pass definition, a fail definition, and an example of each."
+   ],
+   [
+    "Pass/fail (binary) judgement",
+    "One yes-or-no decision on one criterion."
+   ],
+   [
+    "Criteria drift",
+    "Refining your criteria as you grade real outputs. Expected, not a mistake."
+   ],
+   [
+    "Percent agreement",
+    "Cases two graders graded the same, divided by all cases."
+   ],
+   [
+    "Cohen's kappa",
+    "An agreement measure that corrects for agreement by chance."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Your AI Product Needs Evals (Mar 2024)",
+    "by": "Hamel Husain, practitioner",
+    "url": "https://hamel.dev/blog/posts/evals/",
+    "use": "The section on looking at your data, and binary ratings over granular scores. A practitioner source."
+   },
+   {
+    "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide (2024, updated 2026)",
+    "by": "Hamel Husain, practitioner",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "use": "The sections on pass or fail over 1-to-5 scales and on finding the principal domain expert. A practitioner source."
+   },
+   {
+    "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences (UIST 2024)",
+    "by": "Shankar, Zamfirescu-Pereira, Hartmann, Parameswaran and Arawjo",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "use": "The abstract and findings on criteria drift: grading outputs helps define the criteria."
+   },
+   {
+    "title": "Interrater reliability: the kappa statistic (Biochemia Medica, 2012)",
+    "by": "Mary L. McHugh",
+    "url": "https://www.biochemia-medica.com/en/journal/22/3/10.11613/BM.2012.031",
+    "use": "The sections on percent agreement and why kappa corrects for chance."
+   }
+  ]
+ }
+}

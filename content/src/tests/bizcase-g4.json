@@ -1,0 +1,70 @@
+{
+ "section": "bizcase",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "bizcase-10",
+   "type": "number",
+   "prompt": "**1,500** input and **500** output tokens per request, **500** requests a month. Million tokens a month?",
+   "answer": 1,
+   "unit": "million tokens",
+   "tolerance": 0.01
+  },
+  {
+   "lesson": "bizcase-10",
+   "type": "mcq",
+   "prompt": "Which cost of an AI feature grows with every request?",
+   "options": [
+    "Model usage",
+    "Building the first test set",
+    "Connecting systems once",
+    "The launch"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-11",
+   "type": "number",
+   "prompt": "Benefit **50** rupees per use, fixed cost **15,000** rupees a month. Switching value in uses a month?",
+   "answer": 300,
+   "unit": "uses a month",
+   "tolerance": 0
+  },
+  {
+   "lesson": "bizcase-11",
+   "type": "mcq",
+   "prompt": "How does the Green Book say to correct for optimism bias?",
+   "options": [
+    "Raise costs and timeframes, cut benefits, at the outset",
+    "Raise benefits",
+    "Use a lower discount rate",
+    "Ignore it for small projects"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-12",
+   "type": "mcq",
+   "prompt": "Gartner's figure on agentic AI cancellations by 2027 is…",
+   "options": [
+    "A forecast",
+    "A measured count",
+    "A regulation",
+    "An MIT finding"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bizcase-12",
+   "type": "mcq",
+   "prompt": "What must be agreed before an AI pilot starts?",
+   "options": [
+    "Success measures, a safety bar and a stop rule",
+    "Only the start date",
+    "The vendor's logo",
+    "Nothing"
+   ],
+   "answer": 0
+  }
+ ]
+}

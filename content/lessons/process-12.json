@@ -1,0 +1,164 @@
+{
+ "id": "process-12",
+ "section": "process",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Designing the to-be",
+ "resume": "design a to-be process from the as-is analysis and set the measures that will show whether it worked",
+ "cues": [
+  "What should a to-be design start from?",
+  "Name three ways to improve a process map.",
+  "How do you know the to-be process worked?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera asks for \"a new process\". Arjun opens a blank page and starts drawing his ideal flow. What should the to-be start from?",
+   "options": [
+    "A blank page",
+    "The as-is map and its analysis: the waste, the waits, the hand-offs and the constraint you found",
+    "A competitor's app",
+    "The procedure binder"
+   ],
+   "answer": 1,
+   "explain": "A to-be that ignores the as-is solves imagined problems. Start from the evidence."
+  },
+  {
+   "type": "read",
+   "md": "### Modelling and analysis\nBABOK v3 lists **Process Modelling** (technique 10.35) and **Process Analysis** (10.34) separately: drawing a standard picture of how work is done, and examining it for efficiency, effectiveness and chances to improve. IIBA's process flows guide notes that **different notations can be used**, including flowcharts, value stream maps, BPMN and SIPOC.\n\nThis section followed the same split: gears 1 and 2 were modelling; gears 3 and 4 are analysis and redesign."
+  },
+  {
+   "type": "read",
+   "md": "### Five moves for a to-be\nThe course's checklist, drawing on the earlier lessons:\n1. **Remove waste**: steps that add no value and aren't necessary.\n2. **Cut hand-offs and waits**: move decisions to where the work is.\n3. **Work on the constraint first**: exploit it before elevating it.\n4. **Automate by fit**: rules for fixed steps, AI for messy input, a person for costly decisions.\n5. **Set measures with a baseline**: lead time, waiting, rework, compared before and after."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which move is each change in the Pit Stop to-be?",
+   "buckets": [
+    "Cut hand-offs and waits",
+    "Work on the constraint",
+    "Set measures"
+   ],
+   "items": [
+    {
+     "text": "Mechanic sends the photo and quote for approval from the bay",
+     "bucket": "Cut hand-offs and waits"
+    },
+    {
+     "text": "A bike is always staged next to the wash bay",
+     "bucket": "Work on the constraint"
+    },
+    {
+     "text": "Average lead time measured for four weeks before and after",
+     "bucket": "Set measures"
+    },
+    {
+     "text": "Customer approves on WhatsApp instead of waiting for a call",
+     "bucket": "Cut hand-offs and waits"
+    }
+   ],
+   "explain": "Each change links to a finding from the as-is analysis, and the measures show whether it worked."
+  },
+  {
+   "type": "number",
+   "prompt": "Before: average lead time **240** minutes. After the to-be changes: **180** minutes. What is the percentage reduction?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0,
+   "hint": "(240 − 180) ÷ 240 × 100.",
+   "explain": "**25%**. Report it with the period, the number of jobs and anything else that changed, such as a quiet month."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the \"measures\" part of the to-be proposal for Meera.",
+   "answer": "One good answer:\n\n> **Baseline:** from the app's event log for October and November, average lead time 240 minutes, average wait for approval 80 minutes, 6% of jobs reworked.\n> **Targets:** lead time 180 minutes, approval wait under 20 minutes, rework under 4%, within six weeks of launch.\n> **Check:** the same log measures, four weeks after the change, reviewed with Kavya.\n\nCheck yours: a baseline from data, a target with a date, and how you will measure."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-12-c1",
+   "type": "mcq",
+   "prompt": "A to-be design should start from…",
+   "options": [
+    "The as-is map and its analysis",
+    "A blank page",
+    "A tool vendor's template",
+    "The org chart"
+   ],
+   "answer": 0,
+   "explain": "Evidence first."
+  },
+  {
+   "id": "process-12-c2",
+   "type": "mcq",
+   "prompt": "BABOK v3 treats process modelling and process analysis as…",
+   "options": [
+    "Separate techniques",
+    "The same thing",
+    "Out of scope for BAs",
+    "Software testing"
+   ],
+   "answer": 0,
+   "explain": "10.35 and 10.34."
+  },
+  {
+   "id": "process-12-c3",
+   "type": "number",
+   "prompt": "Lead time falls from 300 to 240 minutes. Percentage reduction?",
+   "answer": 20,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "60 ÷ 300 = **20%**."
+  },
+  {
+   "id": "process-12-c4",
+   "type": "mcq",
+   "prompt": "A to-be measure needs…",
+   "options": [
+    "A baseline, a target with a date, and a way to measure",
+    "Only a target",
+    "Only a dashboard",
+    "A new tool"
+   ],
+   "answer": 0,
+   "explain": "Otherwise nobody knows if it worked."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants a new service process and Arjun starts from a blank page. This lesson covers designing a to-be from the as-is analysis: BABOK's split between process modelling and process analysis, five moves for a to-be (remove waste, cut hand-offs, constraint first, automate by fit, measure), and measures with a baseline.",
+  "mistakes": "- **Starting from a blank page.** Start from the as-is.\n- **Changes with no finding behind them.** Link each to evidence.\n- **Automating first.** Fix the flow, then automate.\n- **No baseline.** You can't show improvement.\n- **Claiming the whole gain.** Note what else changed.",
+  "terms": [
+   [
+    "To-be process",
+    "The designed future process."
+   ],
+   [
+    "Process analysis",
+    "Examining a process for efficiency, effectiveness and improvement."
+   ],
+   [
+    "Baseline",
+    "The measured starting value before a change."
+   ],
+   [
+    "Target",
+    "The value to reach, with a date."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+    "use": "BABOK v3, the techniques Process Modelling (10.35) and Process Analysis (10.34)."
+   },
+   {
+    "title": "Process Flows: At a Glance (2021)",
+    "by": "IIBA",
+    "url": "https://www.iiba.org/contentassets/4d986bba825a4d91ad797ed824ef6345/process-flows---at-a-glance.pdf",
+    "use": "Notations for process modelling, including BPMN, value stream maps and SIPOC."
+   }
+  ]
+ }
+}

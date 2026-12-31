@@ -1,0 +1,163 @@
+{
+ "id": "bizcase-3",
+ "section": "bizcase",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Options and the baseline",
+ "resume": "build a long list of options, narrow it to a short list, and compare against business as usual and a do-minimum option",
+ "cues": [
+  "Why is \"business as usual\" not the same as doing nothing?",
+  "What is a do-minimum option?",
+  "Why always keep business as usual on the short list?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's case compares \"buy a van\" with \"do nothing, costs zero\". What is wrong with \"costs zero\"?",
+   "options": [
+    "Nothing",
+    "Carrying on as now still has costs: the 30 customers a month we keep losing, and the Saturday turn-aways",
+    "Doing nothing is illegal",
+    "Vans are free"
+   ],
+   "answer": 1,
+   "explain": "The status quo has costs and risks too. A fair comparison counts them."
+  },
+  {
+   "type": "read",
+   "md": "### Business as usual\nThe Green Book (2026) defines **business as usual (BAU)** as **the outcome that is expected if current arrangements continue** and the proposal is not implemented. It is **a benchmark against which practitioners can compare proposals**.\n\nThen it is explicit: **\"BAU does not mean doing nothing.\"** Continuing with current arrangements **carries its own costs, benefits and risks**.\n\nFor Pit Stop, BAU means customers keep riding in themselves, and about 30 a month keep leaving."
+  },
+  {
+   "type": "read",
+   "md": "### Long list to short list\nThe Green Book starts with a **long list** of options and narrows it to a **short list** of viable ones. **BAU must always be taken forward** to the short list as the benchmark. The short list should typically include five options:\n1. **Business as usual**.\n2. **A do minimum**: just achieves the objectives and goes no further.\n3. **A preferred way forward**.\n4. **A more ambitious** version.\n5. **A less ambitious** version."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Place each pick-up and drop option on the short list.",
+   "buckets": [
+    "Business as usual",
+    "Do minimum",
+    "Preferred way forward"
+   ],
+   "items": [
+    {
+     "text": "Customers keep bringing bikes in themselves",
+     "bucket": "Business as usual"
+    },
+    {
+     "text": "Book a local delivery partner per job, only when customers ask",
+     "bucket": "Do minimum"
+    },
+    {
+     "text": "Two trained riders and a leased van, on fixed daily routes",
+     "bucket": "Preferred way forward"
+    }
+   ],
+   "explain": "BAU is the benchmark; do minimum just meets the objective; the preferred way forward is the best balance."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which would be a \"more ambitious\" option?",
+   "options": [
+    "Close on Saturdays",
+    "Pick-up and drop plus a second service bay and Sunday opening",
+    "Keep doing what we do",
+    "Ask customers to call ahead"
+   ],
+   "answer": 1,
+   "explain": "It goes beyond the objective. Comparing it shows what extra money would buy."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the BAU option for pick-up and drop in two lines, with its costs.",
+   "answer": "One good answer:\n\n> **BAU:** customers keep riding bikes in; no new spend.\n> **Costs and risks of BAU:** about 30 periodic-service customers a month keep leaving, Saturday turn-aways continue, and fleet customers may move to a competitor that collects.\n\nCheck yours: what carries on, and what that costs, not \"zero\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-3-c1",
+   "type": "mcq",
+   "prompt": "Business as usual means…",
+   "options": [
+    "The outcome if current arrangements continue",
+    "Doing nothing at zero cost",
+    "The cheapest new option",
+    "The preferred option"
+   ],
+   "answer": 0,
+   "explain": "Green Book 2026."
+  },
+  {
+   "id": "bizcase-3-c2",
+   "type": "mcq",
+   "prompt": "A do-minimum option…",
+   "options": [
+    "Just achieves the objectives and goes no further",
+    "Does nothing",
+    "Is the most ambitious",
+    "Is always chosen"
+   ],
+   "answer": 0,
+   "explain": "It guards against gold plating."
+  },
+  {
+   "id": "bizcase-3-c3",
+   "type": "mcq",
+   "prompt": "Which option must always reach the short list?",
+   "options": [
+    "Business as usual",
+    "The most ambitious",
+    "The cheapest",
+    "The supplier's favourite"
+   ],
+   "answer": 0,
+   "explain": "It is the benchmark."
+  },
+  {
+   "id": "bizcase-3-c4",
+   "type": "number",
+   "prompt": "How many options does the Green Book say a short list should typically include?",
+   "answer": 5,
+   "unit": "options",
+   "tolerance": 0,
+   "explain": "BAU, do minimum, preferred, more and less ambitious."
+  }
+ ],
+ "study": {
+  "intro": "Arjun compared buying a van with \"do nothing, costs zero\". This lesson covers the Green Book's options process: why business as usual is not doing nothing, how a long list narrows to a short list of about five (BAU, do minimum, preferred, more and less ambitious), and why BAU stays as the benchmark.",
+  "mistakes": "- **\"Do nothing costs zero\".** Count BAU's costs.\n- **Only one option.** Compare a short list.\n- **No do-minimum option.** It shows if more is worth it.\n- **Dropping BAU.** Keep it as the benchmark.\n- **Gold plating.** Check what the extra buys.",
+  "terms": [
+   [
+    "Business as usual (BAU)",
+    "The outcome if current arrangements continue."
+   ],
+   [
+    "Do minimum",
+    "The option that just achieves the objectives."
+   ],
+   [
+    "Long list",
+    "All realistic options considered at first."
+   ],
+   [
+    "Short list",
+    "The viable options analysed in detail, including BAU."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "BAU definition, \"BAU does not mean doing nothing\", long list to short list, the typical five short-list options."
+   },
+   {
+    "title": "Guidance on Developing Business Cases for Projects and Programmes 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf",
+    "use": "Long list and short list in the economic case."
+   }
+  ]
+ }
+}

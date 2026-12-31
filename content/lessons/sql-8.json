@@ -1,0 +1,212 @@
+{
+ "id": "sql-8",
+ "section": "sql",
+ "gear": 3,
+ "minutes": 14,
+ "title": "Window functions: rank and running totals",
+ "resume": "rank rows with ROW_NUMBER, RANK and DENSE_RANK, add running totals, and pull the top N per group",
+ "cues": [
+  "How is a window function different from GROUP BY?",
+  "What do RANK and DENSE_RANK do differently with ties?",
+  "Why does top N per group need a CTE?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "At Pit Stop Hyderabad, the four best-selling models sold **26**, **25**, **25** and **17** units. If you number them 1st, 2nd and so on, what place is the 17-unit model?",
+   "options": [
+    "4th",
+    "3rd",
+    "Either, depending on the rule for ties: 4th if a tie uses up a place, 3rd if it does not",
+    "It cannot be placed"
+   ],
+   "answer": 2,
+   "explain": "SQL has a function for each rule. RANK gives 1, 2, 2, 4. DENSE_RANK gives 1, 2, 2, 3."
+  },
+  {
+   "type": "read",
+   "md": "### OVER keeps every row\nGROUP BY collapses rows. A window function adds a value to each row instead. The SQLite docs: an aggregate window function is like an ordinary aggregate, \"except adding it to a query does not change the number of rows returned.\"\n```\nSUM(revenue) OVER (ORDER BY month) AS running_total\n```\n- **OVER** makes SUM a window function.\n- **ORDER BY** inside OVER sets the order the window reads rows. By default the sum runs from the first row up to the current one."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show **month**, **revenue** and **running_total** (revenue from January up to that month) in **month order**.",
+   "starter": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue,\n       SUM(revenue) OVER (  ) AS running_total\nFROM monthly\nORDER BY month;",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue, SUM(revenue) OVER (ORDER BY month) AS running_total FROM monthly ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "Inside OVER ( ), write ORDER BY month.",
+   "explain": "December's running total is ₹20,39,68,000, the whole year's revenue. Sanity check: it must equal SUM(price_paid) over all sales."
+  },
+  {
+   "type": "read",
+   "md": "### Three ways to number rows\nPit Stop Hyderabad (dealer 10), units per model:\n\n| model_id | units | ROW_NUMBER | RANK | DENSE_RANK |\n|---|---|---|---|---|\n| 2 | 26 | 1 | 1 | 1 |\n| 3 | 25 | 2 | 2 | 2 |\n| 1 | 25 | 3 | 2 | 2 |\n| 4 | 17 | 4 | 4 | 3 |\n\n- **ROW_NUMBER**: 1, 2, 3… always. PostgreSQL's docs note tied rows are \"numbered in an unspecified order\".\n- **RANK**: the SQLite docs call it \"the rank of the current row with gaps\".\n- **DENSE_RANK**: \"the rank of the current row without gaps\"."
+  },
+  {
+   "type": "sql",
+   "prompt": "For **dealer_id 10** only, show **model_id**, **units** (COUNT of sales), **rnk** (RANK by units, most first) and **drnk** (DENSE_RANK, the same order).",
+   "starter": "SELECT model_id, COUNT(*) AS units,\n       RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk,\n       \nFROM sales\nWHERE dealer_id = 10\nGROUP BY model_id;",
+   "solution": "SELECT model_id, COUNT(*) AS units, RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk, DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS drnk FROM sales WHERE dealer_id = 10 GROUP BY model_id;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Copy the RANK line and change RANK to DENSE_RANK and rnk to drnk.",
+   "explain": "10 models. Models 3 and 1 tie on 25 and share 2nd; model 4 is 4th by RANK and 3rd by DENSE_RANK. At the bottom, models 9 and 6 tie on 2 units: RANK 9, DENSE_RANK 8. Window functions run after GROUP BY, so COUNT(*) can sit inside OVER."
+  },
+  {
+   "type": "read",
+   "md": "### Top N per group\nThe SQLite docs: \"Window functions may only appear in the result set and in the ORDER BY clause of a SELECT statement.\" So you cannot write `WHERE RANK() OVER (...) <= 2`. Rank in a CTE, then filter outside it.\n\n**PARTITION BY** restarts the ranking for each group. In SQLite's words, \"Window-function processing is performed separately for each partition.\"\n```\nRANK() OVER (PARTITION BY dealer_id ORDER BY units DESC)\n```"
+  },
+  {
+   "type": "sql",
+   "prompt": "Top **2** models by units **per dealer**, keeping ties. Show **dealer_id**, **model_id** and **units**.",
+   "starter": "WITH units AS (\n  SELECT dealer_id, model_id, COUNT(*) AS units\n  FROM sales\n  GROUP BY dealer_id, model_id\n),\nranked AS (\n  SELECT dealer_id, model_id, units,\n         RANK() OVER (  ) AS rnk\n  FROM units\n)\nSELECT dealer_id, model_id, units\nFROM ranked\nWHERE ",
+   "solution": "WITH units AS (SELECT dealer_id, model_id, COUNT(*) AS units FROM sales GROUP BY dealer_id, model_id), ranked AS (SELECT dealer_id, model_id, units, RANK() OVER (PARTITION BY dealer_id ORDER BY units DESC) AS rnk FROM units) SELECT dealer_id, model_id, units FROM ranked WHERE rnk <= 2;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "OVER (PARTITION BY dealer_id ORDER BY units DESC), then WHERE rnk <= 2.",
+   "explain": "25 rows, not 24. At Hyderabad, models 1 and 3 tie for 2nd on 25 units, so RANK keeps both. ROW_NUMBER would keep only one of them, and which one is not defined."
+  },
+  {
+   "type": "sql",
+   "prompt": "Rank dealers by revenue **within their zone**. Show **zone**, **name**, **revenue** (SUM of price_paid) and **zone_rank** (RANK, highest revenue = 1).",
+   "starter": "WITH dealer_rev AS (\n  SELECT d.zone, d.name, SUM(s.price_paid) AS revenue\n  FROM sales AS s\n  JOIN dealers AS d ON d.dealer_id = s.dealer_id\n  GROUP BY d.dealer_id, d.zone, d.name\n)\nSELECT ",
+   "solution": "WITH dealer_rev AS (SELECT d.zone, d.name, SUM(s.price_paid) AS revenue FROM sales AS s JOIN dealers AS d ON d.dealer_id = s.dealer_id GROUP BY d.dealer_id, d.zone, d.name) SELECT zone, name, revenue, RANK() OVER (PARTITION BY zone ORDER BY revenue DESC) AS zone_rank FROM dealer_rev;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "RANK() OVER (PARTITION BY zone ORDER BY revenue DESC) AS zone_rank.",
+   "explain": "12 rows. Lucknow leads the North (₹2,25,73,500), Chennai the South, Ahmedabad the West. Kolkata is the only East dealer, so it ranks 1 there."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which function fits each request?",
+   "buckets": [
+    "ROW_NUMBER",
+    "RANK",
+    "DENSE_RANK"
+   ],
+   "items": [
+    {
+     "text": "Exactly one row per dealer, with a tie-breaker column added",
+     "bucket": "ROW_NUMBER"
+    },
+    {
+     "text": "A league table: two joint 2nd places, so nobody is 3rd",
+     "bucket": "RANK"
+    },
+    {
+     "text": "The three highest unit counts, however many models share them",
+     "bucket": "DENSE_RANK"
+    },
+    {
+     "text": "Number each sale 1, 2, 3 in date order for a customer",
+     "bucket": "ROW_NUMBER"
+    }
+   ],
+   "explain": "ROW_NUMBER never repeats. RANK repeats and leaves gaps. DENSE_RANK repeats with no gaps, which is why \"third highest value\" questions use it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "A Swiggy candidate lists the round-2 topics as *\"SQL concepts like rolling sum, rank, dense rank, row_num.\"* Explain ROW_NUMBER, RANK and DENSE_RANK in two sentences, using 26, 25, 25, 17.",
+   "answer": "One strong answer:\n\n> \"All three number rows in the order I give inside OVER: ROW_NUMBER gives 1, 2, 3, 4 and breaks the tie arbitrarily, RANK gives 1, 2, 2, 4, and DENSE_RANK gives 1, 2, 2, 3. I pick ROW_NUMBER for exactly one row per group, RANK for a league table, and DENSE_RANK for the Nth highest distinct value.\"\n\nCheck yours: the three sequences, and when you would use each."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-8-c1",
+   "type": "mcq",
+   "prompt": "Adding SUM(x) OVER () to a query changes the number of rows by…",
+   "options": [
+    "Nothing: every row stays",
+    "Collapsing them to one row",
+    "Doubling them",
+    "Making one row per group"
+   ],
+   "answer": 0,
+   "explain": "Window functions do not change the number of rows returned."
+  },
+  {
+   "id": "sql-8-c2",
+   "type": "number",
+   "prompt": "Units 26, 25, 25, 17, most first. What DENSE_RANK does 17 get?",
+   "answer": 3,
+   "unit": "rank",
+   "tolerance": 0,
+   "explain": "No gaps: 1, 2, 2, 3."
+  },
+  {
+   "id": "sql-8-c3",
+   "type": "number",
+   "prompt": "Units 26, 25, 25, 17, most first. What RANK does 17 get?",
+   "answer": 4,
+   "unit": "rank",
+   "tolerance": 0,
+   "explain": "With gaps: 1, 2, 2, 4."
+  },
+  {
+   "id": "sql-8-c4",
+   "type": "mcq",
+   "prompt": "Why rank in a CTE and then filter with WHERE rnk <= 2?",
+   "options": [
+    "Window functions cannot appear in WHERE",
+    "CTEs make RANK faster",
+    "RANK needs a JOIN first",
+    "WHERE runs last of all"
+   ],
+   "answer": 0,
+   "explain": "Only in the result columns and ORDER BY."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants a running total of revenue by month, a league table of models at each dealer, and the top two models per dealer. This lesson covers OVER, running SUM, ROW_NUMBER, RANK and DENSE_RANK on a real tie at Pit Stop Hyderabad, PARTITION BY for ranking within a group, and why top N per group needs a CTE.",
+  "mistakes": "- **Filtering on a window function in WHERE.** Rank in a CTE, filter outside it.\n- **ROW_NUMBER for \"top 2\" when ties matter.** It drops one of the tied rows; RANK keeps both (25 rows, not 24).\n- **Forgetting PARTITION BY.** Without it the whole result is one partition, so ranks run across all dealers.\n- **A running total over rows that share a date.** The default frame includes peers, so same-day sales show the same total; order by a unique column too.\n- **No ORDER BY on the outer query.** ORDER BY inside OVER does not sort the output.",
+  "terms": [
+   [
+    "Window function",
+    "A function with OVER that adds a value to each row without collapsing rows."
+   ],
+   [
+    "PARTITION BY",
+    "Splits rows into groups; the window restarts in each group."
+   ],
+   [
+    "ROW_NUMBER",
+    "1, 2, 3… with no repeats."
+   ],
+   [
+    "RANK",
+    "Ties share a rank; the next rank skips (1, 2, 2, 4)."
+   ],
+   [
+    "DENSE_RANK",
+    "Ties share a rank; no gaps (1, 2, 2, 3)."
+   ],
+   [
+    "Running total",
+    "SUM(x) OVER (ORDER BY …): everything up to the current row."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Window Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/windowfunctions.html",
+    "use": "Window functions keep the row count; where they may appear; PARTITION BY; rank with and without gaps; the default frame and peers."
+   },
+   {
+    "title": "Window Functions (tutorial 3.5)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+    "use": "Rows \"retain their separate identities\"; ROW_NUMBER numbers ties \"in an unspecified order\"; filtering after the window with a sub-select."
+   },
+   {
+    "title": "Swiggy Business Analyst Interview Questions & Experience Guide (candidate reports, secondary)",
+    "by": "Board Infinity discussion forum",
+    "url": "https://discuss.boardinfinity.com/t/swiggy-business-analyst-interview-questions-experience-guide/23579",
+    "use": "A candidate's round-2 topics: \"rolling sum, rank, dense rank, row_num.\""
+   },
+   {
+    "title": "Uber Business Analyst interview experience (candidate report, secondary)",
+    "by": "Aced",
+    "url": "https://www.aced.io/experiences/uber-business-analyst-interview-1cc527",
+    "use": "A candidate's report of \"What is the difference between RANK and DENSE_RANK?\""
+   }
+  ]
+ }
+}

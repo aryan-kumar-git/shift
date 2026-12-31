@@ -1,0 +1,1405 @@
+{
+ "version": 1,
+ "tracks": [
+  {
+   "id": "data",
+   "title": "Data and analytics",
+   "color": "#3A6EA5"
+  },
+  {
+   "id": "ba",
+   "title": "Business analysis",
+   "color": "#1F8577"
+  },
+  {
+   "id": "ai",
+   "title": "AI build and evaluation",
+   "color": "#7A5CC4"
+  },
+  {
+   "id": "think",
+   "title": "Thinking and interviews",
+   "color": "#B95E1F"
+  },
+  {
+   "id": "side",
+   "title": "Side quests",
+   "color": "#5E8A52"
+  },
+  {
+   "id": "engine",
+   "title": "Engine Bay",
+   "color": "#C0443A"
+  }
+ ],
+ "sections": [
+  {
+   "id": "maths",
+   "track": "data",
+   "title": "Business maths and quantitative reasoning",
+   "resume": "Quantitative reasoning for business metrics (growth, conversion, weighted averages)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Percent fluency",
+     "lessons": [
+      "maths-1",
+      "maths-2",
+      "maths-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A pricing and payback model for a real decision"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "track": "data",
+   "title": "Statistical analysis",
+   "resume": "Statistical analysis (probability, hypothesis testing, A/B testing)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Probability, distributions and outliers",
+     "lessons": [
+      "stats-1",
+      "stats-2",
+      "stats-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Sampling and the central limit theorem",
+     "lessons": [
+      "stats-4",
+      "stats-5",
+      "stats-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Hypothesis tests and p-values",
+     "lessons": [
+      "stats-7",
+      "stats-8",
+      "stats-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "A/B tests read without over-claiming",
+     "lessons": [
+      "stats-10",
+      "stats-11",
+      "stats-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "An A/B test readout with a clear recommendation"
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "track": "data",
+   "title": "SQL for analytics",
+   "resume": "SQL for analytics (joins, CTEs, window functions)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "First queries",
+     "lessons": [
+      "sql-1",
+      "sql-2",
+      "sql-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Joins and cleaning data",
+     "lessons": [
+      "sql-4",
+      "sql-5",
+      "sql-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Window functions and CTEs",
+     "lessons": [
+      "sql-7",
+      "sql-8",
+      "sql-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Interview-speed SQL and schema design",
+     "lessons": [
+      "sql-10",
+      "sql-11",
+      "sql-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A full SQL investigation on the Pit Stop data"
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "track": "data",
+   "title": "Python for analysts",
+   "resume": "Python for data analysis (pandas, data cleaning, charts)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Python basics for analysts"
+    },
+    {
+     "n": 2,
+     "title": "pandas: load, filter and group"
+    },
+    {
+     "n": 3,
+     "title": "Cleaning and joining data"
+    },
+    {
+     "n": 4,
+     "title": "Charts and a notebook report"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A notebook analysis of the Pit Stop data"
+    }
+   ]
+  },
+  {
+   "id": "excel",
+   "track": "data",
+   "title": "Advanced Excel modelling",
+   "resume": "Advanced Excel modelling (lookups, pivots, what-if analysis)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A what-if model with scenarios"
+    }
+   ]
+  },
+  {
+   "id": "bi",
+   "track": "data",
+   "title": "Dashboards and BI",
+   "resume": "Dashboards and BI (data modelling, measures, Tableau)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Data models and clean inputs"
+    },
+    {
+     "n": 2,
+     "title": "Measures and calculated fields"
+    },
+    {
+     "n": 3,
+     "title": "Dashboards that answer one question"
+    },
+    {
+     "n": 4,
+     "title": "Publishing and sharing (with Power BI notes for Windows)"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A public Tableau dashboard on real data"
+    }
+   ]
+  },
+  {
+   "id": "req",
+   "track": "ba",
+   "title": "Requirements engineering",
+   "resume": "Requirements engineering (BRD, FRD, user stories with acceptance criteria)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "User stories and acceptance criteria",
+     "lessons": [
+      "req-1",
+      "req-2",
+      "req-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "BRD and PRD",
+     "lessons": [
+      "req-4",
+      "req-5",
+      "req-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Non-functional requirements",
+     "lessons": [
+      "req-7",
+      "req-8",
+      "req-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Requirements for AI systems",
+     "lessons": [
+      "req-10",
+      "req-11",
+      "req-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A BRD with user stories and acceptance criteria"
+    }
+   ]
+  },
+  {
+   "id": "uat",
+   "track": "ba",
+   "title": "UAT and testing",
+   "resume": "User acceptance testing (test cases, UAT plans, defect triage, AI output checks)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Test cases from acceptance criteria",
+     "lessons": [
+      "uat-1",
+      "uat-2",
+      "uat-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "UAT plans and sign-off",
+     "lessons": [
+      "uat-4",
+      "uat-5",
+      "uat-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Defects, triage and traceability",
+     "lessons": [
+      "uat-7",
+      "uat-8",
+      "uat-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Accepting AI features: accuracy and edge cases",
+     "lessons": [
+      "uat-10",
+      "uat-11",
+      "uat-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A UAT pack for a real feature"
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "track": "ba",
+   "title": "Process modelling",
+   "resume": "Process modelling (BPMN as-is and to-be)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Mapping a process",
+     "lessons": [
+      "process-1",
+      "process-2",
+      "process-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "BPMN essentials",
+     "lessons": [
+      "process-4",
+      "process-5",
+      "process-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Finding waste and delay",
+     "lessons": [
+      "process-7",
+      "process-8",
+      "process-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Designing the to-be process",
+     "lessons": [
+      "process-10",
+      "process-11",
+      "process-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "An as-is and to-be BPMN map"
+    }
+   ]
+  },
+  {
+   "id": "bizcase",
+   "track": "ba",
+   "title": "Business cases and ROI",
+   "resume": "Business cases and ROI analysis (payback, NPV, sensitivity)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "What a business case is",
+     "lessons": [
+      "bizcase-1",
+      "bizcase-2",
+      "bizcase-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Costs, benefits and payback",
+     "lessons": [
+      "bizcase-4",
+      "bizcase-5",
+      "bizcase-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Time value of money",
+     "lessons": [
+      "bizcase-7",
+      "bizcase-8",
+      "bizcase-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Business cases for AI features",
+     "lessons": [
+      "bizcase-10",
+      "bizcase-11",
+      "bizcase-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A business case with ROI and sensitivity"
+    }
+   ]
+  },
+  {
+   "id": "stake",
+   "track": "ba",
+   "title": "Stakeholders and facilitation",
+   "resume": "Stakeholder management and workshop facilitation",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Who the stakeholders are",
+     "lessons": [
+      "stake-1",
+      "stake-2",
+      "stake-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Eliciting requirements",
+     "lessons": [
+      "stake-4",
+      "stake-5",
+      "stake-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Running workshops",
+     "lessons": [
+      "stake-7",
+      "stake-8",
+      "stake-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Influence, conflict and communication",
+     "lessons": [
+      "stake-10",
+      "stake-11",
+      "stake-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A stakeholder map and workshop plan"
+    }
+   ]
+  },
+  {
+   "id": "agile",
+   "track": "ba",
+   "title": "Agile delivery",
+   "resume": "Agile delivery (Scrum, backlog management, Jira)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Agile and Scrum basics",
+     "lessons": [
+      "agile-1",
+      "agile-2",
+      "agile-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Backlogs and refinement",
+     "lessons": [
+      "agile-4",
+      "agile-5",
+      "agile-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Estimation and flow",
+     "lessons": [
+      "agile-7",
+      "agile-8",
+      "agile-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Agile with AI and in regulated work",
+     "lessons": [
+      "agile-10",
+      "agile-11",
+      "agile-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A groomed backlog for a release"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "track": "ba",
+   "title": "Product thinking",
+   "resume": "Product thinking (PRDs, RICE prioritisation, product metrics)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Metrics that matter",
+     "lessons": [
+      "product-1",
+      "product-2",
+      "product-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Success metrics for a new feature",
+     "lessons": [
+      "product-4",
+      "product-5",
+      "product-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Root cause when a metric falls",
+     "lessons": [
+      "product-7",
+      "product-8",
+      "product-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Product and business cases (profitability, market entry)",
+     "lessons": [
+      "product-10",
+      "product-11",
+      "product-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A PRD with metrics and prioritisation"
+    }
+   ]
+  },
+  {
+   "id": "bfsi",
+   "track": "ba",
+   "title": "BFSI and fintech domain",
+   "resume": "BFSI domain knowledge (lending, payments, KYC, fintech metrics)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "How lending and payments work",
+     "lessons": [
+      "bfsi-1",
+      "bfsi-2",
+      "bfsi-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "KYC, risk and regulation basics",
+     "lessons": [
+      "bfsi-4",
+      "bfsi-5",
+      "bfsi-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Fintech metrics: CAC, LTV, ROAS and delinquency",
+     "lessons": [
+      "bfsi-7",
+      "bfsi-8",
+      "bfsi-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Reading a fintech product like a BA",
+     "lessons": [
+      "bfsi-10",
+      "bfsi-11",
+      "bfsi-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A domain brief for a fintech product"
+    }
+   ]
+  },
+  {
+   "id": "llm",
+   "track": "ai",
+   "title": "LLM fundamentals",
+   "resume": "LLM fundamentals (tokens, embeddings, context, temperature)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "How an LLM answers",
+     "lessons": [
+      "llm-1",
+      "llm-2",
+      "llm-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meaning as numbers",
+     "lessons": [
+      "llm-4",
+      "llm-5",
+      "llm-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Choosing a model",
+     "lessons": [
+      "llm-7",
+      "llm-8",
+      "llm-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Choosing the approach",
+     "lessons": [
+      "llm-10",
+      "llm-11",
+      "llm-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "An explainer you could give to leadership"
+    }
+   ]
+  },
+  {
+   "id": "prompt",
+   "track": "ai",
+   "title": "Prompt engineering",
+   "resume": "Prompt engineering and structured outputs",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Writing instructions",
+     "lessons": [
+      "prompt-1",
+      "prompt-2",
+      "prompt-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Structured output",
+     "lessons": [
+      "prompt-4",
+      "prompt-5",
+      "prompt-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Reasoning, chains and untrusted input",
+     "lessons": [
+      "prompt-7",
+      "prompt-8",
+      "prompt-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Prompts in production",
+     "lessons": [
+      "prompt-10",
+      "prompt-11",
+      "prompt-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A tested prompt library for one workflow"
+    }
+   ]
+  },
+  {
+   "id": "rag",
+   "track": "ai",
+   "title": "RAG and AI agents",
+   "resume": "Retrieval-augmented generation (RAG) and AI agents",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Retrieval pipelines",
+     "lessons": [
+      "rag-1",
+      "rag-2",
+      "rag-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Grounded answers",
+     "lessons": [
+      "rag-4",
+      "rag-5",
+      "rag-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Tools and agents",
+     "lessons": [
+      "rag-7",
+      "rag-8",
+      "rag-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Agents in production",
+     "lessons": [
+      "rag-10",
+      "rag-11",
+      "rag-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A working assistant that answers from documents"
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "track": "ai",
+   "title": "AI evaluation",
+   "resume": "AI evaluation (golden sets, rubrics, precision and recall, hallucination rate)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "What good AI output means",
+     "lessons": [
+      "eval-1",
+      "eval-2",
+      "eval-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Building an evaluation set",
+     "lessons": [
+      "eval-4",
+      "eval-5",
+      "eval-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Hallucination, grounding and latency",
+     "lessons": [
+      "eval-7",
+      "eval-8",
+      "eval-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Ship decisions and monitoring",
+     "lessons": [
+      "eval-10",
+      "eval-11",
+      "eval-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "An evaluation report for an AI assistant"
+    }
+   ]
+  },
+  {
+   "id": "gov",
+   "track": "ai",
+   "title": "AI governance",
+   "resume": "AI governance and risk (guardrails, DPDP awareness)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Risk and responsibility",
+     "lessons": [
+      "gov-1",
+      "gov-2",
+      "gov-3"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Personal data under DPDP",
+     "lessons": [
+      "gov-4",
+      "gov-5",
+      "gov-6"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Fairness and transparency",
+     "lessons": [
+      "gov-7",
+      "gov-8",
+      "gov-9"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Running governance",
+     "lessons": [
+      "gov-10",
+      "gov-11",
+      "gov-12"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A risk and guardrails register"
+    }
+   ]
+  },
+  {
+   "id": "solve",
+   "track": "think",
+   "title": "Structured problem solving",
+   "resume": "Structured problem solving (problem statements, issue trees, MECE)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Framing problems",
+     "lessons": [
+      "solve-1",
+      "solve-2"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A full issue tree and recommendation on a messy problem"
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "track": "think",
+   "title": "Creative ideation",
+   "resume": "Creative ideation and design thinking",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "Three solution concepts with a pick and rationale"
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "track": "think",
+   "title": "Guesstimates",
+   "resume": null,
+   "gears": [
+    {
+     "n": 1,
+     "title": "Structure and assumptions"
+    },
+    {
+     "n": 2,
+     "title": "Demand estimates"
+    },
+    {
+     "n": 3,
+     "title": "Supply and capacity estimates"
+    },
+    {
+     "n": 4,
+     "title": "Mobility and market sizing"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "Five timed guesstimates, scored"
+    }
+   ],
+   "note": "Interview practice. It sharpens how you perform in interviews, so it has no resume line."
+  },
+  {
+   "id": "star",
+   "track": "think",
+   "title": "Behavioural interviews",
+   "resume": null,
+   "gears": [
+    {
+     "n": 1,
+     "title": "The STAR method"
+    },
+    {
+     "n": 2,
+     "title": "Your story bank"
+    },
+    {
+     "n": 3,
+     "title": "Amazon Leadership Principles"
+    },
+    {
+     "n": 4,
+     "title": "Follow-ups and pressure questions"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A bank of eight STAR stories"
+    }
+   ],
+   "note": "Interview practice. It sharpens how you perform in interviews, so it has no resume line."
+  },
+  {
+   "id": "story",
+   "track": "think",
+   "title": "Data storytelling",
+   "resume": "Data storytelling and executive communication (Pyramid principle, SCQA)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A five-slide recommendation deck"
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "track": "side",
+   "title": "Finance for non-finance",
+   "resume": "Finance fundamentals (P&L, unit economics, NPV)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "Unit economics for a real business"
+    }
+   ]
+  },
+  {
+   "id": "ux",
+   "track": "side",
+   "title": "UX basics",
+   "resume": "UX fundamentals (user research, usability testing)",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A usability test of an app you use"
+    }
+   ]
+  },
+  {
+   "id": "negotiate",
+   "track": "side",
+   "title": "Negotiation",
+   "resume": null,
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A negotiation plan for your next offer"
+    }
+   ],
+   "note": "Career practice for offers and pay talks, so it has no resume line."
+  },
+  {
+   "id": "speak",
+   "track": "side",
+   "title": "Public speaking",
+   "resume": "Public speaking and presentation delivery",
+   "gears": [
+    {
+     "n": 1,
+     "title": "Foundations"
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "A recorded three-minute talk"
+    }
+   ]
+  },
+  {
+   "id": "bay",
+   "track": "engine",
+   "title": "How vehicles work",
+   "resume": null,
+   "gears": [
+    {
+     "n": 1,
+     "title": "Power and torque",
+     "lessons": [
+      "bay-1"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Core skills"
+    },
+    {
+     "n": 3,
+     "title": "Going deeper"
+    },
+    {
+     "n": 4,
+     "title": "Applied"
+    },
+    {
+     "n": 5,
+     "title": "Capstone",
+     "capstone": "Explain a vehicle system to a friend in two minutes"
+    }
+   ],
+   "note": "Bonus track. It has no resume line."
+  }
+ ],
+ "path": [
+  "maths-1",
+  "sql-1",
+  "solve-1",
+  "llm-1",
+  "maths-2",
+  "sql-2",
+  "solve-2",
+  "llm-2",
+  "maths-3",
+  "sql-3",
+  "llm-3",
+  "eval-1",
+  "eval-2",
+  "eval-3",
+  "eval-4",
+  "eval-5",
+  "eval-6",
+  "eval-7",
+  "eval-8",
+  "eval-9",
+  "eval-10",
+  "eval-11",
+  "eval-12",
+  "llm-4",
+  "llm-5",
+  "llm-6",
+  "llm-7",
+  "llm-8",
+  "llm-9",
+  "llm-10",
+  "llm-11",
+  "llm-12",
+  "prompt-4",
+  "prompt-5",
+  "prompt-6",
+  "prompt-1",
+  "prompt-2",
+  "prompt-3",
+  "prompt-7",
+  "prompt-8",
+  "prompt-9",
+  "prompt-10",
+  "prompt-11",
+  "prompt-12",
+  "rag-1",
+  "rag-2",
+  "rag-3",
+  "rag-4",
+  "rag-5",
+  "rag-6",
+  "rag-7",
+  "rag-8",
+  "rag-9",
+  "rag-10",
+  "rag-11",
+  "rag-12",
+  "gov-1",
+  "gov-2",
+  "gov-3",
+  "gov-4",
+  "gov-5",
+  "gov-6",
+  "gov-7",
+  "gov-8",
+  "gov-9",
+  "gov-10",
+  "gov-11",
+  "gov-12",
+  "req-1",
+  "req-2",
+  "req-3",
+  "req-4",
+  "req-5",
+  "req-6",
+  "req-7",
+  "req-8",
+  "req-9",
+  "req-10",
+  "req-11",
+  "req-12",
+  "uat-1",
+  "uat-2",
+  "uat-3",
+  "uat-4",
+  "uat-5",
+  "uat-6",
+  "uat-7",
+  "uat-8",
+  "uat-9",
+  "uat-10",
+  "uat-11",
+  "uat-12",
+  "process-1",
+  "process-2",
+  "process-3",
+  "process-4",
+  "process-5",
+  "process-6",
+  "process-7",
+  "process-8",
+  "process-9",
+  "process-10",
+  "process-11",
+  "process-12",
+  "bizcase-1",
+  "bizcase-2",
+  "bizcase-3",
+  "bizcase-4",
+  "bizcase-5",
+  "bizcase-6",
+  "bizcase-7",
+  "bizcase-8",
+  "bizcase-9",
+  "bizcase-10",
+  "bizcase-11",
+  "bizcase-12",
+  "stake-1",
+  "stake-2",
+  "stake-3",
+  "stake-4",
+  "stake-5",
+  "stake-6",
+  "stake-7",
+  "stake-8",
+  "stake-9",
+  "stake-10",
+  "stake-11",
+  "stake-12",
+  "agile-1",
+  "agile-2",
+  "agile-3",
+  "agile-4",
+  "agile-5",
+  "agile-6",
+  "agile-7",
+  "agile-8",
+  "agile-9",
+  "agile-10",
+  "agile-11",
+  "agile-12",
+  "product-1",
+  "product-2",
+  "product-3",
+  "product-4",
+  "product-5",
+  "product-6",
+  "product-7",
+  "product-8",
+  "product-9",
+  "product-10",
+  "product-11",
+  "product-12",
+  "bfsi-1",
+  "bfsi-2",
+  "bfsi-3",
+  "bfsi-4",
+  "bfsi-5",
+  "bfsi-6",
+  "bfsi-7",
+  "bfsi-8",
+  "bfsi-9",
+  "bfsi-10",
+  "bfsi-11",
+  "bfsi-12",
+  "stats-1",
+  "stats-2",
+  "stats-3",
+  "stats-4",
+  "stats-5",
+  "stats-6",
+  "stats-7",
+  "stats-8",
+  "stats-9",
+  "stats-10",
+  "stats-11",
+  "stats-12",
+  "sql-4",
+  "sql-5",
+  "sql-6",
+  "sql-7",
+  "sql-8",
+  "sql-9",
+  "sql-10",
+  "sql-11",
+  "sql-12"
+ ],
+ "bonus": [
+  "bay-1"
+ ],
+ "trackdays_src": [
+  "td-01",
+  "td-02",
+  "td-03",
+  "td-04",
+  "td-05",
+  "td-06",
+  "td-07",
+  "td-08",
+  "td-09",
+  "td-10",
+  "td-11",
+  "td-12",
+  "td-13",
+  "td-14",
+  "td-15",
+  "td-16",
+  "td-17",
+  "td-18",
+  "td-19"
+ ]
+}

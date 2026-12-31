@@ -1,0 +1,81 @@
+{
+ "section": "process",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "process-10",
+   "type": "buckets",
+   "prompt": "Which type of process mining?",
+   "buckets": [
+    "Discovery",
+    "Conformance"
+   ],
+   "items": [
+    {
+     "text": "Build the real map from the log",
+     "bucket": "Discovery"
+    },
+    {
+     "text": "Find repairs started before approval",
+     "bucket": "Conformance"
+    }
+   ]
+  },
+  {
+   "lesson": "process-10",
+   "type": "mcq",
+   "prompt": "What does a log need for measuring waits?",
+   "options": [
+    "Timestamps",
+    "Customer names",
+    "Prices",
+    "Screenshots"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-11",
+   "type": "mcq",
+   "prompt": "Copying each booking into the accounts system by fixed rules suits…",
+   "options": [
+    "Rule-based automation",
+    "An AI model",
+    "A manager's approval",
+    "Process mining"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-11",
+   "type": "mcq",
+   "prompt": "An AI drafts repair quotes. What should happen before a quote reaches the customer?",
+   "options": [
+    "An advisor checks and approves it",
+    "Nothing",
+    "The AI checks itself",
+    "The customer edits it"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "process-12",
+   "type": "number",
+   "prompt": "Lead time falls from **200** to **150** minutes. Percentage reduction?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "process-12",
+   "type": "mcq",
+   "prompt": "What should a to-be design start from?",
+   "options": [
+    "The as-is map and its analysis",
+    "A blank page",
+    "A vendor demo",
+    "The newest AI tool"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "id": "stats-11",
+ "section": "stats",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Reading the result",
+ "resume": "read an A/B result with a two-proportion z-test and a confidence interval, and check for peeking and sample ratio mismatch",
+ "cues": [
+  "What does the 95% interval for the difference tell Kavya?",
+  "Why does stopping at the first p below 0.05 inflate false alarms?",
+  "What is a sample ratio mismatch, and how do you check for one?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's quick test: **220** of **1,000** riders booked with the old message (22%), **250** of **1,000** with the new one (25%). He drafts: *\"New message lifts bookings 13.6%.\"* What do you need before agreeing?",
+   "options": [
+    "A test and an interval showing how big a gap chance alone could produce",
+    "Nothing more: 25% is bigger than 22%",
+    "A brighter chart",
+    "The lift as a percentage of the old rate, which he already has"
+   ],
+   "answer": 0,
+   "explain": "A 3-point gap between two samples of 1,000 could be noise. The test and the interval tell you how much."
+  },
+  {
+   "type": "read",
+   "md": "### The z-test for two proportions\nThe numbers in this lesson are an illustrative Saathi test.\n\nFor booking rates, use a z-test for proportions. It needs enough bookings and non-bookings in each group; OpenIntro asks for **\"at least 10 expected successes and 10 expected failures\"**. Here there are hundreds of each.\n\n```\npooled p = (220 + 250) / (1,000 + 1,000) = 0.235\nSE       = √( p(1 − p) × (1/1,000 + 1/1,000) )\nz        = (0.25 − 0.22) / SE\n```\n\nH0: the two messages have the same booking rate. Ha: they differ."
+  },
+  {
+   "type": "number",
+   "prompt": "Work out **z** for Arjun's test. Give it to two decimal places.",
+   "answer": 1.58,
+   "unit": "standard errors",
+   "tolerance": 0.02,
+   "hint": "SE = √(0.235 × 0.765 × 0.002) ≈ 0.0190.",
+   "explain": "SE ≈ 0.01896, so z = 0.03 / 0.01896 ≈ **1.58**. The two-sided p-value is about **0.11**. At α = 0.05, the test does not rule out \"no difference\"."
+  },
+  {
+   "type": "read",
+   "md": "### The interval for the difference\nThe p-value alone hides the size of the effect. The ASA's 2016 statement: **\"A p-value, or statistical significance, does not measure the size of an effect or the importance of a result.\"** So report the difference with a confidence interval. For an interval, use the unpooled standard error:\n\n```\nSE   = √( 0.22 × 0.78 / 1,000 + 0.25 × 0.75 / 1,000 ) ≈ 0.01895\n95%  = 0.030 ± 1.96 × 0.01895\n```\n\nRead it the OpenStax way: **\"Ninety-five percent of all confidence intervals constructed in this way contain the true value\"** of the quantity being estimated. Do not say there is a 95% probability that this particular interval contains it.\n\nThe test was also far smaller than the 3,051 per group the last lesson asked for. With 1,000 per group, a real 3-point lift would show up as significant only about 35% of the time: the test's power was about 35%, not the planned 80%."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the 95% margin of error for the difference, 1.96 × 0.01895, in **percentage points**? One decimal place.",
+   "answer": 3.7,
+   "unit": "percentage points",
+   "tolerance": 0.1,
+   "hint": "1.96 × 0.01895 = 0.0371.",
+   "explain": "**3.7 points**. The interval is 3.0 ± 3.7, from **−0.7 to +6.7 points**. It includes zero, which matches p ≈ 0.11."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which sentence for Kavya is correct?",
+   "options": [
+    "We are 95% confident the lift is between −0.7 and +6.7 points, so this test cannot rule out no effect",
+    "There is a 95% probability that the true lift lies between −0.7 and +6.7 points",
+    "The new message lifts bookings by exactly 3 points",
+    "p = 0.11 means an 11% chance that the message does nothing"
+   ],
+   "answer": 0,
+   "explain": "The 95% describes the method, not this one interval. A p-value is not the probability that H0 is true."
+  },
+  {
+   "type": "read",
+   "md": "### Peeking and sample ratio mismatch\n**Peeking.** Arjun checked the p-value every morning. Larsen and co-authors (Kohavi among them) describe stopping **\"as soon as a significant p-value is observed\"** and note **\"this practice seriously inflates false positive rates\"**. Evan Miller: **\"Repeated significance testing always increases the rate of false positives\"**. In his worked example, stopping at the first p < 0.05 gave a false-positive rate of about 26%, not 5%. If you need to look early, use a sequential test designed for it.\n\n**Sample ratio mismatch (SRM).** Fabijan and co-authors define it as **\"the situation when the observed sample ratio in the experiment is different from the expected\"**. It **\"in most cases completely invalidates experiment results\"**, and **\"approximately 6% of experiments at Microsoft exhibit an SRM\"**. To detect one, they note **\"a chi-square test [30] can be used\"**: compare the counts you got with the counts the planned split expected."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun's second test, on the reminder message, planned a 50/50 split and got **1,000** riders in control and **1,150** in the variant. Expected count per group is 1,075. Compute the chi-square statistic, Σ (observed − expected)² / expected. Two decimal places.",
+   "answer": 10.47,
+   "unit": "chi-square units",
+   "tolerance": 0.05,
+   "hint": "75² / 1,075, twice.",
+   "explain": "2 × 5,625 / 1,075 = **10.47**, with 1 degree of freedom: p ≈ 0.001. A split this uneven is very unlikely by chance. Find the cause (a bug, a filter, a crash in one version) before reading any result from that test."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Fine as it stands, or check before reading the result?",
+   "buckets": [
+    "Fine as it stands",
+    "Check first"
+   ],
+   "items": [
+    {
+     "text": "Stopped on day 4, the first day p dipped below 0.05",
+     "bucket": "Check first"
+    },
+    {
+     "text": "Got 1,000 and 1,150 riders on a planned 50/50",
+     "bucket": "Check first"
+    },
+    {
+     "text": "Analysed once, at the size written down before launch",
+     "bucket": "Fine as it stands"
+    },
+    {
+     "text": "Chose the metric after looking at twelve candidates",
+     "bucket": "Check first"
+    },
+    {
+     "text": "Each rider kept one message for the whole test",
+     "bucket": "Fine as it stands"
+    }
+   ],
+   "explain": "Peeking, an uneven split and a metric picked afterwards each undermine the p-value. A pre-planned, persistent design does not."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Arjun's quick test up for Kavya in three sentences.",
+   "answer": "One good version:\n\n> \"The new message booked 25.0% of 1,000 riders against 22.0% for the old one, a gap of 3.0 points, with a 95% interval from −0.7 to +6.7 points (p ≈ 0.11). That is consistent with no effect and with a useful one: the test was about a third of the size needed to detect a 3-point lift reliably. I recommend a properly sized test, about 3,051 riders per group, analysed once at the end.\"\n\nCheck yours: the effect in points, the interval, what it cannot rule out, and a next step."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-11-c1",
+   "type": "number",
+   "prompt": "100 of 1,000 book in control, 130 of 1,000 in the variant. Pooled z, to one decimal place?",
+   "answer": 2.1,
+   "unit": "standard errors",
+   "tolerance": 0.05,
+   "explain": "Pooled p = 0.115; SE ≈ 0.0143; z = 0.03 / 0.0143 ≈ **2.1**."
+  },
+  {
+   "id": "stats-11-c2",
+   "type": "mcq",
+   "prompt": "A 95% confidence interval means…",
+   "options": [
+    "95% of intervals built this way contain the true value",
+    "A 95% probability this interval contains the true value",
+    "95% of riders fall inside it",
+    "The result is 95% certain"
+   ],
+   "answer": 0,
+   "explain": "OpenStax 8.1."
+  },
+  {
+   "id": "stats-11-c3",
+   "type": "mcq",
+   "prompt": "Stopping a test the first time p < 0.05…",
+   "options": [
+    "Inflates false positives",
+    "Keeps the false-positive rate at 5%",
+    "Increases power without cost",
+    "Is required by the ASA"
+   ],
+   "answer": 0,
+   "explain": "Decide the sample size in advance, or use a sequential test."
+  },
+  {
+   "id": "stats-11-c4",
+   "type": "mcq",
+   "prompt": "A sample ratio mismatch is…",
+   "options": [
+    "An observed split that differs from the planned split",
+    "A low booking rate",
+    "A small effect size",
+    "Two metrics disagreeing"
+   ],
+   "answer": 0,
+   "explain": "In most cases it invalidates the result. Check it with a chi-square test."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's quick test is in: 220 of 1,000 riders booked with the old message and 250 of 1,000 with the new one. This lesson covers reading it: a z-test for two proportions, a 95% confidence interval for the difference, why peeking at daily p-values inflates false alarms, and how to check for a sample ratio mismatch.",
+  "mistakes": "- **Quoting only the relative lift.** Give the gap in points with its interval.\n- **\"95% probability\".** The 95% describes the method.\n- **Peeking.** Analyse at the planned size.\n- **Ignoring the split.** Test for a sample ratio mismatch first.\n- **Reading p as effect size.** p measures neither size nor importance.",
+  "terms": [
+   [
+    "Two-proportion z-test",
+    "Tests whether two groups' rates differ, using a pooled standard error."
+   ],
+   [
+    "Confidence interval",
+    "A range from a method that captures the true value in a stated share of samples."
+   ],
+   [
+    "Peeking",
+    "Checking p repeatedly and stopping at the first significant result."
+   ],
+   [
+    "Sample ratio mismatch",
+    "An observed split that differs from the planned split."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introductory Statistics 2e, 9.3 Probability Distribution Needed for Hypothesis Testing (OpenStax, 2023)",
+    "by": "Barbara Illowsky and Susan Dean",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing",
+    "use": "Use a z-test for proportions."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, ch. 13 Inference with mathematical models (2024)",
+    "by": "Mine Çetinkaya-Rundel and Johanna Hardin (OpenIntro)",
+    "url": "https://openintro-ims.netlify.app/foundations-mathematical",
+    "use": "At least 10 expected successes and failures; margin of error."
+   },
+   {
+    "title": "Introductory Statistics 2e, 8.1 A Single Population Mean Using the Normal Distribution (OpenStax, 2023)",
+    "by": "Barbara Illowsky and Susan Dean",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "use": "How to read a 95% confidence interval."
+   },
+   {
+    "title": "The ASA's Statement on p-Values: Context, Process, and Purpose (The American Statistician 70(2), 2016; DOI 10.1080/00031305.2016.1154108; copy of the published PDF)",
+    "by": "Ronald L. Wasserstein and Nicole A. Lazar",
+    "url": "https://www.stat.berkeley.edu/%7Ealdous/Real_World/ASA_statement.pdf",
+    "use": "Principle 5: a p-value does not measure effect size or importance."
+   },
+   {
+    "title": "Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology (The American Statistician, 2024; arXiv version)",
+    "by": "Larsen, Stallrich, Sengupta, Deng, Kohavi and Stevens",
+    "url": "https://arxiv.org/pdf/2212.11366v1",
+    "use": "Peeking seriously inflates false positive rates."
+   },
+   {
+    "title": "Diagnosing Sample Ratio Mismatch in Online Controlled Experiments: A Taxonomy and Rules of Thumb for Practitioners (KDD 2019, authors' version)",
+    "by": "Aleksander Fabijan and co-authors",
+    "url": "https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf",
+    "use": "Definition of SRM; it usually invalidates results; check with a chi-square test."
+   }
+  ]
+ }
+}

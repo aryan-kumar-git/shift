@@ -1,0 +1,174 @@
+{
+ "id": "bizcase-10",
+ "section": "bizcase",
+ "gear": 4,
+ "minutes": 12,
+ "title": "What an AI feature really costs",
+ "resume": "list the full costs of an AI feature, including usage-based model costs, evaluation, human review and monitoring",
+ "cues": [
+  "How is a language model's usage usually billed?",
+  "Name four costs of an AI feature beyond the model.",
+  "Why should model prices never be hard-coded into a business case?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's business case for AI-drafted repair quotes lists one cost: \"model subscription\". What is the biggest gap?",
+   "options": [
+    "Office rent",
+    "Usage costs that grow with every quote, plus building and re-running tests, advisors checking drafts, and monitoring",
+    "Advisor training on the booking app",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "AI features have running costs that scale with use, and people costs to keep them safe."
+  },
+  {
+   "type": "read",
+   "md": "### Usage costs\nModel providers usually bill by **tokens**, pieces of text. Anthropic's pricing page, for example, prices **input and output tokens separately**, with output dearer, and offers a **Batch API** with a **50 percent discount** for work that can wait. Each quote costs a little; 600 quotes a month cost 600 times as much.\n\nPrices move fast. Stanford's AI Index 2025 found **the inference cost for a system performing at the level of GPT-3.5 dropped over 280-fold** between November 2022 and October 2024. So check prices when you write the case, state the date, and never treat them as fixed."
+  },
+  {
+   "type": "number",
+   "prompt": "Each AI quote draft uses about **2,000** input tokens and **500** output tokens. Pit Stop drafts **600** quotes a month. How many million tokens a month is that, in total?",
+   "answer": 1.5,
+   "unit": "million tokens",
+   "tolerance": 0.01,
+   "hint": "2,500 tokens × 600 quotes.",
+   "explain": "**1.5 million tokens** a month: 1.2 million input, 0.3 million output. Multiply each by its own price, as the provider lists it on the day."
+  },
+  {
+   "type": "read",
+   "md": "### The other costs\nThe UK National Audit Office's 2026 guide warns that **testing AI solutions at scale must be extremely rigorous and demands time and resource**, and lists pitfalls including **pilots drifting into live use without proper controls**.\n\nFor an AI feature, a full cost list usually includes:\n- **model usage**, per token;\n- **evaluation**: building the test set and re-running it on every change;\n- **human review** of risky outputs, such as advisors checking quotes;\n- **monitoring** after launch;\n- **upkeep** of prompts and the price list or knowledge it uses."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Usage cost, people cost or one-off cost for AI quote drafting?",
+   "buckets": [
+    "Usage",
+    "People",
+    "One-off"
+   ],
+   "items": [
+    {
+     "text": "Tokens for each quote drafted",
+     "bucket": "Usage"
+    },
+    {
+     "text": "Advisors checking each draft before it is sent",
+     "bucket": "People"
+    },
+    {
+     "text": "Building the first 200-quote test set",
+     "bucket": "One-off"
+    },
+    {
+     "text": "Kavya's weekly review of changed drafts",
+     "bucket": "People"
+    },
+    {
+     "text": "Connecting the job card system to the model",
+     "bucket": "One-off"
+    }
+   ],
+   "explain": "Usage is what the provider bills per request; people costs are staff time, per draft or weekly; one-off costs happen at set-up."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the cost section of the AI quote-drafting case in four lines, without quoting any model's price.",
+   "answer": "One good version:\n\n> **One-off:** connect the job card system; build a 200-quote test set from past jobs.\n> **Usage:** about 1.5 million tokens a month at 600 quotes, priced at the provider's rate on the date of the case.\n> **People:** advisors check every draft (about 2 minutes each); Kavya reviews changed drafts weekly.\n> **Upkeep:** re-run the test set whenever the prompt, model or price list changes.\n\nCheck yours: volume-based usage, review time, testing, and a dated price, not a hard-coded one."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-10-c1",
+   "type": "mcq",
+   "prompt": "Language model usage is usually billed by…",
+   "options": [
+    "Tokens, with input and output priced separately",
+    "A fixed yearly fee only",
+    "Number of users only",
+    "Screen time"
+   ],
+   "answer": 0,
+   "explain": "So cost grows with use."
+  },
+  {
+   "id": "bizcase-10-c2",
+   "type": "number",
+   "prompt": "1,000 input and 250 output tokens per request, 800 requests a month. Million tokens a month?",
+   "answer": 1,
+   "unit": "million tokens",
+   "tolerance": 0.01,
+   "explain": "1,250 × 800 = **1,000,000**."
+  },
+  {
+   "id": "bizcase-10-c3",
+   "type": "mcq",
+   "prompt": "Which is a recurring people cost of an AI feature?",
+   "options": [
+    "Reviewing risky outputs",
+    "Buying a server once",
+    "The launch party",
+    "The logo"
+   ],
+   "answer": 0,
+   "explain": "Plus re-running tests and monitoring."
+  },
+  {
+   "id": "bizcase-10-c4",
+   "type": "mcq",
+   "prompt": "Why date the model prices in a business case?",
+   "options": [
+    "Prices change quickly",
+    "Prices never change",
+    "It is a legal rule",
+    "Tokens expire"
+   ],
+   "answer": 0,
+   "explain": "AI Index 2025: over 280-fold drop for GPT-3.5-level performance."
+  }
+ ],
+ "study": {
+  "intro": "Arjun's case for AI-drafted repair quotes lists only a model subscription. This lesson covers how model usage is billed by tokens and grows with volume, why prices must be dated, and the other costs the NAO warns about: rigorous testing, human review of risky outputs, monitoring and ongoing upkeep of the feature.",
+  "mistakes": "- **Only the licence.** Count usage per request.\n- **Hard-coded prices.** Date them; they change.\n- **No review time.** People check risky outputs.\n- **Testing once.** Re-run on every change.\n- **Pilot drifting live.** Set controls first.",
+  "terms": [
+   [
+    "Token",
+    "A piece of text that models count and bill by."
+   ],
+   [
+    "Usage cost",
+    "A cost that grows with the number of requests."
+   ],
+   [
+    "Human review",
+    "People checking AI outputs before they are used."
+   ],
+   [
+    "Evaluation cost",
+    "Building and re-running test sets."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Pricing (Claude API documentation; vendor, accessed 31 Dec 2026)",
+    "by": "Anthropic",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "use": "Separate input and output token prices; batch discount (vendor example)."
+   },
+   {
+    "title": "AI Index Report 2025",
+    "by": "Stanford HAI",
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+    "use": "Inference cost for GPT-3.5-level performance fell over 280-fold, 2022 to 2024."
+   },
+   {
+    "title": "Good practice guide for organisations using AI (May 2026)",
+    "by": "UK National Audit Office",
+    "url": "https://www.nao.org.uk/wp-content/uploads/2026/05/good-practice-guide-for-organisations-using-ai.pdf",
+    "use": "Testing AI at scale demands time and resource; pilots drifting into live use."
+   }
+  ]
+ }
+}

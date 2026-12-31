@@ -1,0 +1,89 @@
+{
+ "section": "product",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "product-7",
+   "type": "mcq",
+   "prompt": "A metric falls sharply. What should you check first?",
+   "options": [
+    "That the data and tracking are right",
+    "What competitors did",
+    "Whether it is the festive season",
+    "Who is to blame"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-7",
+   "type": "number",
+   "prompt": "Weekly bookings fell from **100** to **70**. Percentage fall?",
+   "answer": 30,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-8",
+   "type": "buckets",
+   "prompt": "Which kind of split is each one?",
+   "buckets": [
+    "Customer type",
+    "Platform or version"
+   ],
+   "items": [
+    {
+     "text": "New riders against returning riders",
+     "bucket": "Customer type"
+    },
+    {
+     "text": "Older WhatsApp versions against the current one",
+     "bucket": "Platform or version"
+    }
+   ]
+  },
+  {
+   "lesson": "product-8",
+   "type": "mcq",
+   "prompt": "A channel does better than another in every segment but worse in total. This is…",
+   "options": [
+    "Simpson's paradox",
+    "A logging bug",
+    "Seasonality",
+    "A guardrail breach"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-8",
+   "type": "number",
+   "prompt": "A channel answers **200** enquiries and gets **50** bookings. Booking rate, in percent?",
+   "answer": 25,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-9",
+   "type": "mcq",
+   "prompt": "Festival dates move each year. How should you compare festive performance?",
+   "options": [
+    "Festive window with festive window",
+    "Same calendar date with same date",
+    "October with October",
+    "Only with the week before"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-9",
+   "type": "mcq",
+   "prompt": "What best confirms that a template change, not the season, caused the fall?",
+   "options": [
+    "The hit segment recovers after the fix while the season continues",
+    "The team agrees",
+    "The season ends",
+    "Total bookings look normal in December"
+   ],
+   "answer": 0
+  }
+ ]
+}

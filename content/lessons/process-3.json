@@ -1,0 +1,180 @@
+{
+ "id": "process-3",
+ "section": "process",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Mapping the as-is at the gemba",
+ "resume": "map the as-is process by observing real work at the gemba and validating the map with the people who do it",
+ "cues": [
+  "What does \"gemba\" mean?",
+  "Why map what happens rather than what the manual says?",
+  "How do you validate an as-is map?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "You map the service process in Meera's office from the procedure binder. At the service bay you see mechanics skip the inspection checklist when the shop is busy. Which map is the as-is?",
+   "options": [
+    "The binder version, because it is official",
+    "What actually happens in the bay, including the skipped checklist, because that is the process customers get",
+    "Neither",
+    "Whichever Meera prefers"
+   ],
+   "answer": 1,
+   "explain": "The as-is map shows the real process. The gap between the binder and the bay is itself a finding."
+  },
+  {
+   "type": "read",
+   "md": "### Go and see\nThe Lean Enterprise Institute's lexicon defines **gemba** as **the Japanese term for \"actual place\"**, the place **where value-creating work actually occurs**. The related phrase **genchi gembutsu**, essentially **\"go and see\"**, stresses **empiricism**.\n\nA **gemba walk** is **a management practice for grasping the current situation through direct observation and inquiry before taking action**.\n\nFor Pit Stop, the gemba is the service bay and the front desk at 9:30 on a Monday, not Meera's office."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Good as-is mapping practice, or not?",
+   "buckets": [
+    "Good practice",
+    "Poor practice"
+   ],
+   "items": [
+    {
+     "text": "Following one real job card from booking to collection",
+     "bucket": "Good practice"
+    },
+    {
+     "text": "Copying the steps from the procedure binder",
+     "bucket": "Poor practice"
+    },
+    {
+     "text": "Watching the desk during the Monday morning rush",
+     "bucket": "Good practice"
+    },
+    {
+     "text": "Leaving out workarounds because they are not official",
+     "bucket": "Poor practice"
+    },
+    {
+     "text": "Walking the draft map through with two mechanics",
+     "bucket": "Good practice"
+    }
+   ],
+   "explain": "Observe real work at busy times, include the workarounds, and check the map with the people who do it."
+  },
+  {
+   "type": "read",
+   "md": "### Current state first\nLEI notes that value-stream mapping **typically begins with a team creating a current state map**. ASQ's mapping guide says to **validate by walking through the process with stakeholders**.\n\nThree habits help:\n- **Map what is, not what should be.** Improvement ideas go in a separate list.\n- **Record times and waits** as you watch; you'll need them later.\n- **Mark workarounds**, such as a mechanic's paper note when the app is slow. They show where the process fails people."
+  },
+  {
+   "type": "mcq",
+   "prompt": "While observing, a mechanic says: *\"We should get the customer's approval on WhatsApp.\"* Where does that go?",
+   "options": [
+    "Straight into the as-is map",
+    "In a separate list of improvement ideas, with who suggested it, for the to-be work later",
+    "Nowhere",
+    "Into the procedure binder"
+   ],
+   "answer": 1,
+   "explain": "Keep the as-is honest. Ideas are valuable, so record them separately."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write three questions to ask a mechanic during a gemba walk.",
+   "answer": "Three good questions:\n\n> 1. \"Walk me through what you did with this bike from the moment you got the job card.\"\n> 2. \"Where do you usually have to wait, and for what?\"\n> 3. \"What do you do when the job card or the app doesn't match the bike in front of you?\"\n\nCheck yours: open questions about real work, waits and workarounds, not \"is the process fine?\"."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-3-c1",
+   "type": "mcq",
+   "prompt": "Gemba means…",
+   "options": [
+    "The actual place where value-creating work happens",
+    "A Japanese manager",
+    "A process diagram",
+    "A software tool"
+   ],
+   "answer": 0,
+   "explain": "LEI Lean Lexicon."
+  },
+  {
+   "id": "process-3-c2",
+   "type": "mcq",
+   "prompt": "Genchi gembutsu is essentially…",
+   "options": [
+    "Go and see",
+    "Work faster",
+    "Cut costs",
+    "Ask the manager"
+   ],
+   "answer": 0,
+   "explain": "Stresses empiricism."
+  },
+  {
+   "id": "process-3-c3",
+   "type": "mcq",
+   "prompt": "An as-is map should show…",
+   "options": [
+    "What actually happens, including workarounds",
+    "What the binder says",
+    "The ideal process",
+    "Only the official steps"
+   ],
+   "answer": 0,
+   "explain": "The gap is a finding."
+  },
+  {
+   "id": "process-3-c4",
+   "type": "mcq",
+   "prompt": "Value-stream mapping typically begins with…",
+   "options": [
+    "A current state map",
+    "A future state map",
+    "A budget",
+    "Software selection"
+   ],
+   "answer": 0,
+   "explain": "LEI."
+  }
+ ],
+ "study": {
+  "intro": "The procedure binder in Meera's office says one thing; the service bay on a busy Monday does another. This lesson covers mapping the as-is process at the gemba, the actual place where work happens: observing real jobs, recording waits and workarounds, keeping ideas separate, and validating the map with the people who do the work.",
+  "mistakes": "- **Mapping from the binder.** Go and see.\n- **Observing on a quiet day.** Watch the rush.\n- **Hiding workarounds.** They are findings.\n- **Mixing in improvements.** Keep a separate list.\n- **Not checking the map.** Walk it with the workers.",
+  "terms": [
+   [
+    "Gemba",
+    "The actual place where value-creating work happens."
+   ],
+   [
+    "Gemba walk",
+    "Grasping the current situation by direct observation and inquiry."
+   ],
+   [
+    "As-is map",
+    "A map of the process as it actually runs today."
+   ],
+   [
+    "Workaround",
+    "An unofficial step people use when the process fails them."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Understanding Lean Thinking and Practice Fundamentals (entries from the Lean Lexicon, 5th ed.)",
+    "by": "Lean Enterprise Institute",
+    "url": "https://info.lean.org/hubfs/ebook%20files/ebook_Understanding_Lean_Thinking_final.pdf",
+    "use": "Definitions of gemba, genchi gembutsu and gemba walk."
+   },
+   {
+    "title": "Value-stream mapping (Lean Lexicon)",
+    "by": "Lean Enterprise Institute",
+    "url": "https://www.lean.org/lexicon-terms/value-stream-mapping/",
+    "use": "Value-stream mapping begins with a current state map."
+   },
+   {
+    "title": "Documentation and Process Mapping (2025)",
+    "by": "ASQ",
+    "url": "https://asq.org/-/media/public/wqm/ASQ-WQM25_Document-ProcessMapping.pdf",
+    "use": "Validate by walking through the process with stakeholders."
+   }
+  ]
+ }
+}

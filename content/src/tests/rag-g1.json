@@ -1,0 +1,88 @@
+{
+ "section": "rag",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "rag-1",
+   "type": "buckets",
+   "prompt": "How should each be chunked first?",
+   "buckets": [
+    "Along its structure",
+    "Fixed size with overlap"
+   ],
+   "items": [
+    {
+     "text": "A warranty policy with numbered clauses",
+     "bucket": "Along its structure"
+    },
+    {
+     "text": "A long, unformatted call transcript",
+     "bucket": "Fixed size with overlap"
+    },
+    {
+     "text": "A table of accessory prices",
+     "bucket": "Along its structure"
+    }
+   ]
+  },
+  {
+   "lesson": "rag-1",
+   "type": "number",
+   "prompt": "600-token chunks with 20% overlap. How many tokens of overlap?",
+   "answer": 120,
+   "unit": "tokens",
+   "tolerance": 0
+  },
+  {
+   "lesson": "rag-2",
+   "type": "mcq",
+   "prompt": "A Noida customer gets Gurugram's price for the same job. Best fix?",
+   "options": [
+    "Store a dealership field with each row and filter on it during the search",
+    "Use a bigger embedding model",
+    "Lower the threshold",
+    "Post-filter the top 3"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "rag-2",
+   "type": "number",
+   "prompt": "The top **24** results across **12** equal-sized dealerships are post-filtered to one dealership. About how many remain?",
+   "answer": 2,
+   "unit": "rows",
+   "tolerance": 0.01
+  },
+  {
+   "lesson": "rag-3",
+   "type": "number",
+   "prompt": "Reranking cuts the top-20 failure rate from **6%** to **3%**. What is the relative reduction, in percent?",
+   "answer": 50,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "rag-3",
+   "type": "buckets",
+   "prompt": "First stage or reranker?",
+   "buckets": [
+    "First stage",
+    "Reranker"
+   ],
+   "items": [
+    {
+     "text": "Fast search over every chunk",
+     "bucket": "First stage"
+    },
+    {
+     "text": "Reads the question with each candidate",
+     "bucket": "Reranker"
+    },
+    {
+     "text": "Puts the best few first",
+     "bucket": "Reranker"
+    }
+   ]
+  }
+ ]
+}

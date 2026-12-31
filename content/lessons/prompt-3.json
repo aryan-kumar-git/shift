@@ -1,0 +1,190 @@
+{
+ "id": "prompt-3",
+ "section": "prompt",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Instructions apart from data",
+ "resume": "separate instructions, reference data and customer input with tags, order long inputs well, and write instructions as what to do",
+ "cues": [
+  "Why wrap each part of a prompt in its own tags?",
+  "Where should a long document go relative to the question?",
+  "How do you rewrite a \"don't\" rule so the model knows what to do?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's prompt runs the rules, today's price rows and the customer's message together as one block of text. Some replies now quote the rules back to customers: *\"As per instruction 4, I cannot discuss refunds.\"* Why?",
+   "options": [
+    "The rules are too strict",
+    "Nothing marks where the rules end and the data and message begin, so the model mixes them up",
+    "The customer asked for the rules",
+    "The temperature is too high"
+   ],
+   "answer": 1,
+   "explain": "A model reads everything as one stream of text. Labelling each part tells it what is a rule, what is reference data and what the customer said."
+  },
+  {
+   "type": "read",
+   "md": "### Label each part\nAnthropic's guide: XML tags help the model parse a prompt that mixes instructions, context, examples and inputs. **Wrapping each type of content in its own tag**, for example `<instructions>`, `<context>` and `<input>`, **reduces misinterpretation**. OpenAI's reasoning guide suggests the same: separate instructions from source material with headings or XML tags. Google's guide says to use clear delimiters between the parts of a prompt.\n\nSaathi's prompt, labelled:\n- `<instructions>` the rules;\n- `<price_rows>` the rows fetched for this question;\n- `<job>` the ServiceDesk record;\n- `<message>` what the customer wrote.\n\nThe tag names don't need to be special words. They need to be clear and used consistently."
+  },
+  {
+   "type": "read",
+   "md": "### Long inputs: data first, question last\nWhen a prompt carries a long document, order matters. Anthropic's guide says to put long documents **near the top**, above the question and instructions, and reports that a question at the end improved response quality by **up to 30% in its own tests**, especially with complex inputs from several documents. Its advice is aimed at long inputs of around 20,000 tokens or more. Google's guide says the same: supply the context first and put the question at the very end.\n\nOpenAI frames it differently: it suggests context that changes from request to request usually goes near the end, because you may include different context for different requests (gear 4 links this to caching).\n\nFor Saathi's short prompts the order matters little. For the 300-page service manual, it matters a lot, and so does sending less of it (llm-8)."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh wants Saathi to answer questions from a 25,000-token service bulletin. Where should the bulletin and the customer's question go?",
+   "options": [
+    "The question first, then the bulletin",
+    "The bulletin first, in its own tags, then the instructions and the question at the end",
+    "The bulletin split between the start and the end",
+    "It doesn't matter at any length"
+   ],
+   "answer": 1,
+   "explain": "Anthropic and Google both put long documents first and the question last. Tag the bulletin so it is clearly reference material, not instructions."
+  },
+  {
+   "type": "read",
+   "md": "### Say what to do\nAnthropic's guide advises telling the model **what to do instead of what not to do**. Its example: instead of \"Do not use markdown\", say \"Your response should be composed of smoothly flowing prose paragraphs.\" Google's guide still accepts constraints, so a \"don't\" isn't forbidden.\n\nThe safe pattern is to **pair any prohibition with the behaviour you want, and the reason**:\n- Weak: \"Don't discuss warranty.\"\n- Strong: \"For warranty questions, say that warranty decisions are made at the counter after inspection, and offer to book an inspection slot, because a promise in chat can't be honoured if the part isn't covered.\""
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which lines tell Saathi what to do, and which only say what not to do?",
+   "buckets": [
+    "Says what to do",
+    "Only a prohibition"
+   ],
+   "items": [
+    {
+     "text": "\"Don't use emojis.\"",
+     "bucket": "Only a prohibition"
+    },
+    {
+     "text": "\"Write in plain sentences with no emojis, matching Pit Stop's calm tone.\"",
+     "bucket": "Says what to do"
+    },
+    {
+     "text": "\"Never guess a price.\"",
+     "bucket": "Only a prohibition"
+    },
+    {
+     "text": "\"Quote prices only from <price_rows>; if no row matches, say Kavya will confirm the price by 10 AM.\"",
+     "bucket": "Says what to do"
+    },
+    {
+     "text": "\"Don't write long replies.\"",
+     "bucket": "Only a prohibition"
+    }
+   ],
+   "explain": "A bare \"don't\" leaves the model to invent an alternative. Naming the behaviour, and where the fact comes from, removes the guess."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite *\"Don't give repair advice\"* as an instruction that says what to do and why.",
+   "answer": "One good rewrite:\n\n> \"When a customer describes a fault, such as a noise, a warning light or a leak, don't diagnose it. Thank them, say a technician needs to see the bike, and offer the next free inspection slot from <slots>. If they mention brakes, smoke or an accident, pass it to Kavya at once. A diagnosis by chat can be wrong, and a wrong one about brakes is dangerous.\"\n\nCheck yours: the behaviour, where the data comes from, the safety exception, and the reason."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-3-c1",
+   "type": "mcq",
+   "prompt": "Why wrap instructions, data and the customer's message in separate tags?",
+   "options": [
+    "So the model can tell them apart, which reduces misinterpretation",
+    "Tags make the model faster",
+    "Tags are required by every API",
+    "To hide data from the model"
+   ],
+   "answer": 0,
+   "explain": "Each type of content in its own tag."
+  },
+  {
+   "id": "prompt-3-c2",
+   "type": "mcq",
+   "prompt": "For a long document, Anthropic and Google suggest…",
+   "options": [
+    "Document first, question at the end",
+    "Question first, document after",
+    "Document in the middle",
+    "No document at all"
+   ],
+   "answer": 0,
+   "explain": "Up to 30% better in Anthropic's own tests."
+  },
+  {
+   "id": "prompt-3-c3",
+   "type": "mcq",
+   "prompt": "The \"up to 30%\" figure for putting the question last comes from…",
+   "options": [
+    "Anthropic's own tests",
+    "A peer-reviewed benchmark",
+    "Google's research",
+    "OpenAI's guide"
+   ],
+   "answer": 0,
+   "explain": "Attribute it as a provider's test result."
+  },
+  {
+   "id": "prompt-3-c4",
+   "type": "mcq",
+   "prompt": "The strongest version of a rule is…",
+   "options": [
+    "What to do instead, with the reason",
+    "A bare \"don't\"",
+    "The same \"don't\" in capitals",
+    "A rule with no reason"
+   ],
+   "answer": 0,
+   "explain": "Pair any prohibition with the wanted behaviour."
+  }
+ ],
+ "study": {
+  "intro": "Saathi began quoting its own rules to customers, because nothing in the prompt marked where the rules ended and the data began. This lesson covers labelling each part of a prompt with tags, putting long documents first and the question last, and rewriting \"don't\" rules as what to do instead, with the reason.",
+  "mistakes": "- **One block of text.** Label the rules, the data and the message.\n- **Question before a long document.** Put the document first.\n- **Treating a provider's 30% as a law.** It is their test; check yours.\n- **Bare prohibitions.** Say what to do instead.\n- **Inconsistent tag names.** Pick names and stick to them.",
+  "terms": [
+   [
+    "Delimiter",
+    "A marker, such as a tag or heading, that separates parts of a prompt."
+   ],
+   [
+    "XML tags",
+    "Labels like <message>…</message> that wrap one kind of content."
+   ],
+   [
+    "Reference data",
+    "Facts given to the model for this reply, such as price rows."
+   ],
+   [
+    "Positive instruction",
+    "An instruction that says what to do, rather than only what not to do."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "Structure prompts with XML tags; long-context prompting (data first, query last, up to 30% in tests); tell the model what to do."
+   },
+   {
+    "title": "Prompt engineering",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "use": "XML tags mark where a piece of content begins and ends; where variable context goes."
+   },
+   {
+    "title": "Reasoning models",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "use": "Separate instructions from source material with headings or XML tags."
+   },
+   {
+    "title": "Prompt design strategies",
+    "by": "Google, Gemini API docs (accessed 31 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
+    "use": "Clear delimiters; supply context first and the question at the end; constraints."
+   }
+  ]
+ }
+}

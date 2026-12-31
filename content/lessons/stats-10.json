@@ -1,0 +1,231 @@
+{
+ "id": "stats-10",
+ "section": "stats",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Designing an A/B test",
+ "resume": "design an A/B test by choosing the randomisation unit, the minimum detectable effect and the sample size, and writing the metric down first",
+ "cues": [
+  "Why randomise Saathi's test by rider rather than by chat?",
+  "What is the minimum detectable effect?",
+  "Roughly how many riders per group does 16σ²/δ² give for a 3-point lift on a 22% booking rate?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun has written a new Saathi booking message for new riders. His plan: *\"Send it to everyone this week and compare bookings with last week.\"* What is the best fix?",
+   "options": [
+    "Randomly assign each new rider to the old or the new message, over the same weeks",
+    "Compare this week with last week, but over a longer stretch",
+    "Send the new message only to riders who ask for it",
+    "Let the advisors choose which riders get it"
+   ],
+   "answer": 0,
+   "explain": "Week-on-week comparisons mix the message with everything else that changed: a holiday, a sale, the weather. Random assignment over the same period is what makes the two groups comparable."
+  },
+  {
+   "type": "read",
+   "md": "### The randomisation unit\nIn an A/B test, each unit is assigned to a version at random, and the only planned difference between the groups is the version they see. Kohavi, Tang and Xu describe it this way: **\"A pseudo-randomization (e.g., hashing) process is applied to units (e.g., users or pages) to map them to variants.\"** They add: **\"You must map units to variants in a persistent and independent manner\"**, and **\"It is very common, and we highly recommend, to use users as a randomization unit\"**.\n\nFor Saathi, the unit is the **rider**. Hash the rider ID once, and that rider sees the same message in every chat. If you randomised each chat instead, a rider who chats twice could see both messages, and you could not say which one led to the booking."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sound design or design flaw for Saathi's message test?",
+   "buckets": [
+    "Sound design",
+    "Design flaw"
+   ],
+   "items": [
+    {
+     "text": "Hash each rider ID to control or variant",
+     "bucket": "Sound design"
+    },
+    {
+     "text": "Randomise every chat, so one rider may see both messages",
+     "bucket": "Design flaw"
+    },
+    {
+     "text": "New message at Dwarka, old message at Noida",
+     "bucket": "Design flaw"
+    },
+    {
+     "text": "Run both versions over the same two weeks",
+     "bucket": "Sound design"
+    },
+    {
+     "text": "Move every rider to the new message after day 3",
+     "bucket": "Design flaw"
+    }
+   ],
+   "explain": "Branch against branch mixes the message with the branch. Switching riders midway mixes it with time. Per-chat randomisation mixes the two versions inside one rider."
+  },
+  {
+   "type": "read",
+   "md": "### Effect size, power and sample size\nDecide the smallest lift worth acting on before you start. Evan Miller defines it: **\"The Minimum Detectable Effect is the smallest effect that will be detected (1-β)% of the time.\"** With the usual choices, α = 5% and power = 80%, Kohavi's group gives a rough sample size per group:\n\n```\nn per group ≈ 16 × σ² / δ²\n```\n\nHere δ is the minimum detectable effect and σ² is the variance of the metric. For a yes/no metric such as \"booked\", σ² = p(1 − p), where p is the baseline rate. In their example, detecting a 5% change in revenue needed **147,456 users per variant**.\n\nNotice the square: halve δ and n goes up about four times."
+  },
+  {
+   "type": "number",
+   "prompt": "Saathi's booking rate for new riders is about **22%**. Kavya will act on a lift of **3 percentage points** (δ = 0.03). Using n ≈ 16σ²/δ² with σ² = p(1 − p), how many riders are needed per group? Round up.",
+   "answer": 3051,
+   "unit": "riders per group",
+   "tolerance": 5,
+   "hint": "σ² = 0.22 × 0.78 = 0.1716; δ² = 0.0009.",
+   "explain": "16 × 0.1716 / 0.0009 = 3,050.7, so **about 3,051 riders per group**, roughly 6,100 in all. A test with 1,000 per group is far too small to detect a 3-point lift reliably."
+  },
+  {
+   "type": "number",
+   "prompt": "A second idea: an upsell line in the periodic-service reminder. At Pit Stop Dwarka in 2026, the **226** periodic jobs had a sample standard deviation of **₹236** (bill = labour + parts). To detect a rise of **₹50** in the average bill, how many jobs per group does 16σ²/δ² give? Round up.",
+   "answer": 357,
+   "unit": "jobs per group",
+   "tolerance": 2,
+   "hint": "16 × 236² / 50².",
+   "explain": "16 × 55,696 / 2,500 = 356.5, so **357 jobs per group**. Dwarka did 226 periodic jobs in all of 2026, so the 714 jobs a two-group test needs would take more than three years at one branch. Test across branches, or accept a larger minimum detectable effect."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya asks: *\"Can we detect a 1.5-point lift instead of 3?\"* Using the rule, roughly how does the sample size change?",
+   "options": [
+    "About 4 times as many riders",
+    "About twice as many riders",
+    "About half as many riders",
+    "No change"
+   ],
+   "answer": 0,
+   "explain": "δ is squared in the denominator: halving it multiplies n by 4, from about 3,051 to about 12,203 per group."
+  },
+  {
+   "type": "read",
+   "md": "### Write the metric down first\nBefore launch, write down one **primary metric** (bookings per new rider within 7 days), the minimum detectable effect, α, power, the sample size and the decision rule. Then stick to them.\n\nEvan Miller's advice: **\"Decide on a sample size in advance and wait until the experiment is over.\"** OpenIntro warns: **\"It is inappropriate to examine all data by eye (informal testing) and only afterwards decide which parts to formally test.\"** The 2021 ASA Task Force adds: **\"If thresholds are deemed necessary as a part of decision-making, they should be explicitly defined based on study goals, considering the consequences of incorrect decisions.\"**\n\nPick the metric after seeing the data and you are choosing whichever metric happened to move most."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of Saathi's test in order.",
+   "items": [
+    "Pick the primary metric: bookings per new rider",
+    "Set the minimum detectable effect, α and power",
+    "Work out the sample size per group",
+    "Randomise riders and run until that size is reached",
+    "Analyse once, at the planned end"
+   ]
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write Saathi's test plan for Kavya in five lines.",
+   "answer": "One good version:\n\n> **Unit:** new riders, assigned by hashing the rider ID; a rider keeps one message throughout.\n> **Primary metric:** share of new riders who book within 7 days of their first chat.\n> **Effect, α, power:** act on a lift of 3 points or more from about 22%; α = 5%, power = 80%.\n> **Sample size:** about 3,051 riders per group (16σ²/δ²), so about 6,100 in all.\n> **Decision:** analyse once at that size; ship if the 95% interval for the lift is clear of zero (the size gives an 80% chance of that if the true lift is 3 points).\n\nCheck yours: a unit, one metric, the effect you care about, a size worked out in advance, and a rule written before launch."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stats-10-c1",
+   "type": "mcq",
+   "prompt": "Kohavi, Tang and Xu recommend which randomisation unit for most tests?",
+   "options": [
+    "Users",
+    "Page views",
+    "Branches",
+    "Days"
+   ],
+   "answer": 0,
+   "explain": "Mapped to variants in a persistent and independent manner."
+  },
+  {
+   "id": "stats-10-c2",
+   "type": "number",
+   "prompt": "σ = 10 and δ = 2. Using 16σ²/δ², how many per group?",
+   "answer": 400,
+   "unit": "per group",
+   "tolerance": 0,
+   "explain": "16 × 100 / 4 = **400**."
+  },
+  {
+   "id": "stats-10-c3",
+   "type": "mcq",
+   "prompt": "The minimum detectable effect is…",
+   "options": [
+    "The smallest effect the test will detect (1 − β) of the time",
+    "The effect you observed",
+    "The p-value threshold",
+    "The largest possible lift"
+   ],
+   "answer": 0,
+   "explain": "Choose it as the smallest lift worth acting on."
+  },
+  {
+   "id": "stats-10-c4",
+   "type": "mcq",
+   "prompt": "When should the primary metric be chosen?",
+   "options": [
+    "Before the test starts",
+    "After seeing which metric moved",
+    "Halfway through",
+    "When writing the readout"
+   ],
+   "answer": 0,
+   "explain": "Along with the effect size, sample size and decision rule."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants to try a new Saathi booking message on new riders and compare it with last week. This lesson covers how to design a fair A/B test instead: randomise by rider, choose the minimum detectable effect, size each group with the rough 16σ²/δ² rule, and write the metric and decision rule down before the test starts.",
+  "mistakes": "- **Before and after.** Run both versions over the same period.\n- **Randomising chats.** Randomise riders, persistently.\n- **No effect size.** Decide the smallest lift worth acting on.\n- **Guessing the sample size.** Work it out before launch.\n- **Choosing the metric later.** Write it down first.",
+  "terms": [
+   [
+    "Randomisation unit",
+    "The thing assigned to a version at random, here the rider."
+   ],
+   [
+    "Minimum detectable effect",
+    "The smallest effect the test will detect with the planned power."
+   ],
+   [
+    "Power",
+    "The chance of detecting a real effect of the planned size; 1 − β."
+   ],
+   [
+    "Primary metric",
+    "The one measure, chosen in advance, that decides the test."
+   ],
+   [
+    "16σ²/δ²",
+    "A rough sample size per group for α = 5% and 80% power."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Trustworthy Online Controlled Experiments (2020), chapter 1 excerpt",
+    "by": "Ron Kohavi, Diane Tang and Ya Xu",
+    "url": "https://assets.cambridge.org/97811087/24265/excerpt/9781108724265_excerpt.pdf",
+    "use": "Randomisation unit: hashing users to variants, persistently and independently."
+   },
+   {
+    "title": "Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology (The American Statistician, 2024; arXiv version)",
+    "by": "Larsen, Stallrich, Sengupta, Deng, Kohavi and Stevens",
+    "url": "https://arxiv.org/pdf/2212.11366v1",
+    "use": "The 16σ²/δ² rough sample size at 80% power and 5% significance."
+   },
+   {
+    "title": "Sample Size Calculator (A/B testing)",
+    "by": "Evan Miller",
+    "url": "https://www.evanmiller.org/ab-testing/sample-size.html",
+    "use": "Definition of the minimum detectable effect."
+   },
+   {
+    "title": "How Not To Run an A/B Test (2010)",
+    "by": "Evan Miller",
+    "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+    "use": "Decide the sample size in advance."
+   },
+   {
+    "title": "Introduction to Modern Statistics 2e, Inference for comparing many means (2024)",
+    "by": "Mine Çetinkaya-Rundel and Johanna Hardin (OpenIntro)",
+    "url": "https://openintro-ims.netlify.app/inference-many-means",
+    "use": "Do not choose what to test after looking at the data."
+   },
+   {
+    "title": "The ASA President's Task Force Statement on Statistical Significance and Replicability (Annals of Applied Statistics, 2021; DOI 10.1214/21-AOAS1501; copy of the PDF)",
+    "by": "Benjamini and co-authors",
+    "url": "https://www.stat.cmu.edu/~brian/valerie/617-2022/617-2021/0%20-%20pvalues/p-values-ASA.pdf",
+    "use": "Thresholds defined in advance from study goals."
+   }
+  ]
+ }
+}

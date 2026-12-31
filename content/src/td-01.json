@@ -1,0 +1,78 @@
+{
+ "id": "td-01",
+ "title": "Guesstimate plus your first spoken answer",
+ "steps": [
+  {
+   "type": "read",
+   "md": "### How to attack a guesstimate\n1. **Clarify** what exactly is being counted (which city, what counts as \"serviced\").\n2. **Structure** it as a formula before touching numbers.\n3. **Assume** round numbers and say them out loud.\n4. **Calculate** step by step.\n5. **Sanity-check** the answer against something you know.\n\nInterviewers score the structure and the reasoning far more than the final number."
+  },
+  {
+   "type": "reveal",
+   "prompt": "**How many two-wheelers get serviced in Delhi on a typical day?** First write only your **structure**: the formula, with no numbers yet.",
+   "answer": "One clean structure:\n\n> Services per day = active two-wheelers in Delhi × services per bike per year ÷ working days per year\n\nYou could also go bottom-up: number of service centres and mechanics × bikes each handles per day. Strong candidates mention both and use one to check the other."
+  },
+  {
+   "type": "slider",
+   "prompt": "Now estimate. Assume about **50 lakh** two-wheelers are actively used in Delhi, each serviced about **3 times a year**, and garages work about **300 days** a year. Roughly how many services happen per day?",
+   "min": 1000,
+   "max": 10000000,
+   "answer": 50000,
+   "factor": 3,
+   "unit": "a day",
+   "explain": "50,00,000 × 3 = 1.5 crore services a year. ÷ 300 days = **about 50,000 a day**.\n\nSanity check: if Delhi has around 2,500 garages and workshops, that's 20 bikes per garage per day, which is plausible. These inputs are assumptions for practice, not official figures."
+  },
+  {
+   "type": "speak",
+   "prompt": "**Behavioural question:** \"Tell me about a time you used data to change someone's mind.\"",
+   "seconds": 120,
+   "rubric": [
+    "Set up the situation and stakes in one or two sentences",
+    "Made your own actions clear (\"I\", not \"we\")",
+    "Named the specific data or analysis you used",
+    "Gave a measurable result",
+    "Said what you learned or would repeat",
+    "Finished in about two minutes"
+   ],
+   "model": "**Situation:** Our team planned to send the same campaign message to everyone, because it was faster.\n\n**Task:** I thought targeted messages would reach more people, and I needed to convince my manager.\n\n**Action:** I compared reach for our last few campaigns: personalised, region-specific sends against generic ones. I put the numbers in a one-page chart with a clear recommendation and a small pilot plan, so the risk was low.\n\n**Result:** In the four-week pilot, personalised sends reached 27% of the target list against 18% for the generic send, so we made targeting the default for the next campaigns.\n\n**Learning:** A small pilot with one clear chart persuades faster than a long argument."
+  },
+  {
+   "type": "speak",
+   "prompt": "**Say your guesstimate out loud**, as if in an interview: structure, assumptions, maths, sanity check, final number.",
+   "seconds": 120,
+   "rubric": [
+    "Stated the structure before any numbers",
+    "Made assumptions explicit, with round numbers",
+    "Showed the maths step by step",
+    "Did a sanity check",
+    "Ended confidently with one number"
+   ],
+   "model": "\"I'll estimate services per day as active two-wheelers times services per bike per year, divided by working days. I'll assume about 50 lakh active two-wheelers, three services a year each, and 300 working days. That's 1.5 crore services a year, or about 50,000 a day. As a check, with roughly 2,500 garages that's about 20 bikes each per day, which sounds reasonable. So my estimate is around 50,000 a day.\""
+  }
+ ],
+ "sources": [
+  {
+   "title": "Management Consulting and the Interview Process",
+   "by": "Yale Office of Career Strategy",
+   "url": "https://cdn.ocs.yale.edu/wp-content/uploads/sites/77/2021/07/Consulting-and-the-Interview-Process-Overview-4.pdf",
+   "use": "Pages 7 to 9: market sizing, top-down vs bottom-up, with a worked example."
+  },
+  {
+   "title": "Using the STAR method for your next behavioral interview",
+   "by": "MIT Career Advising and Professional Development",
+   "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews",
+   "use": "STAR with time per part, a sample answer and a worksheet."
+  },
+  {
+   "title": "Interviewing: behavioral and fit",
+   "by": "Harvard FAS Mignone Center for Career Success",
+   "url": "https://careerservices.fas.harvard.edu/resources/interviewing/#behavioral",
+   "use": "Situation, action, result, plus common questions."
+  },
+  {
+   "title": "The Art of Insight in Science and Engineering",
+   "by": "MIT OpenCourseWare (Sanjoy Mahajan)",
+   "url": "https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/",
+   "use": "The divide-and-conquer chapter: the method behind any guesstimate."
+  }
+ ]
+}

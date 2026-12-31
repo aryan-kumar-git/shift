@@ -1,0 +1,159 @@
+{
+ "id": "process-8",
+ "section": "process",
+ "gear": 3,
+ "minutes": 12,
+ "title": "Lead time and Little's Law",
+ "resume": "measure lead time, process time and process cycle efficiency, and use Little's Law to link work-in-progress, throughput and lead time",
+ "cues": [
+  "How does lead time differ from process time?",
+  "State Little's Law.",
+  "What does process cycle efficiency measure?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera wants bikes back faster, so she hires a second mechanic. The workshop now has 20 bikes in it instead of 12, and lead time barely moves. Why might that be?",
+   "options": [
+    "The new mechanic is slow",
+    "The second mechanic raised throughput, but more bikes were accepted at once, so the extra work in progress cancelled the gain",
+    "Bikes are heavier now",
+    "Lead time can't be changed"
+   ],
+   "answer": 1,
+   "explain": "Work in progress, throughput and lead time are linked. Change one and the others move."
+  },
+  {
+   "type": "read",
+   "md": "### Three times\nFrom LEI's value-stream mapping definitions:\n- **Lead time**: **the time it takes one piece to move all the way through a process or a value stream from start to finish**. For Pit Stop: bike handed in to bike handed back.\n- **Cycle time**: **the time it takes an operator to go through all of her work elements before repeating them**. For example, one mechanic's oil change.\n- **Process time**: the time the bike is actually being worked on.\n\nTeams use \"cycle time\" differently; many software teams use it for start-to-finish time. Always define it on your map.\n\n**Process cycle efficiency** (Lean Six Sigma, after George, 2002) is **value-added time ÷ lead time**."
+  },
+  {
+   "type": "number",
+   "prompt": "A bike is at Pit Stop for **300** minutes. **40** minutes of that is value-added work. What is the process cycle efficiency, to the nearest whole percent?",
+   "answer": 13,
+   "unit": "percent",
+   "tolerance": 0.5,
+   "hint": "40 ÷ 300 × 100.",
+   "explain": "**About 13%**. Low figures are normal; George reported about 10% as typical for transactional work. Most of the gain comes from cutting waiting."
+  },
+  {
+   "type": "read",
+   "md": "### Little's Law\nJohn Little proved it in 1961. In Little and Graves's words: **under steady state conditions, the average number of items in a queuing system equals the average rate at which items arrive multiplied by the average time that an item spends in the system**.\n\n**L = λW**. For a process: **average work in progress = average throughput × average lead time**.\n\nIt holds for **long-run averages in a stable system**, where work isn't piling up or draining away, and it doesn't matter how many servers there are, the order jobs are served in, or how much job times vary."
+  },
+  {
+   "type": "number",
+   "prompt": "On average Pit Stop has **12** bikes in the workshop and finishes **4** bikes an hour. Using Little's Law, how many hours does a bike spend in the workshop on average?",
+   "answer": 3,
+   "unit": "hours",
+   "tolerance": 0,
+   "hint": "W = L ÷ λ.",
+   "explain": "**3 hours**: 12 ÷ 4. To cut lead time to 2 hours at the same throughput, average work in progress must fall to 8 bikes."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks how to cut lead time without hiring. Use Little's Law in two sentences.",
+   "answer": "One good answer:\n\n> \"Lead time is work in progress divided by throughput, so if we finish 4 bikes an hour, holding 8 bikes in the workshop instead of 12 brings the average stay from 3 hours to 2. We can do that by booking arrivals into slots instead of accepting every walk-in at 9:30.\"\n\nCheck yours: the relation stated plainly, the numbers, and a practical way to limit work in progress."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-8-c1",
+   "type": "mcq",
+   "prompt": "Lead time is…",
+   "options": [
+    "The time from start to finish of the whole process",
+    "The time one operator takes per unit",
+    "Only the value-added time",
+    "The time spent waiting only"
+   ],
+   "answer": 0,
+   "explain": "LEI."
+  },
+  {
+   "id": "process-8-c2",
+   "type": "number",
+   "prompt": "Average WIP 30 jobs, throughput 6 jobs a day. Average lead time in days?",
+   "answer": 5,
+   "unit": "days",
+   "tolerance": 0,
+   "explain": "30 ÷ 6 = **5**."
+  },
+  {
+   "id": "process-8-c3",
+   "type": "mcq",
+   "prompt": "Little's Law holds for…",
+   "options": [
+    "Long-run averages in a stable system",
+    "Any single job",
+    "Only factories with one server",
+    "Only exponential service times"
+   ],
+   "answer": 0,
+   "explain": "Little and Graves."
+  },
+  {
+   "id": "process-8-c4",
+   "type": "number",
+   "prompt": "Lead time 400 minutes, value-added time 20 minutes. Process cycle efficiency in percent?",
+   "answer": 5,
+   "unit": "percent",
+   "tolerance": 0,
+   "explain": "20 ÷ 400 = **5%**."
+  }
+ ],
+ "study": {
+  "intro": "Meera hired a second mechanic and lead time barely moved. This lesson covers lead time, cycle time and process time as LEI defines them, process cycle efficiency (value-added time over lead time), and Little's Law, which links average work in progress, throughput and lead time in a stable process over time.",
+  "mistakes": "- **Undefined \"cycle time\".** Say which meaning.\n- **Only timing the work.** Time the waits too.\n- **Using Little's Law on one job.** It's about averages.\n- **Adding work in progress to go faster.** It slows each job.\n- **Expecting high efficiency.** Low numbers are normal.",
+  "terms": [
+   [
+    "Lead time",
+    "Time for one item to go through the whole process."
+   ],
+   [
+    "Cycle time (lean)",
+    "Time for an operator to complete their work elements before repeating."
+   ],
+   [
+    "Little's Law",
+    "Average WIP = average throughput × average lead time (L = λW)."
+   ],
+   [
+    "Process cycle efficiency",
+    "Value-added time ÷ lead time."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Value-stream mapping (Lean Lexicon)",
+    "by": "Lean Enterprise Institute",
+    "url": "https://www.lean.org/lexicon-terms/value-stream-mapping/",
+    "use": "Definitions of lead time and cycle time."
+   },
+   {
+    "title": "Little's Law, in Building Intuition (Springer, 2008)",
+    "by": "John D. C. Little and Stephen C. Graves",
+    "url": "https://www.ic.unicamp.br/~nfonseca/MO648/doc/Little%27s%20Law-Published.pdf",
+    "use": "Statement and conditions of Little's Law, with a work-in-process example."
+   },
+   {
+    "title": "A Proof for the Queuing Formula: L = λW (Operations Research, 1961)",
+    "by": "John D. C. Little (record on RePEc)",
+    "url": "https://ideas.repec.org/a/inm/oropre/v9y1961i3p383-387.html",
+    "use": "Little's 1961 proof of L = λW."
+   },
+   {
+    "title": "Process cycle efficiency (citing George, Lean Six Sigma, 2002)",
+    "by": "Quality America Lean Six Sigma Knowledge Center",
+    "url": "https://qualityamerica.com/LSS-Knowledge-Center/leansixsigma/process_cycle_efficiency.php",
+    "use": "Process cycle efficiency = value-added time ÷ lead time; George's benchmarks."
+   },
+   {
+    "title": "Lean and Six Sigma, Appendix C: glossary",
+    "by": "US Environmental Protection Agency",
+    "url": "https://www.epa.gov/node/174049",
+    "use": "Definitions of cycle time and lead time."
+   }
+  ]
+ }
+}

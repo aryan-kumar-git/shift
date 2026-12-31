@@ -1,0 +1,74 @@
+{
+ "section": "stats",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "stats-10",
+   "type": "number",
+   "prompt": "Baseline rate **50%** (σ² = 0.25), minimum detectable effect **5 points** (δ = 0.05). Using 16σ²/δ², how many per group?",
+   "answer": 1600,
+   "unit": "per group",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stats-10",
+   "type": "mcq",
+   "prompt": "What is the best randomisation unit for a test of Saathi's booking message?",
+   "options": [
+    "The rider, assigned once and kept",
+    "Each chat, assigned afresh",
+    "The branch",
+    "The day of the week"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-11",
+   "type": "mcq",
+   "prompt": "A 95% interval for a lift runs from −0.7 to +6.7 points. What can you say?",
+   "options": [
+    "The test cannot rule out no effect",
+    "The lift is certainly positive",
+    "There is a 95% probability the lift is 3 points",
+    "The test proves there is no effect"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-11",
+   "type": "mcq",
+   "prompt": "A test planned as 50/50 ends with 1,000 and 1,150 users. What first?",
+   "options": [
+    "Investigate a sample ratio mismatch before reading the result",
+    "Read the result as normal",
+    "Drop 150 users from the variant at random",
+    "Run it for one more day"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-12",
+   "type": "mcq",
+   "prompt": "Dwarka's worst conversion month in 2026 was followed by a much better one with nothing changed. This is…",
+   "options": [
+    "Regression to the mean",
+    "A novelty effect",
+    "Simpson's paradox",
+    "A sample ratio mismatch"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-12",
+   "type": "mcq",
+   "prompt": "Who put Twyman's law in print first, as far as Kohavi could find?",
+   "options": [
+    "A. S. C. Ehrenberg, in 1975",
+    "Tony Twyman, in 1967",
+    "Francis Galton, in 1886",
+    "Ron Kohavi, in 2014"
+   ],
+   "answer": 0
+  }
+ ]
+}

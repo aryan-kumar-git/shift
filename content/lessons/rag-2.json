@@ -1,0 +1,165 @@
+{
+ "id": "rag-2",
+ "section": "rag",
+ "gear": 1,
+ "minutes": 12,
+ "title": "Filter first, then search",
+ "resume": "store metadata with chunks and filter retrieval by dealership, date and model before or during the search",
+ "cues": [
+  "What metadata should a chunk carry?",
+  "Why filter before or during the search rather than after?",
+  "Which filters come from facts you already know?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Saathi's index now holds all 12 dealerships' price lists, this year's and last year's. A Dwarka customer asks for a Glide periodic service price and gets **Andheri's 2025 price**. The meaning match was excellent. What was missing?",
+   "options": [
+    "A bigger embedding model",
+    "Filters: the search should only look at Dwarka's rows that are valid today",
+    "A higher threshold",
+    "Hybrid search"
+   ],
+   "answer": 1,
+   "explain": "Andheri's Glide row means exactly the same as Dwarka's. Meaning can't tell them apart; a filter on dealership and date can."
+  },
+  {
+   "type": "read",
+   "md": "### Metadata on every chunk\nEach chunk can carry **metadata**, plain fields stored next to its vector. Microsoft's documentation describes filters on filterable fields, strings or numbers, that include or exclude documents, and suggests document properties such as last-modified dates. Google's vector search supports Boolean rules and numeric comparisons (less than, greater than and so on), and OpenAI's file search can filter results by file metadata.\n\nFor Saathi's price rows:\n- `dealership`: Dwarka, Andheri…\n- `model`: Glide, Glide Max…\n- `valid_from` and `valid_to`: the dates the price applies\n- `doc_type`: price list, FAQ, manual, policy\n\nThe filter values often come from **facts you already know**: the customer wrote to Dwarka's number, today's date, and the model registered to their job in ServiceDesk."
+  },
+  {
+   "type": "read",
+   "md": "### Filter before or during, not after\nMicrosoft describes three modes; the two main ones are:\n- **pre-filtering** applies the filter **during** the search. It **maximises recall**, and Microsoft marks it as the recommended default, though it can be slower when the filter is very selective;\n- **post-filtering** searches first and filters the results afterwards. It **can create false negatives** when the filter is very selective or k is small.\n\nWhy? If you take the top 20 matches across all 12 dealerships and then keep only Dwarka's, very few may be left, and the right row may not be among them."
+  },
+  {
+   "type": "number",
+   "prompt": "Post-filtering: the search returns the top **20** price rows across **12** dealerships, spread about evenly. Then only Dwarka's rows are kept. About how many are left? (Two decimal places.)",
+   "answer": 1.67,
+   "unit": "rows",
+   "tolerance": 0.01,
+   "hint": "20 ÷ 12.",
+   "explain": "About **1.67** rows. Often just one or two Dwarka rows survive, and the one you need may not be among them. Pre-filtering searches only Dwarka's rows, so all 20 slots go to candidates that could be right."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's filtered price lookup in order.",
+   "items": [
+    "Read the known facts: Dwarka's number, today's date, the model from ServiceDesk",
+    "Build the filter: dealership = Dwarka, valid on today's date, model = Glide",
+    "Search within the filter, by meaning and keywords",
+    "Keep the top matches above the threshold",
+    "Pass those rows to the reply step, with their IDs logged"
+   ]
+  },
+  {
+   "type": "mcq",
+   "prompt": "A customer's job in ServiceDesk says Glide, but their message says *\"Glide Max ka service\"*. Which value should the model filter use?",
+   "options": [
+    "Always the message",
+    "Neither blindly: don't filter on model, retrieve both rows, and have Saathi ask which bike it is for",
+    "Always ServiceDesk, and ignore the message",
+    "Pick one at random"
+   ],
+   "answer": 1,
+   "explain": "A filter is only as good as the fact behind it. When two facts disagree, don't let a filter silently pick one; surface it and ask, as in prompt-6."
+  },
+  {
+   "type": "reveal",
+   "prompt": "List the metadata fields you would store with each FAQ chunk, and say what each is for.",
+   "answer": "One good list:\n\n> - `dealership`: some answers differ by branch (Dwarka has no pickup and drop)\n> - `doc_type`: FAQ, so it can be searched separately from prices\n> - `valid_from` / `valid_to`: answers that change, like holiday hours\n> - `language`: Hindi or English version\n> - `last_reviewed`: so stale answers can be found and rechecked\n\nCheck yours: each field should support a filter you will actually use, or a check you will actually run."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-2-c1",
+   "type": "mcq",
+   "prompt": "Metadata filters let retrieval…",
+   "options": [
+    "Search only chunks matching known facts, like dealership and date",
+    "Understand meaning better",
+    "Write the reply",
+    "Remove the need for embeddings"
+   ],
+   "answer": 0,
+   "explain": "Meaning can't tell Dwarka's Glide row from Andheri's."
+  },
+  {
+   "id": "rag-2-c2",
+   "type": "mcq",
+   "prompt": "Why prefer filtering during the search over after it?",
+   "options": [
+    "Filtering after can leave too few results and miss the right one",
+    "It is always cheaper",
+    "Filtering after is not allowed",
+    "It changes the embeddings"
+   ],
+   "answer": 0,
+   "explain": "Post-filtering can create false negatives."
+  },
+  {
+   "id": "rag-2-c3",
+   "type": "number",
+   "prompt": "Top 30 results across 10 equal-sized branches, then post-filtered to one branch. About how many remain?",
+   "answer": 3,
+   "unit": "rows",
+   "tolerance": 0.01,
+   "explain": "30 ÷ 10 = **3**."
+  },
+  {
+   "id": "rag-2-c4",
+   "type": "mcq",
+   "prompt": "Where do the best filter values come from?",
+   "options": [
+    "Facts you already know, like the branch number and the date",
+    "The model's guess",
+    "The longest chunk",
+    "Random sampling"
+   ],
+   "answer": 0,
+   "explain": "And when facts disagree, ask."
+  }
+ ],
+ "study": {
+  "intro": "Saathi's meaning match was perfect, and it still quoted Andheri's 2025 price to a Dwarka customer. This lesson covers storing metadata with each chunk (dealership, model, valid dates, document type), filtering on facts you already know, and why filtering during the search keeps the right rows that filtering afterwards can lose.",
+  "mistakes": "- **No metadata.** Meaning can't separate branches or years.\n- **Filtering after the search.** Too few results survive.\n- **Filtering on a doubtful fact.** When facts disagree, ask.\n- **Fields you never use.** Store what you filter or check on.\n- **Forgetting valid dates.** Old prices look just as relevant.",
+  "terms": [
+   [
+    "Metadata",
+    "Plain fields stored with a chunk, such as branch, date or type."
+   ],
+   [
+    "Filter",
+    "A rule that limits which chunks a search may return."
+   ],
+   [
+    "Pre-filtering",
+    "Applying the filter during the search."
+   ],
+   [
+    "Post-filtering",
+    "Filtering results after the search, which can leave too few."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Vector query filters (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 19 Nov 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-filters",
+    "use": "Filters on non-vector fields; metadata like LastModified; preFilter maximises recall and is the default; postFilter false negatives."
+   },
+   {
+    "title": "Filter vector matches (Agent Platform Vector Search)",
+    "by": "Google Cloud docs (accessed 31 Dec 2026)",
+    "url": "https://docs.cloud.google.com/vertex-ai/docs/vector-search/filtering",
+    "use": "Boolean and numeric restricts on vector matches."
+   },
+   {
+    "title": "File search",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+    "use": "Filtering file search results by file metadata."
+   }
+  ]
+ }
+}

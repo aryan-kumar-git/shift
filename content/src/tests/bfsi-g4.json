@@ -1,0 +1,78 @@
+{
+ "section": "bfsi",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "bfsi-10",
+   "type": "mcq",
+   "prompt": "When must a borrower see the Key Facts Statement?",
+   "options": [
+    "Before signing the loan",
+    "After the first EMI",
+    "Only if they ask",
+    "At loan closure"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-10",
+   "type": "mcq",
+   "prompt": "Pit Stop shows Sahaj's loan offer and sends riders to apply. In RBI's digital lending terms, Pit Stop is…",
+   "options": [
+    "A lending service provider",
+    "The regulated lender",
+    "A credit bureau",
+    "An account aggregator"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-10",
+   "type": "number",
+   "prompt": "A rider exits a **₹12,000** loan after **5** days. Assume no fees, an APR of **18%** and a 365-day year. Roughly how many rupees on top of the principal?",
+   "answer": 29.6,
+   "unit": "rupees",
+   "tolerance": 1
+  },
+  {
+   "lesson": "bfsi-11",
+   "type": "mcq",
+   "prompt": "In the account aggregator system, Sahaj receiving the rider's bank data is the…",
+   "options": [
+    "FIU",
+    "FIP",
+    "AA",
+    "SRO"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-11",
+   "type": "number",
+   "prompt": "Average monthly credits **₹25,000**, existing EMI **₹3,000**, new EMI **₹2,200**. EMIs as a percentage of credits, to one decimal place?",
+   "answer": 20.8,
+   "unit": "percent",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "bfsi-12",
+   "type": "mcq",
+   "prompt": "As of December 2026, the FREE-AI report is best described as…",
+   "options": [
+    "Committee recommendations RBI is assessing",
+    "A binding RBI direction",
+    "A DPDP Rule",
+    "An NPCI circular"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "bfsi-12",
+   "type": "number",
+   "prompt": "Approvals: **80** of **100** salaried riders, **90** of **150** delivery partners. Gap in percentage points?",
+   "answer": 20,
+   "unit": "percentage points",
+   "tolerance": 0
+  }
+ ]
+}

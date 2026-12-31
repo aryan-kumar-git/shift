@@ -1,0 +1,231 @@
+{
+ "id": "eval-9",
+ "section": "eval",
+ "gear": 3,
+ "minutes": 13,
+ "title": "Fast enough, measured right",
+ "resume": "measure AI assistant latency with percentiles, set a service level objective, and choose speed levers without losing quality",
+ "cues": [
+  "Why do percentiles show speed better than the average?",
+  "What two things must a speed target state besides the time?",
+  "Name three ways to make an assistant reply faster."
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Farah reads the weekly report: *\"Average first reply after hours: 15.7 seconds. Well under a minute.\"* Kavya: *\"One customer waited a minute and a half. He called the next morning, annoyed.\"* Who has the better picture?",
+   "options": [
+    "Farah. The average is well under 60 seconds",
+    "Kavya. The average hides the slow replies, and each customer feels only their own wait",
+    "Neither. Only the fastest reply matters",
+    "Neither. Speed doesn't matter after hours"
+   ],
+   "answer": 1,
+   "explain": "An average blends many fast replies with a few very slow ones into one comfortable number. The customer who waited 95 seconds doesn't experience 15.7."
+  },
+  {
+   "type": "read",
+   "md": "### Two kinds of latency\n**Latency** is how long a reply takes. Anthropic's guide separates:\n- **baseline latency:** the time for the model to process the prompt and produce the response;\n- **time to first token:** the time until the first piece of the response appears.\n\nFor the customer, what counts is the time until **something useful** arrives on WhatsApp. Saathi's numbers here are the time from the customer's message to Saathi's first reply.\n\n> Measure the first reply and the full answer separately. They fail for different reasons."
+  },
+  {
+   "type": "read",
+   "md": "### Percentiles, not averages\nHere are first-reply times, in seconds, for **20** after-hours messages, sorted:\n\n**4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 11, 12, 14, 18, 25, 48, 95**\n\nThe average is 15.7 s. Google's SRE book says its engineers **prefer percentiles to the mean**, because percentiles show the **long tail**, the slow cases an average hides.\n- The **median** (50th percentile) is the middle value. With 20 values, it is halfway between the 10th and 11th.\n- The **95th percentile** is the value that 95% of measurements are at or below (NIST, OpenStax). A simple way to find it is the **nearest rank**: multiply 0.95 by the number of values, round up, and take the value at that position in the sorted list."
+  },
+  {
+   "type": "number",
+   "prompt": "Using the 20 sorted times above, what is the **median** first-reply time, in seconds?",
+   "answer": 8.5,
+   "unit": "s",
+   "tolerance": 0.05,
+   "hint": "Halfway between the 10th and 11th values.",
+   "explain": "The 10th value is 8 and the 11th is 9, so the median is **8.5 s**. Half the customers waited 8.5 seconds or less. The average, 15.7, sits well above the typical wait because a couple of slow replies pull it up."
+  },
+  {
+   "type": "number",
+   "prompt": "Now the **95th percentile**, by nearest rank. What is it, in seconds?",
+   "answer": 48,
+   "unit": "s",
+   "tolerance": 0.05,
+   "hint": "0.95 × 20 = 19, so take the 19th value in the sorted list.",
+   "explain": "Position 0.95 × 20 = 19, and the 19th value is **48 s**. So 95% of these replies came within 48 seconds. The one left over is the 95-second wait, and it gets read one by one: a ServiceDesk lookup timed out and was retried."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Why is the average (15.7 s) a poor headline for Saathi's speed?",
+   "options": [
+    "It blends a few very slow replies into one number that looks fine, and hides who waited",
+    "Averages can't be calculated for times",
+    "It only counts the fastest replies",
+    "It is always higher than the 95th percentile"
+   ],
+   "answer": 0,
+   "explain": "Here the average is above the typical wait and far below the slowest. It describes no real customer. The median says what is typical, the 95th percentile says how bad the slow tail gets, and the worst cases say why."
+  },
+  {
+   "type": "read",
+   "md": "### Set the target, then find the seconds\nThe SRE book names the parts:\n- an **SLI** (service level indicator) is the measure, here the first-reply time after 7 PM;\n- an **SLO** (service level objective) is the target for it.\n\n\"Within a minute\" becomes: **95% of after-hours first replies within 60 seconds, measured weekly**, with the slowest replies read one by one. This week, 19 of 20 met it: exactly 95%, right on the line.\n\n**Where the time goes:**\n- message delivery;\n- data lookups, and their retries;\n- each model or tool call made one after another (OpenAI: \"each sequential model or tool call adds another wait\");\n- the model itself. Anthropic: \"the fewer tokens the model has to process and generate, the faster the response.\" OpenAI adds that a long prompt can delay the first token.\n\n**Levers**, from OpenAI's latency guide:\n- generate fewer tokens, and send fewer;\n- make fewer requests, and run independent ones in parallel;\n- don't default to the model when code already knows the answer;\n- make users wait less, for example with a quick first reply."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which lever does each change pull?",
+   "buckets": [
+    "Fewer tokens",
+    "Fewer waits",
+    "Feels faster"
+   ],
+   "items": [
+    {
+     "text": "Cap replies at three short sentences",
+     "bucket": "Fewer tokens"
+    },
+    {
+     "text": "Stop resending old conversation turns that don't matter",
+     "bucket": "Fewer tokens"
+    },
+    {
+     "text": "Look up the price and the free slot at the same time, not one after the other",
+     "bucket": "Fewer waits"
+    },
+    {
+     "text": "Answer \"what time do you open?\" from code, without calling the model",
+     "bucket": "Fewer waits"
+    },
+    {
+     "text": "Send \"Checking job 4471…\" straight away, then the answer",
+     "bucket": "Feels faster"
+    }
+   ],
+   "explain": "Fewer tokens shortens the model's own work. Fewer waits removes whole steps or runs them side by side. A quick holding reply doesn't make the answer faster, but the customer knows it's coming. Each change still gets a golden-set run, because a shorter reply can drop the inspection line."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Farah: *\"Let's just use the biggest model. It'll be more accurate.\"* What do you check before agreeing?",
+   "options": [
+    "Run it on the golden set for accuracy and hallucination, and time it against the SLO: it may also be slower and cost more per chat",
+    "Nothing. A bigger model is better at everything",
+    "Only the price per chat",
+    "Only whether it is newer"
+   ],
+   "answer": 0,
+   "explain": "Accuracy, speed and cost trade against each other, so measure all three on the same golden set. Remember eval-8, too: six of the ten wrong prices were lookup problems, which no model change fixes."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Rewrite *\"Saathi replies within a minute\"* as a target that can pass or fail.",
+   "answer": "One strong version:\n\n> **SLO:** 95% of after-hours first replies (7 PM to 9:30 AM, and Sundays) arrive within 60 seconds, measured each week. The 10 slowest replies of the week are read one by one, with the cause noted.\n\nCheck yours: does it name the measure, the percentile, the time, the window and who looks at the slow tail?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "eval-9-c1",
+   "type": "mcq",
+   "prompt": "Time to first token is…",
+   "options": [
+    "The time until the first piece of the response appears",
+    "The time for the full response",
+    "The time to type the question",
+    "The number of tokens in the reply"
+   ],
+   "answer": 0,
+   "explain": "Measure it separately from the full response time."
+  },
+  {
+   "id": "eval-9-c2",
+   "type": "mcq",
+   "prompt": "Why use percentiles instead of the average for reply times?",
+   "options": [
+    "Percentiles show the slow tail an average hides",
+    "Percentiles are always smaller",
+    "Averages can't be used for time",
+    "Percentiles ignore slow replies"
+   ],
+   "answer": 0,
+   "explain": "Google's SRE book prefers percentiles for exactly this reason."
+  },
+  {
+   "id": "eval-9-c3",
+   "type": "number",
+   "prompt": "You have **40** sorted reply times. Using nearest rank, at which position is the 95th percentile?",
+   "answer": 38,
+   "unit": "th value",
+   "tolerance": 0.5,
+   "explain": "0.95 × 40 = **38**, so the 38th value."
+  },
+  {
+   "id": "eval-9-c4",
+   "type": "mcq",
+   "prompt": "What is an SLO?",
+   "options": [
+    "A target for a measured level of service, such as 95% of replies within 60 s",
+    "The measure itself, such as reply time",
+    "A contract penalty",
+    "The slowest reply of the week"
+   ],
+   "answer": 0,
+   "explain": "The SLI is the measure; the SLO is its target."
+  }
+ ],
+ "study": {
+  "intro": "A reply that arrives in 8 seconds and one that arrives in 95 can average out to \"fine\". Customers don't feel averages; each one feels their own wait. This lesson measures Saathi's speed with percentiles, turns \"within a minute\" into a target that can pass or fail, and shows where the seconds go and how to win them back.",
+  "mistakes": "- **Reporting the average.** It hides the slow tail and describes no real customer.\n- **A target with no percentile or window.** \"Within a minute\" can't pass or fail until you say how many, measured when.\n- **Timing only the model.** Lookups, retries and chains of calls add up.\n- **Speeding up without rechecking quality.** Rerun the golden set after every speed change.\n- **Ignoring the worst cases.** Read the slowest replies one by one; that is where the causes are.",
+  "terms": [
+   [
+    "Latency",
+    "How long a reply takes."
+   ],
+   [
+    "Time to first token",
+    "The time until the first piece of the response appears."
+   ],
+   [
+    "Median",
+    "The middle value: half the measurements are at or below it."
+   ],
+   [
+    "95th percentile",
+    "The value 95% of measurements are at or below."
+   ],
+   [
+    "SLI",
+    "Service level indicator: the measure, such as first-reply time."
+   ],
+   [
+    "SLO",
+    "Service level objective: the target for the measure."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Site Reliability Engineering, chapter 4: Service Level Objectives",
+    "by": "Google (Jones, Wilkes, Murphy and Smith)",
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "use": "SLIs and SLOs, and why percentiles beat the mean for latency."
+   },
+   {
+    "title": "Reducing latency",
+    "by": "Anthropic, Claude docs",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+    "use": "Baseline latency, time to first token, choosing a model, fewer tokens, and streaming."
+   },
+   {
+    "title": "Latency optimization",
+    "by": "OpenAI, API docs",
+    "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
+    "use": "The seven latency principles, from generating fewer tokens to not defaulting to a model."
+   },
+   {
+    "title": "e-Handbook of Statistical Methods, 7.2.6.2 Percentiles",
+    "by": "NIST/SEMATECH",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+    "use": "The formal definition of a percentile."
+   },
+   {
+    "title": "Introductory Statistics 2e, 2.3 Measures of the Location of the Data",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "use": "Percentiles explained with a worked example."
+   }
+  ]
+ }
+}

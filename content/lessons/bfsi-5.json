@@ -1,0 +1,219 @@
+{
+ "id": "bfsi-5",
+ "section": "bfsi",
+ "gear": 2,
+ "minutes": 13,
+ "title": "AML, bureaus and credit scores",
+ "resume": "separate the two reporting channels a lender runs: suspicious transactions to FIU-IND and repayment data to the four credit bureaus",
+ "cues": [
+  "Where does a lender send a suspicious transaction report, and how fast?",
+  "What are the four credit information companies called today?",
+  "On which dates do lenders report to bureaus from July 2026?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Sahaj's analyst sees a borrower's repayments arriving from a string of unrelated accounts, and the borrower will not explain them. If Sahaj is satisfied this is suspicious, who receives the report?",
+   "options": [
+    "TransUnion CIBIL",
+    "FIU-IND, the Financial Intelligence Unit – India",
+    "NPCI",
+    "Pit Stop Dwarka"
+   ],
+   "answer": 1,
+   "explain": "Suspicion of money laundering goes to FIU-IND under the PMLA. Credit bureaus get repayment data, not suspicions."
+  },
+  {
+   "type": "read",
+   "md": "### Money laundering and FIU-IND\nUnder the **PMLA**, banks and other reporting entities send reports to the **Financial Intelligence Unit – India (FIU-IND)**. FIU-IND's brochure on these obligations (version 2.0, undated and older) sets out two of them:\n- **Suspicious Transaction Report (STR):** furnished **\"within seven working days on being satisfied that the transaction is suspicious\"**.\n- **Cash Transaction Report (CTR):** **\"All cash transactions of the value of more than rupees 10 lakh\"**, reported monthly, **\"by the 15th day of the succeeding month\"**.\n\nRBI's KYC Directions add a rule on **tipping off**: where continuing due diligence would alert the customer, the bank should **\"file an STR with FIU-IND\"**.\n\n> Course guidance: check the current PML Rules before quoting penalties or report formats."
+  },
+  {
+   "type": "read",
+   "md": "### How India is rated\nIn June 2024 the **Financial Action Task Force (FATF)** adopted its mutual evaluation of India. The Ministry of Finance said it **\"places India in the 'regular follow-up' category, a distinction shared by only four other G20 countries\"**.\n\nFor a BA this matters because AML controls are examined, not optional: the onboarding and monitoring steps you design will be tested."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Where does each piece of information go?",
+   "buckets": [
+    "FIU-IND",
+    "Credit bureaus"
+   ],
+   "items": [
+    {
+     "text": "Repayments from many unrelated accounts that the borrower will not explain",
+     "bucket": "FIU-IND"
+    },
+    {
+     "text": "Cash transactions of more than ₹10 lakh",
+     "bucket": "FIU-IND"
+    },
+    {
+     "text": "A ₹24,000 repair loan disbursed to a rider",
+     "bucket": "Credit bureaus"
+    },
+    {
+     "text": "An EMI that is 20 days overdue",
+     "bucket": "Credit bureaus"
+    },
+    {
+     "text": "A loan closed after the last EMI",
+     "bucket": "Credit bureaus"
+    }
+   ],
+   "explain": "Two channels, two purposes: FIU-IND for suspicion and large cash, the bureaus for every borrower's repayment record."
+  },
+  {
+   "type": "read",
+   "md": "### The four credit bureaus\nRBI registers four **credit information companies (CICs)**, usually called credit bureaus. Their current names, as listed in RBI's credit information reporting Directions (updated as on 1 July 2026):\n- **TransUnion CIBIL Limited**\n- **Equifax Credit Information Services Private Limited**\n- **Experian Credit Information Company of India Private Limited**\n- **CRIF Credit Information Services Private Limited**, formerly CRIF High Mark\n\nLenders send each bureau their borrowers' repayment data. The bureaus turn it into credit reports and scores that the next lender reads before saying yes.\n\n### New reporting dates (from 1 July 2026)\nRBI's CIC Amendment Directions of 4 December 2025 have lenders report data **\"as on 9th, 16th, 23rd and last day of the month\"**. The full file is due **\"by 5th day of the next month\"**, and incremental files **\"within four (4) calendar days\"** of each as-on date. This replaced fortnightly reporting, so a missed EMI reaches the bureaus within days."
+  },
+  {
+   "type": "number",
+   "prompt": "A rider's EMI to Sahaj falls due on **12 August** and is missed. The next as-on date is the **16th**. At the latest, on which date in August is Sahaj's incremental file due?",
+   "answer": 20,
+   "unit": "day of August",
+   "tolerance": 0,
+   "hint": "Within four calendar days of the as-on date.",
+   "explain": "**20 August**: the 16th plus four calendar days. The Directions say an account whose only change is in days past due still goes in the incremental file, so the missed EMI is reported."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun's integration spec lists the bureaus as CIBIL, Equifax, Experian and CRIF High Mark. What should the BA flag?",
+   "options": [
+    "Nothing, the list is current",
+    "CRIF High Mark now calls itself CRIF Credit Information Services; use current legal names in contracts and specs",
+    "There are only three bureaus",
+    "NPCI should be added as a bureau"
+   ],
+   "answer": 1,
+   "explain": "Four CICs is right; one name has changed. Older lists may still show the old name, so use the name in RBI's current Directions and on the bureau's own site."
+  },
+  {
+   "type": "read",
+   "md": "### Scores and disputes\nBureaus turn repayment data into credit scores. Lenders' and comparison sites' pages describe the score ranges and bands differently, and this course could not open the bureaus' own pages, so take the scale and any cut-offs from the bureau's own documentation, not a blog.\n\nIf a borrower's complaint about their credit information is **\"not resolved within a period of thirty calendar days\"**, RBI's credit information reporting Directions provide compensation of **₹100 per calendar day** (as of December 2026; this course checked the small finance bank version of the Directions, so check the NBFC set for Sahaj)."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write two acceptance criteria for Sahaj's bureau reporting job for repair loans.",
+   "answer": "One good pair:\n\n> **Given** the as-on date is the 16th, **when** the reporting job runs, **then** an incremental file reaches all four CICs within four calendar days.\n> **Given** a month has ended, **when** the 5th of the next month arrives, **then** the full file has been submitted to all four CICs.\n\nCheck yours: the as-on dates, the four-day and fifth-day deadlines, and all four bureaus, not one."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-5-c1",
+   "type": "number",
+   "prompt": "Within how many working days of being satisfied a transaction is suspicious should an STR be furnished?",
+   "answer": 7,
+   "unit": "working days",
+   "tolerance": 0,
+   "explain": "FIU-IND brochure."
+  },
+  {
+   "id": "bfsi-5-c2",
+   "type": "mcq",
+   "prompt": "Which of these is not an RBI-registered credit information company?",
+   "options": [
+    "NPCI",
+    "Equifax",
+    "Experian",
+    "TransUnion CIBIL"
+   ],
+   "answer": 0,
+   "explain": "The fourth CIC is CRIF Credit Information Services."
+  },
+  {
+   "id": "bfsi-5-c3",
+   "type": "mcq",
+   "prompt": "From 1 July 2026, lenders report to bureaus as on…",
+   "options": [
+    "The 9th, 16th, 23rd and last day of the month",
+    "The last day of each month only",
+    "The 15th and the last day of the month",
+    "Every Monday"
+   ],
+   "answer": 0,
+   "explain": "Incremental files within four calendar days."
+  },
+  {
+   "id": "bfsi-5-c4",
+   "type": "mcq",
+   "prompt": "Suspicious transaction reports go to…",
+   "options": [
+    "FIU-IND",
+    "A credit bureau",
+    "NPCI",
+    "The RBI Ombudsman"
+   ],
+   "answer": 0,
+   "explain": "Under the PMLA."
+  }
+ ],
+ "study": {
+  "intro": "Sahaj Finance reports on its borrowers through two channels, and the BA designs both. This lesson covers the PMLA and suspicious transaction reports to FIU-IND, cash transaction reports, FATF's 2024 view of India, the four credit bureaus under their current names, and the new reporting dates in force since 1 July 2026.",
+  "mistakes": "- **Old bureau names.** Use CRIF Credit Information Services.\n- **\"Fortnightly reporting\".** Since 1 July 2026 there are four as-on dates a month.\n- **Score cut-offs from blogs.** Use the bureau's own documents.\n- **Tipping off the customer.** File an STR instead.\n- **Mixing up the channels.** Suspicion goes to FIU-IND; repayment data goes to bureaus.",
+  "terms": [
+   [
+    "PMLA",
+    "Prevention of Money Laundering Act, in force with its Rules from 1 July 2005."
+   ],
+   [
+    "STR",
+    "Suspicious transaction report, sent to FIU-IND within seven working days."
+   ],
+   [
+    "CTR",
+    "Cash transaction report for cash transactions of more than ₹10 lakh."
+   ],
+   [
+    "FIU-IND",
+    "Financial Intelligence Unit – India, which receives AML reports."
+   ],
+   [
+    "CIC",
+    "Credit information company, or credit bureau; India has four."
+   ],
+   [
+    "As-on date",
+    "The date the reported data is taken as at: the 9th, 16th, 23rd and month-end."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Obligations of Entities in Financial Sector under PMLA, Version 2.0 (undated brochure)",
+    "by": "Financial Intelligence Unit – India",
+    "url": "https://fiuindia.gov.in/pdfs/downloads/Brochures%20on%20FIU.pdf",
+    "use": "STR within seven working days; CTR for cash over ₹10 lakh, monthly by the 15th."
+   },
+   {
+    "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (28 Nov 2025, updated as on 27 Nov 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=13141",
+    "use": "File an STR with FIU-IND where due diligence would tip off the customer."
+   },
+   {
+    "title": "Press release on the FATF Mutual Evaluation Report of India (28 Jun 2024)",
+    "by": "Press Information Bureau, Ministry of Finance",
+    "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2029297",
+    "use": "India placed in FATF's \"regular follow-up\" category, June 2024."
+   },
+   {
+    "title": "Reserve Bank of India (Small Finance Banks – Credit Information Reporting) Directions, 2025 (updated as on 1 Jul 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13122&Mode=0",
+    "use": "The four CICs and their registration; ₹100 a day if a complaint is unresolved after thirty days."
+   },
+   {
+    "title": "Reserve Bank of India (Credit Information Companies) (Amendment) Directions, 2025 (4 Dec 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13189&Mode=0",
+    "use": "Reporting as on the 9th, 16th, 23rd and last day of the month, from 1 July 2026."
+   },
+   {
+    "title": "About CRIF",
+    "by": "CRIF Credit Information Services Pvt. Ltd.",
+    "url": "https://www.crifscore.com/about-us/about-crif",
+    "use": "CRIF Credit Information Services, formerly CRIF High Mark."
+   }
+  ]
+ }
+}

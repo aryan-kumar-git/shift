@@ -1,0 +1,170 @@
+{
+ "id": "process-10",
+ "section": "process",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Process mining",
+ "resume": "use event logs and process mining to discover the real process, check conformance and find bottlenecks",
+ "cues": [
+  "What does an event log need for process mining?",
+  "Name the three types of process mining.",
+  "What can timestamps add to a mined process?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "The new booking app has logged every step of 3,000 jobs: job number, what happened and when. Meera asks how the process really runs across all of them, not just the ten you watched. What can you use?",
+   "options": [
+    "Watch 3,000 jobs",
+    "The app's event log: process mining rebuilds the real process from it",
+    "Ask the mechanics to guess",
+    "The procedure binder"
+   ],
+   "answer": 1,
+   "explain": "Observation shows the detail; the log shows the whole population. Use both."
+  },
+  {
+   "type": "read",
+   "md": "### Mining the log\nThe IEEE Task Force's *Process Mining Manifesto* (2011) describes the idea: to **discover, monitor and improve real processes (i.e., not assumed processes) by extracting knowledge from event logs**.\n\nEach event must refer to **an activity** and relate to **a particular case**, such as one job card. Where possible, tools use **extra information** such as the resource and **the timestamp**, which you need for any timing analysis.\n\nThree types:\n- **Discovery**: build the process model from the log.\n- **Conformance**: compare an existing model with the log of the same process.\n- **Enhancement**: extend the model with what the log shows, such as **bottlenecks, service levels and throughput times**.\n\nThe log file standard is **IEEE 1849 (XES)**, revised in 2023. **OCEL 2.0** handles logs where one event touches several objects, such as a bike, a part and an invoice."
+  },
+  {
+   "type": "read",
+   "md": "### One case from the log\n| Case | Activity | Time |\n|---|---|---|\n| Job 4480 | Booked | 09:00 |\n| Job 4480 | Received | 09:40 |\n| Job 4480 | Inspected | 10:30 |\n| Job 4480 | Approval received | 11:50 |\n| Job 4480 | Repaired | 12:40 |\n| Job 4480 | Collected | 13:00 |"
+  },
+  {
+   "type": "number",
+   "prompt": "For job 4480, how many minutes passed between \"Inspected\" and \"Approval received\"?",
+   "answer": 80,
+   "unit": "minutes",
+   "tolerance": 0,
+   "hint": "10:30 to 11:50.",
+   "explain": "**80 minutes** waiting for the customer's approval, the longest gap in the case. If the log shows this across hundreds of jobs, it is a bottleneck worth fixing."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which type of process mining is each one?",
+   "buckets": [
+    "Discovery",
+    "Conformance",
+    "Enhancement"
+   ],
+   "items": [
+    {
+     "text": "Draw the actual service process from 3,000 logged jobs",
+     "bucket": "Discovery"
+    },
+    {
+     "text": "Find jobs where the repair started before the customer approved",
+     "bucket": "Conformance"
+    },
+    {
+     "text": "Colour the map by average waiting time at each step",
+     "bucket": "Enhancement"
+    },
+    {
+     "text": "Check how often the test ride was skipped against the official map",
+     "bucket": "Conformance"
+    }
+   ],
+   "explain": "Discovery builds the map; conformance compares it with the rules; enhancement adds times and bottlenecks."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Arjun says the app logs only the job number and the activity, with no times. What can and can't you do?",
+   "answer": "One good answer:\n\n> **Can:** if the app records events in order, discover the order of steps and the variants, such as how many jobs loop back to inspection, and check conformance with the official map.\n> **Can't:** measure waits, lead time or bottlenecks. Ask Arjun to add a timestamp to every event from now on.\n\nCheck yours: what case and activity alone support, and what needs timestamps."
+  }
+ ],
+ "cards": [
+  {
+   "id": "process-10-c1",
+   "type": "mcq",
+   "prompt": "Every event in a process mining log must refer to…",
+   "options": [
+    "An activity and a case",
+    "A customer name and a price",
+    "A screen and a button",
+    "A model and a version"
+   ],
+   "answer": 0,
+   "explain": "Timestamps are extra, but needed for timing."
+  },
+  {
+   "id": "process-10-c2",
+   "type": "mcq",
+   "prompt": "Conformance checking…",
+   "options": [
+    "Compares an existing model with the event log",
+    "Draws the model from scratch",
+    "Adds timing to the model",
+    "Deletes bad events"
+   ],
+   "answer": 0,
+   "explain": "Process Mining Manifesto."
+  },
+  {
+   "id": "process-10-c3",
+   "type": "mcq",
+   "prompt": "The IEEE standard for event log files is…",
+   "options": [
+    "IEEE 1849 (XES)",
+    "ISO 9000",
+    "BPMN 2.0.2",
+    "IEEE 2755"
+   ],
+   "answer": 0,
+   "explain": "Revised in 2023."
+  },
+  {
+   "id": "process-10-c4",
+   "type": "number",
+   "prompt": "Events for one job: received 08:50, collected 11:20. Minutes in between?",
+   "answer": 150,
+   "unit": "minutes",
+   "tolerance": 0,
+   "explain": "2 hours 30 minutes = **150**."
+  }
+ ],
+ "study": {
+  "intro": "The booking app has logged 3,000 jobs, and Meera wants to know how the process really runs. This lesson covers process mining as the IEEE Task Force's manifesto describes it: what an event log needs, the three types (discovery, conformance, enhancement), and the XES and OCEL 2.0 formats used to store event logs.",
+  "mistakes": "- **Only watching a few jobs.** Mine the log too.\n- **Logs without timestamps.** No timing analysis.\n- **Trusting the official map.** Check conformance.\n- **Mining without a case ID.** Events can't be linked.\n- **Skipping observation.** Logs miss what isn't recorded.",
+  "terms": [
+   [
+    "Process mining",
+    "Discovering, monitoring and improving real processes from event logs."
+   ],
+   [
+    "Event log",
+    "Recorded events, each with a case and an activity, ideally a timestamp."
+   ],
+   [
+    "Conformance checking",
+    "Comparing an existing model with the event log."
+   ],
+   [
+    "XES",
+    "IEEE 1849, the standard event log format."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Process Mining Manifesto (BPM 2011 Workshops, Springer, 2012)",
+    "by": "IEEE Task Force on Process Mining",
+    "url": "https://www.tf-pm.org/upload/1580737614108.pdf",
+    "use": "Definition of process mining, event log requirements and the three types."
+   },
+   {
+    "title": "IEEE 1849-2023 Standard for eXtensible Event Stream (XES)",
+    "by": "IEEE Standards Association",
+    "url": "https://standards.ieee.org/standard/1849-2023.html",
+    "use": "IEEE 1849-2023, the XES event log standard."
+   },
+   {
+    "title": "OCEL 2.0: object-centric event logs",
+    "by": "OCEL standard site",
+    "url": "https://www.ocel-standard.org/",
+    "use": "OCEL 2.0 object-centric event logs."
+   }
+  ]
+ }
+}

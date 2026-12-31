@@ -1,0 +1,198 @@
+{
+ "id": "product-1",
+ "section": "product",
+ "gear": 1,
+ "minutes": 12,
+ "title": "North Star and input metrics",
+ "resume": "pick a North Star Metric that captures customer value and break it into three to five input metrics the team can move",
+ "cues": [
+  "What makes a good North Star Metric?",
+  "Why is monthly revenue a poor North Star?",
+  "What are input metrics, and how many should you have?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Kavya wants one number that tells the Saathi team, every month, whether the chatbot is doing its job for customers. Which should it be?",
+   "options": [
+    "Total WhatsApp messages Saathi sends",
+    "Completed service bookings made through Saathi per month",
+    "Number of contacts who have saved Saathi's number",
+    "Saathi's monthly running cost"
+   ],
+   "answer": 1,
+   "explain": "A customer who completes a booking got what they came for. Messages and saved contacts can grow while nobody books."
+  },
+  {
+   "type": "read",
+   "md": "### The North Star Framework\nAmplitude's 2019 post introducing its North Star Playbook (co-authored by product coach John Cutler) describes the framework as **\"a model for managing products by identifying a single, crucial metric—the North Star Metric—that represents the value your product provides its customers.\"**\n\nSean Ellis helped popularise the idea. In a 2018 Inside Intercom interview he said: **\"The North Star Metric is really trying to quantify that value over time.\"** Intercom's summary gave two examples: **\"At Airbnb, it's nights booked; at Facebook, it's daily active users.\"**\n\nNot everyone agrees on the second one. Amplitude's guide says: **\"'Daily Active Users' or 'Registered Users' don't make good North Star Metrics.\"** Counting people who show up is not the same as counting value delivered."
+  },
+  {
+   "type": "read",
+   "md": "### Leading, not lagging\nAmplitude's guide adds a test: **\"A critical aspect of a good North Star Metric is that it's a leading indicator of future success. Lagging indicators like monthly revenue or average revenue per user (ARPU) don't give you an early signal of product impact.\"**\n\nKavya's pick for Saathi is **completed service bookings made through Saathi per month**. A booking is value to the customer (a slot, a price, no phone call) and it moves before the month's service revenue does."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera suggests \"Pit Stop's monthly service revenue\" as Saathi's North Star. What is the strongest objection from Amplitude's guide?",
+   "options": [
+    "Revenue is a lagging indicator, so it gives no early signal of what Saathi changed",
+    "Revenue is always a vanity metric",
+    "Revenue cannot be measured every month",
+    "A North Star must be a percentage"
+   ],
+   "answer": 0,
+   "explain": "By the time the month's revenue is in, it is too late to act on it, and much of it has nothing to do with Saathi."
+  },
+  {
+   "type": "read",
+   "md": "### Inputs\nUnder the North Star sit its **inputs**. Amplitude: **\"Inputs are a set of three to five influential, complementary factors that you believe most directly affect your North Star Metric and that your team can directly influence through your product.\"**\n\nSaathi in September 2026:\n\n| Input | September 2026 |\n|---|---|\n| Conversations started | 3,000 |\n| Share reaching a price answer | 60% (1,800) |\n| Price-answer-to-booking rate | about 22% (400 of 1,800) |\n| **North Star: completed bookings** | **400** |\n\nMultiply the inputs and you get the North Star: 3,000 × 60% × 22.2% ≈ 400. Each input points at a different fix."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Where does each number belong in Saathi's metric tree?",
+   "buckets": [
+    "North Star",
+    "Input metric",
+    "Not in the tree"
+   ],
+   "items": [
+    {
+     "text": "Completed service bookings made through Saathi per month",
+     "bucket": "North Star"
+    },
+    {
+     "text": "Conversations started with Saathi each month",
+     "bucket": "Input metric"
+    },
+    {
+     "text": "Share of conversations that reach a price answer",
+     "bucket": "Input metric"
+    },
+    {
+     "text": "Price-answer-to-booking rate",
+     "bucket": "Input metric"
+    },
+    {
+     "text": "Followers on Pit Stop's Instagram page",
+     "bucket": "Not in the tree"
+    },
+    {
+     "text": "Rent for the Dwarka workshop",
+     "bucket": "Not in the tree"
+    }
+   ],
+   "explain": "One North Star, a few inputs the Saathi team can move, and everything else kept off this tree."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun shortens the booking flow. Conversations stay at **3,000** a month and **60%** still reach a price answer, but the price-answer-to-booking rate rises from about 22% to **30%**. How many completed bookings a month is that?",
+   "answer": 540,
+   "unit": "bookings",
+   "tolerance": 0,
+   "hint": "3,000 × 0.6 × 0.3.",
+   "explain": "**540 bookings**, up from 400. Only one input moved, and the tree shows exactly where the gain came from."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: \"What North Star would you pick for a WhatsApp booking bot at a service centre, and what are its inputs?\" Answer in three or four lines.",
+   "answer": "One good answer:\n\n> **North Star:** completed service bookings made through the bot per month, because a booking is the value the customer came for.\n> **Inputs:** conversations started, share reaching a price answer, and price-answer-to-booking rate.\n> **Why not revenue or active users:** revenue lags, and active users can rise while nobody books.\n\nCheck yours: one value metric, three to five inputs the team can move, and a reason you rejected the obvious alternatives."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-1-c1",
+   "type": "mcq",
+   "prompt": "A North Star Metric is…",
+   "options": [
+    "The single metric that best captures the value customers get from the product",
+    "The company's monthly revenue",
+    "The number of registered users",
+    "Any metric the CEO likes"
+   ],
+   "answer": 0,
+   "explain": "Amplitude's North Star Framework."
+  },
+  {
+   "id": "product-1-c2",
+   "type": "mcq",
+   "prompt": "Amplitude suggests how many input metrics?",
+   "options": [
+    "Three to five",
+    "Exactly one",
+    "At least ten",
+    "As many as you can track"
+   ],
+   "answer": 0,
+   "explain": "Influential, complementary, and movable by the team."
+  },
+  {
+   "id": "product-1-c3",
+   "type": "mcq",
+   "prompt": "A good North Star is a…",
+   "options": [
+    "Leading indicator of future success",
+    "Lagging indicator like revenue",
+    "Count of registered users",
+    "Yearly target"
+   ],
+   "answer": 0,
+   "explain": "Lagging indicators give no early signal."
+  },
+  {
+   "id": "product-1-c4",
+   "type": "number",
+   "prompt": "Saathi gave 1,800 price answers and took 400 bookings. Price-answer-to-booking rate, in percent?",
+   "answer": 22.2,
+   "unit": "percent",
+   "tolerance": 0.5,
+   "explain": "400 ÷ 1,800 ≈ **22.2%**."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants one number that tells the Saathi team whether the chatbot is doing its job. This lesson covers Amplitude's North Star Framework (2019), what makes a good North Star Metric, the three to five input metrics beneath it, and how Saathi's 3,000 conversations, 1,800 price answers and 400 bookings form one chain.",
+  "mistakes": "- **Picking revenue.** It lags; choose a value metric that moves first.\n- **Counting visitors.** Active or registered users are not value delivered.\n- **Too many inputs.** Keep three to five.\n- **Inputs the team cannot move.** Rent and weather are not inputs.\n- **Saying Sean Ellis coined it.** He popularised it; no source shows he coined it.",
+  "terms": [
+   [
+    "North Star Metric",
+    "The single metric that best captures the value customers get from a product."
+   ],
+   [
+    "North Star Framework",
+    "Amplitude's model for managing a product around one North Star Metric and its inputs."
+   ],
+   [
+    "Input metric",
+    "One of three to five factors that drive the North Star and that the team can move."
+   ],
+   [
+    "Leading indicator",
+    "A metric that moves early and signals future results."
+   ],
+   [
+    "Lagging indicator",
+    "A metric that reports past outcomes, such as monthly revenue."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introducing The North Star Playbook (2019)",
+    "by": "Archana Madhavan (Amplitude blog)",
+    "url": "https://amplitude.com/blog/introducing-north-star-playbook",
+    "use": "The North Star Framework as a model built on one metric that represents customer value; co-authored by John Cutler."
+   },
+   {
+    "title": "Every Product Needs a North Star Metric (undated blog post)",
+    "by": "Amplitude",
+    "url": "https://amplitude.com/blog/product-north-star-metric",
+    "use": "Three to five inputs; a North Star should be a leading indicator; DAU and registered users make poor North Stars."
+   },
+   {
+    "title": "Sean Ellis on charting a path toward sustainable growth (Inside Intercom podcast transcript, 2018)",
+    "by": "Intercom",
+    "url": "https://www.intercom.com/blog/podcasts/sean-ellis-growth/",
+    "use": "Sean Ellis on the North Star Metric (2018); Airbnb and Facebook examples in Intercom's summary."
+   }
+  ]
+ }
+}

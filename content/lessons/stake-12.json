@@ -1,0 +1,222 @@
+{
+ "id": "stake-12",
+ "section": "stake",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Communicating up and out",
+ "resume": "put the answer first with the Pyramid Principle and SCQ, and build a stakeholder communication plan",
+ "cues": [
+  "What does the Pyramid Principle put at the top?",
+  "What do S, C and Q stand for?",
+  "What columns does a simple communication plan need?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera messages: *\"Where are we on Saathi prices?\"* Which reply serves her best?",
+   "options": [
+    "Six paragraphs on every meeting so far, with the decision at the end",
+    "The decision first in one line, then the two or three reasons, then what happens next",
+    "A link to the full job-card spreadsheet",
+    "\"Still discussing, will update soon\""
+   ],
+   "answer": 1,
+   "explain": "Meera needs the answer, and she can ask for more detail if she wants it. Busy readers stop reading early, so put the most important line where they will see it."
+  },
+  {
+   "type": "read",
+   "md": "### The Pyramid Principle\nBarbara Minto's Pyramid Principle says \"your thinking will be easy for a reader to grasp if you present the ideas organized as a pyramid under a single point.\" The single main point goes at the top. The supporting points are grouped beneath it, and the detail sits below those.\n\nTo work out what that point should be, Minto uses the **Situation, Complication, Question** framework (SCQ), \"for identifying the question in your reader's mind\". Common summaries of the method describe the three parts like this:\n- **Situation**: what the reader already knows and accepts.\n- **Complication**: what has changed or gone wrong.\n- **Question**: the question the complication raises.\n\nYour **answer** to that question is the top of the pyramid. Put it early. \"Start with the answer\" is a common summary of the idea, not Minto's own wording."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the opening of your note to Meera in SCQ order, with the answer last.",
+   "items": [
+    "Saathi already answers questions about bookings and opening hours.",
+    "Last month 12 customers complained that the price went up at pick-up.",
+    "So how should Saathi answer questions about price?",
+    "Quote the list price, say inspection can add parts, and call before adding anything."
+   ]
+  },
+  {
+   "type": "read",
+   "md": "### A communication plan\nBABOK v3 task 3.2, **Plan Stakeholder Engagement**, produces \"a defined stakeholder engagement approach that includes the list of the stakeholders, their roles and responsibilities, their main characteristics, and a collaboration and communication approach.\" Task 4.4 asks you to communicate \"the appropriate information to stakeholders at the right time and in formats suitable to gain stakeholder agreement\".\n\nTurn that into one row per stakeholder. The **owner** column is a practitioner addition, not BABOK's.\n\n| Who | What they need | When | Channel | Owner |\n|---|---|---|---|---|\n| Meera | Progress and decisions | Weekly | WhatsApp summary | You |\n| Rakesh | Every price change before Saathi uses it | Each change | Review in the price sheet | Arjun |\n| Imran and the mechanics | How the \"call before adding parts\" step works | Before launch | Morning briefing | Kavya |\n| Mr Sethi (fleet) | Whether his fleet rate changes | Before launch | Phone call | Meera |"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which channel fits each message best?",
+   "buckets": [
+    "Talk in person",
+    "Written message",
+    "Notice for customers"
+   ],
+   "items": [
+    {
+     "text": "Explain the new inspection call to Imran and the mechanics",
+     "bucket": "Talk in person"
+    },
+    {
+     "text": "Weekly progress update for Meera",
+     "bucket": "Written message"
+    },
+    {
+     "text": "Tell walk-in riders that Saathi now answers price questions",
+     "bucket": "Notice for customers"
+    },
+    {
+     "text": "Work through Kavya's worries about blame at pick-up",
+     "bucket": "Talk in person"
+    },
+    {
+     "text": "Confirm the agreed Saathi wording to Rakesh and Arjun",
+     "bucket": "Written message"
+    }
+   ],
+   "explain": "Talk in person when people need to ask questions or have worries to air. Write it down when the message is a record, such as a decision or a status update. Customers need something they can see without asking."
+  },
+  {
+   "type": "read",
+   "md": "### Fewer meetings, better messages\nMicrosoft's New Future of Work Reader (10 Dec 2026) reports that \"Meetings and calls fell 4% over the year, taking up 8% of workday hours this October\", while chats grew 11% in a year. The data covers only meetings and calls in Teams, so fully in-person meetings are not counted.\n\nThe lesson for a BA: status travels well in writing. Keep meetings for decisions and for people who need to talk something through. Steven Rogelberg adds: \"Our research shows that having an agenda in and of itself does nothing for meeting effectiveness.\" A meeting needs a clear question to answer, not just a list of topics."
+  },
+  {
+   "type": "number",
+   "prompt": "In a 4-week month your plan sends: Meera a weekly summary, Rakesh a review for each price change (about **6** a month), Kavya a weekly note, and Mr Sethi **1** call. How many messages a month is that?",
+   "answer": 15,
+   "unit": "messages",
+   "tolerance": 0,
+   "hint": "4 + 6 + 4 + 1.",
+   "explain": "**15 messages** a month. That is easy to keep up, which is the point: a plan nobody can keep is no plan."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Mr Sethi manages a delivery fleet of 40 scooters on a fleet rate. Saathi will show walk-in prices. What should the plan say for him?",
+   "options": [
+    "Nothing, he will see Saathi like anyone else",
+    "Tell him before launch, through his usual contact, that his fleet rate is unchanged and Saathi shows walk-in prices",
+    "Add him to the weekly WhatsApp summary for Meera",
+    "Send him the full job-card data"
+   ],
+   "answer": 1,
+   "explain": "If he sees a walk-in price on Saathi, he may think his rate has gone up. A short call before launch heads that off. Stakeholders who are easy to forget are often the ones who get surprised."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write a three-line update to Meera, answer first, on the price decision.",
+   "answer": "One good version:\n\n> **Decision:** Saathi will quote the list price, say about one bike in three needs extra parts, and promise a call before anything is added.\n> **Why:** Rakesh and Kavya both agreed; the job cards show 35% of recent general services needed parts; it targets the 12 pick-up complaints.\n> **Next:** Arjun builds it this week, Rakesh approves the wording, and we track complaints for a month.\n\nCheck yours: the decision in the first line, two or three reasons, and next steps with owners."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-12-c1",
+   "type": "mcq",
+   "prompt": "In the Pyramid Principle, the top of the pyramid is…",
+   "options": [
+    "A single main point",
+    "The background",
+    "The full data",
+    "A list of open questions"
+   ],
+   "answer": 0,
+   "explain": "Supporting points sit beneath it."
+  },
+  {
+   "id": "stake-12-c2",
+   "type": "mcq",
+   "prompt": "SCQ stands for…",
+   "options": [
+    "Situation, Complication, Question",
+    "Scope, Cost, Quality",
+    "Summary, Context, Quote",
+    "Stakeholder, Channel, Quarter"
+   ],
+   "answer": 0,
+   "explain": "Then the answer."
+  },
+  {
+   "id": "stake-12-c3",
+   "type": "mcq",
+   "prompt": "BABOK task 3.2, Plan Stakeholder Engagement, produces…",
+   "options": [
+    "A stakeholder engagement approach",
+    "A test plan",
+    "A business case",
+    "A process map"
+   ],
+   "answer": 0,
+   "explain": "Including a collaboration and communication approach."
+  },
+  {
+   "id": "stake-12-c4",
+   "type": "mcq",
+   "prompt": "Microsoft's Dec 2026 data on Teams meetings and calls found they…",
+   "options": [
+    "Fell 4% over the year",
+    "Doubled",
+    "Took half the workday",
+    "Stayed the same"
+   ],
+   "answer": 0,
+   "explain": "8% of workday hours in October; Teams data only."
+  }
+ ],
+ "study": {
+  "intro": "Meera asks where the Saathi price work stands. This lesson covers putting the answer first with Minto's Pyramid Principle and the Situation, Complication, Question framework, then turning BABOK task 3.2 into a communication plan: who, what, when, channel and owner, and when a message serves better than a meeting.",
+  "mistakes": "- **Story before answer.** Lead with the decision.\n- **Topics, not questions.** Find the question in the reader's mind.\n- **One channel for all.** Talk when people need to discuss.\n- **Forgetting quiet stakeholders.** Plan for Mr Sethi too.\n- **Meetings for status.** Write status down; meet to decide.",
+  "terms": [
+   [
+    "Pyramid Principle",
+    "Ideas grouped in a pyramid under a single main point."
+   ],
+   [
+    "SCQ",
+    "Situation, Complication, Question: the framework for finding the reader's question."
+   ],
+   [
+    "Stakeholder engagement approach",
+    "BABOK 3.2 output: stakeholders, roles, characteristics and how to collaborate and communicate."
+   ],
+   [
+    "Communication plan",
+    "One row per stakeholder: what, when, channel and owner."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Minto Pyramid Principle (home page)",
+    "by": "Barbara Minto, Minto Books International",
+    "url": "https://www.barbaraminto.com/",
+    "use": "The pyramid under a single point; the SCQ framework."
+   },
+   {
+    "title": "The Minto Pyramid Principle: the concept",
+    "by": "Barbara Minto, Minto Books International",
+    "url": "https://www.barbaraminto.com/concept",
+    "use": "Guiding the reader down the pyramid."
+   },
+   {
+    "title": "Task card: Plan Stakeholder Engagement, v2.0 (BABOK v3, task 3.2)",
+    "by": "International Institute of Business Analysis",
+    "url": "https://www.iiba.org/contentassets/68282b0837a84197a67ff3aa7c828488/task-card-plan-stakeholder-engagement.pdf",
+    "use": "Purpose and output of Plan Stakeholder Engagement."
+   },
+   {
+    "title": "Task card: Communicate Business Analysis Information, v2.0 (BABOK v3, task 4.4)",
+    "by": "International Institute of Business Analysis",
+    "url": "https://www.iiba.org/contentassets/2d80872c6baf4619ad7212b6fbce9fc0/task-card-communicate-business-analysis-information.pdf",
+    "use": "The right information at the right time, in suitable formats."
+   },
+   {
+    "title": "How the workday changed in a year of AI (New Future of Work Reader, 10 Dec 2026)",
+    "by": "Microsoft (Cambon, Amini and Pokorny)",
+    "url": "https://microsoft.github.io/nfw-reader/downloads/infinite-workday.pdf",
+    "use": "Meetings and calls fell 4%, 8% of workday hours; chats up 11%; Teams data only."
+   },
+   {
+    "title": "Less Fluff, More Stuff: How to Make Meetings More Productive (27 Feb 2019)",
+    "by": "Knowledge at Wharton, interviewing Steven Rogelberg",
+    "url": "https://knowledge.wharton.upenn.edu/article/less-fluff-more-stuff-how-to-make-meetings-more-productive",
+    "use": "An agenda alone does nothing for meeting effectiveness."
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "id": "llm-10",
+ "section": "llm",
+ "gear": 4,
+ "minutes": 12,
+ "title": "Prompt, retrieve or fine-tune",
+ "resume": "choose between better instructions, retrieval and fine-tuning for a given problem, and explain why facts belong in retrieval",
+ "cues": [
+  "What should you try before fine-tuning?",
+  "Why do changing or private facts belong in retrieval?",
+  "What is fine-tuning actually good for?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A vendor pitches Meera: *\"For ₹4 lakh we'll train a custom model on all of Pit Stop's data. It will simply know your prices and services.\"* What is the biggest problem with \"it will simply know your prices\"?",
+   "options": [
+    "Nothing. Training on the data is the most reliable way to give a model facts",
+    "Prices change, models learn new facts poorly from training, and a trained-in price can't be traced to a source row",
+    "Custom models can't speak Hindi",
+    "₹4 lakh is too cheap to be real"
+   ],
+   "answer": 1,
+   "explain": "Facts that change belong where you can update and cite them: in data the model retrieves. This lesson shows the order in which to try the three approaches."
+  },
+  {
+   "type": "read",
+   "md": "### Three ways to change what a model does\n1. **Prompting:** better instructions and examples. Google's tuning guide is direct: **start with prompting** to find the best prompt, then move on to fine-tuning **if required**. OpenAI's optimisation guide says prompting may be all you need.\n2. **Retrieval** (RAG, from llm-2): look up the facts for each question and put them in the context. OpenAI's guide notes a model may need extra context, such as data from **private databases** or **up-to-the-minute** information; retrieval is how you supply it.\n3. **Fine-tuning:** further training a model on examples of the behaviour you want. Google lists what it suits: **strict output formats** and a **domain-specific style or tone**.\n\nThe order matters. Each step costs more to build, test and maintain than the one before it."
+  },
+  {
+   "type": "read",
+   "md": "### Why facts go in retrieval\n**They change.** The UK Government Digital Service built GOV.UK Chat with retrieval instead of fine-tuning **because GOV.UK content is updated regularly**. Pit Stop's prices change too.\n\n**Models learn new facts poorly from training.** A 2024 study at EMNLP compared the two: retrieval **consistently outperformed** unsupervised fine-tuning for knowledge the model had seen and for entirely new knowledge, and models **struggled to learn new facts** through fine-tuning.\n\n**You can cite a source.** A Google Cloud guide puts it as a test: if the model must always cite a source in your data, you need retrieval. Saathi quoting the exact price-list row is that test.\n\nOne more thing: what providers offer changes. OpenAI shut down its self-serve fine-tuning on 15 December 2026. Check what your provider offers today before planning around it."
+  },
+  {
+   "type": "number",
+   "prompt": "Pit Stop's price list is replaced twice a year, in February and August. On top of that, about **3** rows change every month. If prices lived inside a fine-tuned model, each change would mean retraining and retesting. How many changes a year is that?",
+   "answer": 38,
+   "unit": "",
+   "tolerance": 0,
+   "hint": "2 full replacements plus 3 changes a month for 12 months.",
+   "explain": "2 + 3 × 12 = **38** retrain-and-retest cycles a year. With retrieval, each one is an update to a table, checked by the golden set's price questions."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which approach fits each problem best?",
+   "buckets": [
+    "Better instructions",
+    "Retrieval",
+    "Fine-tuning"
+   ],
+   "items": [
+    {
+     "text": "Saathi doesn't know February's new price list",
+     "bucket": "Retrieval"
+    },
+    {
+     "text": "Replies are too long for WhatsApp",
+     "bucket": "Better instructions"
+    },
+    {
+     "text": "It must quote the exact price-list row it used",
+     "bucket": "Retrieval"
+    },
+    {
+     "text": "It greets Hindi messages in English",
+     "bucket": "Better instructions"
+    },
+    {
+     "text": "After months of tuning prompts and examples, replies across 50,000 chats a day still drift from Pit Stop's house style",
+     "bucket": "Fine-tuning"
+    }
+   ],
+   "explain": "Facts that change or must be cited go in retrieval. Length and language are instructions. Fine-tuning is for behaviour, such as style, that instructions have measurably failed to fix, and usually at a scale Dwarka alone doesn't have."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Meera: *\"So fine-tuning is never worth it?\"* Best answer?",
+   "options": [
+    "Right, never",
+    "It can be, for style or a strict format that instructions can't hold, after prompting and retrieval are tested. It isn't the way to give Saathi facts",
+    "Always, once you have enough data",
+    "Only for Hindi"
+   ],
+   "answer": 1,
+   "explain": "Fine-tuning is a real tool for behaviour. It is the wrong tool for facts that change, and the last of the three to reach for."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Draft Meera's reply to the vendor in two or three sentences.",
+   "answer": "One good reply:\n\n> \"Thank you. Our prices and services change every month, and we need Saathi to quote the exact row it used, so we're keeping those facts in a lookup it reads from, not training them in. We'd only consider fine-tuning later, for something like tone, if better instructions fail on our own tests. If you can show results on our golden set against our current set-up, we're happy to look.\"\n\nCheck yours: did you say why facts stay in retrieval, when fine-tuning might fit, and ask for evidence on your own data?"
+  }
+ ],
+ "cards": [
+  {
+   "id": "llm-10-c1",
+   "type": "mcq",
+   "prompt": "In what order should you try the approaches?",
+   "options": [
+    "Prompting, then retrieval for facts, then fine-tuning if still needed",
+    "Fine-tuning first",
+    "Retrieval only",
+    "All three at once"
+   ],
+   "answer": 0,
+   "explain": "Start with prompting; fine-tune only if required."
+  },
+  {
+   "id": "llm-10-c2",
+   "type": "mcq",
+   "prompt": "Prices that change monthly belong…",
+   "options": [
+    "In data the model retrieves",
+    "In a fine-tuned model",
+    "In the model's training data",
+    "In the temperature setting"
+   ],
+   "answer": 0,
+   "explain": "Updatable and citable."
+  },
+  {
+   "id": "llm-10-c3",
+   "type": "mcq",
+   "prompt": "Fine-tuning is best suited to…",
+   "options": [
+    "Style, tone or a strict format that instructions can't hold",
+    "Teaching new facts",
+    "Fixing stale prices",
+    "Making the model faster to set up"
+   ],
+   "answer": 0,
+   "explain": "Models learn new facts poorly from fine-tuning."
+  },
+  {
+   "id": "llm-10-c4",
+   "type": "mcq",
+   "prompt": "Why did GOV.UK Chat choose retrieval over fine-tuning?",
+   "options": [
+    "Its content is updated regularly",
+    "Fine-tuning was banned",
+    "Retrieval is always cheaper",
+    "It had no data"
+   ],
+   "answer": 0,
+   "explain": "Changing content belongs in retrieval."
+  }
+ ],
+ "study": {
+  "intro": "A vendor offers to train a custom Saathi that \"simply knows\" Pit Stop's prices. This lesson sets the order to try things: better instructions first, retrieval for facts that change or must be cited, and fine-tuning only for behaviour that instructions can't hold. It shows why trained-in facts go stale, and how to answer the vendor.",
+  "mistakes": "- **Fine-tuning to add facts.** Models learn new facts poorly that way, and they go stale.\n- **Skipping the prompt.** Prompting first is the cheapest test.\n- **Calling fine-tuning useless.** It fits style and strict formats.\n- **Planning around a provider feature without checking.** Offerings change.\n- **Taking a vendor's word.** Ask for results on your own golden set.",
+  "terms": [
+   [
+    "Prompting",
+    "Changing behaviour through instructions and examples."
+   ],
+   [
+    "Retrieval (RAG)",
+    "Looking up facts for each question and adding them to the context."
+   ],
+   [
+    "Fine-tuning",
+    "Further training a model on examples of the desired behaviour."
+   ],
+   [
+    "Knowledge injection",
+    "Getting new facts into what a model uses, by retrieval or by training."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Introduction to tuning (Vertex AI)",
+    "by": "Google Cloud docs (accessed 31 Dec 2026)",
+    "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models",
+    "use": "Start with prompting, then fine-tune if required; what supervised fine-tuning suits."
+   },
+   {
+    "title": "Model optimization",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+    "use": "Prompting may be all you need; private and current data; the shutdown of self-serve fine-tuning."
+   },
+   {
+    "title": "Artificial Intelligence Playbook for the UK Government (Feb 2025)",
+    "by": "UK Government Digital Service",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "use": "The GOV.UK Chat case study: retrieval preferred because content is updated regularly."
+   },
+   {
+    "title": "Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs (EMNLP 2024)",
+    "by": "Ovadia, Brief, Mishaeli and Elisha",
+    "url": "https://aclanthology.org/2024.emnlp-main.15/",
+    "use": "The abstract: retrieval consistently outperformed unsupervised fine-tuning for knowledge."
+   },
+   {
+    "title": "To tune or not to tune? A guide to leveraging your data with LLMs (May 2024)",
+    "by": "Kurta and Gracio, Google Cloud Blog",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/to-tune-or-not-to-tune-a-guide-to-leveraging-your-data-with-llms",
+    "use": "If the model must cite a source in your data, use retrieval."
+   }
+  ]
+ }
+}

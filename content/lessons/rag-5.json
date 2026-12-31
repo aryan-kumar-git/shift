@@ -1,0 +1,198 @@
+{
+ "id": "rag-5",
+ "section": "rag",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Keeping the index fresh",
+ "resume": "plan how a retrieval index picks up new, changed and deleted documents, and check it after every update",
+ "cues": [
+  "Why can a retrieval system be updated without retraining the model?",
+  "What has to happen when a document is changed or deleted?",
+  "How do you know an update worked?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "On 1 February Arjun uploads the new price list. A week later Saathi still quotes January's Glide price about half the time. The new rows are in the index. What is the likely cause?",
+   "options": [
+    "The model memorised the old price",
+    "The old rows were never removed or expired, so both versions are retrieved and either can win",
+    "The new price list is wrong",
+    "Customers are asking about January"
+   ],
+   "answer": 1,
+   "explain": "Adding new documents is half the job. Old ones have to leave, or be marked expired, or they compete with the new ones."
+  },
+  {
+   "type": "read",
+   "md": "### Why retrieval makes updates easy\nThe original RAG paper (Lewis et al., NeurIPS 2020) made the point directly: a model that relies only on what it learned needs further training to keep up as the world changes, but with retrieval **the index can be hot-swapped to update the model without any retraining**. That is the reason Pit Stop's prices live in an index (llm-10).\n\nBut the index only knows what you tell it. The providers describe the mechanics:\n- **Microsoft:** indexers run on a schedule to pick up new or changed content, every **5 minutes** at the most frequent and every **24 hours** at the least. Some sources need **change detection** switched on by hand.\n- **AWS:** each time you add, modify or remove files, you must **sync**, and syncing is incremental. A deleted document is removed from the vector store at the next sync.\n- **Google:** an incremental refresh adds new documents and replaces existing ones; a **full** refresh (documented for structured imports such as BigQuery) also removes documents no longer in the source.\n\nNo source measures how often stale chunks cause wrong answers. It is a known risk, so it gets a routine and a check."
+  },
+  {
+   "type": "number",
+   "prompt": "After the February update, the golden set's **300** price questions show **21** wrong, all of them quoting January prices. What percent is that?",
+   "answer": 7,
+   "unit": "%",
+   "tolerance": 0.05,
+   "hint": "21 ÷ 300.",
+   "explain": "**7%**, seven times the 1% blocker. Running the price questions after every update catches this the same day, before customers do."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's price-update routine in order.",
+   "items": [
+    "Load the new list with its valid-from date",
+    "Expire or delete the old rows, so they can't be retrieved for today",
+    "Sync or re-index, and confirm the counts of rows added and removed",
+    "Run the golden set's price questions",
+    "Only then tell Kavya and the counter the new prices are live in Saathi"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which kind of refresh handles each change?",
+   "buckets": [
+    "Add or replace (incremental)",
+    "Remove (needs deletion handling)"
+   ],
+   "items": [
+    {
+     "text": "A new FAQ answer about Diwali hours",
+     "bucket": "Add or replace (incremental)"
+    },
+    {
+     "text": "A corrected Volt X battery price",
+     "bucket": "Add or replace (incremental)"
+    },
+    {
+     "text": "Last year's courtesy-bike policy, now withdrawn",
+     "bucket": "Remove (needs deletion handling)"
+    },
+    {
+     "text": "A service bulletin that was recalled",
+     "bucket": "Remove (needs deletion handling)"
+    }
+   ],
+   "explain": "Adding and replacing are the easy part. Removals only happen if your pipeline detects deletions, or does a full refresh, so check that it does."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which pair of fields would have prevented the January-February mix-up even before the old rows were deleted?",
+   "options": [
+    "valid_from and valid_to on each row, with a filter for today's date (rag-2)",
+    "A longer chunk size",
+    "A bigger embedding model",
+    "A higher similarity threshold"
+   ],
+   "answer": 0,
+   "explain": "Dated rows plus a date filter mean an expired price can't be retrieved for today, even if it is still in the index."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the one-paragraph update routine for Kavya's handbook, for any change to Saathi's documents.",
+   "answer": "One good paragraph:\n\n> \"When a price list, FAQ or policy changes, Arjun loads the new version with its valid-from date and expires the old one the same day. The index is re-synced and the counts of added and removed rows are checked. Then the golden set's questions for that document are run; if any answer uses the old version, the update is not announced until it is fixed. Withdrawn documents are deleted, not just left unused.\"\n\nCheck yours: dates, removal, re-sync, a test, and no announcement before the test passes."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rag-5-c1",
+   "type": "mcq",
+   "prompt": "Retrieval lets you update what the model uses by…",
+   "options": [
+    "Changing the index, without retraining",
+    "Retraining every month",
+    "Raising the temperature",
+    "Changing the model"
+   ],
+   "answer": 0,
+   "explain": "Lewis et al.: hot-swap the index."
+  },
+  {
+   "id": "rag-5-c2",
+   "type": "mcq",
+   "prompt": "New rows are in the index but old prices still appear. Why?",
+   "options": [
+    "The old rows were never removed or expired",
+    "The model remembered them",
+    "The chunks are too small",
+    "The threshold is too low"
+   ],
+   "answer": 0,
+   "explain": "Deletions need handling too."
+  },
+  {
+   "id": "rag-5-c3",
+   "type": "number",
+   "prompt": "15 of 300 price answers use an expired price. Percent?",
+   "answer": 5,
+   "unit": "%",
+   "tolerance": 0.05,
+   "explain": "15 ÷ 300 = **5%**."
+  },
+  {
+   "id": "rag-5-c4",
+   "type": "mcq",
+   "prompt": "How do you know an index update worked?",
+   "options": [
+    "Run the golden-set questions for that document",
+    "Trust the upload message",
+    "Wait for complaints",
+    "Ask the model"
+   ],
+   "answer": 0,
+   "explain": "Test before you announce."
+  }
+ ],
+ "study": {
+  "intro": "A week after the February price list went in, Saathi still quoted January prices half the time. This lesson covers why retrieval lets you update knowledge without retraining, how indexes pick up new, changed and deleted documents, why removals need their own handling, and the routine that tests every update before it is announced.",
+  "mistakes": "- **Adding without removing.** Old versions compete with new ones.\n- **No dates on rows.** Expired prices look current.\n- **Assuming deletions sync.** Check your pipeline handles them.\n- **Announcing before testing.** Run the golden set first.\n- **Retraining to update facts.** Update the index instead.",
+  "terms": [
+   [
+    "Index refresh",
+    "Updating the retrieval index to match the source documents."
+   ],
+   [
+    "Incremental sync",
+    "Adding and replacing only what changed."
+   ],
+   [
+    "Full refresh",
+    "Rebuilding to match the source, including removals."
+   ],
+   [
+    "Change detection",
+    "Noticing which source documents changed since the last refresh."
+   ],
+   [
+    "Stale chunk",
+    "A chunk from an outdated or withdrawn document that can still be retrieved."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)",
+    "by": "Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, Küttler, Lewis, Yih, Rocktäschel, Riedel and Kiela",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "use": "Section 4.5 and the conclusion: the index can be hot-swapped to update knowledge without retraining."
+   },
+   {
+    "title": "Schedule indexer execution (Foundry IQ, Azure AI Search)",
+    "by": "Microsoft Learn (updated 19 Nov 2026)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+    "use": "Scheduled indexers, 5 minutes to 24 hours; change detection."
+   },
+   {
+    "title": "Sync your data with your Amazon Bedrock knowledge base",
+    "by": "AWS documentation (accessed 31 Dec 2026)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+    "use": "Sync after adding, modifying or removing files; incremental; deleted documents removed."
+   },
+   {
+    "title": "Refresh data (Agent Search)",
+    "by": "Google Cloud docs (accessed 31 Dec 2026)",
+    "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/refresh-data",
+    "use": "Incremental upsert versus a full refresh that removes missing documents."
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+/* SHIFT motion. Every animation answers something you did, with three exceptions: the instrument sweep on the first
+   Today of the day, and Dial's blink and needle twitch, a slow idle on Today and finish screens only. Milestones
+   (a gear done, the capstone) get the one bigger moment; routine answers never do. All of it is off when the
+   system asks for reduced motion. Timings: 80 ms press, 140-320 ms responses, 300 ms screen changes,
+   600-1400 ms for the set pieces (ignition sweep, finish count, gear shift). */
+/* springs, sampled into linear(): a detent that settles with a small overshoot, and a livelier bounce */
+:root {
+  --spring-detent: linear(0, .054, .183, .349, .52, .679, .814, .919, .996, 1.045, 1.073, 1.083, 1.081, 1.072, 1.059, 1.045, 1.031, 1.019, 1.009, 1.002, .997, .995, .993, .993, .994, .995, .996, .997, 1);
+  --spring-bounce: linear(0, .082, .275, .51, .737, .923, 1.055, 1.132, 1.162, 1.156, 1.129, 1.091, 1.053, 1.021, .996, .981, .974, .974, .977, .983, .99, .995, 1, 1.002, 1.004, 1.004, 1.004, 1.003, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- quiz ---------- */
+  /* a new question slides in from the direction of travel */
+  @supports not (view-transition-name: none) {
+    .player:not(.study) .p-body > .q, .player:not(.study) .p-body > .read { animation: m-next 240ms cubic-bezier(.2, .8, .2, 1) both; }
+  }
+  @keyframes m-next { from { opacity: 0; transform: translateX(18px); } }
+
+  /* choosing an answer: the badge pops */
+  .ans[aria-checked=true] .badge { animation: m-pop 200ms cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes m-pop { 0% { transform: scale(.82); } 100% { transform: scale(1); } }
+
+  /* a wrong pick shakes once, still pressed in */
+  .ans.is-wrong { animation: m-nudge 340ms ease-out; }
+  @keyframes m-nudge { 0%, 100% { transform: translate(0, var(--k-press)); } 20% { transform: translate(-6px, var(--k-press)); } 45% { transform: translate(5px, var(--k-press)); } 70% { transform: translate(-3px, var(--k-press)); } }
+
+  /* ticks and crosses draw themselves */
+  .ans.is-right .badge path, .ans.is-wrong .badge path, .verdict .v-ico path, .fin-dots path {
+    stroke-dasharray: 1; animation: m-draw 300ms ease-out both; }
+  .ans.is-wrong .badge path + path, .verdict .v-ico path + path { animation-delay: 90ms; }
+  @keyframes m-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* the verdict rises into the bar */
+  .k-bar.is-ok .verdict, .k-bar.is-bad .verdict { animation: m-rise 240ms cubic-bezier(.2, .8, .2, 1) both; }
+  .k-bar.is-ok > .key, .k-bar.is-bad > .key { animation: m-rise 240ms 60ms cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes m-rise { from { opacity: 0; transform: translateY(10px); } }
+
+  /* the segment you just finished fills from the left; the next one rings in */
+  .prog i.on { background: linear-gradient(var(--blue), var(--blue)) left / 100% 100% no-repeat, var(--slot); animation: m-fill 320ms ease-out both; }
+  .prog i.now { animation: m-ring 320ms 120ms ease-out both; }
+  @keyframes m-fill { from { background-size: 0% 100%, auto; } }
+  @keyframes m-ring { from { box-shadow: 0 0 0 2px var(--paper), 0 0 0 2px var(--blue); } }
+
+  /* ---------- finish ---------- */
+  .fin-dots li { animation: m-dot 260ms calc(200ms + var(--k, 0) * 70ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+  .fin-dots li path { animation-delay: calc(320ms + var(--k, 0) * 70ms); }
+  @keyframes m-dot { from { opacity: 0; transform: scale(.6); } }
+  .fin-fuel .fuel-chip { animation: m-rise 300ms 500ms cubic-bezier(.2, .8, .2, 1) both; }
+
+  /* ---------- Today: the instrument sweep, first visit of the day ---------- */
+  .cluster.ignition .g-needle { transform-box: view-box; transform-origin: 80px 78px; animation: m-sweep 1100ms 150ms cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes m-sweep { 0% { transform: rotate(var(--to-e)); } 45% { transform: rotate(var(--to-f)); } 100% { transform: rotate(0deg); } }
+  .cluster.ignition .g-fill { stroke-dasharray: 1; animation: m-arc 500ms 800ms ease-out both; }
+  @keyframes m-arc { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .cluster.ignition .wheel > span { animation: m-roll 520ms calc(120ms + var(--i, 0) * 70ms) cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes m-roll { from { transform: translateY(-110%); } }
+  .cluster.ignition .week li.on i { animation: m-dot 240ms 700ms ease-out both; }
+
+  /* ---------- road: the stop you are on rings once when the page opens ---------- */
+  .stop.now { animation: m-here 700ms 250ms ease-out both; }
+  @keyframes m-here { from { box-shadow: inset 0 0 0 2px var(--t-shade), 0 5px 0 var(--t-edge), 0 0 0 0 var(--t-tint); } }
+
+  /* ---------- capstone: the plate stamps the moment it is earned ---------- */
+  .just-earned .numplate.won { animation: m-stamp 420ms cubic-bezier(.3, 1.4, .5, 1) both; }
+  @keyframes m-stamp { 0% { transform: scale(1.18) rotate(-2deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+
+  /* ---------- milestone: a gear done. The knob travels the gate through neutral and clicks into the new gear
+     just as the score finishes counting; the slot fills and a few sparks fly. Gear-ups and the capstone only. ---------- */
+  .knob-g.shifting { animation: m-shift 780ms 650ms both; }
+  @keyframes m-shift {
+    0% { transform: translate(var(--dx), var(--dy)); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+    28% { transform: translate(var(--dx), var(--my)); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+    52% { transform: translate(0px, var(--my)); animation-timing-function: var(--spring-detent); }
+    100% { transform: translate(0px, 0px); }
+  }
+  .slot.fresh { transform-box: fill-box; transform-origin: center; animation: m-slot 360ms 1160ms var(--spring-bounce) both; }
+  @keyframes m-slot { from { transform: scale(.55); fill: var(--slot); } }
+  .sparks line { transform-box: view-box; transform-origin: var(--ox) var(--oy); animation: m-spark 520ms 1180ms ease-out both; }
+  @keyframes m-spark { 0% { opacity: 0; transform: scale(.55); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+  .gear-up { animation: m-rise 300ms 350ms cubic-bezier(.2, .8, .2, 1) both; }
+
+  /* ---------- skill road: when a gear was finished since your last visit, the road draws on to the next stop ---------- */
+  .sk-link { animation: m-road 540ms 380ms cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes m-road { from { clip-path: inset(0 0 100% 0); } }
+  .sk-gear.just-done .stop path { stroke-dasharray: 1; animation: m-draw 320ms 200ms ease-out both; }
+  .sk-gear.just-open .stop { animation: m-pop-in 460ms 880ms var(--spring-bounce) both; }
+  @keyframes m-pop-in { from { transform: scale(.6); } }
+
+  /* ---------- Dial: a slow idle on Today and finish screens, and a reaction in the answer bar ---------- */
+  .greet-dial .dial [id^=bot-eyes], .fin .dial [id^=bot-eyes], .v-dial [id^=bot-eyes] { transform-box: view-box; transform-origin: 60px 51px; animation: dial-blink 6s 2.4s infinite; }
+  @keyframes dial-blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.12); } }
+  .greet-dial .dial .dial-needle { animation: dial-twitch 8s 4s infinite; }
+  .fin .dial .dial-needle { animation: dial-swing 700ms cubic-bezier(.2, .8, .2, 1) 150ms both, dial-twitch 8s 5s infinite; }
+  @keyframes dial-twitch { 0%, 90%, 100% { rotate: 0deg; } 92.5% { rotate: 6deg; } 95% { rotate: -4deg; } 97.5% { rotate: 2deg; } }
+  .v-dial .dial-needle { animation: dial-react 700ms var(--spring-bounce) both; }
+  @keyframes dial-react { from { transform: rotate(20deg); } }
+  .k-bar.is-ok .v-dial .ill { transform-origin: 50% 100%; animation: dial-hop 420ms cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes dial-hop { 45% { transform: translateY(-5px); } }
+  .k-bar.is-bad .v-dial .ill { transform-origin: 50% 100%; animation: dial-shake 480ms ease-out both; }
+  @keyframes dial-shake { 25% { transform: rotate(-7deg); } 55% { transform: rotate(5deg); } 80% { transform: rotate(-2deg); } }
+
+  /* ---------- the tab you open answers with a small lift of its icon ---------- */
+  .tab.on svg { animation: m-pop 220ms cubic-bezier(.3, 1.6, .5, 1); }
+}
+
+/* ---------- screen transitions ---------- */
+/* Push and pop, as phone apps do: both screens stay solid, so there is never a see-through double image.
+   Deeper: the new screen slides in on top while the old one drifts a little way behind it.
+   Back: the top screen slides away to the right and uncovers the one below.
+   Tabs: fade through, the old screen leaves quickly, then the new one settles in. */
+/* the tab bar is its own layer, so it stays put while the screen moves */
+.tabs { view-transition-name: shift-tabs; }
+html[data-nav] .tab { transition: none; }   /* the tapped tab is lit before the snapshot, so no colour fade */
+::view-transition-group(shift-tabs), ::view-transition-old(shift-tabs), ::view-transition-new(shift-tabs) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 300ms; animation-timing-function: cubic-bezier(.32, .72, 0, 1); animation-fill-mode: both; mix-blend-mode: normal;
+  }
+  html[data-nav=forward]::view-transition-old(root) { animation-name: vt-under-left; }
+  html[data-nav=forward]::view-transition-new(root) { animation-name: vt-push-in; box-shadow: -10px 0 24px -14px rgb(0 0 0 / .35); }
+  html[data-nav=back]::view-transition-old(root) { animation-name: vt-pop-out; z-index: 1; box-shadow: -10px 0 24px -14px rgb(0 0 0 / .35); }
+  html[data-nav=back]::view-transition-new(root) { animation-name: vt-under-back; }
+  html[data-nav^=tab]::view-transition-old(root) { animation: vt-fade-out 90ms linear both; }
+  html[data-nav=tab-right]::view-transition-new(root) { animation: vt-tab-right 220ms cubic-bezier(.2, .8, .2, 1) 70ms both; }
+  html[data-nav=tab-left]::view-transition-new(root) { animation: vt-tab-left 220ms cubic-bezier(.2, .8, .2, 1) 70ms both; }
+  @keyframes vt-push-in { from { transform: translateX(100%); } }
+  @keyframes vt-under-left { to { transform: translateX(-28%); } }
+  @keyframes vt-pop-out { to { transform: translateX(100%); } }
+  @keyframes vt-under-back { from { transform: translateX(-28%); } }
+  @keyframes vt-fade-out { to { opacity: 0; } }
+  @keyframes vt-tab-right { from { transform: translateX(14px); opacity: 0; } }
+  @keyframes vt-tab-left { from { transform: translateX(-14px); opacity: 0; } }
+  /* the title you tapped travels into the next screen's heading (and back) while the screens push */
+  ::view-transition-group(shift-share) { animation-duration: 300ms; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+  /* one solid copy of the title (the destination's), grown from or shrunk into the row: no see-through cross-fade */
+  ::view-transition-old(shift-share), ::view-transition-new(shift-share) { height: 100%; object-fit: contain; object-position: left top; }
+  ::view-transition-old(shift-share) { animation: none; opacity: 0; }
+  ::view-transition-new(shift-share) { animation: none; }
+  ::view-transition-old(shift-share):only-child { opacity: 1; animation: vt-fade-out 120ms linear both; }
+  /* quiz: the answered card slides away and the next one slides in; the progress bar and the answer bar stay put */
+  html[data-nav=card] .player .p-body { view-transition-name: shift-card; }
+  html[data-nav=card]::view-transition-old(root), html[data-nav=card]::view-transition-new(root) { animation: none; }
+  html[data-nav=card]::view-transition-group(shift-card) { animation-duration: 300ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  html[data-nav=card]::view-transition-old(shift-card) { animation: vt-card-out 120ms cubic-bezier(.4, 0, 1, 1) both; }
+  html[data-nav=card]::view-transition-new(shift-card) { animation: vt-card-in 220ms 100ms cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes vt-card-out { to { transform: translateX(-36px); opacity: 0; } }
+  @keyframes vt-card-in { from { transform: translateX(36px); opacity: 0; } }
+  /* fallback for browsers without view transitions: there is no old screen to push, so the new one just eases in */
+  @keyframes vt-ease-right { from { transform: translateX(40px); opacity: 0; } }
+  @keyframes vt-ease-left { from { transform: translateX(-40px); opacity: 0; } }
+  .view[data-enter=forward] > :not(.tabs) { animation: vt-ease-right 260ms cubic-bezier(.2, .8, .2, 1) both; }
+  .view[data-enter=back] > :not(.tabs) { animation: vt-ease-left 260ms cubic-bezier(.2, .8, .2, 1) both; }
+  .view[data-enter=tab-right] > :not(.tabs) { animation: vt-tab-right 220ms cubic-bezier(.2, .8, .2, 1) both; }
+  .view[data-enter=tab-left] > :not(.tabs) { animation: vt-tab-left 220ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+
+/* the scratchpad slides up from the answer bar */
+@media (prefers-reduced-motion: no-preference) {
+  .scratch { transform: translateY(24px); opacity: 0; transition: transform 200ms cubic-bezier(.2, .8, .2, 1), opacity 160ms linear; }
+  .scratch.open { transform: none; opacity: 1; }
+  .scratch.side:not(.open) { transform: translateX(24px); }   /* beside the question it slides in from the edge */
+}

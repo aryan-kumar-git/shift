@@ -1,0 +1,226 @@
+{
+ "id": "product-11",
+ "section": "product",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Sizing a market",
+ "resume": "size a market as TAM, SAM and SOM, bottom-up with stated assumptions and checked against a top-down figure",
+ "cues": [
+  "What do TAM, SAM and SOM stand for?",
+  "What does SIAM's two-wheeler sales figure actually count?",
+  "Why do investors prefer bottom-up sizing?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera reads that India sold a record 2.17 crore two-wheelers in FY2025-26. *\"That's the market for our Gurugram centre, isn't it?\"* What is the best reply?",
+   "options": [
+    "Yes, it is the official figure",
+    "It is a national count of new bikes sent to dealers; we need the bikes near the centre that need servicing, sized bottom-up with our assumptions written down",
+    "No, the market is only Dwarka",
+    "Market size does not matter for a service centre"
+   ],
+   "answer": 1,
+   "explain": "A big national number is a starting point for a sanity check, not the market for one centre."
+  },
+  {
+   "type": "read",
+   "md": "### TAM, SAM and SOM\nCUNY's open *Marketing Handbook* defines them:\n- **TAM**, Total Available Market: **the total market demand for a product or service**.\n- **SAM**, Serviceable Available Market: **the segment of the TAM targeted by your products and services**.\n- **SOM**, Serviceable Obtainable Market: **the portion of SAM that you can capture**.\n\nThe middle letter is spelt out in different ways by different writers (\"serviceable available\", \"serviceable addressable\"); the idea is the same. For a Gurugram centre, TAM is all two-wheeler servicing in the city, SAM is the part Pit Stop's location and skills can serve, and SOM is what it can realistically win in the next few years."
+  },
+  {
+   "type": "buckets",
+   "prompt": "TAM, SAM or SOM for a Pit Stop centre in Gurugram?",
+   "buckets": [
+    "TAM",
+    "SAM",
+    "SOM"
+   ],
+   "items": [
+    {
+     "text": "Every two-wheeler service done in Gurugram in a year",
+     "bucket": "TAM"
+    },
+    {
+     "text": "Services on out-of-warranty bikes within 5 km of the planned site",
+     "bucket": "SAM"
+    },
+    {
+     "text": "The services Pit Stop can realistically win in its first two years",
+     "bucket": "SOM"
+    },
+    {
+     "text": "All two-wheeler servicing demand in the city, whoever provides it",
+     "bucket": "TAM"
+    },
+    {
+     "text": "Petrol scooters and motorcycles near the site that Pit Stop's mechanics can handle",
+     "bucket": "SAM"
+    }
+   ],
+   "explain": "TAM is the whole demand; SAM is the part your model and location reach; SOM is your realistic share of SAM."
+  },
+  {
+   "type": "read",
+   "md": "### Top-down and bottom-up\nPear VC's guide describes **bottom-up** sizing as: **Multiply the number of customers by the average revenue per customer per year.** It adds: **VCs also prefer bottom-up because the underlying assumptions can be tested and validated.** A top-down figure is still useful to check the scale.\n\nThe top-down number most people reach for is SIAM's: **Two-wheeler sales were 2,17,05,974 units in April 2025 – March 2026**, the **highest ever sales of 2.17 Crore units, with a growth of 10.7%**. Read it carefully:\n- SIAM counts **dispatches from factories to dealers**, not registrations; registrations on Vahan are counted separately.\n- It counts **new** bikes sold, not the bikes already on the road that need servicing.\n- GST on two-wheelers up to 350cc was cut from **28% to 18% from 22 Sep 2025**, which lifted the second half of FY2025-26, so year-on-year growth is not all underlying demand.\n\n> Any local number, such as bikes in Gurugram, is an **assumption** in this exercise. Write it down as one."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the steps of a bottom-up sizing for the Gurugram centre in the order this lesson works through them.",
+   "items": [
+    "Estimate the two-wheelers within reach of the site",
+    "Multiply by services per bike per year",
+    "Keep the share serviced at independent centres",
+    "Apply the share Pit Stop can realistically win",
+    "Multiply by the average bill"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "Assumptions for this exercise, not facts: **2,00,000** two-wheelers within reach of the Gurugram site; **2** services a bike a year; **40%** of services go to independent centres rather than brand service centres. How many services a year is that SAM?",
+   "answer": 160000,
+   "unit": "services a year",
+   "tolerance": 0,
+   "hint": "2,00,000 × 2 × 0.4.",
+   "explain": "**1,60,000 services a year.** Every input is an assumption Pit Stop could test: count bikes in nearby parking, ask riders how often they service, check where they go."
+  },
+  {
+   "type": "number",
+   "prompt": "Assume Pit Stop wins **3%** of that SAM. How many services **a month** is the SOM?",
+   "answer": 400,
+   "unit": "services a month",
+   "tolerance": 0,
+   "hint": "1,60,000 × 0.03 ÷ 12.",
+   "explain": "**400 services a month.** If a Gurugram centre had Dwarka's costs, its break-even would be 500 a month, so at a 3% share it would lose money. It would need about a 3.75% share just to break even."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A colleague says: *\"Two-wheeler sales grew 10.7% in FY2025-26, so servicing demand in Gurugram will grow 10.7% too.\"* What is wrong with that?",
+   "options": [
+    "Nothing, sales and servicing always move together",
+    "It is a national count of dispatches to dealers, the GST cut in Sep 2025 inflated part of the growth, and new sales are not the bikes already on the road",
+    "SIAM figures are always wrong",
+    "Growth should be 21.7%"
+   ],
+   "answer": 1,
+   "explain": "Say what a number counts, over which area and period, and what one-off events sit inside it."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: *\"Size the market for a two-wheeler service centre in Gurugram.\"* Give your answer in five lines.",
+   "answer": "One strong answer:\n\n> **Approach:** bottom-up, checked against a top-down figure.\n> **Assumptions (to test):** 2,00,000 two-wheelers within reach; 2 services a year; 40% at independent centres; average bill ₹1,500.\n> **SAM:** 1,60,000 services a year, about ₹24 crore.\n> **SOM:** a 3% share is 400 services a month, below a 500 break-even, so the case depends on winning more.\n> **Sanity check:** SIAM's 2.17 crore is new bikes dispatched nationally, after a GST cut; useful for scale, not for one centre.\n\nCheck yours: every local number labelled as an assumption, and the SOM compared with break-even."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-11-c1",
+   "type": "mcq",
+   "prompt": "SOM is…",
+   "options": [
+    "The portion of SAM you can capture",
+    "All demand for the service",
+    "The segment your products target",
+    "Last year's revenue"
+   ],
+   "answer": 0,
+   "explain": "Serviceable Obtainable Market."
+  },
+  {
+   "id": "product-11-c2",
+   "type": "number",
+   "prompt": "Assume 1,00,000 bikes, 2 services a year, 50% at independent centres. SAM in services a year?",
+   "answer": 100000,
+   "unit": "services a year",
+   "tolerance": 0,
+   "explain": "1,00,000 × 2 × 0.5 = **1,00,000**."
+  },
+  {
+   "id": "product-11-c3",
+   "type": "mcq",
+   "prompt": "SIAM's annual two-wheeler sales figure counts…",
+   "options": [
+    "Dispatches to dealers",
+    "Registrations on Vahan",
+    "Bikes on the road",
+    "Services done"
+   ],
+   "answer": 0,
+   "explain": "Wholesale, not retail registrations."
+  },
+  {
+   "id": "product-11-c4",
+   "type": "mcq",
+   "prompt": "Why do VCs prefer bottom-up sizing, per Pear VC?",
+   "options": [
+    "Its assumptions can be tested and validated",
+    "It always gives a bigger number",
+    "It needs no data",
+    "It is faster"
+   ],
+   "answer": 0,
+   "explain": "Pear VC, Market Sizing Guide."
+  }
+ ],
+ "study": {
+  "intro": "Meera wants to know how big the Gurugram opportunity really is. This lesson covers TAM, SAM and SOM, top-down and bottom-up sizing, why SIAM's record 2.17 crore figure counts dispatches to dealers rather than bikes on the road, how the 2025 GST cut distorts year-on-year growth, and how to label every local number as an assumption.",
+  "mistakes": "- **National number as the market.** Size the catchment.\n- **Hidden assumptions.** Label every local number.\n- **Dispatches as registrations.** Say what SIAM counts.\n- **Ignoring one-offs.** The GST cut lifted FY2025-26.\n- **No link to costs.** Compare SOM with break-even.",
+  "terms": [
+   [
+    "TAM",
+    "Total Available Market: the total demand for a product or service."
+   ],
+   [
+    "SAM",
+    "Serviceable Available Market: the part of TAM your offer targets."
+   ],
+   [
+    "SOM",
+    "Serviceable Obtainable Market: the part of SAM you can capture."
+   ],
+   [
+    "Bottom-up sizing",
+    "Customers multiplied by revenue per customer per year."
+   ],
+   [
+    "Top-down sizing",
+    "Starting from a large published figure and slicing it."
+   ],
+   [
+    "Dispatches",
+    "Vehicles sent from factories to dealers, as SIAM counts sales."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "A Marketing Handbook, chapter 9: TAM-SAM-SOM (open textbook)",
+    "by": "CUNY Pressbooks",
+    "url": "https://pressbooks.cuny.edu/amarketinghandbook/chapter/__unknown__-4/",
+    "use": "Definitions of TAM, SAM and SOM."
+   },
+   {
+    "title": "Market Sizing Guide (2021)",
+    "by": "Pear VC",
+    "url": "https://pear.vc/market-sizing-guide/",
+    "use": "Bottom-up sizing; why VCs prefer it."
+   },
+   {
+    "title": "Auto Industry Performance of Q4 (Jan-March 2026) and FY 2025-26 (press release, 14 Apr 2026)",
+    "by": "SIAM",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=605",
+    "use": "FY2025-26 two-wheeler sales of 2,17,05,974 units, up 10.7%."
+   },
+   {
+    "title": "Road Transport and Auto Sector Get a Big Push Through GST Rationalisation (12 Sep 2025)",
+    "by": "Press Information Bureau, Ministry of Road Transport and Highways",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2165916",
+    "use": "Two-wheelers (<350 cc) moved from 28% to 18% GST, effective 22 September 2025."
+   },
+   {
+    "title": "Auto Industry Performance of October-2025 (press release, 14 Nov 2025)",
+    "by": "SIAM",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=592",
+    "use": "Reduced GST rates effective from 22 September 2025 lifted October registrations."
+   }
+  ]
+ }
+}

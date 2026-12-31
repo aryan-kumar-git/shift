@@ -1,0 +1,211 @@
+{
+ "id": "sql-10",
+ "section": "sql",
+ "gear": 4,
+ "minutes": 14,
+ "title": "Interview patterns",
+ "resume": "solve the classic timed-test patterns: second-highest, duplicates, counting groups, mean time per group and gaps between dates",
+ "cues": [
+  "Why can LIMIT 1 OFFSET 1 return the wrong second-highest value?",
+  "How do you find rows that appear more than once?",
+  "How do you get a precise gap in days between two dates in SQLite?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "An interviewer asks for the **second-highest** labour charge. You write:\n```\nSELECT labour_inr FROM service_jobs\nORDER BY labour_inr DESC LIMIT 1 OFFSET 1;\n```\nIt returns ₹4,050, which is also the highest charge. Why?",
+   "options": [
+    "OFFSET counts from the bottom of the list",
+    "Two jobs are tied at ₹4,050, and OFFSET skips one row, not one value",
+    "LIMIT 1 always returns the maximum",
+    "labour_inr is stored as text"
+   ],
+   "answer": 1,
+   "explain": "OFFSET skips rows. When the top value appears twice, the second row still holds the top value."
+  },
+  {
+   "type": "read",
+   "md": "### Timed rounds\nA community report on PracHub (Sep 2026) describes a Swiggy Business Analyst process that opened with **\"a 75-minute HackerRank SQL assessment with three Easy, three Medium, and two Hard questions.\"** Speed comes from recognising patterns, not from typing fast.\n\n### Pattern 1: second-highest\nSQLite's SELECT page says that with OFFSET **\"the first M rows are omitted from the result set\"**. Rows, not distinct values, so ties at the top break it. Three safe versions:\n```\n-- the highest value below the highest\nSELECT MAX(labour_inr) FROM service_jobs\nWHERE labour_inr < (SELECT MAX(labour_inr) FROM service_jobs);\n\n-- distinct values, then skip one\nSELECT DISTINCT labour_inr FROM service_jobs\nORDER BY labour_inr DESC LIMIT 1 OFFSET 1;\n```\nOr `DENSE_RANK()`, which SQLite describes as **\"the rank of the current row without gaps\"**: keep the rows where it equals 2, with `SELECT DISTINCT` so tied rows give one value. That one also answers \"third-highest\" by changing one number."
+  },
+  {
+   "type": "sql",
+   "prompt": "Find the **second-highest labour_inr** charged on any service job. Return **one row** with one value, and make sure ties at the top cannot fool your query.",
+   "starter": "SELECT MAX(labour_inr) FROM service_jobs\nWHERE ",
+   "solution": "SELECT MAX(labour_inr) FROM service_jobs WHERE labour_inr < (SELECT MAX(labour_inr) FROM service_jobs);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Keep only charges below (SELECT MAX(labour_inr) FROM service_jobs), then take the MAX of what is left.",
+   "explain": "**₹4,000.** The top charge, ₹4,050, appears on two jobs, so the plain OFFSET version returns ₹4,050 again."
+  },
+  {
+   "type": "sql",
+   "prompt": "Pattern 2, duplicates. Find sales rows that appear **more than once** with every column except sale_id identical. Show **sale_date, dealer_id, model_id, price_paid, discount_inr, payment** and **copies** (the count), in that column order.",
+   "starter": "SELECT sale_date, dealer_id, model_id, price_paid, discount_inr, payment,\n       COUNT(*) AS copies\nFROM sales\n",
+   "solution": "SELECT sale_date, dealer_id, model_id, price_paid, discount_inr, payment, COUNT(*) AS copies FROM sales GROUP BY sale_date, dealer_id, model_id, price_paid, discount_inr, payment HAVING COUNT(*) > 1;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "GROUP BY all six columns, then HAVING COUNT(*) > 1.",
+   "explain": "**9 rows**, each appearing twice. Group by every column that should make a row unique, then keep groups with more than one row. There is no customer column, so these could be two genuine sales of the same bike on the same day: ask before deleting anything."
+  },
+  {
+   "type": "read",
+   "md": "### Pattern 3: counting groups\nA Swiggy interview post on Board Infinity asks: **\"How many delivery boys have called customers more than 5 times?\"** That is two steps: find the groups that pass (HAVING), then count them in an outer query.\n```\nSELECT COUNT(*) FROM (\n  SELECT dealer_id FROM service_jobs\n  GROUP BY dealer_id\n  HAVING COUNT(*) > 300\n);\n```\nWithout the outer query you get one row per passing group, not the number of groups."
+  },
+  {
+   "type": "sql",
+   "prompt": "How many **dealers** had **more than 25 accident jobs** (job_type `'accident'`)? Return one number.",
+   "starter": "SELECT COUNT(*) FROM (\n  SELECT dealer_id FROM service_jobs\n  WHERE job_type = 'accident'\n  \n);",
+   "solution": "SELECT COUNT(*) FROM (SELECT dealer_id FROM service_jobs WHERE job_type = 'accident' GROUP BY dealer_id HAVING COUNT(*) > 25);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Inside the brackets: GROUP BY dealer_id HAVING COUNT(*) > 25.",
+   "explain": "**5 dealers.** Leaving out the outer query gives five rows of counts (29, 29, 33, 37 and 40) instead of the answer."
+  },
+  {
+   "type": "read",
+   "md": "### Pattern 4: mean time per group\nThe same Board Infinity page has: **\"Write an SQL query to find the mean waiting period for a delivery partner given driver ID, ordered time, and delivered time.\"** The shape is AVG of a time difference, grouped by the person. SQLite's date page says: **\"If you want a precise time difference (in days or seconds) use the difference between two julianday() or unixepoch() calls.\"**\n```\nSELECT driver_id,\n  AVG((julianday(delivered_time) - julianday(ordered_time)) * 24 * 60) AS avg_minutes\nFROM orders GROUP BY driver_id;\n```\nAt Pit Stop the time is already stored: **hours** per service job. Remember that `avg()` returns **\"the average value of all non-NULL X within a group\"**, and hours has some NULLs."
+  },
+  {
+   "type": "sql",
+   "prompt": "Show the **3 dealers** with the **highest average hours per service job**: dealer **name** and **avg_hours** rounded to 2 decimals, highest first. Leave jobs with no hours recorded out of the average.",
+   "starter": "SELECT d.name, ROUND(AVG(s.hours), 2) AS avg_hours\nFROM service_jobs s\nJOIN dealers d ON d.dealer_id = s.dealer_id\n",
+   "solution": "SELECT d.name, ROUND(AVG(s.hours), 2) AS avg_hours FROM service_jobs s JOIN dealers d ON d.dealer_id = s.dealer_id GROUP BY d.name ORDER BY avg_hours DESC LIMIT 3;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true,
+   "hint": "GROUP BY d.name, ORDER BY avg_hours DESC, LIMIT 3.",
+   "explain": "Lucknow **2.29**, Noida **2.26**, Ahmedabad **2.24** hours. `SUM(hours) / COUNT(*)` counts the NULL jobs as zero and puts Gurugram third instead."
+  },
+  {
+   "type": "sql",
+   "prompt": "Pattern 5, gaps. For **each dealer**, find the **longest gap in days** between two consecutive sale dates (3 June to 5 June is a gap of 2). Show **dealer_id** and **longest_gap**.",
+   "starter": "WITH g AS (\n  SELECT dealer_id, sale_date,\n         LAG(sale_date) OVER (PARTITION BY dealer_id ORDER BY sale_date) AS prev_date\n  FROM sales\n)\nSELECT ",
+   "solution": "WITH g AS (SELECT dealer_id, sale_date, LAG(sale_date) OVER (PARTITION BY dealer_id ORDER BY sale_date) AS prev_date FROM sales) SELECT dealer_id, MAX(julianday(sale_date) - julianday(prev_date)) AS longest_gap FROM g GROUP BY dealer_id;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "MAX(julianday(sale_date) - julianday(prev_date)), grouped by dealer_id.",
+   "explain": "12 rows. Dwarka (dealer 2) had the longest gap, **18 days**; Gurugram's was 15. Without PARTITION BY, LAG looks at the previous sale at any dealer and every dealer's longest gap comes out as 1 day. Subtracting the text dates directly gives 0."
+  },
+  {
+   "type": "order",
+   "prompt": "Put these steps for answering one timed SQL question in order.",
+   "items": [
+    "Read the question and note the output columns it asks for",
+    "Find the tables and the key that joins them",
+    "Write the smallest query that runs",
+    "Add the filters, grouping, rounding and sort the question asks for",
+    "Check the row count and one value by hand"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-10-c1",
+   "type": "mcq",
+   "prompt": "The top value appears twice. Which reliably gives the second-highest value?",
+   "options": [
+    "MAX of the values below the MAX",
+    "ORDER BY ... DESC LIMIT 1 OFFSET 1",
+    "MIN of the column",
+    "LIMIT 2"
+   ],
+   "answer": 0,
+   "explain": "OFFSET skips rows, not values."
+  },
+  {
+   "id": "sql-10-c2",
+   "type": "mcq",
+   "prompt": "To find rows that appear more than once…",
+   "options": [
+    "GROUP BY the columns that should be unique, HAVING COUNT(*) > 1",
+    "SELECT DISTINCT *",
+    "ORDER BY every column",
+    "WHERE COUNT(*) > 1"
+   ],
+   "answer": 0,
+   "explain": "Then check with the business before deleting."
+  },
+  {
+   "id": "sql-10-c3",
+   "type": "mcq",
+   "prompt": "A precise gap in days between two dates in SQLite is…",
+   "options": [
+    "julianday(later) - julianday(earlier)",
+    "later - earlier, on the text",
+    "LAG(later)",
+    "COUNT(later)"
+   ],
+   "answer": 0,
+   "explain": "SQLite's date page recommends julianday() or unixepoch() differences."
+  },
+  {
+   "id": "sql-10-c4",
+   "type": "number",
+   "prompt": "A test gives 75 minutes for 8 questions. Average minutes per question, to 1 decimal?",
+   "answer": 9.4,
+   "unit": "minutes",
+   "tolerance": 0.1,
+   "explain": "75 ÷ 8 = **9.4** minutes, before any time for checking."
+  }
+ ],
+ "study": {
+  "intro": "Timed SQL tests reuse a handful of patterns. A community report describes a Swiggy round of eight questions in 75 minutes. This lesson drills five patterns on Pit Stop data: second-highest with ties, duplicate rows, counting groups that pass a HAVING, mean time per group with NULLs, and the longest gap between dates using LAG and julianday.",
+  "mistakes": "- **OFFSET for second-highest.** Ties at the top break it; use MAX below MAX or DENSE_RANK.\n- **Deleting duplicates on sight.** Identical rows can be genuine; ask first.\n- **Returning groups instead of a count.** Wrap the HAVING query and COUNT it.\n- **SUM / COUNT(*) as an average.** NULLs then count as zero; AVG skips them.\n- **LAG without PARTITION BY.** The previous row may belong to another dealer.",
+  "terms": [
+   [
+    "OFFSET",
+    "Skips the first M rows of a result before LIMIT applies."
+   ],
+   [
+    "DENSE_RANK()",
+    "A rank with no gaps after ties: 1, 1, 2."
+   ],
+   [
+    "HAVING",
+    "A filter on groups, applied after GROUP BY."
+   ],
+   [
+    "LAG()",
+    "The value from the previous row in the partition."
+   ],
+   [
+    "julianday()",
+    "A date as a number of days, so two dates can be subtracted."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "SELECT",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "use": "OFFSET omits the first M rows of the result."
+   },
+   {
+    "title": "Window Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/windowfunctions.html",
+    "use": "DENSE_RANK, LAG and PARTITION BY definitions."
+   },
+   {
+    "title": "Date And Time Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_datefunc.html",
+    "use": "Use the difference of two julianday() or unixepoch() calls for a precise time difference."
+   },
+   {
+    "title": "Built-in Aggregate Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "use": "avg() averages only non-NULL values."
+   },
+   {
+    "title": "Swiggy Business Analyst: HackerRank SQL and experimentation interviews (community report, Sep 2026, secondary)",
+    "by": "PracHub",
+    "url": "https://prachub.com/interview-experiences/swiggy-business-analyst-hackerrank-sql-and-experimentation-interviews-10627",
+    "use": "The 75-minute, eight-question Swiggy SQL assessment (community report)."
+   },
+   {
+    "title": "Swiggy Business Analyst interview questions and experience guide (community posts, secondary)",
+    "by": "Board Infinity Discuss",
+    "url": "https://discuss.boardinfinity.com/t/swiggy-business-analyst-interview-questions-experience-guide/23579",
+    "use": "The \"mean waiting period\" and \"more than 5 times\" questions (community posts)."
+   }
+  ]
+ }
+}

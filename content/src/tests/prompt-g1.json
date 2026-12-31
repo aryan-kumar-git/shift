@@ -1,0 +1,96 @@
+{
+ "section": "prompt",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "prompt-1",
+   "type": "mcq",
+   "prompt": "Which line would pass the colleague test?",
+   "options": [
+    "\"Reply in the customer's language, in under 60 words, because they read on a phone at night.\"",
+    "\"Be appropriate.\"",
+    "\"Use good judgement with customers.\"",
+    "\"Keep it nice.\""
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-1",
+   "type": "mcq",
+   "prompt": "What does a role such as \"You are Saathi, Pit Stop Dwarka's WhatsApp assistant\" reliably do?",
+   "options": [
+    "Sets tone and focus",
+    "Makes factual answers more accurate",
+    "Stops hallucinations",
+    "Replaces the price data"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-2",
+   "type": "number",
+   "prompt": "After a new example set, replies with the right format go from **300** to **390** of 450. By what percent did they rise?",
+   "answer": 30,
+   "unit": "%",
+   "tolerance": 0.2
+  },
+  {
+   "lesson": "prompt-2",
+   "type": "buckets",
+   "prompt": "Keep or fix each example?",
+   "buckets": [
+    "Keep",
+    "Fix"
+   ],
+   "items": [
+    {
+     "text": "An example reply with an old price",
+     "bucket": "Fix"
+    },
+    {
+     "text": "A real Hindi message with an ideal Hindi reply, in tags",
+     "bucket": "Keep"
+    },
+    {
+     "text": "Five examples, all English, all Glide",
+     "bucket": "Fix"
+    }
+   ]
+  },
+  {
+   "lesson": "prompt-3",
+   "type": "mcq",
+   "prompt": "A 30,000-token warranty manual and a customer question go into one prompt. Best layout?",
+   "options": [
+    "Manual first in its own tags, then instructions, then the question",
+    "Question, then manual",
+    "Manual with no tags, question in the middle",
+    "Only the question"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "prompt-3",
+   "type": "buckets",
+   "prompt": "What to do, or only a prohibition?",
+   "buckets": [
+    "Says what to do",
+    "Only a prohibition"
+   ],
+   "items": [
+    {
+     "text": "\"Don't mention discounts.\"",
+     "bucket": "Only a prohibition"
+    },
+    {
+     "text": "\"If asked about discounts, say offers are shared at the counter and offer a slot.\"",
+     "bucket": "Says what to do"
+    },
+    {
+     "text": "\"Never be rude.\"",
+     "bucket": "Only a prohibition"
+    }
+   ]
+  }
+ ]
+}

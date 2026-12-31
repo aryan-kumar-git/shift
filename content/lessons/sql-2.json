@@ -1,0 +1,187 @@
+{
+ "id": "sql-2",
+ "section": "sql",
+ "gear": 1,
+ "title": "Count, sum, average: aggregate functions",
+ "minutes": 15,
+ "resume": "summarise data with COUNT, SUM, AVG, MIN and MAX, and avoid the integer-division trap",
+ "cues": [
+  "What's the difference between COUNT(*) and SUM(column)?",
+  "How do you count how many rows are 1 in a 0/1 column?",
+  "Why does 1/2 give 0 in SQLite, and how do you fix it?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Your manager asks: \"How many sales did we make?\" Which query answers it?",
+   "options": [
+    "SELECT sales FROM 2026;",
+    "SELECT COUNT(*) FROM sales;",
+    "SELECT SUM(sale_id) FROM sales;",
+    "SELECT * FROM sales;"
+   ],
+   "answer": 1,
+   "explain": "COUNT(*) counts rows, and each row is one sale. SUM(sale_id) adds up ID numbers, which means nothing. SELECT * lists every sale but doesn't count them."
+  },
+  {
+   "type": "read",
+   "md": "### Aggregate functions turn many rows into one number\n| Function | Gives you |\n|---|---|\n| `COUNT(*)` | number of rows |\n| `SUM(col)` | total of a column |\n| `AVG(col)` | mean of a column |\n| `MIN(col)`, `MAX(col)` | smallest, largest |\n\nName the result with **AS**: `SELECT SUM(price_paid) AS revenue FROM sales;`"
+  },
+  {
+   "type": "sql",
+   "prompt": "How many leads are in the **leads** table?",
+   "starter": "SELECT ",
+   "solution": "SELECT COUNT(*) FROM leads;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "7,884 leads."
+  },
+  {
+   "type": "sql",
+   "prompt": "What is total revenue: the **sum of price_paid** across all sales?",
+   "starter": "SELECT ",
+   "solution": "SELECT SUM(price_paid) FROM sales;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "SUM adds every value in the column."
+  },
+  {
+   "type": "sql",
+   "prompt": "What is the **average discount_inr** per sale, rounded to a whole rupee with `ROUND(...)`?",
+   "starter": "SELECT ROUND(  ) FROM sales;",
+   "solution": "SELECT ROUND(AVG(discount_inr)) FROM sales;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Put AVG(discount_inr) inside ROUND( ).",
+   "explain": "Functions can sit inside each other: ROUND(AVG(...))."
+  },
+  {
+   "type": "read",
+   "md": "### Two tricks you'll use constantly\n**Counting with a filter.** Add WHERE before counting:\n```\nSELECT COUNT(*) FROM leads WHERE source = 'website';\n```\n**Counting 1s.** The column `converted` is 1 for a sale and 0 for no sale, so `SUM(converted)` counts conversions, and `SUM(converted) / COUNT(*)` is the conversion rate.\n\n> In SQLite, dividing two whole numbers drops the decimals: `1/2` gives **0**. Multiply by `100.0` first to keep them."
+  },
+  {
+   "type": "sql",
+   "prompt": "How many leads came from **referral**?",
+   "starter": "SELECT COUNT(*) FROM leads\nWHERE ",
+   "solution": "SELECT COUNT(*) FROM leads WHERE source = 'referral';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "805 referral leads."
+  },
+  {
+   "type": "sql",
+   "prompt": "What is the overall lead **conversion rate in %**, rounded to 1 decimal? Use `ROUND(100.0 * SUM(converted) / COUNT(*), 1)`.",
+   "starter": "SELECT ROUND(100.0 * SUM(converted) / COUNT(*), 1)\nFROM ",
+   "solution": "SELECT ROUND(100.0 * SUM(converted) / COUNT(*), 1) FROM leads;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "About 28% of leads became sales. The 100.0 keeps the decimals."
+  },
+  {
+   "type": "mcq",
+   "prompt": "In SQLite, what does `SELECT 7 / 2;` return?",
+   "options": [
+    "3",
+    "3.5",
+    "4",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "Whole number ÷ whole number gives a whole number (the decimals are dropped). `7 / 2.0` gives 3.5."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-2-c1",
+   "type": "mcq",
+   "prompt": "Which counts rows?",
+   "options": [
+    "COUNT(*)",
+    "SUM(*)",
+    "TOTAL(rows)",
+    "ROWS()"
+   ],
+   "answer": 0,
+   "explain": "COUNT(*) counts rows."
+  },
+  {
+   "id": "sql-2-c2",
+   "type": "mcq",
+   "prompt": "`converted` is 1 or 0. What does `SUM(converted)` give?",
+   "options": [
+    "The number of conversions",
+    "The conversion rate",
+    "The number of leads",
+    "Nothing useful"
+   ],
+   "answer": 0,
+   "explain": "Adding the 1s counts conversions."
+  },
+  {
+   "id": "sql-2-c3",
+   "type": "mcq",
+   "prompt": "Why write `100.0 * a / b` instead of `100 * a / b` in SQLite?",
+   "options": [
+    "To keep the decimals",
+    "It runs faster",
+    "100 isn't allowed",
+    "To round the result"
+   ],
+   "answer": 0,
+   "explain": "Whole-number division drops decimals."
+  },
+  {
+   "id": "sql-2-c4",
+   "type": "sql",
+   "prompt": "Write a query: how many **service_jobs** have job_type **'accident'**?",
+   "starter": "",
+   "solution": "SELECT COUNT(*) FROM service_jobs WHERE job_type = 'accident';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "explain": "COUNT(*) with a WHERE filter."
+  }
+ ],
+ "study": {
+  "intro": "Most business questions start with \"how many\", \"how much\" or \"what is the average\". Aggregate functions answer them in one line. Interviewers like to add a twist (NULL values, integer division, a conversion rate from a 0/1 column), so this lesson covers those as well.",
+  "mistakes": "- **Integer division.** In SQLite `150/1000` is 0. Write `150 * 100.0 / 1000`.\n- **Assuming COUNT(col) counts every row.** `COUNT(col)` skips NULLs; `COUNT(*)` counts all rows.\n- **AVG with NULLs.** NULL rows are left out of both the sum and the count, which can quietly change the answer.\n- **Mixing an aggregate with a plain column** without GROUP BY (covered next lesson).",
+  "terms": [
+   [
+    "Aggregate function",
+    "Turns many rows into one value: COUNT, SUM, AVG, MIN, MAX."
+   ],
+   [
+    "Alias (AS)",
+    "A readable name for a result column."
+   ],
+   [
+    "NULL",
+    "A missing value. It is not zero and not empty text."
+   ],
+   [
+    "Indicator column",
+    "A 0/1 column. SUM gives the count of 1s; AVG gives the rate."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "CS50’s Introduction to Databases with SQL, Week 0",
+    "by": "Harvard University (free)",
+    "url": "https://cs50.harvard.edu/sql/notes/0/",
+    "use": "The Aggregate Functions and NULL sections."
+   },
+   {
+    "title": "Built-in Aggregate Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "use": "Exact NULL rules: count(*) counts every row, count(x) skips NULLs, sum() of no rows is NULL."
+   },
+   {
+    "title": "Aggregate Functions (tutorial 2.7)",
+    "by": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+    "use": "The first half, on COUNT, SUM, AVG, MIN and MAX."
+   },
+   {
+    "title": "NULL Handling in SQLite Versus Other Database Engines",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/nulls.html",
+    "use": "How NULL behaves in arithmetic and DISTINCT."
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "section": "sql",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "sql-7",
+   "type": "sql",
+   "prompt": "Using a CTE of **units per month**, show **month** and **units** for the months that sold **more bikes than the average month**.",
+   "starter": "",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         COUNT(*) AS units\n  FROM sales\n  GROUP BY month\n)\nSELECT month, units FROM monthly WHERE units > (SELECT AVG(units) FROM monthly);",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-7",
+   "type": "mcq",
+   "prompt": "How long does an ordinary CTE exist?",
+   "options": [
+    "Only for the single statement it belongs to",
+    "Until the app is closed",
+    "Until you drop it",
+    "For every query that follows"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "sql-8",
+   "type": "sql",
+   "prompt": "Show the **top dealer by revenue in each zone**: **zone**, **name** and **revenue** (SUM of price_paid).",
+   "starter": "",
+   "solution": "WITH dealer_rev AS (SELECT d.zone, d.name, SUM(s.price_paid) AS revenue FROM sales AS s JOIN dealers AS d ON d.dealer_id = s.dealer_id GROUP BY d.dealer_id, d.zone, d.name), ranked AS (SELECT zone, name, revenue, RANK() OVER (PARTITION BY zone ORDER BY revenue DESC) AS rnk FROM dealer_rev) SELECT zone, name, revenue FROM ranked WHERE rnk = 1;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |"
+  },
+  {
+   "lesson": "sql-8",
+   "type": "number",
+   "prompt": "Units **40, 35, 35, 35, 20**, most first. What **RANK** does 20 get?",
+   "answer": 5,
+   "unit": "rank",
+   "tolerance": 0
+  },
+  {
+   "lesson": "sql-8",
+   "type": "mcq",
+   "prompt": "You need exactly the top 2 models per dealer, and a tie for 2nd should keep both. Which function?",
+   "options": [
+    "RANK, partitioned by dealer",
+    "ROW_NUMBER, partitioned by dealer",
+    "SUM OVER, ordered by units",
+    "LAG, ordered by units"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "sql-9",
+   "type": "sql",
+   "prompt": "Show **month**, **revenue** and **change_inr** (this month's revenue minus the month before's), in **month order**.",
+   "starter": "",
+   "solution": "WITH monthly AS (\n  SELECT strftime('%Y-%m', sale_date) AS month,\n         SUM(price_paid) AS revenue\n  FROM sales\n  GROUP BY month\n)\nSELECT month, revenue, revenue - LAG(revenue) OVER (ORDER BY month) AS change_inr FROM monthly ORDER BY month;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "ordered": true
+  },
+  {
+   "lesson": "sql-9",
+   "type": "mcq",
+   "prompt": "Why write `100.0 * (units - prev) / prev` rather than `100 * (units - prev) / prev` in SQLite?",
+   "options": [
+    "Whole-number division drops the decimals",
+    "It avoids NULL on the first row",
+    "100 is not a valid number",
+    "It sorts the months"
+   ],
+   "answer": 0
+  }
+ ]
+}

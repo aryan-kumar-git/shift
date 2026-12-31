@@ -1,0 +1,186 @@
+{
+ "id": "prompt-10",
+ "section": "prompt",
+ "gear": 4,
+ "minutes": 12,
+ "title": "A prompt change is a code change",
+ "resume": "version prompts in code, test every prompt or model change against the evaluation set, and roll changes out in stages",
+ "cues": [
+  "Where should production prompts live?",
+  "What runs before any prompt change goes live?",
+  "What should be logged with every reply?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "On Friday evening Arjun edits Saathi's live prompt to make replies warmer. Nobody tests it. On Saturday a customer's brake complaint gets a friendly reply and no handoff. What went wrong?",
+   "options": [
+    "Warm replies are dangerous",
+    "A prompt change went live untested, so a side effect on handoffs wasn't caught",
+    "Saturdays are busy",
+    "The model was retired"
+   ],
+   "answer": 1,
+   "explain": "A prompt is part of the product. Changing it changes behaviour everywhere, including in places the change wasn't aimed at."
+  },
+  {
+   "type": "read",
+   "md": "### Prompts belong in code\nOpenAI's guide has a section called **\"Version prompts in code\"**:\n- **store production prompts in your application code**, so they get code review, tests and your normal deployment process;\n- **pin** the application to a specific model snapshot;\n- **run evals when you change the prompt or switch snapshots**, and compare the results with your production baseline;\n- roll prompt changes out through your deployment system, using feature flags or configuration for **staged releases**.\n\nOpenAI shut down its saved prompt objects on 30 November 2026 and now tells developers to move versioning into their own repository, with git commits, review and evals.\n\nAnthropic adds a caution for model changes: treat a prompting technique as **measured on the model it was tested on**, and test it against your own evaluations before relying on it with another model."
+  },
+  {
+   "type": "number",
+   "prompt": "Arjun's warmer prompt, run on the golden set afterwards: of the 100 messages that need a person, Saathi now hands off **81**. Before the change it handed off **92**. By how many **percentage points** did handoff recall fall?",
+   "answer": 11,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "hint": "92% − 81%.",
+   "explain": "**11 points.** A tone tweak lost 11 of the 92 safety handoffs it used to make, about one in eight. The golden set would have caught it in minutes, before any customer saw it."
+  },
+  {
+   "type": "order",
+   "prompt": "Put Saathi's prompt-change routine in order.",
+   "items": [
+    "Write the change in a branch, with the reason",
+    "Run the golden set and compare with the current version on every blocker and target",
+    "Have a second person review it, Rakesh for tone and safety",
+    "Release it to a small share of chats behind a switch",
+    "Widen it once the guardrails hold, and log the prompt version with every reply"
+   ]
+  },
+  {
+   "type": "buckets",
+   "prompt": "Log it with every reply, or not?",
+   "buckets": [
+    "Log it",
+    "Don't log it"
+   ],
+   "items": [
+    {
+     "text": "The prompt version, such as v7",
+     "bucket": "Log it"
+    },
+    {
+     "text": "The model ID that answered",
+     "bucket": "Log it"
+    },
+    {
+     "text": "The price rows and job record that were fetched",
+     "bucket": "Log it"
+    },
+    {
+     "text": "The customer's phone number in the analytics log",
+     "bucket": "Don't log it"
+    },
+    {
+     "text": "A full copy of the system prompt in every log line, instead of its version",
+     "bucket": "Don't log it"
+    }
+   ],
+   "explain": "Log what you need to explain a reply: prompt version, model and what was fetched. Keep personal data out of analytics logs (AI governance covers this), and log a version number rather than repeating the whole prompt."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write the release note for Saathi's prompt v8 (the warmer tone, fixed): what changed, why, the test results, and how it is rolled out.",
+   "answer": "One good note:\n\n> \"Prompt v8: warmer greeting and sign-off in all three languages, requested by Kavya because customers called v7 stiff. Golden set: handoff recall 92 of 100 (same as v7), no wrong prices in 300, replies 4 words shorter on average. Reviewed by Rakesh. Rolling out to 10% of chats from Monday, then everyone after a week if complaints and handoffs hold. Model unchanged.\"\n\nCheck yours: change, reason, results against the baseline, reviewer, rollout."
+  }
+ ],
+ "cards": [
+  {
+   "id": "prompt-10-c1",
+   "type": "mcq",
+   "prompt": "Where should production prompts live?",
+   "options": [
+    "In the application code, under version control",
+    "Only in a provider dashboard",
+    "In someone's notes",
+    "In the customer's message"
+   ],
+   "answer": 0,
+   "explain": "OpenAI: store production prompts in your application code."
+  },
+  {
+   "id": "prompt-10-c2",
+   "type": "mcq",
+   "prompt": "Before a prompt change goes live…",
+   "options": [
+    "Run the evaluation set and compare with the current version",
+    "Ask the model if it is better",
+    "Change the temperature too",
+    "Nothing; prompts are just text"
+   ],
+   "answer": 0,
+   "explain": "Run evals when you change the prompt or snapshot."
+  },
+  {
+   "id": "prompt-10-c3",
+   "type": "number",
+   "prompt": "Handoff recall goes from 90% to 84%. Drop in percentage points?",
+   "answer": 6,
+   "unit": "percentage points",
+   "tolerance": 0.05,
+   "explain": "90 − 84 = **6**."
+  },
+  {
+   "id": "prompt-10-c4",
+   "type": "mcq",
+   "prompt": "Which belongs in every reply's log?",
+   "options": [
+    "The prompt version and model ID",
+    "The customer's phone number",
+    "The full system prompt text",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "Enough to explain the reply, no personal data."
+  }
+ ],
+ "study": {
+  "intro": "A Friday-evening tweak to make Saathi warmer quietly cut its safety handoffs. This lesson treats prompts like code: kept in the repository, reviewed, tested against the golden set on every change of prompt or model, rolled out in stages, and logged by version so any reply can be traced to the prompt that wrote it.",
+  "mistakes": "- **Editing a live prompt.** Change it in a branch and test it.\n- **Testing only what you meant to change.** Side effects hit other behaviour.\n- **Assuming a prompt carries over to a new model.** Retest it.\n- **No version in the logs.** You can't trace a bad reply.\n- **Personal data in analytics logs.** Keep it out.",
+  "terms": [
+   [
+    "Prompt version",
+    "A numbered, stored copy of a prompt, so changes can be compared and traced."
+   ],
+   [
+    "Baseline",
+    "The current version's evaluation results, which a change is compared against."
+   ],
+   [
+    "Staged release",
+    "Releasing a change to a small share of traffic first."
+   ],
+   [
+    "Feature flag",
+    "A switch that turns a change on or off for some or all users."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Prompt engineering (section \"Version prompts in code\")",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "use": "Version prompts in code: store in code, pin a snapshot, run evals on change, staged releases."
+   },
+   {
+    "title": "Migrate from prompt objects",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object",
+    "use": "Prompt objects shut down on 30 Nov 2026; move versioning to the repository with git, review and evals."
+   },
+   {
+    "title": "Evaluation best practices",
+    "by": "OpenAI, API docs (accessed 31 Dec 2026)",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "use": "Run the same evals before and after a prompt change; continuous evaluation."
+   },
+   {
+    "title": "Prompting best practices",
+    "by": "Anthropic, Claude docs (accessed 31 Dec 2026)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "use": "A technique is measured on the model it was tested on; test on your own evaluations."
+   }
+  ]
+ }
+}

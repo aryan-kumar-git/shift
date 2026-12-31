@@ -1,0 +1,149 @@
+{
+ "id": "bay-1",
+ "section": "bay",
+ "gear": 1,
+ "title": "Torque vs power: what the spec sheet really says",
+ "minutes": 12,
+ "resume": "explain torque, power and the maths that connects them",
+ "cues": [
+  "What's the difference between torque and power?",
+  "What's the formula linking kW, Nm and rpm?",
+  "Why do electric scooters feel quick from a standstill?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Bike A makes **20 Nm at 6,000 rpm**. Bike B makes **17 Nm at 8,500 rpm**. Which makes more **power** at those speeds?",
+   "options": [
+    "Bike A, because it has more torque",
+    "Bike B",
+    "They're equal",
+    "You can't tell from this"
+   ],
+   "answer": 1,
+   "explain": "Power depends on torque **and** engine speed. A: 20 × 6,000 ÷ 9,549 = 12.6 kW. B: 17 × 8,500 ÷ 9,549 = 15.1 kW. Less torque, but much faster, so more power."
+  },
+  {
+   "type": "read",
+   "md": "### Torque is the push, power is push × speed\n- **Torque** (Nm, newton-metres) is the twisting force at the crankshaft: how hard the engine pushes.\n- **Power** (kW, kilowatts) is how fast that push does work: torque multiplied by how fast the engine spins.\n\n> Power (kW) = Torque (Nm) × rpm ÷ 9,549\n\nThe 9,549 is just unit conversion (60,000 ÷ 2π). On a bicycle: torque is how hard you press the pedals; power is how hard you press × how fast you pedal."
+  },
+  {
+   "type": "number",
+   "prompt": "An engine makes **15 Nm at 8,000 rpm**. What power is that, in kW? Give 1 decimal.",
+   "answer": 12.6,
+   "unit": "kW",
+   "tolerance": 0.1,
+   "hint": "15 × 8,000 ÷ 9,549.",
+   "explain": "15 × 8,000 = 1,20,000. ÷ 9,549 = **12.6 kW**."
+  },
+  {
+   "type": "number",
+   "prompt": "Indian spec sheets often use PS. Convert **12.6 kW** to PS (1 PS = 0.7355 kW). Give 1 decimal.",
+   "answer": 17.1,
+   "unit": "PS",
+   "tolerance": 0.15,
+   "explain": "12.6 ÷ 0.7355 = **17.1 PS**."
+  },
+  {
+   "type": "read",
+   "md": "### Why this matters on the road\n- **Commuter bikes** make their peak torque at low rpm, so they pull easily in city traffic without revving.\n- **Sport bikes** rev high to make big power, which shows at higher speeds.\n- **Gears** multiply torque at the wheel: first gear trades speed for push.\n- **Electric motors** give full torque from 0 rpm, which is why EV scooters jump off the line."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Why does an electric scooter feel so quick from a standstill?",
+   "options": [
+    "An electric motor delivers full torque from 0 rpm",
+    "It's always lighter than petrol scooters",
+    "It has more gears",
+    "Its power is always higher"
+   ],
+   "answer": 0,
+   "explain": "A petrol engine has to rev up before it reaches its torque peak. An electric motor has it immediately."
+  },
+  {
+   "type": "reveal",
+   "prompt": "**Explain it simply.** In two lines, how would you explain torque vs power to a friend, using a real bike example?",
+   "answer": "For example: \"Torque is how hard the engine pushes; power is how fast it can keep pushing. That's why a 125 cc commuter feels strong at 30 km/h, but a 200 cc sports bike walks away from it on the highway.\" A quick sketch of the two bikes side by side, with the formula underneath, makes it stick."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bay-1-c1",
+   "type": "number",
+   "prompt": "**10 Nm at 9,549 rpm** is how many kW?",
+   "answer": 10,
+   "unit": "kW",
+   "tolerance": 0.05,
+   "explain": "10 × 9,549 ÷ 9,549 = 10 kW."
+  },
+  {
+   "id": "bay-1-c2",
+   "type": "mcq",
+   "prompt": "Torque is best described as:",
+   "options": [
+    "The twisting force the engine produces",
+    "How fast the engine spins",
+    "Top speed",
+    "Fuel efficiency"
+   ],
+   "answer": 0,
+   "explain": "Power = torque × speed."
+  },
+  {
+   "id": "bay-1-c3",
+   "type": "mcq",
+   "prompt": "Which gives full torque from 0 rpm?",
+   "options": [
+    "An electric motor",
+    "A single-cylinder petrol engine",
+    "A diesel engine",
+    "A turbo petrol engine"
+   ],
+   "answer": 0,
+   "explain": "That's the EV launch feeling."
+  }
+ ],
+ "study": {
+  "intro": "Spec sheets for every bike, car and EV list two headline numbers: torque and power. Knowing what each means lets you read a spec sheet like an engineer and explain it to a customer, and it is a neat example of a formula linking two business-style metrics.",
+  "mistakes": "- **Treating torque and power as rivals.** Power is torque × rpm, so they describe the same engine at different speeds.\n- **Comparing peaks at different rpm.** A torque figure means little without the rpm it occurs at.\n- **Mixing units.** bhp, PS and kW are different: 1 kW ≈ 1.34 bhp ≈ 1.36 PS.\n- **Ignoring gearing and weight.** Acceleration depends on torque at the wheel and on mass, not only on engine numbers.",
+  "terms": [
+   [
+    "Torque (Nm)",
+    "Twisting force at the crankshaft."
+   ],
+   [
+    "Power (kW)",
+    "Rate of doing work: torque × rpm ÷ 9,549."
+   ],
+   [
+    "rpm",
+    "Revolutions per minute of the crankshaft."
+   ],
+   [
+    "Power-to-weight",
+    "Power divided by mass; a better guide to performance than power alone."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Work and Power for Rotational Motion (University Physics Vol. 1, 10.8)",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion",
+    "use": "Equation 10.31, P = τω, and Example 10.19: the spec-sheet calculation."
+   },
+   {
+    "title": "Fundamentals of Automotive Systems",
+    "by": "IIT Madras on NPTEL (free)",
+    "url": "https://nptel.ac.in/courses/107106088",
+    "use": "Week 3, Engine Performance, Parts 1 and 2."
+   },
+   {
+    "title": "2.61 Internal Combustion Engines, Lecture 2",
+    "by": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/pages/lecture-notes/",
+    "use": "Optional depth: engine operating characteristics and gearing."
+   }
+  ]
+ }
+}

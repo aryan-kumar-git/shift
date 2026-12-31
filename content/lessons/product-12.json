@@ -1,0 +1,232 @@
+{
+ "id": "product-12",
+ "section": "product",
+ "gear": 4,
+ "minutes": 14,
+ "title": "Entering a market",
+ "resume": "compare two market-entry options with the five forces, unit economics and break-even, and recommend one with its riskiest assumption",
+ "cues": [
+  "Name Porter's five forces.",
+  "Where does the \"LTV at least 3 times CAC\" rule come from?",
+  "How do you compare a new branch with a new service line?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera: *\"Should I open a second centre in Gurugram or add an EV servicing bay here in Dwarka?\"* What do you do before recommending?",
+   "options": [
+    "Pick Gurugram, since bigger is better",
+    "Compare both on the same terms: market, competition, unit economics, cost to try and the riskiest assumption",
+    "Pick the EV bay, since EVs are the future",
+    "Ask Arjun to build an app first"
+   ],
+   "answer": 1,
+   "explain": "A structured comparison beats a hunch, and it makes your assumptions visible."
+  },
+  {
+   "type": "read",
+   "md": "### Porter's five forces\nMichael Porter's 2008 *HBR* article, an update of his 1979 one, names **The Five Forces That Shape Industry Competition**:\n1. Threat of New Entrants\n2. Bargaining Power of Suppliers\n3. Bargaining Power of Buyers\n4. Threat of Substitute Products or Services\n5. Rivalry Among Existing Competitors\n\n**The strongest competitive force or forces determine the profitability of an industry and become the most important to strategy formulation.**\n\nGovernment is not a sixth force: **Government is not best understood as a sixth force because government involvement is neither inherently good nor bad for industry profitability.** A rule like GST is a factor that shapes the forces."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which force does each point about an EV bay in Dwarka belong to?",
+   "buckets": [
+    "New entrants",
+    "Suppliers",
+    "Buyers",
+    "Substitutes",
+    "Rivalry"
+   ],
+   "items": [
+    {
+     "text": "Only one distributor stocks the EV parts Pit Stop would need",
+     "bucket": "Suppliers"
+    },
+    {
+     "text": "Riders compare service prices on apps before booking",
+     "bucket": "Buyers"
+    },
+    {
+     "text": "Doorstep mechanics who come to the rider's home",
+     "bucket": "Substitutes"
+    },
+    {
+     "text": "Another garage could set up an EV bay on the same road within months",
+     "bucket": "New entrants"
+    },
+    {
+     "text": "Three nearby garages already cut prices to win jobs",
+     "bucket": "Rivalry"
+    }
+   ],
+   "explain": "Each point is a question to check for Dwarka, not a fact. The force that turns out strongest matters most."
+  },
+  {
+   "type": "read",
+   "md": "### Unit economics\nDavid Skok defines **LTV – the Lifetime Value of a typical customer** and **CAC – the Cost to Acquire a typical Customer**. a16z describes LTV as **your gross profit (as a proxy for contribution profit) from a customer over time**: profit, not revenue.\n\nThe famous ratio: **The best SaaS businesses have a LTV to CAC ratio that is higher than 3**, Skok wrote. But he also said of that number: **\"I guessed at that number, after visiting many, many SaaS companies.\"** a16z calls 3x **a rough benchmark**. It is a rule of thumb from software firms, not a law for a garage.\n\nTwo more checks:\n- **Payback:** months until a customer's contribution repays their CAC. Skok's guideline: **try to get your months to recover CAC to 12 months.**\n- **LTV is a forecast.** Bill Gurley warns that **the variables of the LTV formula are interdependent not independent**."
+  },
+  {
+   "type": "number",
+   "prompt": "Assumptions for this exercise: Saathi ads and referral discounts cost **₹60,000** a month and bring **60** new riders. A rider services **2** times a year for **3** years at **₹600** contribution a service. What is **LTV:CAC**?",
+   "answer": 3.6,
+   "unit": "times",
+   "tolerance": 0.05,
+   "hint": "CAC = ₹60,000 ÷ 60. LTV = ₹600 × 2 × 3.",
+   "explain": "**3.6**: LTV ₹3,600 ÷ CAC ₹1,000. This ignores discounting; Gurley defines LTV as **the net present value of the profit stream of a customer**, which would make it a little lower."
+  },
+  {
+   "type": "number",
+   "prompt": "Same rider: ₹1,200 contribution a year, CAC ₹1,000. How many **months** until the CAC is repaid?",
+   "answer": 10,
+   "unit": "months",
+   "tolerance": 0,
+   "hint": "₹1,000 ÷ (₹1,200 ÷ 12).",
+   "explain": "**10 months**, inside Skok's 12-month guideline, but only if the rider really comes back for a second service."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Kavya says: *\"3.6 is above 3, so our acquisition is healthy. Done.\"* What is the best response?",
+   "options": [
+    "Agree: 3 is a proven law",
+    "It is a useful sanity check, but 3 is Skok's guess from SaaS companies; test the return-visit assumption and watch payback too",
+    "Disagree: the ratio must be above 10",
+    "LTV:CAC does not apply to any business"
+   ],
+   "answer": 1,
+   "explain": "The ratio is only as good as the assumptions inside LTV, and the rule itself is a rule of thumb."
+  },
+  {
+   "type": "read",
+   "md": "### The two options side by side\nAll figures are the story's assumptions for this exercise.\n\n| | Gurugram centre | EV bay in Dwarka |\n|---|---|---|\n| One-off set-up | ₹30 lakh | ₹6 lakh |\n| Extra fixed costs a month | ₹3,00,000 | ₹60,000 |\n| Contribution a service | ₹600 | ₹500 |\n| Assumed demand in year one | 400 a month (3% SOM) | 150 a month |\n| Riskiest assumption | the 3% share | how many EVs nearby |\n\nFor context, SIAM said the **share of EVs in overall Two-Wheelers have crossed 6% in 2024-25**. That is a national share of new two-wheelers sold in one year, not the share of bikes on Dwarka's roads, so the EV demand figure above stays an assumption."
+  },
+  {
+   "type": "number",
+   "prompt": "What is the EV bay's break-even, in EV services a month?",
+   "answer": 120,
+   "unit": "services a month",
+   "tolerance": 0,
+   "hint": "₹60,000 ÷ ₹500.",
+   "explain": "**120 a month**, against an assumed 150. Gurugram needs 500 against an assumed 400. On these assumptions, the EV bay clears break-even and Gurugram does not."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write your recommendation to Meera in four lines.",
+   "answer": "One strong answer:\n\n> **Recommend:** start with the EV bay in Dwarka; hold Gurugram for now.\n> **Why:** ₹6 lakh to try against ₹30 lakh; break-even of 120 against an assumed 150, while Gurugram needs 500 against an assumed 400.\n> **Riskiest assumption:** EV demand nearby. Test it first: count EVs among Saathi chats and walk-ins for a month.\n> **Stop rule:** if EV services stay under 100 a month after six months, close the bay and revisit Gurugram with better share data.\n\nCheck yours: the same measures for both options, the riskiest assumption named with a test, and a stop rule."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-12-c1",
+   "type": "mcq",
+   "prompt": "Porter (2008) treats government as…",
+   "options": [
+    "A factor that shapes the forces, not a sixth force",
+    "The sixth force",
+    "The strongest force in every industry",
+    "Irrelevant to strategy"
+   ],
+   "answer": 0,
+   "explain": "Its involvement is neither inherently good nor bad for profitability."
+  },
+  {
+   "id": "product-12-c2",
+   "type": "number",
+   "prompt": "LTV ₹4,500, CAC ₹1,500. LTV:CAC?",
+   "answer": 3,
+   "unit": "times",
+   "tolerance": 0.05,
+   "explain": "₹4,500 ÷ ₹1,500 = **3**."
+  },
+  {
+   "id": "product-12-c3",
+   "type": "mcq",
+   "prompt": "The \"LTV above 3 times CAC\" rule is…",
+   "options": [
+    "A rule of thumb Skok says he guessed at from SaaS companies",
+    "A law of economics",
+    "An accounting standard",
+    "Porter's sixth force"
+   ],
+   "answer": 0,
+   "explain": "Use it as a sanity check."
+  },
+  {
+   "id": "product-12-c4",
+   "type": "mcq",
+   "prompt": "LTV should be built from a customer's…",
+   "options": [
+    "Profit over time",
+    "Revenue in the first month",
+    "Number of visits only",
+    "Ad clicks"
+   ],
+   "answer": 0,
+   "explain": "a16z: gross profit as a proxy for contribution profit."
+  }
+ ],
+ "study": {
+  "intro": "Meera must choose between a second centre in Gurugram and an EV servicing bay in Dwarka. This lesson covers Porter's five forces and why government is a factor rather than a sixth force, unit economics with CAC, LTV and payback, why the 3:1 LTV to CAC rule is a guess, and how to set two options side by side before recommending one.",
+  "mistakes": "- **Choosing on a hunch.** Compare both options on the same terms.\n- **A sixth force.** Government is a factor, not a force.\n- **LTV from revenue.** Use profit per customer.\n- **3:1 as a law.** It is Skok's rule of thumb.\n- **No riskiest assumption.** Name it and test it first.",
+  "terms": [
+   [
+    "Five forces",
+    "New entrants, suppliers, buyers, substitutes and rivalry."
+   ],
+   [
+    "CAC",
+    "The cost to acquire a typical customer."
+   ],
+   [
+    "LTV",
+    "The profit a typical customer brings over their lifetime."
+   ],
+   [
+    "Payback period",
+    "Months until a customer's contribution repays their CAC."
+   ],
+   [
+    "Unit economics",
+    "Revenue and costs per customer or per job."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The Five Competitive Forces That Shape Strategy (Harvard Business Review, January 2008; reprint R0801E)",
+    "by": "Michael E. Porter",
+    "url": "https://public.dhe.ibm.com/software/data/sw-library/cognos/pdfs/articles/art_the_five_competitive_forces_that_shape_strategy.pdf",
+    "use": "The five forces as named; government and complements are not a sixth force."
+   },
+   {
+    "title": "SaaS Metrics 2.0: A Guide to Measuring and Improving What Matters",
+    "by": "David Skok (forEntrepreneurs)",
+    "url": "https://www.forentrepreneurs.com/saas-metrics-2/",
+    "use": "LTV and CAC definitions; LTV to CAC higher than 3 in the best SaaS businesses."
+   },
+   {
+    "title": "Driving SaaS success using key metrics (SaaStr Annual 2016, transcript)",
+    "by": "David Skok, on SaaStr",
+    "url": "https://www.saastr.com/david-skok-gp-matrix-partners-driving-saas-success-using-key-metrics-video-transcript/",
+    "use": "\"I guessed at that number\"; the 12-month payback guideline."
+   },
+   {
+    "title": "Why Do Investors Care So Much About LTV:CAC? (2023)",
+    "by": "a16z (Sullivan and Immerman)",
+    "url": "https://a16z.com/why-do-investors-care-so-much-about-ltvcac/",
+    "use": "3x LTV:CAC as a rough benchmark; LTV as gross profit over time."
+   },
+   {
+    "title": "The Dangerous Seduction of the Lifetime Value (LTV) Formula (2012)",
+    "by": "Bill Gurley (Above the Crowd)",
+    "url": "https://abovethecrowd.com/2012/09/04/the-dangerous-seduction-of-the-lifetime-value-ltv-formula/",
+    "use": "LTV as net present value of profit; interdependent variables."
+   },
+   {
+    "title": "Auto Industry Sales Performance of March 2025, Q4 (Jan-March 2025) and April 2024 - March 2025 (press release, 15 Apr 2025)",
+    "by": "SIAM",
+    "url": "https://www.siam.in/pressrelease-details.aspx?mpgid=53&pgidtrail=50&pid=579",
+    "use": "EVs crossed 6% of two-wheeler sales in 2024-25."
+   }
+  ]
+ }
+}

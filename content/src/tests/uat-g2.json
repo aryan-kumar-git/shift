@@ -1,0 +1,88 @@
+{
+ "section": "uat",
+ "gear": 2,
+ "items": [
+  {
+   "lesson": "uat-4",
+   "type": "mcq",
+   "prompt": "Who should ideally perform acceptance testing?",
+   "options": [
+    "The intended users",
+    "The developers",
+    "The sponsor alone",
+    "An outside auditor"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-4",
+   "type": "buckets",
+   "prompt": "Which form of acceptance testing?",
+   "buckets": [
+    "User",
+    "Operational"
+   ],
+   "items": [
+    {
+     "text": "Advisors book jobs on the new tablets",
+     "bucket": "User"
+    },
+    {
+     "text": "Support checks backups restore",
+     "bucket": "Operational"
+    }
+   ]
+  },
+  {
+   "lesson": "uat-5",
+   "type": "number",
+   "prompt": "Exit criterion: **90%** of **80** test cases pass. **70** pass so far. How many more must pass?",
+   "answer": 2,
+   "unit": "test cases",
+   "tolerance": 0
+  },
+  {
+   "lesson": "uat-5",
+   "type": "buckets",
+   "prompt": "Entry or exit criterion?",
+   "buckets": [
+    "Entry",
+    "Exit"
+   ],
+   "items": [
+    {
+     "text": "Test data loaded",
+     "bucket": "Entry"
+    },
+    {
+     "text": "No open critical defects",
+     "bucket": "Exit"
+    }
+   ]
+  },
+  {
+   "lesson": "uat-6",
+   "type": "mcq",
+   "prompt": "A critical defect is open at the end of UAT. Which outcome fits?",
+   "options": [
+    "Rejected until fixed and re-tested",
+    "Released as is",
+    "Released with reservations",
+    "Released at night"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "uat-6",
+   "type": "mcq",
+   "prompt": "Who owns the sign-off decision?",
+   "options": [
+    "The business owner, using the completion report",
+    "The developer",
+    "The tester alone",
+    "The test tool"
+   ],
+   "answer": 0
+  }
+ ]
+}

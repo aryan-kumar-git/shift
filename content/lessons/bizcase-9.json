@@ -1,0 +1,198 @@
+{
+ "id": "bizcase-9",
+ "section": "bizcase",
+ "gear": 3,
+ "minutes": 12,
+ "title": "IRR and choosing the rate",
+ "resume": "explain IRR and its pitfalls, and choose a defensible discount rate for a business case",
+ "cues": [
+  "What is the internal rate of return?",
+  "Name three problems with IRR.",
+  "What discount rate should a private business use?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun compares two proposals for next year: a diagnostic tool with an IRR of 60% and an NPV of 2 lakh, and a fleet-servicing bay with an IRR of 35% and an NPV of 8 lakh. *\"The tool wins: higher IRR.\"* Which is more valuable to Pit Stop?",
+   "options": [
+    "The diagnostic tool: higher IRR",
+    "The fleet bay: it adds more value in today's money. IRR is a percentage and ignores the size of the project",
+    "They are equal",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "A high percentage on a small project can be worth less than a lower one on a big project."
+  },
+  {
+   "type": "read",
+   "md": "### IRR\nOpenStax defines the **internal rate of return** as **the discount rate that sets the present value of the cash inflows equal to the present value of the cash outflows**: the rate at which NPV is zero. **If the IRR is greater than the cost of capital, a project should be accepted.**\n\nIts known problems:\n- **More than one answer**: **there may not be a single mathematical solution**, when cash flows turn negative in more than one period.\n- **Reinvestment**: **the IRR assumes that the cash flows are reinvested at the internal rate of return**.\n- **Scale**: **the IRR converts the cash flows to percentages and ignores differences in the size or scale of projects**.\n\nWhen choosing between options, rank by NPV, as OpenStax's section on choosing between projects advises."
+  },
+  {
+   "type": "read",
+   "md": "### Choosing the rate\nGovernments publish their own. The UK Treasury's Green Book cut its rate from **3.50% to 3.00%** (real, years 1 to 30) in **October 2026**, and says the rate is **real** and must be applied only to values in real terms.\n\nIndia has no single official \"Green Book\" rate. A **2026 NITI Aayog study**, which states it is **not a statement of policy**, suggests a social discount rate of **9.5%** for public projects under 30 years, up from **8%** (for projects up to 50 years) in a 2018 study. India's older appraisal norms, in operation from 1994, set a **12%** minimum return, later revised; there is no single current published rate like the Green Book's.\n\nA private business like Pit Stop uses **its own cost of money**: the rate on its loan, or the return the owner expects from the money."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Sound or unsound use of IRR and discount rates?",
+   "buckets": [
+    "Sound",
+    "Unsound"
+   ],
+   "items": [
+    {
+     "text": "Using Pit Stop's 12% loan rate as its discount rate",
+     "bucket": "Sound"
+    },
+    {
+     "text": "Choosing between the tool and the fleet bay by IRR alone",
+     "bucket": "Unsound"
+    },
+    {
+     "text": "Using the UK Green Book rate for Pit Stop's van",
+     "bucket": "Unsound"
+    },
+    {
+     "text": "Stating the rate and testing the result at a higher one",
+     "bucket": "Sound"
+    },
+    {
+     "text": "Saying \"India's official rate is 12%\"",
+     "bucket": "Unsound"
+    }
+   ],
+   "explain": "Use your own cost of money, say what it is, test it, and rank by NPV."
+  },
+  {
+   "type": "mcq",
+   "prompt": "The van's IRR is far above Pit Stop's 12% cost of money. What does that tell you?",
+   "options": [
+    "Reject it",
+    "By the IRR rule it is acceptable, since its IRR is above 12%; its NPV at 12% is positive too",
+    "The van loses money",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "IRR above the cost of capital and positive NPV at that rate point the same way here."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Meera asks why you used 12%. Answer in one or two sentences.",
+   "answer": "One good answer:\n\n> \"Twelve percent is what our bank loan costs us, so any option has to earn at least that to be worth borrowing for. I also checked at 15%, and the van still comes out ahead.\"\n\nCheck yours: where the rate comes from, and a test at a different rate."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bizcase-9-c1",
+   "type": "mcq",
+   "prompt": "IRR is the discount rate at which…",
+   "options": [
+    "NPV equals zero",
+    "NPV is highest",
+    "Payback ends",
+    "Costs double"
+   ],
+   "answer": 0,
+   "explain": "OpenStax."
+  },
+  {
+   "id": "bizcase-9-c2",
+   "type": "mcq",
+   "prompt": "Which is a known problem with IRR?",
+   "options": [
+    "It ignores the size of projects",
+    "It uses present values",
+    "It needs a discount rate",
+    "It is always negative"
+   ],
+   "answer": 0,
+   "explain": "Also multiple IRRs and the reinvestment assumption."
+  },
+  {
+   "id": "bizcase-9-c3",
+   "type": "mcq",
+   "prompt": "In October 2026 the UK Green Book rate for years 1 to 30 became…",
+   "options": [
+    "3.00% real",
+    "3.50% real",
+    "12%",
+    "9.5%"
+   ],
+   "answer": 0,
+   "explain": "Cut from 3.50%."
+  },
+  {
+   "id": "bizcase-9-c4",
+   "type": "mcq",
+   "prompt": "A private business should usually discount at…",
+   "options": [
+    "Its own cost of money",
+    "The UK Green Book rate",
+    "Zero",
+    "The inflation rate plus the Green Book rate"
+   ],
+   "answer": 0,
+   "explain": "Such as its loan rate."
+  }
+ ],
+ "study": {
+  "intro": "Arjun ranks a diagnostic tool above a fleet-servicing bay because its IRR is higher, though its NPV is a quarter of the bay's. This lesson covers IRR as OpenStax defines it and its known problems (multiple answers, reinvestment, scale), why to rank by NPV, and how to choose a discount rate, with the UK's 2026 cut and India's NITI study.",
+  "mistakes": "- **Ranking by IRR.** Rank by NPV.\n- **Borrowing a government rate.** Use your own cost of money.\n- **Hiding the rate.** State it and test another.\n- **\"India uses 12%\".** That was an old norm, not today's rate.\n- **Mixing real and nominal.** Match the rate to the figures.",
+  "terms": [
+   [
+    "IRR",
+    "The discount rate at which NPV equals zero."
+   ],
+   [
+    "Cost of capital",
+    "What the money costs the business, such as its loan rate."
+   ],
+   [
+    "Real discount rate",
+    "A rate that excludes inflation, used with real-terms figures."
+   ],
+   [
+    "Social discount rate",
+    "A public-sector rate for appraising public projects."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Principles of Finance 2e, 16.3 Internal Rate of Return (IRR) Method",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-3-internal-rate-of-return-irr-method",
+    "use": "IRR definition, acceptance rule, multiple IRRs, reinvestment and scale."
+   },
+   {
+    "title": "Green Book Discount Rate Review: HM Treasury response (Oct 2026)",
+    "by": "HM Treasury",
+    "url": "https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response",
+    "use": "Green Book rate cut from 3.50% to 3.00% for years 1 to 30."
+   },
+   {
+    "title": "The Green Book 2026 (PDF)",
+    "by": "HM Treasury",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+    "use": "The STPR is a real rate and must be applied to real-terms values."
+   },
+   {
+    "title": "Reassessment of National Parameters for Appraisal of Public Investment Programmes/Projects in India (Oct 2026)",
+    "by": "NITI Aayog and ISI Delhi (study series, not a statement of policy)",
+    "url": "https://www.niti.gov.in/sites/default/files/2026-10/Reassessment-of-National-Parameters-for-Appraisal-of-Public-Investment-Programmes-Projects-in-India.pdf",
+    "use": "2026 study suggests 9.5% for projects under 30 years; not a statement of policy."
+   },
+   {
+    "title": "Reassessment of National Parameters for Project Appraisal in India (2018)",
+    "by": "Institute of Economic Growth, for NITI Aayog",
+    "url": "https://www.niti.gov.in/sites/default/files/2019-06/Final%20Report%20of%20the%20Research%20Study%20on%20%20Reassessment%20of%20National%20Parameters%20for%20Project%20Appraisal%20in%20India%20conducted%20by%20Institute%20of%20Economic%20Growth%20%28IEG%29_Delhi.pdf",
+    "use": "Norms from 1994 set a minimum 12% return; 2018 study recommended 8% for projects up to 50 years."
+   },
+   {
+    "title": "Principles of Finance 2e, 16.5 Choosing between Projects",
+    "by": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/16-5-choosing-between-projects",
+    "use": "Rank mutually exclusive options by NPV."
+   }
+  ]
+ }
+}

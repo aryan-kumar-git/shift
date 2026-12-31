@@ -1,0 +1,79 @@
+{
+ "section": "product",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "product-1",
+   "type": "mcq",
+   "prompt": "Which is the best North Star for Saathi?",
+   "options": [
+    "Completed service bookings made through Saathi per month",
+    "Pit Stop's monthly revenue",
+    "WhatsApp messages sent",
+    "Registered contacts"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-1",
+   "type": "number",
+   "prompt": "**3,000** conversations, **50%** reach a price answer, **20%** of those book. Completed bookings?",
+   "answer": 300,
+   "unit": "bookings",
+   "tolerance": 0
+  },
+  {
+   "lesson": "product-2",
+   "type": "buckets",
+   "prompt": "Vanity or actionable?",
+   "buckets": [
+    "Vanity",
+    "Actionable"
+   ],
+   "items": [
+    {
+     "text": "Total conversations since launch",
+     "bucket": "Vanity"
+    },
+    {
+     "text": "Weekly share of chats reaching a price answer",
+     "bucket": "Actionable"
+    }
+   ]
+  },
+  {
+   "lesson": "product-2",
+   "type": "mcq",
+   "prompt": "Nobody can match Saathi's booking count to job cards. Which of Ries's three A's fails?",
+   "options": [
+    "Auditable",
+    "Accessible",
+    "Actionable",
+    "None"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-3",
+   "type": "mcq",
+   "prompt": "A rider forwards Saathi's number to a friend. Which AARRR stage?",
+   "options": [
+    "Referral",
+    "Retention",
+    "Revenue",
+    "Activation"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "product-3",
+   "type": "order",
+   "prompt": "Put the HEART process steps in order.",
+   "items": [
+    "Goals",
+    "Signals",
+    "Metrics"
+   ]
+  }
+ ]
+}

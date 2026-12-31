@@ -1,0 +1,82 @@
+{
+ "section": "agile",
+ "gear": 4,
+ "items": [
+  {
+   "lesson": "agile-10",
+   "type": "mcq",
+   "prompt": "In the GOV.UK Service Manual, which phase comes straight after discovery?",
+   "options": [
+    "Alpha",
+    "Beta",
+    "Live",
+    "Retiring the service"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-10",
+   "type": "mcq",
+   "prompt": "Where should a rule every Saathi item must meet, such as \"every new data field has a written purpose\", go?",
+   "options": [
+    "The Definition of Done",
+    "A review in the week before launch",
+    "The velocity chart",
+    "Nowhere until beta"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-10",
+   "type": "number",
+   "prompt": "An alpha takes **6** weeks. How many two-week sprints is that?",
+   "answer": 3,
+   "unit": "sprints",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-11",
+   "type": "number",
+   "prompt": "Saathi's Done line: at least **90%** correct on a **60**-question Hindi test set. Smallest number of correct answers that passes?",
+   "answer": 54,
+   "unit": "answers",
+   "tolerance": 0
+  },
+  {
+   "lesson": "agile-11",
+   "type": "mcq",
+   "prompt": "What should a spike end with?",
+   "options": [
+    "A decision, such as build, change approach or stop",
+    "A release to all riders",
+    "A higher velocity",
+    "A new Scrum Master"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-12",
+   "type": "mcq",
+   "prompt": "What is the biggest limit of the 18th State of Agile survey?",
+   "options": [
+    "About 350 respondents, mostly agile coaches and consultants at very large firms",
+    "It is too old",
+    "It only asked developers in India",
+    "It was run by a government"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "agile-12",
+   "type": "mcq",
+   "prompt": "Which credential renews every two years with a fee and SEUs?",
+   "options": [
+    "CSPO",
+    "PSPO I",
+    "IIBA-AAC",
+    "None of them"
+   ],
+   "answer": 0
+  }
+ ]
+}

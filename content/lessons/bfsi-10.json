@@ -1,0 +1,227 @@
+{
+ "id": "bfsi-10",
+ "section": "bfsi",
+ "gear": 4,
+ "minutes": 13,
+ "title": "Reading a loan journey screen by screen",
+ "resume": "walk a digital loan journey screen by screen and check the KFS, the flow of funds, the cooling-off exit and the data asked for",
+ "cues": [
+  "What must a borrower see before signing a loan, and what can never be charged later?",
+  "Whose bank accounts may a digital loan's money flow through?",
+  "What does the cooling-off option let a borrower do?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun's first draft of the repair-loan journey: Saathi shows *\"Pay ₹2,200 a month\"*, the rider taps **Apply**, signs in Sahaj's app, and the bike is released. As the BA, what is the biggest gap?",
+   "options": [
+    "The button should say \"Get started\"",
+    "Nothing shows the full cost before signing: no Key Facts Statement with the APR and every charge",
+    "Saathi should use a bigger font",
+    "The EMI should be rounded to ₹2,000"
+   ],
+   "answer": 1,
+   "explain": "A monthly figure alone hides the total cost. The borrower must see the Key Facts Statement before signing."
+  },
+  {
+   "type": "read",
+   "md": "### Who is who in this journey\nIn RBI's digital lending rules, the **regulated entity (RE)** is the lender: here, Sahaj Finance. A **lending service provider (LSP)** is **\"An agent of a RE (including another RE) who carries out one or more of RE's digital lending functions, or part thereof\"**. By showing Sahaj's offer and sending riders to apply, Pit Stop becomes Sahaj's LSP.\n\nThe rules came together in the **Digital Lending Directions, 2025** (8 May 2025), which replaced the 2022 guidelines and covered banks, NBFCs and other lenders. In RBI's November 2025 consolidation, rules like these moved into Master Directions issued for each type of lender.\n\n> Course guidance: Sahaj is an NBFC, so as of December 2026 its own NBFC Master Directions are the text that binds it; this course has not checked their wording. Read the journey against the rule, and confirm the details with Sahaj's compliance team. This is not legal advice."
+  },
+  {
+   "type": "read",
+   "md": "### Screen by screen\n1. **Saathi's offer.** The worked loan: ₹24,000 at 18% a year on a reducing balance for 12 months is an EMI of **₹2,200** (₹2,200.32), about **₹2,404** of interest in all. A flat 18% would charge ₹24,000 × 18% × 1 year = ₹4,320, so never let \"1.5% a month flat\" sit next to a reducing-balance rate.\n2. **Hand-off.** The rider leaves Saathi for Sahaj's app. The screen should say who the lender is.\n3. **Key Facts Statement.** Since 1 Oct 2024 every new retail and MSME term loan from a regulated lender comes with a KFS, given **\"before executing the loan contract\"** and **\"written in a language understood by such borrowers\"**. It shows the **APR, \"the annual cost of credit to the borrower\"**, and includes **a computation sheet of APR**. Fees not in the KFS **\"cannot be charged by the REs to the borrower at any stage\"**. As of December 2026, for banks this rule sits in RBI's Responsible Business Conduct Directions, 2025.\n4. **Sign and disburse.** **\"Disbursement of loan by the RE shall always be made into the bank account of the borrower\"**, and repayment goes **directly in the RE's bank account without any pass-through account/ pool account**. The rule has narrow exceptions, such as loans for a specific end use paid **\"directly into the bank account of the end-beneficiary\"**.\n5. **Cooling-off.** The borrower gets **\"an explicit option to exit a digital loan by paying the principal and the proportionate APR\"**. The lender's board sets the period, **not less than one day**.\n6. **Grievance contact.** **\"The RE, and the LSP which has an interface with the borrower, shall designate nodal grievance redressal officers\"**, with contact details shown on their websites, in the app and in the KFS."
+  },
+  {
+   "type": "buckets",
+   "prompt": "For Saathi's repair-loan journey: an RBI rule as verified in this course, or good practice the BA adds?",
+   "buckets": [
+    "RBI rule",
+    "Good practice"
+   ],
+   "items": [
+    {
+     "text": "Show the KFS with the APR before the rider signs",
+     "bucket": "RBI rule"
+    },
+    {
+     "text": "Repayments go straight to Sahaj's bank account, with no pool account",
+     "bucket": "RBI rule"
+    },
+    {
+     "text": "An option to exit the loan by repaying principal and proportionate APR",
+     "bucket": "RBI rule"
+    },
+    {
+     "text": "Saathi shows the agreed repair estimate next to the loan offer",
+     "bucket": "Good practice"
+    },
+    {
+     "text": "A reminder on WhatsApp three days before each EMI date",
+     "bucket": "Good practice"
+    },
+    {
+     "text": "Saathi offers the loan only after the rider agrees the repair price",
+     "bucket": "Good practice"
+    }
+   ],
+   "explain": "Keep the two apart in the requirements. Rules carry a citation and cannot be traded away in a sprint; good practice can be prioritised like any other story."
+  },
+  {
+   "type": "number",
+   "prompt": "A rider takes the ₹24,000 loan and uses the cooling-off option after **3** days. For this exercise, assume Sahaj charges no fees (so the APR is 18%) and works out the proportionate cost per day on a 365-day year. Roughly how many rupees, on top of the principal, does the rider pay to exit?",
+   "answer": 35.5,
+   "unit": "rupees",
+   "tolerance": 1,
+   "hint": "24,000 × 18% × 3 ÷ 365.",
+   "explain": "**About ₹36.** 24,000 × 0.18 × 3 ÷ 365 = ₹35.51, so the exit costs about ₹24,036 in all. The exercise is illustrative: Sahaj's KFS and loan terms state the actual method, and the BA checks the screen uses it."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun suggests a shortcut: Sahaj pays the loan into Pit Stop's account, and riders pay their EMIs at the counter by UPI, which Pit Stop passes on to Sahaj each week. What does the BA say?",
+   "options": [
+    "Fine, it saves riders a step",
+    "No: repayments must go directly into Sahaj's bank account with no pass-through or pool account, and how the repair bill is settled is a question for Sahaj's compliance team",
+    "Fine, if Pit Stop keeps a register",
+    "Only if the EMI is under ₹5,000"
+   ],
+   "answer": 1,
+   "explain": "An LSP collecting and passing on borrowers' money is the pass-through the rule forbids. The disbursal rule has narrow exceptions, such as a specific end-use loan paid straight into the end beneficiary's account, so whether Sahaj may pay Pit Stop for the repair is for Sahaj's compliance team to confirm."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Rakesh likes a rival's offer: *\"Pay later in 3 parts, no interest, just a ₹500 processing fee.\"* What should the BA point out?",
+   "options": [
+    "It is free credit",
+    "It is still credit: someone funds the gap, the fee is a cost of credit, so ask who the lender is and what APR the KFS shows",
+    "Processing fees never count",
+    "It is not a loan if it is called pay later"
+   ],
+   "answer": 1,
+   "explain": "\"No interest\" with a fee is not zero cost. In 2022, as reported, RBI also told non-bank prepaid card and wallet issuers that loading them from credit lines was not permitted, which ended one early pay-later model."
+  },
+  {
+   "type": "read",
+   "md": "### Data and complaints\n**Data.** Ask only for what the loan needs, and say why. India's DPDP Act is being switched on in phases under the 2025 Rules: the consent manager framework became operational on **14 Nov 2026**, and the core obligations become enforceable on **14 May 2027**. As of December 2026, design Saathi's consent and notices for that date now.\n\n**Complaints.** The journey must tell the rider where to complain. Sahaj and Pit Stop each name a grievance redressal officer for digital lending complaints. Under the Digital Lending Directions, 2025, if the lender has not replied within 30 days the borrower can go to the RBI Ombudsman; the **Integrated Ombudsman Scheme, 2026** came into force on **1 Jul 2026**. What else Pit Stop must show as Sahaj's LSP, under Sahaj's current NBFC Directions, is a detail to confirm with Sahaj's compliance team."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write three acceptance criteria for the KFS screen in Sahaj's app, reached from Saathi.",
+   "answer": "One good set:\n\n> **1.** Given a rider has accepted a repair estimate, when they open the loan offer, then the KFS shows the loan amount, EMI, tenure, APR, the APR computation sheet and every fee, before any Sign button is active.\n> **2.** Given the KFS has been shown, when the loan is booked, then no charge appears on the rider's schedule that was not listed in the KFS.\n> **3.** Given the loan is signed, when the confirmation screen loads, then it states the cooling-off period, what exiting costs, and how to complain.\n\nCheck yours: KFS before signing, no surprise charges, and the exit and complaint routes visible."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-10-c1",
+   "type": "mcq",
+   "prompt": "A charge not listed in the Key Facts Statement…",
+   "options": [
+    "Cannot be charged to the borrower at any stage",
+    "Can be added after the first EMI",
+    "Can be charged if it is under ₹500",
+    "Is charged by the LSP instead"
+   ],
+   "answer": 0,
+   "explain": "RBI KFS rules, from 1 Oct 2024."
+  },
+  {
+   "id": "bfsi-10-c2",
+   "type": "mcq",
+   "prompt": "In a digital loan, repayments go…",
+   "options": [
+    "Directly into the lender's bank account, with no pool account",
+    "Through the LSP's account",
+    "Into a shared escrow run by the app",
+    "In cash to the dealer"
+   ],
+   "answer": 0,
+   "explain": "No pass-through or pool account."
+  },
+  {
+   "id": "bfsi-10-c3",
+   "type": "number",
+   "prompt": "₹24,000 at 18% a year, reducing balance, 12 monthly EMIs. EMI to the nearest rupee?",
+   "answer": 2200,
+   "unit": "rupees",
+   "tolerance": 1,
+   "explain": "r = 0.18 ÷ 12 = 0.015; EMI = 24,000 × 0.015 × 1.015^12 ÷ (1.015^12 − 1) = ₹2,200.32, so **₹2,200**."
+  },
+  {
+   "id": "bfsi-10-c4",
+   "type": "mcq",
+   "prompt": "The cooling-off option lets a digital borrower…",
+   "options": [
+    "Exit by paying the principal and the proportionate APR",
+    "Skip the first EMI",
+    "Cancel without repaying the principal",
+    "Move the loan to another lender"
+   ],
+   "answer": 0,
+   "explain": "The lender's board sets the period, at least one day."
+  }
+ ],
+ "study": {
+  "intro": "Saathi will show Sahaj Finance's repair-loan offer, which makes Pit Stop a lending service provider. This lesson walks the journey screen by screen: who the lender is, the KFS and APR before signing, money moving only between the borrower's and lender's accounts, the cooling-off exit, data under DPDP, and where to complain.",
+  "mistakes": "- **Showing only the EMI.** Show the KFS with the APR before signing.\n- **Money through Pit Stop.** No pass-through or pool accounts.\n- **Mixing rules and nice-to-haves.** Tag each requirement as rule or good practice.\n- **Calling a fee \"no interest\".** A fee is part of the cost of credit.\n- **Assuming the citation.** Sahaj is an NBFC; confirm its own Master Direction with compliance.",
+  "terms": [
+   [
+    "Regulated entity (RE)",
+    "The RBI-regulated lender, here Sahaj Finance."
+   ],
+   [
+    "Lending service provider (LSP)",
+    "An agent that carries out some of a lender's digital lending functions."
+   ],
+   [
+    "Key Facts Statement (KFS)",
+    "A standard summary of a loan's terms and full cost, given before signing."
+   ],
+   [
+    "APR",
+    "The annual cost of credit to the borrower, including fees."
+   ],
+   [
+    "Cooling-off period",
+    "A window in which a digital borrower can exit by paying principal and proportionate APR."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Digital Lending Directions, 2025, RBI/2025-26/36 (8 May 2025)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848",
+    "use": "LSP definition; disbursal into the borrower's account and its exceptions; no pass-through or pool account; cooling-off exit of at least one day; nodal grievance redressal officers."
+   },
+   {
+    "title": "Commercial Banks – Responsible Business Conduct Directions, 2025 (updated as on 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "use": "Where the KFS rule sits for banks as of December 2026; KFS for all prospective borrowers."
+   },
+   {
+    "title": "Key Facts Statement (KFS) for Loans and Advances, RBI/2024-25/18 (15 Apr 2024)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663",
+    "use": "KFS before the loan contract, in a language the borrower understands, from 1 Oct 2024; APR definition; no charges outside the KFS."
+   },
+   {
+    "title": "RBI issues Reserve Bank – Integrated Ombudsman Scheme, 2026 (press release, 16 Jan 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052",
+    "use": "Integrated Ombudsman Scheme, 2026, in force from 1 Jul 2026."
+   },
+   {
+    "title": "Annexure-I: Phased implementation of the DPDP Rules under Rule 1(2)",
+    "by": "IT Department, Government of NCT of Delhi",
+    "url": "https://it.delhi.gov.in/sites/default/files/IT/generic_multiple_files/annexure-i.pdf",
+    "use": "DPDP phases: consent managers 14 Nov 2026; core obligations 14 May 2027."
+   },
+   {
+    "title": "RBI bars non-bank PPIs from loading credit lines (21 Jun 2022) (news report)",
+    "by": "Business Today",
+    "url": "https://www.businesstoday.in/latest/economy/story/rbi-bars-non-bank-ppis-from-loading-credit-lines-details-here-338430-2022-06-21",
+    "use": "RBI told non-bank PPI issuers not to load cards from credit lines, as reported."
+   }
+  ]
+ }
+}

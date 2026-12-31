@@ -1,0 +1,85 @@
+{
+ "section": "req",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "req-7",
+   "type": "order",
+   "prompt": "Put the Planguage parts in order.",
+   "items": [
+    "Scale: the unit",
+    "Meter: how it is measured",
+    "Past: the past level, the baseline",
+    "Goal: the target level"
+   ]
+  },
+  {
+   "lesson": "req-7",
+   "type": "mcq",
+   "prompt": "\"Confirm bookings quickly\" breaks which characteristic?",
+   "options": [
+    "Verifiable",
+    "Singular",
+    "Conforming",
+    "Feasible"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-8",
+   "type": "buckets",
+   "prompt": "Which ISO/IEC 25010 characteristic?",
+   "buckets": [
+    "Reliability",
+    "Security",
+    "Performance efficiency"
+   ],
+   "items": [
+    {
+     "text": "Back online within an hour after a fault",
+     "bucket": "Reliability"
+    },
+    {
+     "text": "Only staff can see phone numbers",
+     "bucket": "Security"
+    },
+    {
+     "text": "Page shows slots within 2 seconds",
+     "bucket": "Performance efficiency"
+    }
+   ]
+  },
+  {
+   "lesson": "req-8",
+   "type": "mcq",
+   "prompt": "In the 2023 model, portability is now called…",
+   "options": [
+    "Flexibility",
+    "Compatibility",
+    "Interaction capability",
+    "Maintainability"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "req-9",
+   "type": "number",
+   "prompt": "**1,880** of **2,000** loads met the 2-second target. What percentage?",
+   "answer": 94,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "req-9",
+   "type": "mcq",
+   "prompt": "Which is the best-written performance requirement?",
+   "options": [
+    "95% of loads within 2 seconds, measured weekly",
+    "Average under 2 seconds",
+    "Fast",
+    "As fast as possible"
+   ],
+   "answer": 0
+  }
+ ]
+}

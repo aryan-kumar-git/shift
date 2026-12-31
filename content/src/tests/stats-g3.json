@@ -1,0 +1,85 @@
+{
+ "section": "stats",
+ "gear": 3,
+ "items": [
+  {
+   "lesson": "stats-7",
+   "type": "mcq",
+   "prompt": "A real lift in bookings goes undetected by your test. Which error is that?",
+   "options": [
+    "Type II",
+    "Type I",
+    "A sampling bias",
+    "A p-hack"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-7",
+   "type": "number",
+   "prompt": "A test has β = **0.25**. What is its power, in percent?",
+   "answer": 75,
+   "unit": "percent",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stats-8",
+   "type": "mcq",
+   "prompt": "p = 0.04 for a difference in conversion rates. Which reading is correct?",
+   "options": [
+    "If there were truly no difference, a gap at least this big would turn up about 4% of the time",
+    "There is a 4% chance there is no difference",
+    "There is a 96% chance the difference is real",
+    "The difference is 4 percentage points"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-8",
+   "type": "mcq",
+   "prompt": "The 2019 \"World Beyond p < 0.05\" editorial is best described as…",
+   "options": [
+    "The authors' own view; a 2021 ASA task force said p-values should not be abandoned",
+    "Official ASA policy",
+    "A ban on p-values",
+    "Part of the 2016 statement"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "stats-9",
+   "type": "buckets",
+   "prompt": "Which test?",
+   "buckets": [
+    "t-test",
+    "Chi-square test of independence"
+   ],
+   "items": [
+    {
+     "text": "Do mean repair bills differ between two branches?",
+     "bucket": "t-test"
+    },
+    {
+     "text": "Is lead source related to conversion?",
+     "bucket": "Chi-square test of independence"
+    }
+   ]
+  },
+  {
+   "lesson": "stats-9",
+   "type": "number",
+   "prompt": "A source × converted table with **5** sources and **2** outcomes. Degrees of freedom?",
+   "answer": 4,
+   "unit": "degrees of freedom",
+   "tolerance": 0
+  },
+  {
+   "lesson": "stats-9",
+   "type": "number",
+   "prompt": "Bonferroni per-test α for **5** tests at an overall α of **0.05**, as a decimal?",
+   "answer": 0.01,
+   "unit": "as a decimal",
+   "tolerance": 0.0001
+  }
+ ]
+}

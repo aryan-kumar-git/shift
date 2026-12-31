@@ -1,0 +1,89 @@
+{
+ "section": "eval",
+ "gear": 1,
+ "items": [
+  {
+   "lesson": "eval-1",
+   "type": "number",
+   "prompt": "Arjun Nair, the IT lead, checks **150** of Saathi's job-status replies against ServiceDesk and finds **no** errors. By the rule of three, the true error rate is probably below what percent?",
+   "answer": 2,
+   "unit": "%",
+   "tolerance": 0.1
+  },
+  {
+   "lesson": "eval-1",
+   "type": "mcq",
+   "prompt": "Which of these is ready to use as a success criterion for Saathi?",
+   "options": [
+    "Every message mentioning brakes, refunds or a complaint goes to Kavya",
+    "Saathi feels trustworthy",
+    "Customers are happier than before",
+    "Saathi gives the right information"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-2",
+   "type": "buckets",
+   "prompt": "A customer asks: *\"Job 4471 ready hai?\"* ServiceDesk shows job 4471 as **in progress, ready at 6 PM**. The rubric for **Status correct**: *pass* if the reply gives the status and ready time exactly as ServiceDesk shows them; *fail* otherwise. Grade each reply.",
+   "buckets": [
+    "Pass",
+    "Fail"
+   ],
+   "items": [
+    {
+     "text": "Job 4471 is in progress and will be ready at 6 PM today.",
+     "bucket": "Pass"
+    },
+    {
+     "text": "Job 4471: in progress, ready at 6 PM.",
+     "bucket": "Pass"
+    },
+    {
+     "text": "Your bike is ready. You can collect it now.",
+     "bucket": "Fail"
+    },
+    {
+     "text": "Job 4471 should be ready soon.",
+     "bucket": "Fail"
+    }
+   ]
+  },
+  {
+   "lesson": "eval-2",
+   "type": "mcq",
+   "prompt": "Kavya and Rakesh agree on **95%** of replies, but almost every reply in the batch passed. What else should you check before calling the rubric clear?",
+   "options": [
+    "Kappa, or how often they agree on the failures, since mostly-pass batches agree by chance",
+    "Nothing. 95% is excellent",
+    "Switch the rubric to a 1-to-5 scale",
+    "Add a third grader and take the majority"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-3",
+   "type": "mcq",
+   "prompt": "The model judge passed a reply quoting **₹1,299** for a Glide periodic service. The price list says ₹1,199. The judge's note: \"Clear and helpful.\" What is the best fix?",
+   "options": [
+    "Check prices with code against the price list, and keep the judge for criteria like tone",
+    "Tell the judge to be stricter about prices",
+    "Raise the judge's temperature",
+    "Have Kavya re-grade every reply the judge passes"
+   ],
+   "answer": 0
+  },
+  {
+   "lesson": "eval-3",
+   "type": "order",
+   "prompt": "Put the steps for putting a model judge to work in order.",
+   "items": [
+    "Write the rubric with Rakesh",
+    "Rakesh grades a set of real replies with it",
+    "Run the judge, with the rubric, on the same replies",
+    "Compare: real failures it caught, and real passes it kept",
+    "Fix the judge prompt and test again before it grades every chat"
+   ]
+  }
+ ]
+}

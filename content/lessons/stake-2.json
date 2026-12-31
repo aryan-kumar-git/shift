@@ -1,0 +1,223 @@
+{
+ "id": "stake-2",
+ "section": "stake",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Power, interest and salience",
+ "resume": "sort stakeholders on a power/interest grid and judge their salience by power, legitimacy and urgency",
+ "cues": [
+  "What are the four groups on a power/interest grid?",
+  "What three attributes make a stakeholder salient?",
+  "What makes a stakeholder definitive?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Arjun plans to send one identical weekly update about Saathi's price answers to Meera, Rakesh, Kavya, Pooja, Mr Sethi and the parts supplier. What is the problem?",
+   "options": [
+    "None: everyone should get the same information",
+    "Stakeholders differ in power and in how much they care, so they need different amounts of attention",
+    "Weekly is too often for anyone",
+    "Suppliers should never be told anything"
+   ],
+   "answer": 1,
+   "explain": "Meera needs to be involved in decisions; the supplier needs very little. Mapping stakeholders tells you who needs what."
+  },
+  {
+   "type": "read",
+   "md": "### The power/interest grid\nThe grid sorts stakeholders by **how much power they have over the change** and **how much they care about it**. \"Interest\" here means a stake in the outcome, not curiosity.\n\nWhere it comes from is often misreported:\n- **Mendelow's** stakeholder-mapping paper is from **1981** (ICIS proceedings), not 1991 as many pages say. It links environmental scanning to each stakeholder's power and to environmental dynamism, not to \"interest\".\n- **Eden and Ackermann (1998)** describe the power versus interest grid in detail, as Bryson (2004) reports.\n\nSo credit it as \"power/interest grid (after Mendelow, 1981; Eden and Ackermann, 1998)\"."
+  },
+  {
+   "type": "read",
+   "md": "### The four groups\nBryson summarises Eden and Ackermann's groups: **\"players who have both an interest and significant power; subjects who have an interest but little power; context setters who have power but little direct interest; and the crowd which consists of stakeholders with little interest or power.\"**\n\nMost teams now add action labels. These are later practitioner labels (used by the Open University and NN/g, for example), not Eden and Ackermann's words.\n\n| Power | Interest | Group | Common label |\n|---|---|---|---|\n| High | High | Players | Manage closely |\n| High | Low | Context setters | Keep satisfied |\n| Low | High | Subjects | Keep informed |\n| Low | Low | Crowd | Monitor |"
+  },
+  {
+   "type": "buckets",
+   "prompt": "Place each person on the grid for Saathi's price answers.",
+   "buckets": [
+    "Players",
+    "Context setters",
+    "Subjects",
+    "Crowd"
+   ],
+   "items": [
+    {
+     "text": "Meera: owns the business, counts the price complaints, has the final say",
+     "bucket": "Players"
+    },
+    {
+     "text": "Mr Sethi: could move 40 scooters to another garage, rarely thinks about the chatbot",
+     "bucket": "Context setters"
+    },
+    {
+     "text": "Pooja: hears every complaint at pick-up, has no say over the design",
+     "bucket": "Subjects"
+    },
+    {
+     "text": "The parts supplier: sells to Pit Stop, does not care what Saathi says and cannot change it",
+     "bucket": "Crowd"
+    },
+    {
+     "text": "Rakesh: owns the price list Saathi will quote from, and wants exact prices",
+     "bucket": "Players"
+    }
+   ],
+   "explain": "Players get involved in decisions, context setters are kept satisfied, subjects are kept informed, and the crowd is watched in case it moves."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A slide says: *\"Mendelow's power/interest grid (1991): manage closely, keep satisfied, keep informed, monitor.\"* What is accurate?",
+   "options": [
+    "The slide is right as written",
+    "The grid and labels come from the BABOK Guide",
+    "Mendelow's paper is from 1981 and set power against environmental dynamism; Eden and Ackermann (1998) describe the power versus interest grid; the four action labels came later",
+    "Mendelow wrote the \"keep satisfied\" label in 1981"
+   ],
+   "answer": 2,
+   "explain": "The 1991 date looks like a copied typo; the 2nd ICIS was held in December 1981. None of the four labels has been traced to Mendelow's own text."
+  },
+  {
+   "type": "read",
+   "md": "### Salience: who gets attention now\nMitchell, Agle and Wood (1997) propose that stakeholders are identified by three attributes: **power, legitimacy and urgency**. They define salience as **\"the degree to which managers give priority to competing stakeholder claims\"**, and urgency as **\"the degree to which stakeholder claims call for immediate attention.\"**\n\n| Attributes held | Class |\n|---|---|\n| One | Latent |\n| Two | Expectant |\n| All three | Definitive |\n| None | Nonstakeholder or potential stakeholder |\n\nSalience moves: **\"Any expectant stakeholder can become a definitive stakeholder by acquiring the missing attribute.\"**"
+  },
+  {
+   "type": "number",
+   "prompt": "Rakesh has power (Saathi quotes his list) and legitimacy (keeping prices is his job). On launch day, Saathi quotes the wrong Activa price and customers start arguing at the desk. How many of the three salience attributes does Rakesh now hold?",
+   "answer": 3,
+   "unit": "attributes",
+   "tolerance": 0,
+   "hint": "Power and legitimacy he already had. Does his claim now call for immediate attention?",
+   "explain": "**3**: the wrong price makes his claim urgent, so he becomes a definitive stakeholder and goes to the top of your list that day."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Pooja's complaint queue is growing (urgency) and her concern is fair (legitimacy), but she has little power over the design. Which class is she in?",
+   "options": [
+    "Definitive",
+    "Latent",
+    "Nonstakeholder",
+    "Expectant: she holds two of the three attributes"
+   ],
+   "answer": 3,
+   "explain": "Two attributes make an expectant stakeholder. If Meera backs her, she gains power and becomes definitive."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Place Kavya on the grid and in a salience class, and say how you will engage her.",
+   "answer": "One good answer:\n\n> **Grid:** high power (she runs the service floor and her team gives the final price) and high interest (she wants a range, not an exact price), so a **player**: manage closely.\n> **Salience:** power and legitimacy, and urgency too while the 12 complaints keep coming, so **definitive**.\n> **Engagement:** involve her in every decision on how Saathi words a price, and test draft answers with her before launch.\n\nCheck yours: a grid group with a reason for each axis, a salience class with the attributes named, and a concrete way to involve her."
+  }
+ ],
+ "cards": [
+  {
+   "id": "stake-2-c1",
+   "type": "mcq",
+   "prompt": "In Eden and Ackermann's terms, high power and low interest makes a stakeholder a…",
+   "options": [
+    "Context setter",
+    "Player",
+    "Subject",
+    "Member of the crowd"
+   ],
+   "answer": 0,
+   "explain": "Common label: keep satisfied."
+  },
+  {
+   "id": "stake-2-c2",
+   "type": "mcq",
+   "prompt": "Mendelow's stakeholder-mapping paper dates from…",
+   "options": [
+    "1981",
+    "1991",
+    "1998",
+    "2004"
+   ],
+   "answer": 0,
+   "explain": "ICIS 1981. \"1991\" appears to be a typo copied from source to source."
+  },
+  {
+   "id": "stake-2-c3",
+   "type": "mcq",
+   "prompt": "The three salience attributes are…",
+   "options": [
+    "Power, legitimacy and urgency",
+    "Power, interest and influence",
+    "Rank, budget and time",
+    "Interest, impact and attitude"
+   ],
+   "answer": 0,
+   "explain": "Mitchell, Agle and Wood (1997)."
+  },
+  {
+   "id": "stake-2-c4",
+   "type": "number",
+   "prompt": "How many salience attributes does a definitive stakeholder hold?",
+   "answer": 3,
+   "unit": "attributes",
+   "tolerance": 0,
+   "explain": "All three: power, legitimacy and urgency."
+  }
+ ],
+ "study": {
+  "intro": "Arjun wants to send every stakeholder the same update. This lesson covers the power/interest grid and its real roots (Mendelow 1981, Eden and Ackermann 1998), the four groups and the later action labels, and the salience model of Mitchell, Agle and Wood: power, legitimacy and urgency, and how a stakeholder becomes definitive.",
+  "mistakes": "- **Same update for everyone.** Match attention to power and interest.\n- **Citing \"Mendelow 1991\".** The paper is from 1981.\n- **Reading interest as curiosity.** It means a stake in the outcome.\n- **Ignoring the crowd forever.** Monitor it; it can move.\n- **Treating salience as fixed.** Urgency can change in a day.",
+  "terms": [
+   [
+    "Power/interest grid",
+    "A map of stakeholders by power over the change and stake in it."
+   ],
+   [
+    "Players",
+    "High power and high interest; manage closely."
+   ],
+   [
+    "Context setters",
+    "High power, little direct interest; keep satisfied."
+   ],
+   [
+    "Subjects",
+    "High interest, little power; keep informed."
+   ],
+   [
+    "Salience",
+    "The degree to which managers give priority to competing stakeholder claims."
+   ],
+   [
+    "Definitive stakeholder",
+    "One holding power, legitimacy and urgency."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "What to do when stakeholders matter (Public Management Review 6(1), 2004)",
+    "by": "John M. Bryson",
+    "url": "https://www.sog.unc.edu/sites/www.sog.unc.edu/files/course_materials/Bryson%20PMR%202004.pdf",
+    "use": "Eden and Ackermann (1998) as the source of power versus interest grids; players, subjects, context setters and crowd."
+   },
+   {
+    "title": "Environmental Scanning: The Impact of the Stakeholder Concept (ICIS 1981 Proceedings, abstract)",
+    "by": "A. L. Mendelow",
+    "url": "https://aisel.aisnet.org/icis1981/20",
+    "use": "Mendelow's paper is from the 1981 ICIS proceedings; the abstract ties scanning to power and environmental dynamism."
+   },
+   {
+    "title": "Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts (Academy of Management Review 22(4): 853-886, 1997)",
+    "by": "Ronald K. Mitchell, Bradley R. Agle and Donna J. Wood",
+    "url": "https://doi.org/10.5465/amr.1997.9711022105",
+    "use": "Power, legitimacy and urgency; salience and urgency definitions; latent, expectant and definitive classes."
+   },
+   {
+    "title": "Successful IT systems: stakeholder mapping",
+    "by": "The Open University (OpenLearn)",
+    "url": "https://www.open.edu/openlearn/digital-computing/successful-it-systems/content-section-4.4",
+    "use": "Practitioner labels manage closely, keep satisfied, keep informed and monitor (it misdates Mendelow to 1991)."
+   },
+   {
+    "title": "Stakeholder Analysis (2021)",
+    "by": "Maria Rosala, Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/stakeholder-analysis/",
+    "use": "The same four action labels in current UX practice (it also cites Mendelow as 1991)."
+   }
+  ]
+ }
+}

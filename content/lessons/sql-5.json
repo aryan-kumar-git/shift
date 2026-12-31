@@ -1,0 +1,217 @@
+{
+ "id": "sql-5",
+ "section": "sql",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Cleaning while you query",
+ "resume": "clean text, handle NULLs, bucket values with CASE and pull months from dates inside the query",
+ "cues": [
+  "Why does `source = 'whatsapp'` undercount WhatsApp leads?",
+  "How does AVG treat NULL, and when would COALESCE give a misleading answer?",
+  "How do you turn a date like 2026-03-14 into a month?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Twenty periodic service jobs have **hours** missing (NULL). What does `AVG(hours)` do with them?",
+   "options": [
+    "Treats them as 0 hours",
+    "Leaves them out of both the total and the count",
+    "Returns NULL for the whole average",
+    "Stops with an error"
+   ],
+   "answer": 1,
+   "explain": "SQLite's avg() works on non-NULL values only. That is often what you want, but you should know it is happening."
+  },
+  {
+   "type": "read",
+   "md": "### Clean text before you compare it\nIn `leads`, most WhatsApp leads say `'whatsapp'` but 27 say `'Whatsapp'`, so `WHERE source = 'whatsapp'` quietly misses them.\n- `LOWER(x)` \"returns a copy of string X with all ASCII characters converted to lower case\".\n- `TRIM(x)` \"removes spaces from both ends of X\".\n\n```\nSELECT COUNT(*) FROM leads\nWHERE LOWER(TRIM(source)) = 'walk-in';\n```\nThis table has no stray spaces, but exported data often does, and wrapping LOWER around TRIM handles both."
+  },
+  {
+   "type": "sql",
+   "prompt": "How many leads came from **WhatsApp**, in **any spelling**? Return one number.",
+   "starter": "SELECT COUNT(*) FROM leads\nWHERE ",
+   "solution": "SELECT COUNT(*) FROM leads WHERE LOWER(TRIM(source)) = 'whatsapp';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Compare LOWER(TRIM(source)) with 'whatsapp'.",
+   "explain": "1,911 leads. `WHERE source = 'whatsapp'` gives 1,884 and drops the 27 typed 'Whatsapp'."
+  },
+  {
+   "type": "read",
+   "md": "### Missing is not zero\n- avg() \"returns the average value of all non-NULL X within a group\". NULL rows leave both the total and the count.\n- `COUNT(hours)` counts filled-in values; `COUNT(*)` counts every row. The gap is the number of missing values.\n- `COALESCE(hours, 0)` \"returns a copy of its first non-NULL argument\", so it turns NULL into 0.\n\nChoose on purpose. For average time per job, leaving NULLs out is usually right: `AVG(COALESCE(hours, 0))` pretends those jobs took no time. Use COALESCE for display, or when NULL really does mean zero, and always say how many values were missing."
+  },
+  {
+   "type": "sql",
+   "prompt": "For **periodic** jobs, show three numbers in this order: **all jobs**, jobs **with hours recorded**, and the **average hours** rounded to 2 decimals, with missing hours left out.",
+   "starter": "SELECT COUNT(*), , ROUND(  , 2)\nFROM service_jobs\nWHERE job_type = 'periodic';",
+   "solution": "SELECT COUNT(*), COUNT(hours), ROUND(AVG(hours), 2) FROM service_jobs WHERE job_type = 'periodic';",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "COUNT(hours) skips NULLs; AVG(hours) leaves them out.",
+   "explain": "2,526 jobs, 2,506 with hours, average 1.5 hours. With `AVG(COALESCE(hours, 0))` it falls to 1.48, because 20 jobs count as zero hours."
+  },
+  {
+   "type": "read",
+   "md": "### Buckets with CASE, months from dates\n```\nSELECT model_name,\n       CASE WHEN price_inr < 100000 THEN 'budget'\n            WHEN price_inr < 150000 THEN 'mid'\n            ELSE 'top'\n       END AS band\nFROM models;\n```\n- CASE returns the THEN for \"the first WHEN expression that evaluates to true\", so write the WHENs from smallest to largest. With no ELSE, unmatched rows get NULL.\n- Dates here are text like `'2026-03-14'`. `strftime('%Y-%m', sale_date)` gives `'2026-03'` (%Y is the year, %m the month 01-12). `substr(sale_date, 1, 7)` gives the same here."
+  },
+  {
+   "type": "sql",
+   "prompt": "Group service jobs by bill size, where the bill is **labour_inr + parts_inr**: **'small'** under ₹1,500, **'medium'** from ₹1,500 to ₹4,999, **'large'** ₹5,000 and over. Show **bill_size** and the number of **jobs**.",
+   "starter": "SELECT CASE\n         WHEN labour_inr + parts_inr < 1500 THEN 'small'\n         \n       END AS bill_size,\n       COUNT(*) AS jobs\nFROM service_jobs\nGROUP BY bill_size;",
+   "solution": "SELECT CASE WHEN labour_inr + parts_inr < 1500 THEN 'small' WHEN labour_inr + parts_inr < 5000 THEN 'medium' ELSE 'large' END AS bill_size, COUNT(*) AS jobs FROM service_jobs GROUP BY bill_size;",
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "Add WHEN labour_inr + parts_inr < 5000 THEN 'medium', then ELSE 'large'.",
+   "explain": "Small 2,495, medium 1,089, large 586. Put the `< 5000` test first and nothing is ever small: medium swallows 3,584 jobs."
+  },
+  {
+   "type": "sql",
+   "prompt": "Revenue per month: show **month** as text like `2026-01` and **revenue** (SUM of price_paid), in month order.",
+   "starter": "",
+   "solution": "SELECT strftime('%Y-%m', sale_date) AS month, SUM(price_paid) AS revenue FROM sales GROUP BY month ORDER BY month;",
+   "ordered": true,
+   "schema": "| Table | Columns |\n|---|---|\n| dealers | dealer_id, name, city, zone, opened_year |\n| models | model_id, model_name, segment, price_inr, engine_cc |\n| sales | sale_id, sale_date, dealer_id, model_id, price_paid, discount_inr, payment |\n| leads | lead_id, lead_date, dealer_id, model_id, source, converted (1 or 0) |\n| service_jobs | job_id, job_date, dealer_id, model_id, job_type, labour_inr, parts_inr, hours |",
+   "hint": "strftime('%Y-%m', sale_date) AS month, then GROUP BY month ORDER BY month.",
+   "explain": "12 rows. October is the highest month at ₹2,51,35,000 and August the lowest at ₹1,38,27,500."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which tool fixes each problem?",
+   "buckets": [
+    "LOWER or TRIM",
+    "COALESCE",
+    "CASE",
+    "strftime or substr"
+   ],
+   "items": [
+    {
+     "text": "'Whatsapp' and 'whatsapp' counted as two sources",
+     "bucket": "LOWER or TRIM"
+    },
+    {
+     "text": "A walk-in label typed with a leading space",
+     "bucket": "LOWER or TRIM"
+    },
+    {
+     "text": "A job card should print 0 when hours are missing",
+     "bucket": "COALESCE"
+    },
+    {
+     "text": "Group jobs into small, medium and large bills",
+     "bucket": "CASE"
+    },
+    {
+     "text": "Report sales by month from a full date",
+     "bucket": "strftime or substr"
+    }
+   ],
+   "explain": "Clean the labels, decide what NULL means, bucket with CASE, and cut dates down to the period you report on."
+  },
+  {
+   "type": "reveal",
+   "prompt": "One report says periodic jobs average **1.5** hours, another says **1.48**. Your manager asks which is right. Answer in two or three sentences.",
+   "answer": "One good answer:\n\n> \"Both use the same 2,526 periodic jobs, but 20 have no hours recorded. 1.5 averages the 2,506 jobs with hours; 1.48 counts the missing 20 as zero hours, which they were not. I would report 1.5 and note that 20 jobs are missing hours.\"\n\nCheck yours: the cause (NULL handling), which number you trust and why, and the count of missing values."
+  }
+ ],
+ "cards": [
+  {
+   "id": "sql-5-c1",
+   "type": "mcq",
+   "prompt": "Which merges 'Whatsapp' and 'whatsapp' before you group?",
+   "options": [
+    "LOWER(source)",
+    "COALESCE(source)",
+    "COUNT(source)",
+    "ROUND(source)"
+   ],
+   "answer": 0,
+   "explain": "LOWER converts ASCII letters to lower case."
+  },
+  {
+   "id": "sql-5-c2",
+   "type": "number",
+   "prompt": "A column holds 2, 4, NULL and 3. What does AVG return?",
+   "answer": 3,
+   "unit": "hours",
+   "tolerance": 0,
+   "explain": "(2 + 4 + 3) / 3 = 3. The NULL is left out of the total and the count."
+  },
+  {
+   "id": "sql-5-c3",
+   "type": "mcq",
+   "prompt": "`COALESCE(hours, 0)` returns…",
+   "options": [
+    "hours, or 0 when hours is NULL",
+    "Always 0",
+    "The average of hours",
+    "NULL when hours is 0"
+   ],
+   "answer": 0,
+   "explain": "Its first non-NULL argument."
+  },
+  {
+   "id": "sql-5-c4",
+   "type": "mcq",
+   "prompt": "A CASE with no ELSE meets a row where no WHEN is true. It returns…",
+   "options": [
+    "NULL",
+    "0",
+    "An error",
+    "The first THEN value"
+   ],
+   "answer": 0,
+   "explain": "SQLite: with no ELSE and no true WHEN, the result is NULL."
+  }
+ ],
+ "study": {
+  "intro": "Real data is messy: a source spelt two ways, hours left blank, dates stored as text. This lesson covers cleaning inside the query with LOWER and TRIM, how AVG and COUNT treat NULL and when COALESCE misleads, CASE for turning amounts into buckets, and strftime or substr for turning dates into months you can group by.",
+  "mistakes": "- **Comparing raw labels.** Wrap them: `LOWER(TRIM(source))`.\n- **Filling every NULL with 0.** Missing is not zero; it drags averages down.\n- **Not reporting missing values.** Show `COUNT(*) - COUNT(col)` beside the average.\n- **CASE tests in the wrong order.** The first true WHEN wins; go smallest to largest.\n- **Grouping by the full date.** Cut it to the month with `strftime('%Y-%m', ...)`.",
+  "terms": [
+   [
+    "LOWER / TRIM",
+    "Lower-case a string; remove spaces from both ends."
+   ],
+   [
+    "COALESCE",
+    "Returns its first non-NULL argument, such as COALESCE(hours, 0)."
+   ],
+   [
+    "NULL in aggregates",
+    "AVG, SUM and COUNT(col) skip NULLs; COUNT(*) does not."
+   ],
+   [
+    "CASE",
+    "IF-THEN-ELSE inside a query; the first true WHEN wins."
+   ],
+   [
+    "strftime",
+    "Formats a date, such as '%Y-%m' for year and month."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Built-In Scalar SQL Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_corefunc.html",
+    "use": "lower(), trim(), coalesce() and substr() definitions."
+   },
+   {
+    "title": "Built-in Aggregate Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "use": "avg() is the average of non-NULL values; count(X) skips NULLs."
+   },
+   {
+    "title": "SQL Language Expressions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_expr.html",
+    "use": "Section 7, the CASE expression: the first true WHEN wins; no ELSE gives NULL."
+   },
+   {
+    "title": "Date And Time Functions",
+    "by": "SQLite documentation",
+    "url": "https://www.sqlite.org/lang_datefunc.html",
+    "use": "strftime() and its %Y and %m substitutions; ISO-8601 text dates."
+   }
+  ]
+ }
+}

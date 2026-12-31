@@ -1,0 +1,226 @@
+{
+ "id": "bfsi-6",
+ "section": "bfsi",
+ "gear": 2,
+ "minutes": 13,
+ "title": "Data, fair practice and complaints",
+ "resume": "check a loan journey against India's data protection timeline, payment-data storage, recovery call hours and the RBI Ombudsman",
+ "cues": [
+  "When do the DPDP core duties become enforceable?",
+  "Between which hours may a recovery agent call a borrower?",
+  "Which Ombudsman scheme applies as of December 2026?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Sahaj's collections lead wants reminder calls to late riders at 8:30 p.m., *\"when they are home from work\"*. What should the BA say?",
+   "options": [
+    "Fine, evening calls get answered",
+    "Only if Saathi warns the rider first",
+    "RBI's conduct rules for banks bar recovery calls before 8 a.m. and after 7 p.m.; check Sahaj's NBFC equivalent and design inside that window",
+    "Only on weekends"
+   ],
+   "answer": 2,
+   "explain": "Recovery contact has a fixed window. Design the reminder schedule inside it."
+  },
+  {
+   "type": "read",
+   "md": "### India's data protection law\nParliament enacted the **Digital Personal Data Protection (DPDP) Act** on 11 August 2023. The **DPDP Rules, 2025** were notified on 14 November 2025 and bring it in over **eighteen months**, in three phases:\n1. **14 November 2025:** Rules 1, 2 and 17–21.\n2. **14 November 2026:** the **consent manager** framework becomes operational. Consent managers help people manage their permissions and must be companies based in India.\n3. **14 May 2027:** the **core obligations** under the Act and Rules become enforceable: notice, consent, security, breach reporting and people's rights.\n\nSo as of December 2026 the core duties are not yet enforceable, but Saathi's loan flow will still be running when they are. Two numbers to know: organisations must answer people's requests **\"within ninety days\"**, and the highest penalty, **up to ₹250 crore**, is for failing to keep reasonable security safeguards. Check for any later change to these dates before you plan a release around them."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the DPDP milestones in date order.",
+   "items": [
+    "DPDP Act enacted by Parliament",
+    "DPDP Rules notified",
+    "Consent manager framework becomes operational",
+    "Core obligations become enforceable"
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "The DPDP Rules were notified on **14 November 2025** and the core obligations apply from **14 May 2027**. How many months of phased compliance is that?",
+   "answer": 18,
+   "unit": "months",
+   "tolerance": 0,
+   "hint": "Twelve months to November 2026, then six more.",
+   "explain": "**18 months**, as the PIB backgrounder says: \"an eighteen-month period for phased compliance\". Some law-firm summaries count from 13 November and say 13 May 2027."
+  },
+  {
+   "type": "read",
+   "md": "### Payment data stays in India\nRBI requires payment system providers to store payment data, including full end-to-end transaction details, in India; data for the foreign leg of a cross-border payment may also be kept abroad. Since **24 December 2026** this rule sits in RBI's **Payment Systems – Operational Governance Directions, 2026**, which repealed the 6 April 2018 circular \"Storage of Payment System Data\".\n\n### Fair practice and recovery\nRBI's **Responsible Business Conduct Directions, 2025** (the commercial bank version) require a policy on a **\"Fair Practices Code for lending\"**. Recovery agents must avoid **\"calling the borrower before 8:00 a.m. and after 7:00 p.m. for recovery of overdue loans\"**, banks must ensure they **\"do not resort to intimidation or harassment of any kind\"**, and agents need the IIBF certificate course for debt recovery agents. Microfinance is stricter: calls before 9 a.m. or after 6 p.m. count as harsh.\n\nFrom **1 January 2027** a Fourth Amendment says an employee or agent **\"shall contact / visit the borrower / guarantor only between 08:00 hours and 19:00 hours\"**, and a business correspondent doing recovery is treated as a recovery agency.\n\n> Course guidance, not legal advice: these are the bank Directions. Sahaj, an NBFC, has a parallel set; confirm its rules with Sahaj's compliance team."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which rulebook does each requirement come from?",
+   "buckets": [
+    "DPDP Act and Rules",
+    "RBI payment-data storage",
+    "RBI fair practice and recovery"
+   ],
+   "items": [
+    {
+     "text": "Tell riders what personal data Saathi collects and why",
+     "bucket": "DPDP Act and Rules"
+    },
+    {
+     "text": "Answer a rider's request about their data within ninety days",
+     "bucket": "DPDP Act and Rules"
+    },
+    {
+     "text": "Keep full UPI transaction details on servers in India",
+     "bucket": "RBI payment-data storage"
+    },
+    {
+     "text": "Make recovery calls only between 8 a.m. and 7 p.m.",
+     "bucket": "RBI fair practice and recovery"
+    },
+    {
+     "text": "Use only IIBF-certified recovery agents",
+     "bucket": "RBI fair practice and recovery"
+    }
+   ],
+   "explain": "Three different rulebooks touch one loan journey. A BA traces each requirement to its source so compliance can check it."
+  },
+  {
+   "type": "read",
+   "md": "### Complaints and the RBI Ombudsman\nAn ombudsman is the escalation route when the lender does not resolve a complaint. As of December 2026 the scheme is the **Reserve Bank – Integrated Ombudsman Scheme, 2026**, issued on 16 January 2026 and in force from **1 July 2026**. Cite it by that name.\n\nBefore putting time limits, compensation caps or the list of lenders covered into Saathi's help messages, check them in the scheme text: this course could not open it and did not verify them."
+  },
+  {
+   "type": "mcq",
+   "prompt": "A rider says Sahaj has not resolved his complaint about a wrong late fee. Where can he escalate it?",
+   "options": [
+    "FIU-IND",
+    "The RBI Ombudsman, under the Reserve Bank – Integrated Ombudsman Scheme, 2026",
+    "NPCI",
+    "TransUnion CIBIL"
+   ],
+   "answer": 1,
+   "explain": "Unresolved complaints against an RBI-regulated lender go to the RBI Ombudsman. Confirm in the scheme text that Sahaj's type of NBFC is covered."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write three requirements for Sahaj's repayment-reminder journey: one for data, one for call hours, one for complaints.",
+   "answer": "One good set:\n\n> **Data:** Saathi's loan messages say what personal data is shared with Sahaj and why, ready for the DPDP core duties from 14 May 2027.\n> **Call hours:** reminder and recovery calls are scheduled only between 8 a.m. and 7 p.m.; the dialler blocks calls outside that window.\n> **Complaints:** every reminder links to Sahaj's complaint route and names the RBI Integrated Ombudsman Scheme, 2026 as the escalation.\n\nCheck yours: each requirement is testable and traced to its rulebook."
+  }
+ ],
+ "cards": [
+  {
+   "id": "bfsi-6-c1",
+   "type": "mcq",
+   "prompt": "Recovery calls to a borrower are allowed only…",
+   "options": [
+    "Between 8 a.m. and 7 p.m.",
+    "At any hour",
+    "Between 6 a.m. and 10 p.m.",
+    "On weekends"
+   ],
+   "answer": 0,
+   "explain": "Bank Directions; microfinance is stricter."
+  },
+  {
+   "id": "bfsi-6-c2",
+   "type": "number",
+   "prompt": "How many months of phased compliance do the DPDP Rules, 2025 allow?",
+   "answer": 18,
+   "unit": "months",
+   "tolerance": 0,
+   "explain": "14 November 2025 to 14 May 2027."
+  },
+  {
+   "id": "bfsi-6-c3",
+   "type": "mcq",
+   "prompt": "The DPDP consent manager framework became operational on…",
+   "options": [
+    "14 November 2026",
+    "11 August 2023",
+    "14 May 2027",
+    "1 July 2026"
+   ],
+   "answer": 0,
+   "explain": "Core duties follow on 14 May 2027."
+  },
+  {
+   "id": "bfsi-6-c4",
+   "type": "mcq",
+   "prompt": "Since 1 July 2026, RBI complaints escalate under…",
+   "options": [
+    "The Integrated Ombudsman Scheme, 2026",
+    "The DPDP Act",
+    "The PMLA",
+    "NPCI's UPI circular"
+   ],
+   "answer": 0,
+   "explain": "Issued 16 January 2026."
+  }
+ ],
+ "study": {
+  "intro": "Saathi will carry riders' data into Sahaj's loan journey, and Sahaj will chase late EMIs. This lesson covers the DPDP Act and its phased Rules, RBI's rule that payment data is stored in India, the Fair Practices Code and recovery call hours, and the Integrated Ombudsman Scheme, 2026, all as of December 2026.",
+  "mistakes": "- **Treating DPDP as fully in force.** Core duties apply from 14 May 2027.\n- **Evening collection calls.** Stay within 8 a.m. to 7 p.m.\n- **Citing the 2018 data-storage circular.** It was repealed on 24 December 2026.\n- **Unchecked Ombudsman limits in help text.** Read the scheme text first.\n- **Applying bank rules to an NBFC unchecked.** Confirm Sahaj's own set.",
+  "terms": [
+   [
+    "DPDP Act",
+    "Digital Personal Data Protection Act, 2023, phased in by the 2025 Rules."
+   ],
+   [
+    "Data fiduciary",
+    "An entity that decides why and how personal data is processed, alone or with others."
+   ],
+   [
+    "Consent manager",
+    "An India-based company that helps people manage their consents."
+   ],
+   [
+    "Fair Practices Code",
+    "A lender's policy on how it treats borrowers."
+   ],
+   [
+    "Recovery agent",
+    "A person or agency collecting overdue loans; IIBF-certified, 8 a.m. to 7 p.m."
+   ],
+   [
+    "Integrated Ombudsman Scheme, 2026",
+    "RBI's complaint escalation scheme, in force from 1 July 2026."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Backgrounder: DPDP Rules, 2025 Notified (17 Nov 2025)",
+    "by": "Press Information Bureau",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+    "use": "Act enacted 11 Aug 2023; Rules notified 14 Nov 2025; eighteen months; consent managers India-based; ninety days; ₹250 crore; data fiduciary."
+   },
+   {
+    "title": "Annexure-I: Phased Implementation under Rule 1(2) of the DPDP Rules, 2025",
+    "by": "Department of Information Technology, Government of NCT of Delhi",
+    "url": "https://it.delhi.gov.in/sites/default/files/IT/generic_multiple_files/annexure-i.pdf",
+    "use": "Phase dates: 14 Nov 2025, 14 Nov 2026 (consent managers), 14 May 2027 (core obligations)."
+   },
+   {
+    "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026 (24 Dec 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13806",
+    "use": "Payment data stored in India; repeal of the 2018 storage circular."
+   },
+   {
+    "title": "Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 (updated as on 1 Oct 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "use": "Fair Practices Code policy; recovery calls 8 a.m. to 7 p.m.; no harassment; IIBF certificate."
+   },
+   {
+    "title": "Commercial Banks – Responsible Business Conduct (Fourth Amendment) Directions, 2026 (6 Aug 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13665",
+    "use": "From 1 Jan 2027: contact only between 08:00 and 19:00 hours; BCs doing recovery treated as agencies."
+   },
+   {
+    "title": "RBI issues Reserve Bank – Integrated Ombudsman Scheme, 2026 (press release, 16 Jan 2026)",
+    "by": "Reserve Bank of India",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052",
+    "use": "Integrated Ombudsman Scheme, 2026, in force from 1 July 2026."
+   }
+  ]
+ }
+}

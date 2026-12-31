@@ -1,0 +1,219 @@
+{
+ "id": "product-3",
+ "section": "product",
+ "gear": 1,
+ "minutes": 13,
+ "title": "Frameworks for choosing metrics",
+ "resume": "choose a product's metrics with AARRR and Google's HEART, turning goals into signals and signals into metrics",
+ "cues": [
+  "What are the five AARRR stages, in McClure's order?",
+  "What does HEART stand for?",
+  "What are the three steps of Goals, Signals, Metrics?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "A rider books her first service through Saathi in September. Kavya wants to know whether she books her next one through Saathi too. What kind of metric answers that?",
+   "options": [
+    "Acquisition",
+    "Retention",
+    "Referral",
+    "Revenue"
+   ],
+   "answer": 1,
+   "explain": "Coming back is retention. One booking proves interest; a second proves value."
+  },
+  {
+   "type": "read",
+   "md": "### AARRR: pirate metrics\nDave McClure's \"Startup Metrics for Pirates\" (first presented in 2007) follows a customer through five stages. His original 2007 blog post is offline, so this quotes his March 2009 Stanford deck:\n\n1. **Acquisition:** \"users come to site from various channels\"\n2. **Activation:** a good, \"happy\" first visit\n3. **Retention:** \"users come back, visit site multiple times\"\n4. **Referral:** \"users like product enough to refer others\"\n5. **Revenue:** \"users conduct some monetization behavior\"\n\nHis January 2008 Edinburgh deck has the same order. Some later writers swap Referral and Revenue; McClure's own decks put Referral fourth."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Map each Saathi metric to its AARRR stage.",
+   "buckets": [
+    "Acquisition",
+    "Activation",
+    "Retention",
+    "Referral",
+    "Revenue"
+   ],
+   "items": [
+    {
+     "text": "Conversations started with Saathi in a month",
+     "bucket": "Acquisition"
+    },
+    {
+     "text": "Share of first-time chats that end in a confirmed first booking",
+     "bucket": "Activation"
+    },
+    {
+     "text": "Riders who book their next service through Saathi again",
+     "bucket": "Retention"
+    },
+    {
+     "text": "Riders who forward Saathi's number to a friend",
+     "bucket": "Referral"
+    },
+    {
+     "text": "Rupees billed on jobs booked through Saathi",
+     "bucket": "Revenue"
+    }
+   ],
+   "explain": "Found you, had a good first go, came back, told others, paid. Saathi's North Star, completed bookings, sits across activation and retention."
+  },
+  {
+   "type": "read",
+   "md": "### HEART\nKerry Rodden, Hilary Hutchinson and Xin Fu at Google (CHI 2010) wrote: **\"we created a complementary metrics framework, HEART: Happiness, Engagement, Adoption, Retention, and Task success. These are categories, from which teams can then define the specific metrics that they will use to track progress towards goals.\"**\n\nIt complements the business and technical metrics the authors call **PULSE**, which they say are \"widely used by many organizations to track overall product health\": **\"Page views, Uptime, Latency, Seven-day active users ... and Earnings.\"**\n\n- **\"Happiness incorporates satisfaction, and Task Success incorporates both effectiveness and efficiency.\"**\n- **\"Adoption metrics track how many new users start using a product during a given time period ... and Retention metrics track how many of the users from a given time period are still present in some later time period\".**\n\nYou don't need all five. Pick the categories that fit the goal."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which HEART category is \"share of chats that end in a confirmed slot\"?",
+   "options": [
+    "Happiness",
+    "Engagement",
+    "Adoption",
+    "Task success"
+   ],
+   "answer": 3,
+   "explain": "The rider came to book; finishing the booking is the task. It measures effectiveness."
+  },
+  {
+   "type": "read",
+   "md": "### Goals, Signals, Metrics\nThe paper's process: **\"We developed a simple process that steps teams through articulating the goals of a product or feature, then identifying signals that indicate success, and finally building specific metrics to track on a dashboard.\"**\n\nFor Saathi's Task success:\n- **Goal:** riders can book without calling the front desk.\n- **Signal:** a booking finished inside the chat.\n- **Metric:** share of chats that end in a confirmed slot."
+  },
+  {
+   "type": "order",
+   "prompt": "Put the HEART process for Saathi's Adoption category in the paper's order.",
+   "items": [
+    "Goal: more riders try booking on WhatsApp",
+    "Signal: a rider's first ever chat with Saathi",
+    "Metric: riders using Saathi for the first time each month"
+   ],
+   "explain": "Goal first, then the behaviour that shows it, then the number on the dashboard."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Arjun proposes starting with the dashboard: \"Let's list every number we can log, then decide what they mean.\" What does Goals, Signals, Metrics say?",
+   "options": [
+    "Fine, log everything first",
+    "Start from the goal, find the behaviour that signals it, then build the metric",
+    "Start from the metric that is easiest to log",
+    "Use PULSE instead of HEART"
+   ],
+   "answer": 1,
+   "explain": "Metrics built from goals measure what matters. Metrics built from logs measure what is easy."
+  },
+  {
+   "type": "reveal",
+   "prompt": "An interviewer asks: \"Use HEART to choose two metrics for a WhatsApp booking bot. You don't need all five.\" Answer in four lines.",
+   "answer": "One good answer:\n\n> **Task success.** Goal: riders can book without calling. Signal: a booking finished in chat. Metric: share of chats ending in a confirmed slot.\n> **Retention.** Goal: riders come back to the bot. Signal: a second booking through it. Metric: share of September's first-time bookers who book through it again within six months.\n\nCheck yours: each category runs goal → signal → metric, and you said why you skipped the others."
+  }
+ ],
+ "cards": [
+  {
+   "id": "product-3-c1",
+   "type": "mcq",
+   "prompt": "McClure's AARRR stages, in his own decks' order, are…",
+   "options": [
+    "Acquisition, Activation, Retention, Referral, Revenue",
+    "Awareness, Acquisition, Activation, Revenue, Retention",
+    "Activation, Acquisition, Referral, Retention, Revenue",
+    "Acquisition, Adoption, Retention, Revenue, Referral"
+   ],
+   "answer": 0,
+   "explain": "Referral fourth, Revenue fifth."
+  },
+  {
+   "id": "product-3-c2",
+   "type": "mcq",
+   "prompt": "HEART stands for…",
+   "options": [
+    "Happiness, Engagement, Adoption, Retention, Task success",
+    "Habit, Effort, Activation, Revenue, Traffic",
+    "Health, Earnings, Acquisition, Reach, Time",
+    "Happiness, Earnings, Activation, Referral, Traffic"
+   ],
+   "answer": 0,
+   "explain": "Rodden, Hutchinson and Fu, CHI 2010."
+  },
+  {
+   "id": "product-3-c3",
+   "type": "mcq",
+   "prompt": "In Goals, Signals, Metrics, you start with…",
+   "options": [
+    "The goal of the product or feature",
+    "The dashboard",
+    "The signal",
+    "The easiest number to log"
+   ],
+   "answer": 0,
+   "explain": "Then signals, then metrics."
+  },
+  {
+   "id": "product-3-c4",
+   "type": "mcq",
+   "prompt": "Which stage does McClure describe as \"users come back, visit site multiple times\"?",
+   "options": [
+    "Retention",
+    "Activation",
+    "Referral",
+    "Acquisition"
+   ],
+   "answer": 0,
+   "explain": "Stage three of AARRR."
+  }
+ ],
+ "study": {
+  "intro": "Kavya wants a full set of metrics for Saathi, not just the North Star. This lesson covers two frameworks for choosing them: Dave McClure's pirate metrics, AARRR (2007), which follow a customer from first contact to payment, and Google's HEART framework (CHI 2010), with its Goals, Signals, Metrics process for turning a goal into a number.",
+  "mistakes": "- **Tracking all five HEART categories.** Pick the ones that fit the goal.\n- **Starting from the log.** Start from the goal.\n- **Mixing up adoption and retention.** New users against users still present later.\n- **Citing the 2007 blog post.** It is offline; cite McClure's decks.\n- **Revenue before Referral.** McClure's own decks put Referral fourth.",
+  "terms": [
+   [
+    "AARRR",
+    "McClure's pirate metrics: Acquisition, Activation, Retention, Referral, Revenue."
+   ],
+   [
+    "Activation",
+    "A good, \"happy\" first experience with the product."
+   ],
+   [
+    "HEART",
+    "Google's UX metric categories: Happiness, Engagement, Adoption, Retention, Task success."
+   ],
+   [
+    "Goals, Signals, Metrics",
+    "The HEART process: state the goal, find signals of success, build metrics."
+   ],
+   [
+    "PULSE",
+    "Page views, Uptime, Latency, Seven-day active users, Earnings: the metrics HEART complements."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Startup Metrics for Pirates (Stanford, March 2009)",
+    "by": "Dave McClure (SlideShare)",
+    "url": "https://www.slideshare.net/slideshow/startup-metrics-for-pirates-march-2009/1179983",
+    "use": "The five AARRR stages and their descriptions, slide 2 (the 2007 original blog post is offline)."
+   },
+   {
+    "title": "Startup Metrics For Scottish Pirates (AARRR) v1.3 (Edinburgh, January 2008)",
+    "by": "Dave McClure (SlideShare)",
+    "url": "https://www.slideshare.net/slideshow/startup-metrics-for-scottish-pirates-aarrr/243890",
+    "use": "The same five stages in the same order, January 2008."
+   },
+   {
+    "title": "Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications (CHI 2010, PDF)",
+    "by": "Kerry Rodden, Hilary Hutchinson and Xin Fu (Google)",
+    "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
+    "use": "HEART categories, PULSE, adoption and retention definitions, and the Goals, Signals, Metrics process."
+   },
+   {
+    "title": "Measuring the User Experience on a Large Scale (publication page)",
+    "by": "Google Research",
+    "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
+    "use": "Authors and venue: Rodden, Hutchinson and Fu, CHI 2010."
+   }
+  ]
+ }
+}

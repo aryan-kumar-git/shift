@@ -1,0 +1,177 @@
+{
+ "id": "req-4",
+ "section": "req",
+ "gear": 2,
+ "minutes": 12,
+ "title": "Four kinds of requirement",
+ "resume": "classify requirements as business, stakeholder, solution (functional or non-functional) or transition, as the BABOK Guide does",
+ "cues": [
+  "What are the BABOK Guide's four kinds of requirement?",
+  "How is a functional requirement different from a non-functional one?",
+  "What is a transition requirement, and when does it stop mattering?"
+ ],
+ "steps": [
+  {
+   "type": "mcq",
+   "kicker": "Try it before the lesson",
+   "prompt": "Meera's note for the online booking project says: *\"Cut 'is my bike ready?' calls by half. Kavya needs to see bookings in ServiceDesk. The page must load in 2 seconds. Old phone bookings must be moved over.\"* Why sort these into types?",
+   "options": [
+    "To make the document longer",
+    "Each type answers a different question (why, who needs what, what the system does, how well, and what the changeover needs), and different people sign off each",
+    "Because the developer asked",
+    "It makes no difference"
+   ],
+   "answer": 1,
+   "explain": "Mixing them hides gaps, such as a project with features but no measurable goal."
+  },
+  {
+   "type": "read",
+   "md": "### The BABOK classification\nThe IIBA's **BABOK Guide** (version 3, 2015, still current) sorts requirements into four kinds. From its glossary:\n- **Business requirements**: goals, objectives and outcomes that describe **why** a change has been started and how success will be judged.\n- **Stakeholder requirements**: the needs of a particular stakeholder or group that must be met to achieve the business requirements.\n- **Solution requirements**: a capability or quality of the solution. They divide into **functional** (behaviour and information the solution manages) and **non-functional** (performance or quality attributes, usually measurable).\n- **Transition requirements**: what is needed to move from the current state to the future state, and **not needed once the change is complete**."
+  },
+  {
+   "type": "buckets",
+   "prompt": "Which kind is each line of Meera's note?",
+   "buckets": [
+    "Business",
+    "Stakeholder",
+    "Functional",
+    "Non-functional",
+    "Transition"
+   ],
+   "items": [
+    {
+     "text": "Cut \"is my bike ready?\" calls by half within three months",
+     "bucket": "Business"
+    },
+    {
+     "text": "Kavya needs to see every online booking in ServiceDesk",
+     "bucket": "Stakeholder"
+    },
+    {
+     "text": "The system creates a ServiceDesk job when a booking is confirmed",
+     "bucket": "Functional"
+    },
+    {
+     "text": "The booking page loads within 2 seconds on a 4G phone",
+     "bucket": "Non-functional"
+    },
+    {
+     "text": "Move the 300 upcoming phone bookings into the new system before launch",
+     "bucket": "Transition"
+    }
+   ],
+   "explain": "Why, who needs what, what it does, how well, and what the changeover needs."
+  },
+  {
+   "type": "mcq",
+   "prompt": "Which is a transition requirement?",
+   "options": [
+    "Staff training on the new booking screen before go-live",
+    "Customers can cancel a booking",
+    "Bookings are stored for two years",
+    "The page works in Hindi"
+   ],
+   "answer": 0,
+   "explain": "Training for the switch is needed only during the change. The others are ongoing solution requirements."
+  },
+  {
+   "type": "reveal",
+   "prompt": "Write one business requirement for online booking that a manager could check in three months.",
+   "answer": "One good business requirement:\n\n> \"Within three months of launch, at least 40% of periodic-service bookings at Pit Stop Dwarka are made online, and calls asking 'is my bike ready?' fall by half from the November 2026 level of about 600 a month.\"\n\nCheck yours: an outcome, a number, a baseline and a date."
+  }
+ ],
+ "cards": [
+  {
+   "id": "req-4-c1",
+   "type": "mcq",
+   "prompt": "A business requirement describes…",
+   "options": [
+    "Why a change is being made and how success is judged",
+    "A screen layout",
+    "A database table",
+    "A test case"
+   ],
+   "answer": 0,
+   "explain": "Goals, objectives and outcomes."
+  },
+  {
+   "id": "req-4-c2",
+   "type": "mcq",
+   "prompt": "Solution requirements split into…",
+   "options": [
+    "Functional and non-functional",
+    "Business and transition",
+    "Must and should",
+    "Front end and back end"
+   ],
+   "answer": 0,
+   "explain": "Capabilities and qualities."
+  },
+  {
+   "id": "req-4-c3",
+   "type": "mcq",
+   "prompt": "A transition requirement…",
+   "options": [
+    "Is not needed once the change is complete",
+    "Lasts forever",
+    "Is always technical",
+    "Is a business goal"
+   ],
+   "answer": 0,
+   "explain": "Such as data migration or training."
+  },
+  {
+   "id": "req-4-c4",
+   "type": "mcq",
+   "prompt": "\"The page loads within 2 seconds\" is…",
+   "options": [
+    "Non-functional",
+    "Functional",
+    "Business",
+    "Transition"
+   ],
+   "answer": 0,
+   "explain": "A measurable quality."
+  }
+ ],
+ "study": {
+  "intro": "Meera's note for online booking mixes goals, needs, features, speed and data migration in one list. This lesson sorts requirements using the BABOK Guide's four kinds (business, stakeholder, solution and transition), splits solution requirements into functional and non-functional, and shows why sorting them exposes gaps.",
+  "mistakes": "- **Features with no business goal.** Start with why.\n- **Unmeasurable goals.** Add a number, baseline and date.\n- **Forgetting transition.** Migration and training need owners.\n- **Calling everything functional.** Speed and security are qualities.\n- **One sign-off for all.** Different people own different kinds.",
+  "terms": [
+   [
+    "Business requirement",
+    "Why a change is being made and how success will be judged."
+   ],
+   [
+    "Stakeholder requirement",
+    "What a stakeholder or group needs to achieve the business requirements."
+   ],
+   [
+    "Functional requirement",
+    "A capability: behaviour and information the solution manages."
+   ],
+   [
+    "Non-functional requirement",
+    "A quality or performance attribute, usually measurable."
+   ],
+   [
+    "Transition requirement",
+    "What is needed to move to the new state, and not afterwards."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "BABOK Guide Appendix A: Glossary",
+    "by": "IIBA (accessed 31 Dec 2026)",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/",
+    "use": "Definitions of business, stakeholder, solution, functional, non-functional and transition requirements."
+   },
+   {
+    "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide)",
+    "by": "IIBA (v3, 2015; accessed 31 Dec 2026)",
+    "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+    "use": "BABOK Guide v3 is the current edition."
+   }
+  ]
+ }
+}
